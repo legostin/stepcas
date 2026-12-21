@@ -14,7 +14,7 @@ const sectionStart = () => ({ kind: 'correct', code: 'section-start', feedback: 
 
 // Indentation only has meaning after a header. Outside a block it is just formatting.
 // Keep the original leading whitespace: parser offsets are measured in the submitted line.
-function outline(input) {
+export function outline(input) {
     const lines = typeof input === 'string' ? input.split(/\r\n?|\n/) : Array.isArray(input) ? input : [];
     const root = { indent: -1, children: [] };
     const stack = [root];
@@ -58,7 +58,7 @@ function isCase(item) {
     return item.header && item.section === null && !/^\s*\d+\)/.test(item.value);
 }
 
-export function readWork(input, ctx, compare) {
+export function readWork(items, ctx, compare) {
     const entries = [];
     let missing;
     function read(item, previous, scope) {
@@ -148,6 +148,6 @@ export function readWork(input, ctx, compare) {
         }
         return previous;
     }
-    const last = visit(outline(input), undefined, { depth: 0 });
+    const last = visit(items, undefined, { depth: 0 });
     return { entries, last, missing };
 }

@@ -2,6 +2,7 @@
 import {
     solveEquation,
     solveInequality,
+    solveWithParameter,
     parseIntervalSet,
     integrate,
     limit,
@@ -55,6 +56,13 @@ void [diagnosis.part, work.complete, work.hint?.in('ru'), work.vars?.length];
 void [diagnosis.lostPairs?.[0].x, diagnosis.addedPairs?.[0].y];
 
 void diagnosis.caseLine;
+
+const parameter = solveWithParameter('(a-1)x^2=0', { want: 'infinite-roots' });
+if (parameter.ok) {
+    const value: number = parameter.rootCounts[0].count;
+    void [value, parameter.rootCounts[0].set.toText('en')];
+}
+void checkStep('ty^2+4y+1=0', 't=0 or t=4', { param: 't', v: 'y', want: 'one-root' });
 
 const periodic = solveInequality('sin(x)>0');
 if (periodic.ok && periodic.kind === 'periodic') {

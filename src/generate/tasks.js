@@ -341,6 +341,31 @@ function powerSystem(g, level, shifted) {
     return pairTask(first + '; ' + second, pairs);
 }
 
+// Construct the boundary values first. In the first two levels the
+// discriminant vanishes at h+k²/c, but at h the equation becomes linear.
+function parameterTask(g, level, leading) {
+    const [h, j] = g.distinct(2, -8, 8, [0]);
+    const k = g.int(1, 6);
+    const u = '(' + lin(h, 'a') + ')';
+    const task = (equation, want, set, key) => ({ op: 'param', task: equation, param: 'a', want, answer: { set }, prompt: msg(key) });
+    if (leading) {
+        if (level === 3) return task(u + '(' + lin(j, 'a') + ')x^2 + ' + u + 'x = 0', 'infinite-roots', '{' + h + '}', 'generate.tasks.infinite_roots');
+        const c = level === 1 ? 1 : g.int(2, 7);
+        const eq = u + 'x^2 + ' + 2 * k + 'x + ' + c + ' = 0';
+        const boundary = q(h).add(q(k * k).div(c));
+        if (level === 1) return task(eq, 'one-root', setText(['{' + h + '}', '{' + boundary + '}']), 'generate.tasks.one_root');
+        return task(eq, 'two-roots', setText([iv(null, h, false, false), iv(h, boundary, false, false)]), 'generate.tasks.for_which_are_there_two_roots');
+    }
+    if (level === 1) return task('(' + lin(j) + ')^2 + ' + u + ' = 0', 'no-roots', iv(h, null, false, false), 'generate.tasks.no_roots');
+    if (level === 2) return task(u + 'x = ' + j, 'one-root', setText([iv(null, h, false, false), iv(h, null, false, false)]), 'generate.tasks.one_root');
+    return task(
+        '(' + lin(j) + ')^2 = ' + u + '^2 - ' + k * k,
+        'has-roots',
+        setText([iv(null, h - k, false, true), iv(h + k, null, true, false)]),
+        'generate.tasks.some_roots',
+    );
+}
+
 const GEN = {
     'linear-eq'(g, level) {
         const r = level >= 3 ? q(g.nz(-9, 9)).div(q(g.pick([2, 3, 4, 5]))) : q(g.int(-9, 9));
@@ -1351,6 +1376,8 @@ const GEN = {
     'abs-trig-ineq': (g, level) => absoluteTrigTask(g, level, true),
     'power-system': (g, level) => powerSystem(g, level, false),
     'shifted-power-system': (g, level) => powerSystem(g, level, true),
+    'param-leading': (g, level) => parameterTask(g, level, true),
+    'param-threshold': (g, level) => parameterTask(g, level, false),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

@@ -232,6 +232,7 @@ function submissions(a, lang) {
     add('Two absolute values', 'finished', twoAbs, pass(a + 'sin(x)=cos(x) ' + or + ' ' + a + 'sin(x)=-cos(x)'), twoAngle, bothHeights);
     add('Two absolute values', 'incorrect', twoAbs, twoAngle, wrong('x=α+pi*k'));
     powerSubmissions(a, b, and, or, letWord, add);
+    parameterSubmissions(a, lang, and, or, add);
     add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=pi/4', kind: 'unsupported' });
     return tasks;
 }
@@ -277,6 +278,53 @@ function powerSubmissions(a, b, and, or, letWord, add) {
     add('Shifted powers', 'progress', shifted, shiftU, shiftV, pass(reduced));
     add('Shifted powers', 'incorrect', shifted, shiftU, pass('v=(y-1)^2'), wrong(reduced));
     add('Shifted powers', 'incorrect', shifted, shiftU, shiftV, pass(reduced), wrong('x=±' + a + ' ' + and + ' y=±' + b));
+}
+
+function parameterSubmissions(k, lang, and, or, add) {
+    const square = k * k;
+    const question = 'ax^2+' + 2 * k + 'x+1=0; ' + (lang === 'ru' ? 'один корень' : 'one root');
+    const linear = [pass('a=0:'), pass('  ' + 2 * k + 'x+1=0'), pass('  x=-1/' + 2 * k), pass('  N=1')];
+    const regular = [pass('a!=0:'), pass('  D=' + 4 * square + '-4a'), pass('  D=0'), pass('  a=' + square)];
+    const both = pass('a=0 ' + or + ' a=' + square);
+    add('Exceptional parameters', 'finished', question, ...linear, ...regular, both);
+    add('Exceptional parameters', 'progress', question, ...linear, ...regular);
+    add('Exceptional parameters', 'conditional', question, pending('a!=0:'), ...regular.slice(1));
+    add('Exceptional parameters', 'incorrect', question, ...linear, ...regular, wrong('a=' + square));
+    add('Exceptional parameters', 'incorrect', question, ...linear.slice(0, 2), wrong('  x=1/' + 2 * k), ...regular, both);
+    add('Exceptional parameters', 'incorrect', question, linear[0], wrong('  N=2'), ...regular, both);
+    const two = 'x^2-2ax+' + square + '=0; ' + (lang === 'ru' ? '2 корня' : '2 roots');
+    const D = pass('D=4a^2-' + 4 * square);
+    const outside = pass('a<-' + k + ' ' + or + ' a>' + k);
+    add('Discriminants', 'finished', two, pass('A=1'), pass('B=-2a'), pass('C=' + square), pass('D=B^2-4AC'), D, pass('D>0'), pass('a^2>' + square), outside);
+    add('Discriminants', 'incorrect', two, wrong('B=2a'), D, outside);
+    add('Discriminants', 'incorrect', two, wrong('D=4a^2+' + 4 * square), outside);
+    add('Discriminants', 'incorrect', two, D, wrong('D>=0'), outside);
+    add('Discriminants', 'finished', two, D, pass('D>0:'), pass('  N=2'), pass('D=0:'), pass('  N=1'), pass('D<0:'), pass('  N=0'), outside);
+    add('Discriminants', 'incorrect', two, D, pass('D>0:'), pass('  N=2'), pass('D=0:'), wrong('  N=2'), outside);
+    const identity = '(a-' + k + ')x^2=0; N=∞';
+    const match = pass('a=' + k);
+    add(
+        'Parameter identities',
+        'finished',
+        identity,
+        pass('a=' + k + ':'),
+        pass('  0=0'),
+        pass('  N=∞'),
+        pass('a!=' + k + ':'),
+        pass('  x^2=0'),
+        pass('  N=1'),
+        match,
+    );
+    add('Parameter identities', 'incorrect', identity, wrong('x^2=0'), match);
+    const repeated = '(x-' + k + 'a)^2=0; N=1';
+    add('Parameter identities', 'finished', repeated, pass('x=' + k + 'a'), pass('a∈R'));
+    add('Parameter identities', 'incorrect', repeated, wrong('x=-' + k + 'a'), pass('a∈R'));
+    const fraction = 'x^2/(a-' + k + ')=1; N=0';
+    add('Parameter restrictions', 'finished', fraction, pass('a<' + k));
+    add('Parameter restrictions', 'incorrect', fraction, wrong('a<=' + k));
+    const punctured = 'ax^2+' + 2 * k + 'x+1=0; N=2';
+    add('Parameter restrictions', 'finished', punctured, pass('A!=0 ' + and + ' D>0'), pass('a!=0 ' + and + ' a<' + square));
+    add('Parameter restrictions', 'incorrect', punctured, wrong('a<' + square));
 }
 
 const outcomes = {

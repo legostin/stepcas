@@ -27482,5 +27482,1013 @@
     ]
    ]
   }
+ },
+ {
+  "id": "gen-param-leading-1-01",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 1,
+  "seed": 47100,
+  "op": "param",
+  "task": "(a - 7)x^2 + 8x + 1 = 0",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{7} U {23}"
+  }
+ },
+ {
+  "id": "gen-param-leading-1-02",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 1,
+  "seed": 47101,
+  "op": "param",
+  "task": "(a + 1)x^2 + 4x + 1 = 0",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{-1} U {3}"
+  }
+ },
+ {
+  "id": "gen-param-leading-1-03",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 1,
+  "seed": 47102,
+  "op": "param",
+  "task": "(a + 7)x^2 + 4x + 1 = 0",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{-7} U {-3}"
+  }
+ },
+ {
+  "id": "gen-param-leading-1-04",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 1,
+  "seed": 47103,
+  "op": "param",
+  "task": "(a + 5)x^2 + 2x + 1 = 0",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{-5} U {-4}"
+  }
+ },
+ {
+  "id": "gen-param-leading-1-05",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 1,
+  "seed": 47104,
+  "op": "param",
+  "task": "(a - 7)x^2 + 10x + 1 = 0",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{7} U {32}"
+  }
+ },
+ {
+  "id": "gen-param-leading-1-06",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 1,
+  "seed": 47105,
+  "op": "param",
+  "task": "(a + 6)x^2 + 12x + 1 = 0",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{-6} U {30}"
+  }
+ },
+ {
+  "id": "gen-param-leading-1-07",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 1,
+  "seed": 47106,
+  "op": "param",
+  "task": "(a - 4)x^2 + 12x + 1 = 0",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{4} U {40}"
+  }
+ },
+ {
+  "id": "gen-param-leading-1-08",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 1,
+  "seed": 47107,
+  "op": "param",
+  "task": "(a + 4)x^2 + 10x + 1 = 0",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{-4} U {21}"
+  }
+ },
+ {
+  "id": "gen-param-leading-1-09",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 1,
+  "seed": 47108,
+  "op": "param",
+  "task": "(a + 3)x^2 + 2x + 1 = 0",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{-3} U {-2}"
+  }
+ },
+ {
+  "id": "gen-param-leading-1-10",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 1,
+  "seed": 47109,
+  "op": "param",
+  "task": "(a + 5)x^2 + 10x + 1 = 0",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{-5} U {20}"
+  }
+ },
+ {
+  "id": "gen-param-leading-1-11",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 1,
+  "seed": 47110,
+  "op": "param",
+  "task": "(a + 6)x^2 + 2x + 1 = 0",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{-6} U {-5}"
+  }
+ },
+ {
+  "id": "gen-param-leading-1-12",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 1,
+  "seed": 47111,
+  "op": "param",
+  "task": "(a - 2)x^2 + 8x + 1 = 0",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{2} U {18}"
+  }
+ },
+ {
+  "id": "gen-param-leading-2-01",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 2,
+  "seed": 47200,
+  "op": "param",
+  "task": "(a - 8)x^2 + 2x + 4 = 0",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; 8) U (8; 33/4)"
+  }
+ },
+ {
+  "id": "gen-param-leading-2-02",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 2,
+  "seed": 47201,
+  "op": "param",
+  "task": "(a - 8)x^2 + 8x + 2 = 0",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; 8) U (8; 16)"
+  }
+ },
+ {
+  "id": "gen-param-leading-2-03",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 2,
+  "seed": 47202,
+  "op": "param",
+  "task": "(a + 6)x^2 + 6x + 2 = 0",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; -6) U (-6; -3/2)"
+  }
+ },
+ {
+  "id": "gen-param-leading-2-04",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 2,
+  "seed": 47203,
+  "op": "param",
+  "task": "(a - 2)x^2 + 8x + 5 = 0",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; 2) U (2; 26/5)"
+  }
+ },
+ {
+  "id": "gen-param-leading-2-05",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 2,
+  "seed": 47204,
+  "op": "param",
+  "task": "(a + 2)x^2 + 8x + 7 = 0",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; -2) U (-2; 2/7)"
+  }
+ },
+ {
+  "id": "gen-param-leading-2-06",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 2,
+  "seed": 47205,
+  "op": "param",
+  "task": "(a - 8)x^2 + 10x + 6 = 0",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; 8) U (8; 73/6)"
+  }
+ },
+ {
+  "id": "gen-param-leading-2-07",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 2,
+  "seed": 47206,
+  "op": "param",
+  "task": "(a - 4)x^2 + 6x + 5 = 0",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; 4) U (4; 29/5)"
+  }
+ },
+ {
+  "id": "gen-param-leading-2-08",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 2,
+  "seed": 47207,
+  "op": "param",
+  "task": "(a - 1)x^2 + 6x + 5 = 0",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; 1) U (1; 14/5)"
+  }
+ },
+ {
+  "id": "gen-param-leading-2-09",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 2,
+  "seed": 47208,
+  "op": "param",
+  "task": "(a - 7)x^2 + 12x + 5 = 0",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; 7) U (7; 71/5)"
+  }
+ },
+ {
+  "id": "gen-param-leading-2-10",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 2,
+  "seed": 47209,
+  "op": "param",
+  "task": "(a - 6)x^2 + 2x + 5 = 0",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; 6) U (6; 31/5)"
+  }
+ },
+ {
+  "id": "gen-param-leading-2-11",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 2,
+  "seed": 47210,
+  "op": "param",
+  "task": "(a + 5)x^2 + 10x + 6 = 0",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; -5) U (-5; -5/6)"
+  }
+ },
+ {
+  "id": "gen-param-leading-2-12",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 2,
+  "seed": 47211,
+  "op": "param",
+  "task": "(a - 1)x^2 + 2x + 6 = 0",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; 1) U (1; 7/6)"
+  }
+ },
+ {
+  "id": "gen-param-leading-3-01",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 3,
+  "seed": 47300,
+  "op": "param",
+  "task": "(a + 4)(a - 6)x^2 + (a + 4)x = 0",
+  "param": "a",
+  "want": "infinite-roots",
+  "answer": {
+   "set": "{-4}"
+  }
+ },
+ {
+  "id": "gen-param-leading-3-02",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 3,
+  "seed": 47301,
+  "op": "param",
+  "task": "(a + 7)(a - 3)x^2 + (a + 7)x = 0",
+  "param": "a",
+  "want": "infinite-roots",
+  "answer": {
+   "set": "{-7}"
+  }
+ },
+ {
+  "id": "gen-param-leading-3-03",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 3,
+  "seed": 47302,
+  "op": "param",
+  "task": "(a - 2)(a - 6)x^2 + (a - 2)x = 0",
+  "param": "a",
+  "want": "infinite-roots",
+  "answer": {
+   "set": "{2}"
+  }
+ },
+ {
+  "id": "gen-param-leading-3-04",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 3,
+  "seed": 47303,
+  "op": "param",
+  "task": "(a + 6)(a + 1)x^2 + (a + 6)x = 0",
+  "param": "a",
+  "want": "infinite-roots",
+  "answer": {
+   "set": "{-6}"
+  }
+ },
+ {
+  "id": "gen-param-leading-3-05",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 3,
+  "seed": 47304,
+  "op": "param",
+  "task": "(a - 7)(a - 3)x^2 + (a - 7)x = 0",
+  "param": "a",
+  "want": "infinite-roots",
+  "answer": {
+   "set": "{7}"
+  }
+ },
+ {
+  "id": "gen-param-leading-3-06",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 3,
+  "seed": 47305,
+  "op": "param",
+  "task": "(a - 2)(a - 3)x^2 + (a - 2)x = 0",
+  "param": "a",
+  "want": "infinite-roots",
+  "answer": {
+   "set": "{2}"
+  }
+ },
+ {
+  "id": "gen-param-leading-3-07",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 3,
+  "seed": 47306,
+  "op": "param",
+  "task": "(a - 8)(a - 1)x^2 + (a - 8)x = 0",
+  "param": "a",
+  "want": "infinite-roots",
+  "answer": {
+   "set": "{8}"
+  }
+ },
+ {
+  "id": "gen-param-leading-3-08",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 3,
+  "seed": 47307,
+  "op": "param",
+  "task": "(a + 4)(a + 3)x^2 + (a + 4)x = 0",
+  "param": "a",
+  "want": "infinite-roots",
+  "answer": {
+   "set": "{-4}"
+  }
+ },
+ {
+  "id": "gen-param-leading-3-09",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 3,
+  "seed": 47308,
+  "op": "param",
+  "task": "(a - 4)(a + 6)x^2 + (a - 4)x = 0",
+  "param": "a",
+  "want": "infinite-roots",
+  "answer": {
+   "set": "{4}"
+  }
+ },
+ {
+  "id": "gen-param-leading-3-10",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 3,
+  "seed": 47309,
+  "op": "param",
+  "task": "(a + 1)(a + 6)x^2 + (a + 1)x = 0",
+  "param": "a",
+  "want": "infinite-roots",
+  "answer": {
+   "set": "{-1}"
+  }
+ },
+ {
+  "id": "gen-param-leading-3-11",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 3,
+  "seed": 47310,
+  "op": "param",
+  "task": "(a - 1)(a + 6)x^2 + (a - 1)x = 0",
+  "param": "a",
+  "want": "infinite-roots",
+  "answer": {
+   "set": "{1}"
+  }
+ },
+ {
+  "id": "gen-param-leading-3-12",
+  "source": "generated",
+  "topic": "param-leading",
+  "level": 3,
+  "seed": 47311,
+  "op": "param",
+  "task": "(a - 4)(a + 8)x^2 + (a - 4)x = 0",
+  "param": "a",
+  "want": "infinite-roots",
+  "answer": {
+   "set": "{4}"
+  }
+ },
+ {
+  "id": "gen-param-threshold-1-01",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 1,
+  "seed": 48100,
+  "op": "param",
+  "task": "(x - 2)^2 + (a + 4) = 0",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-4; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-1-02",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 1,
+  "seed": 48101,
+  "op": "param",
+  "task": "(x + 2)^2 + (a - 6) = 0",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(6; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-1-03",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 1,
+  "seed": 48102,
+  "op": "param",
+  "task": "(x - 7)^2 + (a + 7) = 0",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-7; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-1-04",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 1,
+  "seed": 48103,
+  "op": "param",
+  "task": "(x - 4)^2 + (a + 5) = 0",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-5; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-1-05",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 1,
+  "seed": 48104,
+  "op": "param",
+  "task": "(x - 8)^2 + (a + 1) = 0",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-1; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-1-06",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 1,
+  "seed": 48105,
+  "op": "param",
+  "task": "(x + 5)^2 + (a + 8) = 0",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-8; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-1-07",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 1,
+  "seed": 48106,
+  "op": "param",
+  "task": "(x + 4)^2 + (a - 8) = 0",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(8; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-1-08",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 1,
+  "seed": 48107,
+  "op": "param",
+  "task": "(x + 4)^2 + (a + 2) = 0",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-2; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-1-09",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 1,
+  "seed": 48108,
+  "op": "param",
+  "task": "(x - 7)^2 + (a + 8) = 0",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-8; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-1-10",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 1,
+  "seed": 48109,
+  "op": "param",
+  "task": "(x + 4)^2 + (a - 7) = 0",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(7; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-1-11",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 1,
+  "seed": 48110,
+  "op": "param",
+  "task": "(x + 1)^2 + (a - 8) = 0",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(8; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-1-12",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 1,
+  "seed": 48111,
+  "op": "param",
+  "task": "(x + 4)^2 + (a - 2) = 0",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(2; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-2-01",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 2,
+  "seed": 48200,
+  "op": "param",
+  "task": "(a + 6)x = -4",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; -6) U (-6; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-2-02",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 2,
+  "seed": 48201,
+  "op": "param",
+  "task": "(a - 6)x = 3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; 6) U (6; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-2-03",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 2,
+  "seed": 48202,
+  "op": "param",
+  "task": "(a - 1)x = 6",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; 1) U (1; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-2-04",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 2,
+  "seed": 48203,
+  "op": "param",
+  "task": "(a + 7)x = -3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; -7) U (-7; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-2-05",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 2,
+  "seed": 48205,
+  "op": "param",
+  "task": "(a + 3)x = 8",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; -3) U (-3; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-2-06",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 2,
+  "seed": 48206,
+  "op": "param",
+  "task": "(a - 5)x = 2",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; 5) U (5; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-2-07",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 2,
+  "seed": 48207,
+  "op": "param",
+  "task": "(a + 7)x = -1",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; -7) U (-7; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-2-08",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 2,
+  "seed": 48208,
+  "op": "param",
+  "task": "(a - 7)x = 4",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; 7) U (7; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-2-09",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 2,
+  "seed": 48209,
+  "op": "param",
+  "task": "(a - 1)x = -4",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; 1) U (1; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-2-10",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 2,
+  "seed": 48210,
+  "op": "param",
+  "task": "(a + 6)x = -3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; -6) U (-6; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-2-11",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 2,
+  "seed": 48211,
+  "op": "param",
+  "task": "(a + 8)x = 5",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; -8) U (-8; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-2-12",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 2,
+  "seed": 48212,
+  "op": "param",
+  "task": "(a + 8)x = -7",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; -8) U (-8; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-3-01",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 3,
+  "seed": 48300,
+  "op": "param",
+  "task": "(x + 1)^2 = (a + 8)^2 - 36",
+  "param": "a",
+  "want": "has-roots",
+  "answer": {
+   "set": "(-inf; -14] U [-2; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-3-02",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 3,
+  "seed": 48301,
+  "op": "param",
+  "task": "(x - 8)^2 = (a + 4)^2 - 16",
+  "param": "a",
+  "want": "has-roots",
+  "answer": {
+   "set": "(-inf; -8] U [0; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-3-03",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 3,
+  "seed": 48302,
+  "op": "param",
+  "task": "(x - 5)^2 = (a + 2)^2 - 4",
+  "param": "a",
+  "want": "has-roots",
+  "answer": {
+   "set": "(-inf; -4] U [0; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-3-04",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 3,
+  "seed": 48303,
+  "op": "param",
+  "task": "(x + 5)^2 = (a - 3)^2 - 4",
+  "param": "a",
+  "want": "has-roots",
+  "answer": {
+   "set": "(-inf; 1] U [5; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-3-05",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 3,
+  "seed": 48304,
+  "op": "param",
+  "task": "(x + 3)^2 = (a + 6)^2 - 16",
+  "param": "a",
+  "want": "has-roots",
+  "answer": {
+   "set": "(-inf; -10] U [-2; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-3-06",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 3,
+  "seed": 48305,
+  "op": "param",
+  "task": "(x + 2)^2 = (a - 2)^2 - 25",
+  "param": "a",
+  "want": "has-roots",
+  "answer": {
+   "set": "(-inf; -3] U [7; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-3-07",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 3,
+  "seed": 48306,
+  "op": "param",
+  "task": "(x + 7)^2 = (a - 5)^2 - 16",
+  "param": "a",
+  "want": "has-roots",
+  "answer": {
+   "set": "(-inf; 1] U [9; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-3-08",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 3,
+  "seed": 48307,
+  "op": "param",
+  "task": "(x + 8)^2 = (a + 2)^2 - 1",
+  "param": "a",
+  "want": "has-roots",
+  "answer": {
+   "set": "(-inf; -3] U [-1; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-3-09",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 3,
+  "seed": 48308,
+  "op": "param",
+  "task": "(x + 2)^2 = (a + 7)^2 - 36",
+  "param": "a",
+  "want": "has-roots",
+  "answer": {
+   "set": "(-inf; -13] U [-1; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-3-10",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 3,
+  "seed": 48309,
+  "op": "param",
+  "task": "(x - 8)^2 = (a - 5)^2 - 16",
+  "param": "a",
+  "want": "has-roots",
+  "answer": {
+   "set": "(-inf; 1] U [9; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-3-11",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 3,
+  "seed": 48310,
+  "op": "param",
+  "task": "(x + 1)^2 = (a + 8)^2 - 25",
+  "param": "a",
+  "want": "has-roots",
+  "answer": {
+   "set": "(-inf; -13] U [-3; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-threshold-3-12",
+  "source": "generated",
+  "topic": "param-threshold",
+  "level": 3,
+  "seed": 48311,
+  "op": "param",
+  "task": "(x + 6)^2 = (a - 5)^2 - 16",
+  "param": "a",
+  "want": "has-roots",
+  "answer": {
+   "set": "(-inf; 1] U [9; +inf)"
+  }
  }
 ]

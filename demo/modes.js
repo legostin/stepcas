@@ -63,7 +63,7 @@ export const MODES = [
         label: 'Check steps',
         families: PRACTICE_FAMILIES,
         fields: [{ key: 'q', label: 'Problem first, then one step per line', placeholder: '2x + 3 = 7\n2x = 4\nx = 2', main: true, lines: 6, noPreview: true }],
-        note: 'Join equations with “and” and cases with “or”. Write t=x² on its own line. Indent steps after x=2: or 1). Leave blank lines anywhere. Use x=πk for a family of roots. For a bounded task, start with sin(x)=0; x∈[0;2π).',
+        note: 'Join equations with “and” and cases with “or”. Write t=x² on its own line. Indent steps after x=2: or 1). Leave blank lines anywhere. Use x=πk for a family of roots. For a bounded task, start with sin(x)=0; x∈[0;2π). For one real root, write ax²+2x+1=0; N=1.',
     },
     {
         id: 'inequality',
@@ -121,6 +121,7 @@ export const MODES = [
         label: 'Parameters',
         fields: [
             { key: 'q', label: 'Equation with a parameter', placeholder: 'x^2 - 2a x + a + 6 = 0', main: true },
+            V,
             { key: 'param', label: 'Parameter', placeholder: 'a', size: 'xs' },
             {
                 key: 'want',
@@ -131,12 +132,13 @@ export const MODES = [
                     ['one-root', 'one root'],
                     ['no-roots', 'no roots'],
                     ['has-roots', 'some roots'],
+                    ['infinite-roots', 'infinitely many roots'],
                     ['3', 'exactly 3 roots'],
                     ['4', 'exactly 4 roots'],
                 ],
             },
         ],
-        families: ['param-two-roots'],
+        families: ['param-two-roots', 'param-leading', 'param-threshold'],
     },
     {
         id: 'derivative',

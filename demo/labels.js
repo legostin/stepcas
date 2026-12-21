@@ -52,8 +52,8 @@ export const labelsRu = {
     'no solutions': 'нет решений',
     nonlinear: 'нелинейная',
     'Problem first, then one step per line': 'Сначала условие, затем каждый шаг с новой строки',
-    'Join equations with “and” and cases with “or”. Write t=x² on its own line. Indent steps after x=2: or 1). Leave blank lines anywhere. Use x=πk for a family of roots. For a bounded task, start with sin(x)=0; x∈[0;2π).':
-        'Соединяйте уравнения словом «и», случаи — словом «или». Замену t=x² пишите с новой строки. После x=2: или 1) делайте отступ. Пустые строки можно оставлять везде. Серию корней пишите как x=πk. Пример условия с промежутком — sin(x)=0; x∈[0;2π).',
+    'Join equations with “and” and cases with “or”. Write t=x² on its own line. Indent steps after x=2: or 1). Leave blank lines anywhere. Use x=πk for a family of roots. For a bounded task, start with sin(x)=0; x∈[0;2π). For one real root, write ax²+2x+1=0; N=1.':
+        'Соединяйте уравнения словом «и», случаи — словом «или». Замену t=x² пишите с новой строки. После x=2: или 1) делайте отступ. Пустые строки можно оставлять везде. Серию корней пишите как x=πk. Пример с промежутком — sin(x)=0; x∈[0;2π). Для одного действительного корня пишите ax²+2x+1=0; N=1.',
     'two cases': 'два случая',
     'two quadratics': 'два квадратных уравнения',
     'lost pairs': 'потерянные пары',
@@ -73,6 +73,7 @@ export const labelsRu = {
     'one root': 'один корень',
     'no roots': 'нет корней',
     'some roots': 'хотя бы один корень',
+    'infinitely many roots': 'бесконечно много корней',
     'exactly 3 roots': 'ровно 3 корня',
     'exactly 4 roots': 'ровно 4 корня',
     discriminant: 'дискриминант',

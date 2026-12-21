@@ -20,7 +20,7 @@ const SOLVE = {
     },
     parameter: (f) => {
         const want = /^\d+$/.test(f.want ?? '') ? Number(f.want) : (opt(f.want) ?? 'two-roots');
-        return E.solveWithParameter(f.q, { param: opt(f.param) ?? 'a', want });
+        return E.solveWithParameter(f.q, { param: opt(f.param) ?? 'a', v: opt(f.v) ?? 'x', want });
     },
     derivative: (f) => {
         const n = Number(opt(f.n) ?? 1);
@@ -347,7 +347,10 @@ export function randomTask(modeId, seed, topicId, lang = 'en') {
     if (t.segment) [f.a, f.b, f.kind] = [s(t.segment[0]), s(t.segment[1]), t.kind];
     if (t.bounds) [f.a, f.b] = [s(t.bounds[0]), s(t.bounds[1])];
     if (t.at != null) f.at = s(t.at);
-    if (t.param) [f.param, f.want] = [t.param, String(t.want)];
+    if (t.param) {
+        if (modeId === 'check') f.q = practiceInput('parameter', { q: t.task, want: t.want }, lang);
+        else [f.param, f.want] = [t.param, String(t.want)];
+    }
     if (t.op === 'factor') f.op = 'factor';
     if (t.op === 'simplify') f.op = 'simplify';
     if (modeId === 'series') {

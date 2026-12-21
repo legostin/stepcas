@@ -54,6 +54,7 @@ function indexEntry(mode, example, index) {
     if (mode.id === 'check' && /\n\s*(?:let\s+)?[a-w]\s*=[^\n]*[xy]/i.test(f.q)) names.push('substitution change of variable замена переменной пусть let');
     if (formula.includes('sqrt')) names.push('root roots radical корень корни корня квадратный');
     if (formula.includes('abs(')) names.push('absolute value модуль модули модуля');
+    if (mode.id === 'check' && /;n(?:\([a-z]\))?[=>]/.test(formula)) names.push('parameter discriminant root count параметр дискриминант число корней');
     const review = mode.id === 'check' ? (example.review ?? 'correct') : null;
     if (review === 'incorrect') names.push('mistake error ошибка ошибки');
     if (review === 'conditional') names.push('candidate pending проверка кандидатов');

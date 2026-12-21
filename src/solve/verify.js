@@ -9,7 +9,8 @@ import { ratParts } from './signs.js';
 import { comparable, solutions } from './student.js';
 import { compareArcs, compareTrigExpressions } from './arcwork.js';
 import { comparePeriodic } from './trigwork.js';
-import { readWork } from './blocks.js';
+import { outline, readWork } from './blocks.js';
+import { parameterWork } from './parameterwork.js';
 import { compareSystems, systemTransition } from './systemcheck.js';
 import { completed, nextHint } from './coach.js';
 
@@ -221,7 +222,7 @@ function compareRows(a, b, v, required) {
  * @import { IntervalSet } from './intervals.js'
  * @typedef {'correct'|'incorrect'|'conditional'|'invalid'|'unsupported'} CheckKind
  * @typedef {{line: number, fromLine: number, part?: number, caseLine?: number, kind: CheckKind, code: string, feedback: Msg, lost?: IntervalSet, added?: IntervalSet, lostSeries?: SolutionSeries[], addedSeries?: SolutionSeries[], lostPairs?: Record<string, Node>[], addedPairs?: Record<string, Node>[], witness?: Node, pos?: number, len?: number}} StepCheck
- * @typedef {{v?: string, lang?: string, steps?: boolean}} CheckOptions
+ * @typedef {{v?: string, lang?: string, steps?: boolean, param?: string, want?: 'two-roots'|'one-root'|'has-roots'|'no-roots'|'infinite-roots'|number}} CheckOptions
  * @typedef {{checks: StepCheck[], steps: Step[], firstIssueLine: number|null, complete: boolean|null, hint: Msg|null, v: string, vars?: string[]} & (
  *   {ok: true, kind: 'correct'|'incorrect'|'conditional', valid: boolean|null, answer: {text: Text, tex: Text}} |
  *   {ok: false, kind: 'invalid'|'unsupported', valid: null, reason: Text, pos?: number, len?: number, code: string}
@@ -236,7 +237,7 @@ function display(row, result) {
         title: row.part ? msg('solve.student.edited', { title, part: row.part }) : title,
         rule: 'student-' + kind,
         tex: formula,
-        text: result?.feedback,
+        text: result?.feedback ?? row.explanation,
         data: {
             line,
             kind,
@@ -252,6 +253,7 @@ function display(row, result) {
             depth: row.depth,
             caseLine: row.caseLine,
             header: row.header,
+            parameter: row.parameter,
             join: row.join,
             branches: row.branches?.map((b) => b.written ?? b.node ?? b.set ?? b.branches?.map((item) => item.written ?? item.node)),
         },
@@ -266,7 +268,10 @@ function display(row, result) {
  */
 export function checkSolution(input, opts = {}) {
     const ctx = { v: opts.v, lang: opts.lang, afterRelation: false };
-    const { entries, last, missing } = readWork(input, ctx, compare);
+    const items = outline(input);
+    const parameter = parameterWork(items, opts);
+    const { entries, last, missing } = parameter ?? readWork(items, ctx, compare);
+    if (parameter) ctx.v = parameter.a;
     const checks = [];
     const steps = [];
     let error;
@@ -295,12 +300,12 @@ export function checkSolution(input, opts = {}) {
     const pending = outstanding.values().next().value;
     if (!error && entries.length < 2) error = { kind: 'invalid', line: null, feedback: msg('solve.student.input'), code: 'input' };
     const line = error?.line ?? pending?.line ?? missing ?? null;
-    const complete = error ? (error.kind === 'incorrect' ? false : null) : pending || missing ? false : completed(last, ctx.vars);
+    const complete = error ? (error.kind === 'incorrect' ? false : null) : pending || missing ? false : (parameter?.complete ?? completed(last, ctx.vars));
     const hint =
         !error && missing && !pending
             ? msg('solve.student.hint.cases')
             : last && !complete && (!error || (error.code === 'input' && !last.kind))
-              ? nextHint(last, pending)
+              ? (parameter?.hint ?? nextHint(last, pending))
               : null;
     const common = { v: ctx.v ?? ctx.vars?.[0] ?? 'x', vars: ctx.vars, steps, checks, firstIssueLine: line, complete, hint };
     if (error && error.kind !== 'incorrect') {

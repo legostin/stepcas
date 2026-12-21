@@ -70,6 +70,13 @@ const choices = [
     ['shifted-power-system', 'Shifted powers and a signed product', 'Сдвиг и знак произведения', 1],
     ['shifted-power-system', 'Independent signs after a shift', 'Независимые знаки после сдвига', 2],
     ['shifted-power-system', 'Eighth powers and linked signs', 'Восьмые степени и связанные знаки', 3],
+    ['param-two-roots', 'Parameter for two distinct roots', 'Параметр и два различных корня'],
+    ['param-leading', 'One root in two different cases', 'Один корень в двух случаях', 1],
+    ['param-leading', 'Exclude the linear case', 'Исключаем линейный случай', 2],
+    ['param-leading', 'When every x is a solution', 'Когда подходит любое x', 3],
+    ['param-threshold', 'Parameter for no real roots', 'Параметр и отсутствие корней', 1],
+    ['param-threshold', 'A linear equation with a parameter', 'Линейное уравнение с параметром', 2],
+    ['param-threshold', 'Include the double roots', 'Учитываем кратные корни', 3],
 ];
 
 export const TOPICS = choices.map(([family, en, ru, level]) => ({ id: level ? family + '-' + level : family, family, en, ru, level }));
@@ -82,6 +89,10 @@ export function workedProblem(check, input) {
     if (first?.kind !== 'start' || first.header || first.index) return null;
     const q = input.split(/\r\n?|\n/)[first.line - 1]?.trim();
     if (!q) return null;
+    if (first.parameter) {
+        const { task, v, param, want } = first.parameter;
+        return { mode: 'parameter', fields: { q: task.trim(), v, param, want: String(want) } };
+    }
     if (first.interval) {
         const equation = q.replace(/;\s*[a-zA-Z]\s*(?:∈|in\b|\\in\b).*$/, '').trim();
         return { mode: first.node.op === '=' ? 'equation' : 'inequality', fields: { q: equation, v: check.v, interval: first.interval } };
@@ -113,6 +124,12 @@ export function systemLines(input) {
 }
 
 export function practiceInput(mode, fields, lang) {
+    if (mode === 'parameter') {
+        const marker = { 'no-roots': '=0', 'one-root': '=1', 'two-roots': '=2', 'has-roots': '>=1', 'infinite-roots': '=∞' }[fields.want || 'two-roots'];
+        const variable = fields.v?.trim() || 'x';
+        if (!marker || !/^[a-z]$/.test(variable)) return null;
+        return fields.q.trim() + '; N' + (variable === 'x' ? '' : '(' + variable + ')') + marker;
+    }
     if (mode === 'system') return systemLines(fields.q).join(lang === 'ru' ? ' и ' : ' and ');
     if ((mode === 'equation' || mode === 'inequality') && !fields.complex && !/[;\n]/.test(fields.q)) {
         const q = fields.q.trim();

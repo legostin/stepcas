@@ -462,12 +462,54 @@ def numeric_ineq_check(rel, var, want_set):
     return 'ok', 'numeric'
 
 
+def exact_parameter_check(eq, kind, expected):
+    """Certify whole parameter cells for the generated polynomial families."""
+    f = eq.lhs - eq.rhs
+    # Between successive zeros the degree stays constant and simple real
+    # roots cannot coalesce. Include all coefficients for exceptional rows.
+    resultant = sp.resultant(f, diff(f, x), x)
+    if resultant == 0:
+        return 'unverified', 'identically repeated factor'
+    critical = set()
+    for expr in [*sp.Poly(f, x).all_coeffs(), resultant]:
+        if expr.has(a):
+            critical.update(sp.Poly(expr, a, domain=sp.QQ).real_roots())
+    bounds = [-oo, *sorted(critical), oo]
+    cells = [(v, FiniteSet(v)) for v in critical]
+    for left, right in zip(bounds, bounds[1:]):
+        if left == -oo:
+            value = 0 if right == oo else right - 1
+        else:
+            value = left + 1 if right == oo else (left + right) / 2
+        cells.append((value, Interval.open(left, right)))
+
+    actual = EmptySet
+    for value, cell in cells:
+        roots = solveset(f.subs(a, value), x, S.Reals)
+        if roots == S.Reals:
+            count = oo
+        elif roots == EmptySet or isinstance(roots, FiniteSet):
+            count = len(roots)
+        else:
+            return 'unverified', f'unresolved roots at {value}'
+        if {'no-roots': count == 0, 'one-root': count == 1, 'two-roots': count == 2,
+                'has-roots': count >= 1, 'infinite-roots': count == oo}[kind]:
+            actual = Union(actual, cell)
+    # Read rational endpoints exactly, without Python floating-point division.
+    key = parse_set(re.sub(r'(-?\d+)/(\d+)', r'Rational(\1,\2)', expected))
+    if actual.symmetric_difference(key) != EmptySet:
+        return 'MISMATCH', f'expected parameter set {actual}'
+    return 'ok', None
+
+
 def param_check(t, ans):
     """For a grid of parameter values count the equation's real roots and compare with the expected set."""
     e = ev(t['task'])
     eq = e if isinstance(e, sp.Equality) else Eq(e, 0)
-    want = parse_set(ans['set'])
     kind = t.get('want', 'two-roots')
+    if t['id'].startswith('gen-param-'):
+        return exact_parameter_check(eq, kind, ans['set'])
+    want = parse_set(ans['set'])
     grid = [sp.Rational(i, 4) for i in range(-48, 49)]
     for bnd in list(getattr(want, 'boundary', [])):
         grid += [sp.nsimplify(bnd)]

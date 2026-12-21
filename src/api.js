@@ -156,7 +156,7 @@ export const checkRoot = solver(checkRoot0, {
 });
 /**
  * For which values of a parameter does an equation have the wanted number of roots?
- * @type {(input: Input | {task: Input, param?: string, want?: unknown}, opts?: Options & {param?: string, v?: string, want?: 'two-roots' | 'one-root' | 'has-roots' | 'no-roots' | number}) => Result<'set', {set: IntervalSet}>}
+ * @type {(input: Input | {task: Input, param?: string, want?: unknown}, opts?: Options & {param?: string, v?: string, want?: 'two-roots' | 'one-root' | 'has-roots' | 'no-roots' | 'infinite-roots' | number}) => Result<'set', {set: IntervalSet, rootCounts:{set:IntervalSet,count:number}[]}>}
  */
 export const solveWithParameter = solver(solveWithParameter0, { opts: 1, ok: notUnsupported });
 

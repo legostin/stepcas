@@ -247,6 +247,15 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   square roots and compares opposite signs by reducing to earlier radicals. Over-budget comparisons
   give no verdict. `solve/elimination.js` explains each branch of the substitution and
   displays the rejected candidates. The system solver and checker share this exact analysis.
+  `solve/paramroots.js` collects the coefficients of the unknown and restricts the parameter
+  to the domain of the original equation. It classifies linear and constant cases separately.
+  For polynomials that split into rational linear and quadratic factors, it starts with the
+  sign at positive infinity and switches it at each root of odd multiplicity. Other coefficients
+  require explicit sets from the one-variable solvers. `problems/parameter.js` explains the
+  resulting root counts. `solve/parameterwork.js` checks the same counts within indented cases.
+  Comparing equations also requires matching the roots via their sum and product or their
+  single value. The independent generated-task verifier in `bench/verify.py` partitions
+  the parameter axis using coefficients and a resultant with the derivative.
   `solve/trigexact.js` converts related angles to a rational polynomial using the tangent of
   half the angle. It removes repeated and forbidden factors, counts real roots with a Sturm sequence,
   and matches factors against sine grids. Floating point only proposes rational cuts for those grids.

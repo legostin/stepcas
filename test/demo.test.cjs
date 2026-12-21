@@ -159,7 +159,13 @@ test('a selected practice topic produces a fresh problem, bilingual guidance and
                 const task = randomTask('check', seed, t.id, lang);
                 const level = t.level ?? 1 + (Math.floor(seed / MODES.find((m) => m.id === 'check').families.length) % 3);
                 const expected = E.generateTask(t.family, { seed, level });
-                const input = expected.interval ? expected.task + '; x∈[' + expected.interval.join('; ') + ']' : expected.task.replace(/;\s*/g, ' and ');
+                const count = { 'no-roots': '=0', 'one-root': '=1', 'two-roots': '=2', 'infinite-roots': '=∞', 'has-roots': '>=1' };
+                const input =
+                    expected.op === 'param'
+                        ? expected.task + '; N' + count[expected.want]
+                        : expected.interval
+                          ? expected.task + '; x∈[' + expected.interval.join('; ') + ']'
+                          : expected.task.replace(/;\s*/g, ' and ');
                 assert.equal(task.fields.q, input);
                 assert.equal(task.prompt, expected.prompt.in(lang));
                 const view = run('check', task.fields, lang);
@@ -211,7 +217,7 @@ test('the three quadratic practice topics suggest different first moves without 
 
 test('copied answers work verbatim for every solver example linked to practice, in both languages', () => {
     let count = 0;
-    for (const mode of ['system', 'equation', 'inequality']) {
+    for (const mode of ['system', 'equation', 'inequality', 'parameter']) {
         for (const { f } of EXAMPLES[mode])
             for (const lang of ['en', 'ru']) {
                 const r = run(mode, f, lang);

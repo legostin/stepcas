@@ -12,6 +12,11 @@ export default {
     combinedSine: false, // sin x = a: two families, arcsin a + 2πn and π − arcsin a + 2πn
     identity: 'I',
     words: {
+        rootUnit: ['root', 'roots', 'real root', 'real roots'],
+        oneRoot: ['one root', 'one real root', 'exactly one root'],
+        twoRoots: ['two roots', 'two real roots', 'exactly two roots'],
+        someRoots: ['at least one root', 'has roots'],
+        infiniteRoots: ['infinitely many roots', 'infinitely many solutions'],
         none: ['no solutions', 'no solution', 'no roots', 'none', 'empty'],
         all: ['all real numbers', 'any number', 'all reals', 'all real', 'all', 'any'],
         let: ['let'],

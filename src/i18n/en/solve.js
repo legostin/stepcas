@@ -2,6 +2,36 @@
 import { ordinal } from './grammar.js';
 
 export default {
+    parameter: {
+        start: 'Find the values of $%{a}$ that meet this condition. $N_{%{x}}$ counts distinct real roots in $%{x}$.',
+        unsupported: 'Use an equation of degree at most two in the unknown and one parameter. All boundaries must be verifiable exactly.',
+        input: 'Specify the number of distinct real roots in the first line, for example $N=2$. Put parameter cases on separate lines with indented steps.',
+        specialHint:
+            'Find where the coefficient of $%{x}^2$ vanishes. Check the resulting equation separately before using the discriminant. Start a case with a condition followed by a colon.',
+        linearHint: 'Write the equation as $B%{x}+C=0$. Check whether $B=0$ before dividing. If it is zero, decide whether $C=0$.',
+        discriminantHint: 'Read off $A$, $B$ and $C$ in $A%{x}^2+B%{x}+C=0$. Compute $D=B^2-4AC$ and check the leading coefficient.',
+        signHint: 'Choose the sign of $D$ that gives $%{goal}$ when $A\\ne0$. Check $A=0$ separately if possible.',
+        countHint: 'State the number of distinct real roots in $%{x}$ for this case, such as $N=1$. An identity has $N=\\infty$.',
+        finishHint: 'Combine the matching cases. Write the final values or intervals for $%{a}$ on a line outside the cases.',
+        equation: 'The roots are preserved for $%{a}=%{at}$.',
+        roots: 'For $%{a}=%{at}$ the original equation gives $%{expected}$. Check the substitution and signs.',
+        count: 'This count is correct throughout the case. A repeated root counts once.',
+        wrongCount: 'For $%{where}$ the count is $%{actual}$. Check whether the equation still has a quadratic term and count distinct roots.',
+        rewrite: 'The equation keeps its roots at every admissible parameter value. Use the coefficients of this form.',
+        rewriteError: 'The transformed equation could not be verified for every parameter value. Check for a vanishing factor before dividing.',
+        case: 'Throughout this case assume $%{where}$.',
+        empty: 'This case has no admissible parameter values under the preceding conditions.',
+        coefficient: 'The expression for $%{key}$ is correct throughout this case.',
+        wrongCoefficient: 'Check $%{key}=%{expected}$. Your calculation fails for $%{where}$.',
+        outside: 'The original equation is undefined for $%{where}$. Retain its restrictions before simplifying.',
+        exception: 'Check $%{where}$ separately. The coefficient of $%{x}^2$ vanishes there, so the discriminant alone cannot decide the root count.',
+        lost: 'Missing parameter values $%{where}$.',
+        extra: 'The values $%{where}$ give the wrong number of roots.',
+        changed: 'Missing $%{lost}$. Extra values $%{added}$.',
+        finished: 'Exactly these parameter values give the requested number of real roots.',
+        condition: 'This condition selects the right parameter values within the current case.',
+        missing: 'Another case is needed for $%{where}$. Include those values when combining the answers.',
+    },
     student: {
         title: {
             start: 'Line %{line} · Problem',

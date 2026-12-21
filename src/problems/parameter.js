@@ -1,22 +1,22 @@
 // problems/parameter — equations with a parameter (ЕГЭ №18): for which values of a does the equation have two roots, one root, …
 //
 //   solveWithParameter("x^2 - 2a x + 4 = 0", {param: 'a', want: 'two-roots'}) → {set, steps, answer, method}
-//   want: 'two-roots' | 'one-root' | 'has-roots' | 'no-roots' | a number (exactly that many roots)
+//   want: 'two-roots' | 'one-root' | 'has-roots' | 'no-roots' | 'infinite-roots' | a number (exactly that many roots)
 //
 // A quadratic in x with coefficients depending on a goes the school way: the leading coefficient is zero (the
 // equation is linear), otherwise the discriminant decides. Anything linear in a goes the graphical way: a = g(x),
 // study g (domain, derivative, corners, limits at the ends) and count where the line y = a meets the graph.
 // problems/ is the top layer of composite school tasks: it may use solve/ and calculus/ together.
 import { MathError } from '../core/rational.js';
-import { num, sym, add, mul, div, neg, pow, rel, containsVar, substitute, numValue, nodeSome, freeVars } from '../core/ast.js';
+import { num, sym, add, mul, div, neg, pow, rel, containsVar, substitute, freeVars } from '../core/ast.js';
 import { parse } from '../core/parse.js';
 import { toTex } from '../core/print.js';
 import { step } from '../core/steps.js';
 import { limit } from '../calculus/limit/index.js';
-import { solveEquation, solveInequality, IntervalSet, intervalTex, domainSet } from '../solve/index.js';
+import { solveEquation, solveInequality, IntervalSet, intervalTex, domainSet, parameterProfile } from '../solve/index.js';
 import { trySimplify, approx } from '../core/safe.js';
 import { derivativeOf } from '../calculus/derivative/index.js';
-import { msg, eachLanguage, joined, DEFAULT_LANGUAGE, MACHINE } from '../i18n/index.js';
+import { msg, eachLanguage, DEFAULT_LANGUAGE, MACHINE } from '../i18n/index.js';
 
 const N0 = num(0);
 const tex = (n, l = DEFAULT_LANGUAGE) => toTex(n, { lang: l });
@@ -28,9 +28,11 @@ const WANT = {
     'two-roots': { n: 2, phrase: msg('problems.parameter.want.two_roots') },
     'one-root': { n: 1, phrase: msg('problems.parameter.want.one_root') },
     'no-roots': { n: 0, phrase: msg('problems.parameter.want.no_roots') },
+    'infinite-roots': { n: Infinity, phrase: msg('problems.parameter.want.infinite_roots') },
     'has-roots': { min: 1, phrase: msg('problems.parameter.want.has_roots') },
 };
 function wantOf(w) {
+    if (w === Infinity) return WANT['infinite-roots'];
     if (typeof w === 'number') return { n: w, phrase: msg('problems.parameter.want.exactly', { n: w }) };
     return WANT[w] ?? WANT['has-roots'];
 }
@@ -38,117 +40,105 @@ const fits = (want, count) => (want.min !== undefined ? count >= want.min : coun
 
 /* ------------------------------------------------------------------ the quadratic way */
 
-function quadratic(E, x, a, want) {
-    if (
-        nodeSome(
-            E,
-            (n) =>
-                (n.type === 'fn' && containsVar(n, x)) ||
-                (n.type === 'div' && containsVar(n.den, x)) ||
-                (n.type === 'pow' && containsVar(n.base, x) && !numValue(n.exp)?.isInt()),
-        )
-    )
-        return null;
-    const A = trySimplify(div(derivativeOf(derivativeOf(E, x), x), num(2)));
-    if (containsVar(A, x)) return null;
-    const B = trySimplify(substitute(derivativeOf(E, x), { [x]: N0 }));
-    const C = trySimplify(substitute(E, { [x]: N0 }));
-    const X = sym(x);
-    // E = Ax² + Bx + C identically
-    const back = add(mul(A, pow(X, num(2))), mul(B, X), C);
-    for (const [xv, av] of [
-        [0.37, 1.3],
-        [-1.2, 0.4],
-        [2.1, -0.7],
-    ]) {
-        if (Math.abs(approx(E, { [x]: xv, [a]: av }) - approx(back, { [x]: xv, [a]: av })) > 1e-9) return null;
-    }
-    if (!containsVar(A, a) && approx(A) === 0) return null; // not a quadratic
-    if (!containsVar(A, a) && !containsVar(B, a) && !containsVar(C, a)) return null;
+// Keep the question about the number of roots separate from the calculation of each case.
+function polynomial(node, x, a) {
+    const p = parameterProfile(node, x, a);
+    if (!p) return null;
+    const { A, B, C, D, domain, regular, special, count } = p;
     const steps = [];
-    const count = new Map(); // key → {set, n}
-    const addPiece = (set, n) => {
-        const k = String(n);
-        count.set(k, { set: (count.get(k)?.set ?? IntervalSet.empty()).union(set), n });
-    };
-    let zeroA = [];
-    if (containsVar(A, a)) {
-        const r = solveEquation(rel('=', A, N0), a, { steps: true });
-        if (!exactRoots(r)) return null;
-        zeroA = rootNodes(r);
-        const lines = [];
-        for (const a0 of zeroA) {
-            const b0 = trySimplify(substitute(B, { [a]: a0 }));
-            const c0 = trySimplify(substitute(C, { [a]: a0 }));
-            const bz = Math.abs(approx(b0)) < 1e-12;
-            const cz = Math.abs(approx(c0)) < 1e-12;
-            const n = !bz ? 1 : cz ? Infinity : 0;
-            addPiece(IntervalSet.point(a0), n);
-            const lin = rel('=', add(mul(b0, X), c0), N0);
-            lines.push(
-                msg('problems.parameter.formula', {
-                    a,
-                    a0: (lng) => tex(a0, lng),
-                    p: (lng) => tex(trySimplify(lin.lhs), lng),
-                    p2: (lng) =>
-                        n === 1
-                            ? msg('problems.parameter.one_root').in(lng)
-                            : n === 0
-                              ? msg('problems.parameter.no_roots').in(lng)
-                              : msg('problems.parameter.every').in(lng),
-                }),
-            );
+    const where = (set, l) => tex(sym(a), l) + ' \\in ' + intervalTex(set, l);
+    if (!domain.isAll()) steps.push(step({ title: msg('problems.parameter.domain'), rule: 'parameter-domain', tex: eachLanguage((l) => where(domain, l)) }));
+    const quadratic = p.method === 'quadratic';
+    steps.push(
+        step({
+            title: msg('problems.parameter.coefficients', { x }),
+            rule: 'parameter-coefficients',
+            tex: eachLanguage((l) => (quadratic ? ['A', 'B', 'C'] : ['B', 'C']).map((k) => k + ' = ' + tex(p[k], l)).join(',\\quad ')),
+            data: { A, B, C },
+        }),
+    );
+    if (!special.isEmpty()) {
+        const sub = [];
+        const exceptions = quadratic ? special : special.minus(count.get('1')?.set ?? IntervalSet.empty());
+        if (exceptions.isFinite()) {
+            for (const { node: a0 } of exceptions.pointList) {
+                const b = trySimplify(substitute(B, { [a]: a0 })),
+                    c = trySimplify(substitute(C, { [a]: a0 }));
+                const { n } = [...count.values()].find(({ set }) => !set.intersect(IntervalSet.point(a0)).isEmpty());
+                const lhs = trySimplify(add(mul(b, sym(x)), c));
+                const solution = n === 1 ? trySimplify(div(neg(c), b)) : null;
+                sub.push(
+                    step({
+                        rule: 'parameter-exception',
+                        title: msg('problems.parameter.formula', { a, a0: (l) => tex(a0, l) }),
+                        tex: eachLanguage(
+                            (l) => tex(lhs, l) + ' = 0' + (solution ? '\\quad\\Rightarrow\\quad ' + tex(sym(x), l) + ' = ' + tex(solution, l) : ''),
+                        ),
+                        text:
+                            n === 1
+                                ? msg('problems.parameter.one_root')
+                                : n === 0
+                                  ? msg('problems.parameter.no_roots')
+                                  : msg('problems.parameter.every', { x }),
+                        data: { value: a0, roots: n },
+                    }),
+                );
+            }
         }
         steps.push(
             step({
-                title: msg('problems.parameter.leading_coefficient_is_zero'),
-                tex: eachLanguage((l) =>
-                    A.type === 'sym'
-                        ? `${a} = ${zeroA.map((z) => tex(z, l)).join(',\\ ')}`
-                        : `${tex(A, l)} = 0 \\;\\Rightarrow\\; ${a} = ${zeroA.map((z) => tex(z, l)).join(',\\ ')}`,
+                title: msg(quadratic ? 'problems.parameter.leading_coefficient_is_zero' : 'problems.parameter.linear'),
+                rule: 'parameter-special',
+                tex: eachLanguage(
+                    (l) =>
+                        (quadratic ? 'A = 0 \\quad\\Longleftrightarrow\\quad ' + where(special, l) + '\\quad\\Rightarrow\\quad ' : '') +
+                        tex(trySimplify(add(mul(B, sym(x)), C)), l) +
+                        ' = 0',
                 ),
-                text: msg('problems.parameter.then_equation_is_linear', { p: joined(lines, '; ') }),
+                text: msg('problems.parameter.then_equation_is_linear', { x }),
+                sub,
             }),
         );
     }
-    const notZero = IntervalSet.all().minus(IntervalSet.points(zeroA));
-    const D = trySimplify(add(mul(B, B), neg(mul(num(4), A, C))));
-    steps.push(
-        step({
-            title: zeroA.length ? msg('problems.parameter.for_quadratic_equation', { A: (lng) => tex(A, lng) }) : msg('problems.parameter.quadratic_equation'),
-            tex: eachLanguage((l) => `D = b^2 - 4ac = ${tex(D, l)}`),
-            text: msg('problems.parameter.two_roots_for_one_for_none'),
-        }),
-    );
-    const pos = solveInequality(rel('>', D, N0), a, { steps: true });
-    const zer = solveEquation(rel('=', D, N0), a, { steps: true });
-    if (!pos.set || !exactRoots(zer)) return null;
-    const zeroSet = IntervalSet.points(rootNodes(zer));
-    addPiece(pos.set.intersect(notZero), 2);
-    addPiece(zeroSet.intersect(notZero), 1);
-    addPiece(IntervalSet.all().minus(pos.set).minus(zeroSet).intersect(notZero), 0);
-    steps.push(
-        step({
-            title: '$D > 0$',
-            rule: 'discriminant-positive',
-            tex: eachLanguage((l) => `${a} \\in ${intervalTex(pos.set, l)}`),
-            sub: pos.steps.slice(0, -1),
-        }),
-    );
-    steps.push(
-        step({
-            title: '$D = 0$',
-            rule: 'discriminant-zero',
-            tex: eachLanguage((l) =>
-                zer.kind === 'none'
-                    ? '\\varnothing'
-                    : `${a} = ${rootNodes(zer)
-                          .map((z) => tex(z, l))
-                          .join(',\\ ')}`,
-            ),
-        }),
-    );
-    return { count, steps, method: 'quadratic' };
+    if (!regular.isEmpty()) {
+        steps.push(
+            step({
+                title: special.isEmpty()
+                    ? msg('problems.parameter.quadratic_equation')
+                    : msg('problems.parameter.for_quadratic_equation', { A: (l) => tex(A, l) }),
+                rule: 'parameter-discriminant',
+                tex: eachLanguage((l) => {
+                    const calculation = toTex(add(pow(B, num(2)), neg(mul(num(4), A, C))), { lang: l, mulDot: true });
+                    return 'D = B^2 - 4AC = ' + (calculation === tex(D, l) ? '' : calculation + ' = ') + tex(D, l);
+                }),
+                data: { D },
+                text: msg('problems.parameter.two_roots_for_one_for_none'),
+            }),
+        );
+        for (const [rule, sign, n] of [
+            ['positive', '>', 2],
+            ['zero', '=', 1],
+            ['negative', '<', 0],
+        ]) {
+            const set = (count.get(String(n))?.set ?? IntervalSet.empty()).intersect(regular);
+            // A derivation for the raw inequality precedes the restriction to A != 0.
+            const sub = [];
+            if (sign === '>' && containsVar(D, a)) {
+                const pos = solveInequality(rel('>', D, N0), a, { steps: true });
+                if (pos.set && !pos.approx && pos.set.intersect(regular).minus(set).isEmpty() && set.minus(pos.set).isEmpty())
+                    sub.push(...pos.steps.slice(0, -1));
+            }
+            steps.push(
+                step({
+                    title: '$D ' + sign + ' 0$',
+                    rule: 'discriminant-' + rule,
+                    tex: eachLanguage((l) => (special.isEmpty() ? '' : 'A \\ne 0,\\quad ') + 'D ' + sign + ' 0\\quad\\Longrightarrow\\quad ' + where(set, l)),
+                    sub,
+                }),
+            );
+        }
+    }
+    return { ...p, steps };
 }
 
 /* ------------------------------------------------------------------ the graphical way */
@@ -353,7 +343,7 @@ export function solveWithParameter(input, opts = {}) {
     const E = trySimplify(add(node.lhs, neg(node.rhs)));
     let r;
     try {
-        r = quadratic(E, x, a, want) ?? graphical(E, x, a, want);
+        r = polynomial(node, x, a) ?? graphical(E, x, a, want);
     } catch (e) {
         if (!(e instanceof MathError)) throw e;
         r = null;
@@ -377,5 +367,13 @@ export function solveWithParameter(input, opts = {}) {
     const answerTex = eachLanguage((l) => `${a} \\in ${intervalTex(set, l)}`);
     steps.push(step({ title: msg('problems.parameter.answer'), tex: answerTex }));
     steps[steps.length - 1].final = true;
-    return { kind: 'set', set, method: r.method, steps, answer: { tex: answerTex, text: eachLanguage((l) => set.toText(l)) }, text: set.toText(MACHINE) };
+    return {
+        kind: 'set',
+        set,
+        method: r.method,
+        rootCounts: summary.map(({ set, n }) => ({ set, count: n })),
+        steps,
+        answer: { tex: answerTex, text: eachLanguage((l) => set.toText(l)) },
+        text: set.toText(MACHINE),
+    };
 }
