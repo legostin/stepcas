@@ -707,17 +707,36 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
 - Squaring both sides can introduce extra candidates. The checker records a conditional step and tracks
   the required set through subsequent lines. Removing all extra candidates without losing any original
   solutions resolves the condition. Use the whole chain for this, since `checkStep` has no earlier context.
-- A check concerns the mathematics of the written lines. It cannot tell whether a student has finished,
-  followed an assigned method or justified the reasoning in prose. Systems, changes of variable, periodic
-  solution families and numeric root searches fall outside the supported checks. Expression sampling only
-  provides counterexamples. Agreement at a few sample points cannot earn a positive verdict.
+- Write cases with `or`, `или` or `∨`. Write simultaneous conditions with `and`, `и` or `∧`. Use spaces
+  around the words and one connective per line. For one real variable, cases give a union and simultaneous
+  conditions give an intersection. A semicolon between equations still denotes alternatives.
+- A line beginning with `2)` replaces only part 2 of the previous line. Parts are numbered left to right
+  from 1. All other parts stay in place. A line without a number replaces the full line. A numbered case
+  is compared to its own previous solution set, so a sibling case cannot hide an error. A case may
+  split into multiple answers, as in `1) x=-2 or x=2`. Those answers stay together in part 1. When
+  squaring inside a numbered case, include any necessary sign guard on that line, e.g. `1) x+6=x^2; x>=0`.
+- For several variables, start with simultaneous linear equations over the rationals, e.g. `x+y=5 and x-y=1`.
+  Leave `v` unset. `vars` gives the inferred variable names. A numbered edit may use the other equations
+  as long as it preserves the common solution set. Thus `1) 2x=6` works here. Writing only `2x=6`
+  would lose an independent equation. Row equivalence uses exact rational arithmetic.
+- The checker cannot assess an assigned method or a justification in prose. Nonlinear systems in several
+  variables, changes of variable, periodic solution families and numeric root searches fall outside
+  the supported checks. Expression sampling only provides counterexamples. Agreement at a few sample
+  points cannot earn a positive verdict.
+
+`complete` is true for a correct derivation ending in an explicit answer such as a set, isolated variable,
+or values for all variables in a linear system. It is false for unfinished, incorrect or conditional work.
+It is `null` when completion is undetermined, including standalone expressions, underdetermined linear
+systems and invalid or unsupported input. `hint` is a localisable suggestion or `null`. A lone problem still
+has code `input` because there is no transition to check, but it can already have a hint.
 
 Each entry of `checks` describes one transition with `fromLine`, `line`, `kind`, a stable `code` and a
 `feedback` message. Depending on the diagnosis it can include `lost` and `added` as IntervalSets, a
 counterexample `witness` as a node, or zero-based `pos` and `len` within the affected line. After a syntax
 error, the next transition is uncheckable. Later pairs are still compared. Each display step represents
 one written line, with its number and verdict in `data`, the AST in `data.node` when parsed as an expression
-or relation, and the applicable `data.domain` or `data.set` where available.
+or relation, and the applicable `data.domain` or `data.set` where available. Multi-part steps expose
+`data.join` and `data.branches`. A numbered edit has `part` in both the check and the step data.
 
 The first incorrect, unreadable or unsupported step determines the overall failure and `firstIssueLine`.
 Otherwise that field points to an outstanding conditional step or is `null`. A resolved squaring keeps its
@@ -930,7 +949,7 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 | `solveInequality` | `set` | the set as intervals |
 | `solveLinearSystem` | `unique`, `none`, `infinite` | `(x; y) = (…)` or the general solution |
 | `solveSystem2` | `solutions`, `none` | the pairs |
-| `checkStep`, `checkSolution` | `correct`, `incorrect`, `conditional` | verdict, `valid`, `checks`, `firstIssueLine` |
+| `checkStep`, `checkSolution` | `correct`, `incorrect`, `conditional` | verdict, `valid`, `complete`, `hint`, `checks`, `firstIssueLine` |
 | `checkRoot` | `root`, `not-root` | the substitution; `isRoot`, `why` |
 | `solveWithParameter` | `set` | the values of the parameter |
 | `derivative`, `partialDerivative`, `derivativeN` | `derivative` | f′ |

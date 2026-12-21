@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 181 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 185 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -102,7 +102,7 @@ const r = localize(checkSolution(['x(x-2)=0', 'x-2=0', 'x=2']), 'en');
 r.valid;                      // false
 r.firstIssueLine;             // 2
 r.checks[0].code;             // 'division-by-zero'
-r.checks[0].feedback;         // 'You lost the root $x = 0$. The divisor is zero there. Consider that case separately.'
+r.checks[0].feedback;         // 'You lost the root $x = 0$. The divisor is zero there. Keep both cases on the same line, separated by “or”.'
 r.checks[1].kind;             // 'correct' for this transition alone
 
 checkStep('-2x > 4', 'x < -2').valid;                    // true
@@ -113,9 +113,29 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 ```
 
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
-cannot verify it. A correct sequence can still be unfinished. This covers expressions, equations and
-inequalities in one real variable. See [student work in the API](docs/API.md#checking-student-work) for
-the accepted notation and result fields.
+cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
+`hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
+student try a new problem and open hints on demand.
+
+For separate cases use `or`. For equations that must hold together use `and`. Number the part you want to
+change and the other parts stay in place.
+
+```js
+checkSolution(['x(x-2)=0', 'x=0 or x-2=0']).complete;                // false
+checkSolution(['x(x-2)=0', 'x=0 or x-2=0', '2) x=2']).complete;      // true
+
+const system = checkSolution([
+    'x+y=5 and x-y=1',
+    '1) 2x=6',     // add the two equations, replacing the first
+    '1) x=3',
+    '2) 3-y=1',    // substitute into the second
+    '2) y=2',
+]);
+system.complete;  // true
+```
+
+This covers real expressions, equations and inequalities in one variable, plus linear systems with rational
+coefficients. See [student work in the API](docs/API.md#checking-student-work) for notation and result fields.
 
 ## Showing the solution
 

@@ -189,3 +189,89 @@ test('generated solutions and deliberately corrupted answers across 12 families'
         }
     }
 });
+
+test('numbered edits keep the other cases and check the edited branch on its own', () => {
+    const r = E.checkSolution('(2x-4)(3x+9)=0\n2x-4=0 или 3x+9=0\n1) 2x=4\n1) x=2\n2) 3x=-9\n2) x=-3');
+    assert.equal(r.complete, true);
+    assert.deepEqual(
+        r.checks.map((c) => c.part),
+        [undefined, 1, 1, 2, 2],
+    );
+    assert.ok(r.steps.every((s) => s.data.set.equals('{-3;2}')));
+    assert.equal(r.steps[1].data.join, 'or');
+    assert.match(E.localize(r, 'ru').steps[3].tex, /или.*3.*9/);
+    assert.match(E.localize(r, 'en').steps[3].tex, /or.*3.*9/);
+    for (const sep of [';', ' or ', ' или ', '∨']) {
+        const s = E.checkSolution('x(x-2)=0\nx-2=0' + sep + 'x=0\n2) x=0\n1) x=2');
+        assert.equal(s.complete, true, sep);
+        assert.equal(E.checkStep('x=1' + sep + 'x=2', '1) x=1 or x=2').checks[0].code, 'extra-solutions');
+    }
+    assert.equal(E.checkSolution('(x^2-4)(x-3)=0\nx^2-4=0 or x-3=0\n1) x^2=4\n1) x=-2 or x=2\n2) x=3').complete, true);
+    assert.equal(E.checkSolution('x^2>=4\n2x<=-4 or x-2>=0\n1) x<=-2\n2) x>=2').complete, true);
+    assert.equal(E.checkSolution('x=1 or x=2\n2) x=3\n2) x=2').firstIssueLine, 2);
+    assert.equal(E.checkStep('x=1 or x=2', '3) x=2').code, 'part');
+    assert.equal(E.checkStep('x=1', '1) x=1').code, 'part');
+    assert.equal(E.checkStep('x=1', 'x=1 or x=2 and x=3').code, 'mixed-logic');
+});
+
+test('simultaneous conditions use intersection or exact row equivalence', () => {
+    const system = 'x+y=5 и x-y=1';
+    const r = E.checkSolution([system, '1) 2x=6', '1) x=3', '2) 3-y=1', '2) y=2']);
+    assert.deepEqual(r.vars, ['x', 'y']);
+    assert.equal(r.complete, true);
+    assert.equal(r.steps[1].data.join, 'and');
+    assert.ok(r.checks.every((c) => c.code === 'same-system'));
+    assert.equal(E.checkStep(system, 'y=2 ∧ x=3').complete, true);
+    assert.equal(E.checkStep(system, 'x/2=3/2 and y=2').valid, true);
+    assert.equal(E.checkStep(system, 'x=3').checks[0].code, 'lost-condition');
+    assert.equal(E.checkStep(system, '1) x=2').checks[0].code, 'system-changed');
+    assert.equal(E.checkStep(system, '1) x=3.0000000000000001').valid, false);
+    assert.equal(E.checkStep(system, '1) x-y=1').valid, false);
+    assert.equal(E.checkStep(system, 'x=3 or y=2').kind, 'unsupported');
+    for (const s of ['1) x^2=9', '1) x^2/x=3', '1) 1/0=x', '2) z=2']) assert.equal(E.checkStep(system, s).kind, 'unsupported', s);
+    assert.equal(E.checkSolution('x+y+z=6 and x-y=0 and z=2\n1) 2x=4\n1) x=2\n2) y=2').complete, true);
+    const dependent = E.checkStep('x+y=2 and 2x+2y=4', 'x+y=2');
+    assert.equal(dependent.valid, true);
+    assert.equal(dependent.complete, null);
+    assert.equal(E.checkStep('x+y=1 and x+y=2', '∅').complete, true);
+    assert.equal(E.checkStep(system, '∅').valid, false);
+    assert.equal(E.checkSolution('2x>0 и 3x<9\n1) x>0\n2) x<3\n(0;3)').complete, true);
+    assert.equal(E.checkStep('2x>0 and 3x<9', 'x>0').valid, false);
+    assert.equal(E.checkStep('x>1 and x<0', '∅').complete, true);
+    for (const line of ['  2) x+=2', 'x=3 и y+=2']) {
+        const invalid = E.checkStep(system, line);
+        assert.equal(invalid.pos, line.lastIndexOf('='));
+    }
+});
+
+test('numbered cases can discard extraneous candidates without borrowing a sibling root', () => {
+    const start = ['sqrt(x+6)=x', 'x+6=x^2', 'x+2=0 or x-3=0', '2) x=3'];
+    assert.equal(E.checkSolution(start).kind, 'conditional');
+    assert.equal(E.checkSolution([...start, '1) x=3']).checks.at(-1).code, 'extra-solutions');
+    assert.equal(E.checkSolution([...start, '1) ∅']).complete, true);
+    assert.equal(E.checkSolution([...start, '2) ∅']).valid, false);
+    assert.equal(E.checkStep('sqrt(x+6)=x or x=5', '1) x+6=x^2').code, 'guard');
+    assert.equal(E.checkSolution(['sqrt(x+6)=x or x=5', '1) x+6=x^2; x>=0', '1) x=3']).complete, true);
+});
+
+test('a valid derivation can still need work and a hint is available without a final answer', () => {
+    const problem = E.checkSolution('x(x-2)=0');
+    assert.equal(problem.code, 'input');
+    assert.match(problem.hint.in('ru'), /множитель/);
+    const progress = E.checkSolution('x(x-2)=0\nx=0 или x-2=0');
+    assert.equal(progress.valid, true);
+    assert.equal(progress.complete, false);
+    assert.match(progress.hint.in('ru'), /2\)/);
+    assert.match(progress.hint.in('en'), /part 2/);
+    assert.equal(E.checkStep('x+y=5 and x-y=1', '1) 2x=6').complete, false);
+    assert.equal(E.checkStep('2x+3=7', '2x=4').complete, false);
+    assert.equal(E.checkStep('2x+3=7', 'x=4').complete, false);
+    assert.equal(E.checkStep('2x+3=7', '2x=').complete, null);
+    assert.equal(E.checkStep('x+x', '2x').complete, null);
+    assert.equal(E.checkStep('sqrt(x+6)=x', 'x+6=x^2').complete, false);
+    for (const s of ['x=±2', 'x=2 or x=-2', '{-2;2}', 'x=-2; x=2']) {
+        const done = E.checkStep('x^2=4', s, { steps: false });
+        assert.equal(done.complete, true, s);
+        assert.equal(done.hint, null);
+    }
+});

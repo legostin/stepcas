@@ -73,11 +73,11 @@ function setNotation(s, afterRelation) {
     return (
         /[∈∪∅ℝ]|^\s*[{[]|\\(?:in\b|cup|emptyset|varnothing|mathbb)/.test(s) ||
         (afterRelation && /^\s*\(.*[,;].*[)\]]\s*$/.test(s)) ||
-        new RegExp(`^\\s*(?:R|${wordsPattern('none')}|${wordsPattern('all')})\\s*$|\\s+(?:${wordsPattern('or')})\\s+`, 'i').test(s)
+        new RegExp(`^\\s*(?:R|${wordsPattern('none')}|${wordsPattern('all')})\\s*$`, 'i').test(s)
     );
 }
 
-// The initial variable belongs to the whole derivation. Never silently solve the next line for a new letter.
+// The variable belongs to the whole derivation, including each alternative.
 export function studentLine(input, ctx) {
     let formula;
     try {

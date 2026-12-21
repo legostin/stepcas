@@ -40,6 +40,14 @@ test('Random task: generated tasks fill the form and solve', () => {
         for (let seed = 1; seed <= 2 * m.families.length; seed++) {
             const t = randomTask(m.id, seed);
             const v = run(m.id, t.fields, 'en');
+            if (m.id === 'check') {
+                assert.equal(v.kind, 'start');
+                assert.equal(v.answerText, null);
+                assert.equal(v.reason, null);
+                assert.ok(v.hint);
+                assert.equal(v.steps.length, 1);
+                continue;
+            }
             assert.ok(v.ok, `${m.id} seed ${seed} ${JSON.stringify(t.fields)}: ${v.reason}`);
         }
     }
@@ -73,4 +81,14 @@ test('student work: the view carries local feedback, absolute error positions an
     assert.equal(invalid.firstIssueLine, 3);
     assert.equal(invalid.steps[1].line, 3);
     assert.equal(run('check', { q: 'sqrt(x+6)=x\nx+6=x^2' }, 'en').kind, 'conditional');
+});
+
+test('practice mode keeps the full system visible after a numbered edit', () => {
+    const v = run('check', { q: 'x+y=5 и x-y=1\n1) 2x=6' }, 'ru');
+    assert.equal(v.kind, 'correct');
+    assert.equal(v.complete, false);
+    assert.match(v.hint, /1\)/);
+    assert.match(v.steps[1].tex, /cases.*2.*6.*y/);
+    const q = 'x+y=5 и x-y=1\n1) 2x=6\n2) 3-y+=1';
+    assert.equal(run('check', { q }, 'ru').pos, q.lastIndexOf('='));
 });

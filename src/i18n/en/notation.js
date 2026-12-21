@@ -14,6 +14,7 @@ export default {
     words: {
         none: ['no solutions', 'no solution', 'no roots', 'none', 'empty'],
         all: ['all real numbers', 'all reals', 'all real', 'all', 'any'],
+        and: ['and'],
         or: ['or'],
         infinity: ['infinity', 'infty', 'inf', 'oo'],
         sum: ['sum'],

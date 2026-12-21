@@ -109,11 +109,13 @@ function renderForm() {
     $('#note').hidden = !m.note;
     $('#note').textContent = m.note ?? '';
     $('#random').hidden = !m.families;
+    $('.examples').open = !checking() || !window.matchMedia('(max-width: 979px)').matches;
     renderExamples();
     updateLabels();
 }
 
 function updateLabels() {
+    $('#random').textContent = checking() ? bilingual('New problem', 'Дать задачу') : 'Random task';
     $('.solve').textContent = checking() ? bilingual('Check steps', 'Проверить шаги') : 'Solve';
     $('.out-head h2').textContent = checking() ? bilingual('Feedback', 'Проверка') : 'Solution';
     $('.examples h2').textContent = checking() ? bilingual('Examples', 'Примеры') : 'Examples';
@@ -121,7 +123,7 @@ function updateLabels() {
     $('.field.main span').textContent = bilingual(mode().fields[0].label, 'Сначала условие, затем каждый шаг с новой строки');
     $('#note').textContent = bilingual(
         mode().note,
-        'Используйте одну переменную. Повторяйте ограничения в каждой строке, например x + 1; x ≠ 1. Несколько корней можно записать как x = ±2 или {−2; 2}.',
+        'Случаи разделяйте словом «или», уравнения системы — словом «и». Чтобы изменить только одну часть, начните новую строку с 1) или 2).',
     );
 }
 
@@ -158,6 +160,11 @@ function fill(fields) {
 
 // ---------------------------------------------------------------- examples
 
+function exampleFields(f) {
+    if (checking() && state.lang === 'ru') return { ...f, q: f.q.replaceAll(' or ', ' или ').replaceAll(' and ', ' и ') };
+    return { ...f };
+}
+
 function exampleSuffix(m, f) {
     const parts = [];
     for (const fd of m.fields) {
@@ -177,7 +184,7 @@ function renderExamples() {
     const list = EXAMPLES[m.id] ?? [];
     $('#examples').innerHTML = list
         .map((ex, i) => {
-            const q = String(ex.f.q).replace(/\n/g, checking() ? ' → ' : '; ');
+            const q = String(exampleFields(ex.f).q).replace(/\n/g, checking() ? ' → ' : '; ');
             const suffix = exampleSuffix(m, ex.f);
             const tag = checking() || suffix.toLowerCase().includes(ex.tag.toLowerCase()) ? '' : ex.tag;
             return `<button type="button" class="chip" data-example="${i}"><span class="chip-q">${escape(q)}</span>${suffix ? `<span class="chip-x">${escape(suffix)}</span>` : ''}${tag ? `<span class="chip-tag">${escape(tag)}</span>` : ''}</button>`;
@@ -248,12 +255,20 @@ function renderResult(res, fields) {
     markError(v, fields);
 
     if (checking()) {
-        const tone = v.kind === 'correct' ? 'answer' : ['conditional', 'unsupported'].includes(v.kind) || !v.firstIssueLine ? 'warn' : 'bad';
+        const start = v.kind === 'start';
+        const tone = start ? '' : v.kind === 'correct' ? 'answer' : ['conditional', 'unsupported'].includes(v.kind) || !v.firstIssueLine ? 'warn' : 'bad';
         const line = v.firstIssueLine;
         const edit = bilingual(`Go to line ${line}`, `К строке ${line}`);
-        const title = v.ok ? v.answerText : line ? v.steps.find((s) => s.line === line)?.title : v.reason;
+        const title = start
+            ? bilingual('Write your first step on a new line.', 'Запишите первый шаг с новой строки.')
+            : v.ok
+              ? v.answerText
+              : line
+                ? v.steps.find((s) => s.line === line)?.title
+                : v.reason;
         out.innerHTML = `<div class="card ${tone} review" role="status"><strong>${escape(title ?? v.reason)}</strong>
             ${line ? `<button type="button" class="ghost" data-edit="${line}">${escape(edit)}</button>` : ''}
+            ${v.hint ? `<details class="sub hint"><summary>${bilingual('Hint', 'Подсказка')}</summary><p>${inline(v.hint)}</p></details>` : ''}
             ${v.kind === 'incorrect' ? `<p class="muted small">${bilingual('Each line is compared with the previous one.', 'Каждая строка сравнивается с предыдущей.')}</p>` : ''}
         </div>${v.steps.length ? stepsHtml(v.steps) : ''}`;
         return;
@@ -326,7 +341,7 @@ function loadHash() {
 function switchMode(id) {
     readForm();
     state.mode = id;
-    if (!state.fields[id]) state.fields[id] = { ...(EXAMPLES[id]?.[0]?.f ?? {}) };
+    if (!state.fields[id]) state.fields[id] = exampleFields(EXAMPLES[id][0].f);
     renderTabs();
     renderForm();
     solve();
@@ -336,6 +351,7 @@ function setLang(lang) {
     state.lang = lang;
     renderTabs();
     updateLabels();
+    if (checking()) renderExamples();
     for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     solve();
 }
@@ -389,12 +405,21 @@ function wire() {
     $('#examples').addEventListener('click', (e) => {
         const b = e.target.closest('[data-example]');
         if (!b) return;
-        fill(EXAMPLES[state.mode][Number(b.dataset.example)].f);
+        fill(exampleFields(EXAMPLES[state.mode][Number(b.dataset.example)].f));
         solve({ scroll: true });
     });
     $('#random').addEventListener('click', async () => {
-        const res = await ask({ type: 'random', mode: state.mode, seed: Math.floor(Math.random() * 1e9) });
-        if (!res.task) return;
+        const mode = state.mode;
+        const res = await ask({ type: 'random', mode, seed: Math.floor(Math.random() * 1e9) });
+        if (!res.task || mode !== state.mode) return;
+        if (checking()) {
+            fill({ q: res.task.fields.q + '\n' });
+            solve();
+            const input = $('#f-q');
+            input.focus();
+            input.setSelectionRange(input.value.length, input.value.length);
+            return;
+        }
         fill(res.task.fields);
         solve({ scroll: true });
         status(`Generated: ${res.task.prompt}`);

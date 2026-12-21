@@ -6,7 +6,9 @@ import { eachLanguage, msg } from '../i18n/index.js';
 import { exactZero, simp, tex } from './common.js';
 import { intervalTex } from './intervals.js';
 import { ratParts } from './signs.js';
-import { comparable, studentLine, solutions } from './student.js';
+import { comparable, solutions } from './student.js';
+import { sameSystem, workLine } from './branches.js';
+import { completed, nextHint } from './coach.js';
 
 const diff = (a, b) => add(a, neg(b));
 const equal = (a, b) => exactZero(diff(a, b)) === true;
@@ -133,8 +135,25 @@ function relations(a, b, v, required) {
 function compare(a, b, v, required) {
     if (b.kind) return b;
     if (a.kind) return { kind: 'unsupported', code: 'previous', feedback: msg('solve.student.previous') };
+    if (a.system && b.system) {
+        if (sameSystem(a.system, b.system)) return pass('same-system', msg('solve.student.systemSame'));
+        if (!a.system.empty && !b.system.empty && b.system.rows.length < a.system.rows.length)
+            return fail('lost-condition', msg('solve.student.lostCondition'));
+        return fail('system-changed', msg('solve.student.systemChanged'));
+    }
     if (!!a.set !== !!b.set) return { kind: 'unsupported', code: 'mixed', feedback: msg('solve.student.mixed') };
     try {
+        if (b.part && a.join === 'or') {
+            const i = b.part - 1;
+            // When a previous step introduced candidates, this case may discard its own
+            // extraneous roots. It still cannot borrow a root from a different case.
+            const branch = a.branches[i];
+            const local = relations(branch, b.branches[i], v, required?.intersect(branch.set));
+            // A local implication cannot certify the other branches. Ask for the missing guard.
+            if (local.kind === 'conditional') return { kind: 'unsupported', code: 'guard', feedback: msg('solve.student.guard') };
+            if (!required || local.kind !== 'correct') return local;
+            // Only the whole line can discharge the outstanding check.
+        }
         if (a.node && nodeEquals(a.node, b.node)) return pass('unchanged', msg('solve.student.unchanged'));
         return a.set ? relations(a, b, v, required) : expressions(a, b, v);
     } catch {
@@ -148,9 +167,9 @@ function compare(a, b, v, required) {
  * @import { Msg, Text } from '../i18n/index.js'
  * @import { IntervalSet } from './intervals.js'
  * @typedef {'correct'|'incorrect'|'conditional'|'invalid'|'unsupported'} CheckKind
- * @typedef {{line: number, fromLine: number, kind: CheckKind, code: string, feedback: Msg, lost?: IntervalSet, added?: IntervalSet, witness?: Node, pos?: number, len?: number}} StepCheck
+ * @typedef {{line: number, fromLine: number, part?: number, kind: CheckKind, code: string, feedback: Msg, lost?: IntervalSet, added?: IntervalSet, witness?: Node, pos?: number, len?: number}} StepCheck
  * @typedef {{v?: string, lang?: string, steps?: boolean}} CheckOptions
- * @typedef {{checks: StepCheck[], steps: Step[], firstIssueLine: number|null, v: string} & (
+ * @typedef {{checks: StepCheck[], steps: Step[], firstIssueLine: number|null, complete: boolean|null, hint: Msg|null, v: string, vars?: string[]} & (
  *   {ok: true, kind: 'correct'|'incorrect'|'conditional', valid: boolean|null, answer: {text: Text, tex: Text}} |
  *   {ok: false, kind: 'invalid'|'unsupported', valid: null, reason: Text, pos?: number, len?: number, code: string}
  * )} SolutionCheck
@@ -160,11 +179,13 @@ function display(row, result) {
     const { line, node, set, domain, formula } = row;
     const kind = result?.kind ?? 'start';
     return step({
-        title: msg(`solve.student.title.${kind}`, { line }),
+        title: row.part
+            ? msg('solve.student.edited', { title: msg(`solve.student.title.${kind}`, { line }), part: row.part })
+            : msg(`solve.student.title.${kind}`, { line }),
         rule: 'student-' + kind,
         tex: formula,
         text: result?.feedback,
-        data: { line, kind, code: result?.code, node, set, domain },
+        data: { line, kind, code: result?.code, node, set, domain, part: row.part, join: row.join, branches: row.branches?.map((b) => b.node ?? b.set) },
     });
 }
 
@@ -185,13 +206,14 @@ export function checkSolution(input, opts = {}) {
     let error;
     let pending;
     for (const { value, line } of rows) {
-        const row = { ...studentLine(value, ctx), line };
+        const row = { ...workLine(value, ctx, previous), line };
         ctx.afterRelation = !!row.set;
         const result = previous ? compare(previous, row, ctx.v ?? 'x', pending?.required) : row.kind ? row : null;
         if (opts.steps !== false) steps.push(display(row, result));
         if (previous) {
             const { formula: _, ...detail } = result;
             const check = { ...detail, fromLine: previous.line, line };
+            if (row.part) check.part = row.part;
             checks.push(check);
             if (check.kind === 'conditional') pending ??= { required: previous.set, line };
             if (check.code === 'verified') pending = null;
@@ -204,12 +226,15 @@ export function checkSolution(input, opts = {}) {
     }
     if (!error && rows.length < 2) error = { kind: 'invalid', line: null, feedback: msg('solve.student.input'), code: 'input' };
     const line = error?.line ?? pending?.line ?? null;
-    const common = { v: ctx.v ?? 'x', steps, checks, firstIssueLine: line };
+    const complete = error ? (error.kind === 'incorrect' ? false : null) : pending ? false : completed(previous, ctx.vars);
+    const hint = previous && !complete && (!error || (error.code === 'input' && !previous.kind)) ? nextHint(previous, pending) : null;
+    const common = { v: ctx.v ?? ctx.vars?.[0] ?? 'x', vars: ctx.vars, steps, checks, firstIssueLine: line, complete, hint };
     if (error && error.kind !== 'incorrect') {
         return { ...common, ok: false, kind: error.kind, valid: null, reason: error.feedback, code: error.code, pos: error.pos, len: error.len };
     }
     const kind = error ? 'incorrect' : pending ? 'conditional' : 'correct';
-    const text = msg(`solve.student.summary.${kind}`, { line });
+    const summary = kind === 'correct' && complete != null ? (complete ? 'finished' : 'progress') : kind;
+    const text = msg(`solve.student.summary.${summary}`, { line });
     const answer = { text, tex: eachLanguage((l) => `\\text{${text.in(l)}}`) };
     return { ...common, ok: true, kind, valid: pending && !error ? null : !error, answer };
 }

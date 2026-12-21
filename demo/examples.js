@@ -28,6 +28,10 @@ export const EXAMPLES = {
         { tag: 'complex roots', f: { q: 'x^3 = 1', complex: true } },
     ],
     check: [
+        { tag: 'two cases', f: { q: 'x(x - 2) = 0\nx = 0 or x - 2 = 0\n2) x = 2' } },
+        { tag: 'linear system', f: { q: 'x+y=5 and x-y=1\n1) 2x=6\n1) x=3\n2) 3-y=1\n2) y=2' } },
+        { tag: 'two factors', f: { q: '(2x-4)(3x+9)=0\n2x-4=0 or 3x+9=0\n1) 2x=4\n1) x=2\n2) 3x=-9\n2) x=-3' } },
+        { tag: 'intersection', f: { q: '2x>0 and 3x<9\n1) x>0\n2) x<3\n(0;3)' } },
         { tag: 'lost root', f: { q: 'x(x - 2) = 0\nx - 2 = 0\nx = 2' } },
         { tag: 'linear', f: { q: '2(x - 1) = 6\n2x - 2 = 6\n2x = 8\nx = 4' } },
         { tag: 'inequality sign', f: { q: '5 - 2x > 9\n-2x > 4\nx > -2' } },

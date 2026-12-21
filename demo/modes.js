@@ -44,8 +44,22 @@ export const MODES = [
     {
         id: 'check',
         label: 'Check steps',
+        families: [
+            'linear-eq',
+            'quadratic-eq',
+            'exp-eq',
+            'log-eq',
+            'radical-eq',
+            'rational-eq',
+            'abs-eq',
+            'linear-ineq',
+            'quad-ineq',
+            'rat-ineq',
+            'log-ineq',
+            'exp-ineq',
+        ],
         fields: [{ key: 'q', label: 'Problem first, then one step per line', placeholder: '2x + 3 = 7\n2x = 4\nx = 2', main: true, lines: 6, noPreview: true }],
-        note: 'Use one variable. Repeat restrictions on each line, as in x + 1; x ≠ 1. Write multiple roots as x = ±2 or {−2; 2}.',
+        note: 'Separate cases with “or” and equations in a system with “and”. Start a new line with 1) or 2) to change just that part.',
     },
     {
         id: 'inequality',

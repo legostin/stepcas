@@ -33,3 +33,5 @@ void [diagnosis.feedback.in('en'), diagnosis.lost?.toText(), work.firstIssueLine
 const pair = checkStep('x^2=4', 'x=2');
 if (pair.ok) void pair.answer.text;
 else void pair.reason;
+
+void [diagnosis.part, work.complete, work.hint?.in('ru'), work.vars?.length];

@@ -271,6 +271,12 @@ export function run(modeId, fields, lang = 'en') {
     };
     if (modeId === 'check') {
         view.firstIssueLine = r.firstIssueLine ?? null;
+        view.complete = r.complete ?? null;
+        view.hint = texOf(r.hint);
+        if (r.code === 'input' && view.steps.length === 1 && view.steps[0].verdict === 'start') {
+            view.kind = 'start';
+            view.reason = null;
+        }
         // The parser's position is relative to the bad line, not to the whole textarea.
         if (view.pos != null && view.firstIssueLine) {
             const rows = f.q.split('\n');
@@ -296,7 +302,8 @@ export function randomTask(modeId, seed) {
     const mode = MODE[modeId];
     if (!mode?.families?.length) return null;
     const family = mode.families[seed % mode.families.length];
-    const t = E.generateTask(family, { seed, level: 1 + (seed % 3) });
+    const level = 1 + ((modeId === 'check' ? Math.floor(seed / mode.families.length) : seed) % 3);
+    const t = E.generateTask(family, { seed, level });
     const s = (x) => (x == null ? '' : typeof x === 'string' ? x : E.toText(E.asNode(x), { lang: 'en' }));
     const f = { q: t.task };
     if (t.interval) f.interval = `[${s(t.interval[0])}; ${s(t.interval[1])}]`;

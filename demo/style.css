@@ -409,6 +409,15 @@ h2 {
     padding-top: 14px;
 }
 
+.examples summary {
+    color: var(--muted);
+    cursor: pointer;
+}
+
+.examples h2 {
+    display: inline;
+}
+
 .chips {
     display: flex;
     flex-wrap: wrap;
@@ -743,6 +752,7 @@ h2 {
     padding: 4px 10px;
 }
 
+.review .hint,
 .review p {
     flex-basis: 100%;
 }
