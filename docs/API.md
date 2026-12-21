@@ -652,6 +652,11 @@ Classes and methods (steps say what we do and why):
   π/2 + πn → πn/2), checked for n = −2…2 and filtered by the ОДЗ (split into sub-series when needed).
   `interval: '[0; 2pi]' | [a, b] | IntervalSet` → `inInterval` (exact roots in it, ЕГЭ part 2 style).
 
+For a reduction of `a sin(u) + b cos(u)` to a shifted sine, the steps
+`trig-amplitude`, `trig-phase` and `auxiliary-angle` give the positive amplitude R,
+both coordinates of the shift φ and the resulting identity. The sign of b fixes
+the sign of φ when starting from `acos(a/R)`.
+
 **`solveInequality(input, v = 'x', {steps, interval})`** returns
 `{ok, kind: 'set', set: IntervalSet, steps, signChart, answer, type, odz?, approx?}` for ordinary sets,
 including the empty set and the whole real line. A chain `a < f ≤ b` is split and intersected, `f ≠ g` is the
@@ -671,6 +676,12 @@ across zero can appear as two pieces in `base`. The displayed answer joins them.
 The optional `interval` accepts one bounded interval as text, a closed pair or an `IntervalSet`.
 The result on that interval has `kind: 'set'`. A periodic selection accepts rational radians,
 rational multiples of π and supported inverse angles, with at most 400 candidate pieces.
+
+A linear combination of sine and cosine at a common frequency can use the same
+auxiliary angle as an equation. For example, `solveInequality('3sin(x)+4cos(x)>=5')`
+returns one point per turn. Changing the comparison to `>5` gives the empty set.
+This reduction requires affine arguments, exact real coefficients and a supported
+shift and boundary angle. A divisor containing the variable needs a separate domain check.
 
 A rational expression in a single sine, cosine, tangent or cotangent can use a sign chart
 in the function value. For example, `(3sin(x)-1)/(2sin(x)+1)>=0` accepts values in
@@ -770,7 +781,7 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
   with rational square. The period must be a rational multiple of π. An equivalent angle can be
   recognised through a complementary function, a sign change or the same right triangle.
   For example, `asin(3/5)`, `acos(4/5)` and `atan(3/4)` agree exactly.
-- A fresh `α`, `β`, `γ`, `θ`, `φ`, `a` or `b` can name an exact inverse angle inside a periodic
+- A fresh `α`, `β`, `γ`, `θ`, `φ`, `a` or `b` can name a supported angle such as `pi/4` or `asin(1/3)` inside a periodic
   derivation. The Greek name can also be typed as `alpha` or `beta`, etc. A name belongs to its
   current block. The definition alone leaves work to do. A name for a constant angle may remain
   in the final answer, unlike a substitution for a variable such as `t=sin(x)`.
@@ -780,6 +791,23 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
   α=arccos(1/3)
   2x=±α+2pi*k
   x=±α/2+pi*k
+  ```
+- For a sum of sine and cosine you can write `R=sqrt(3^2+4^2)=5` using uppercase R.
+  The checker verifies every equality against the amplitude of the preceding expression.
+  A definition such as `φ=atan(4/3)` names an angle. The checker verifies the coordinates
+  when you state them and checks the shift when you use it. An incorrect equality in R
+  gives `wrong-amplitude`. An incorrect coordinate gives `wrong-coordinate`.
+  The same angle can appear on both sides of a later comparison.
+
+  ```text
+  2sin(3x)+cos(3x)>1
+    R=sqrt(5)
+    φ=atan(1/2)
+    cos(φ)=2/R; sin(φ)=1/R
+
+  R sin(3x+φ)>1
+  sin(3x+φ)>sin(φ)
+  x∈(0;(pi-2φ)/3)+2pi*k/3
   ```
 - The periodic checker supports isolated sin, cos, tan and cot with exact table values including multiples
   of π/12, π/8 and π/10, known angles such as `cos(x)=cos(pi/7)` and some rational expressions in these functions. The polynomial route requires arguments
@@ -1169,7 +1197,12 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `fraction-trig-ineq` practises two levels of sine or cosine at level 1 and tangent or
   cotangent with an excluded pole at level 2. Both use `answer.base` and `answer.period`.
   Level 3 mixes sine and cosine on [0, 2π] and returns `answer.set`.
-- `TASK_KINDS` includes 40 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `phase-trig-eq` and `phase-trig-ineq` use a sum of sine and cosine. Level 1 compares
+  it with zero. Level 2 uses a multiple of x and a crossing at x = 0. Level 3 uses
+  signed coefficients from a Pythagorean triple and a closed interval [0, 2π].
+  The first two levels return `answer.families` for equations or `answer.base` and
+  `answer.period` for inequalities. Level 3 returns `answer.roots` or `answer.set`.
+- `TASK_KINDS` includes 42 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.

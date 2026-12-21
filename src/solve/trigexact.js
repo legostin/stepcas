@@ -3,9 +3,9 @@
 import { add, div, fn, freeVars, mapNode, mul, neg, nodeSize, nodeSome, num, numValue } from '../core/ast.js';
 import { Poly } from '../core/poly.js';
 import { bigBitLength, bigGcd, bigLcm, Q } from '../core/rational.js';
-import { approxOf } from './common.js';
+import { approxOf, simpOr } from './common.js';
 import { radicalSign } from './surd.js';
-import { angle, piCoefficient, progression, shiftedAngle } from './periods.js';
+import { angle, phaseOf, piCoefficient, progression, shiftedAngle } from './periods.js';
 import { inverseTurn, minusTurn, symbolicTurn } from './turns.js';
 
 const one = new Poly([1]);
@@ -257,6 +257,40 @@ export function tableValue(name, q) {
     return name === 'tan' ? div(s, c) : div(c, s);
 }
 
+// Express a phase difference as exact coordinates on the unit circle.
+// Each inverse term in a Turn is atan(sqrt(r)) in the first quadrant.
+export function phaseCoordinates(delta) {
+    const pi = symbolicTurn(delta) ? delta.pi : delta;
+    let s = tableValue('sin', pi),
+        c = tableValue('cos', pi);
+    if (!s || !c || delta.terms?.length > 2) return null;
+    for (const { angle, coeff } of delta.terms ?? []) {
+        if (!angle.ratio || !coeff.isInt() || coeff.abs().gt(2)) return null;
+        const cos = simpOr(fn('sqrt', num(angle.ratio.add(1).inv())));
+        const sin = simpOr(mul(num(coeff.sign()), fn('sqrt', num(angle.ratio.div(angle.ratio.add(1))))));
+        for (let i = 0; i < Number(coeff.abs().n); i++) [s, c] = [simpOr(add(mul(s, cos), mul(c, sin))), simpOr(add(mul(c, cos), neg(mul(s, sin))))];
+    }
+    return { s, c };
+}
+
+// Resolve e.g. sin(atan(1/2)) from the exact coordinates of its angle.
+function constantTrig(atom) {
+    try {
+        const q = phaseOf(atom.args[0]);
+        if (!q) return null;
+        if (!symbolicTurn(q)) return tableValue(atom.name, q);
+        const point = phaseCoordinates(q);
+        if (!point) return null;
+        const { s, c } = point;
+        if (atom.name === 'sin') return s;
+        if (atom.name === 'cos') return c;
+        const [n, d] = atom.name === 'tan' ? [s, c] : [c, s];
+        return radicalSign(d) ? simpOr(div(n, d)) : null;
+    } catch {
+        return null;
+    }
+}
+
 function angleSolutions(name, q) {
     if (!symbolicTurn(q) && pole(name, q)) return null;
     if (name === 'tan' || name === 'cot') return [progression(q, Q.ONE)];
@@ -310,8 +344,7 @@ function isolatedAngles(atom, value, v) {
 function normalizeAngles(n, v) {
     n = mapNode(n, (x) => {
         if (!trigAtom(x) || freeVars(x).length) return;
-        const q = piCoefficient(x.args[0]);
-        if (q) return tableValue(x.name, q) ?? undefined;
+        return constantTrig(x) ?? undefined;
     });
     const atoms = [];
     nodeSome(n, (x) => {

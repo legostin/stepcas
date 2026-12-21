@@ -8,6 +8,7 @@ import { shiftedAngle, indexedOffset, piNode } from './periods.js';
 import { compareTurns, minusTurn, plusTurn } from './turns.js';
 import { hasVariableDenominator } from './systemdomain.js';
 import { periodicInequality } from './trigineq.js';
+import { phaseFeedback } from './trigphase.js';
 
 export const integerSuffix = /\s*[,;]?\s*\b([a-zA-Z])\s*(?:∈|\\in\b|\bin\b)\s*(?:ℤ|Z|\\mathbb\s*\{Z\})\s*$/u;
 const unknown = () => ({ kind: 'unsupported', code: 'periodic-interval', feedback: msg('solve.trigIneq.notation') });
@@ -142,7 +143,9 @@ export function compareArcs(a, b, v) {
             if (domain && combineArcs([domain, added], 'and')?.set.isEmpty()) explanation = 'solve.trigIneq.restoredPole';
         }
     }
-    return { kind: 'incorrect', code, feedback: msg(explanation, { lost: render(lost), added: render(added) }) };
+    const witnesses = { lost: render(lost), added: render(added) };
+    const phase = less && more ? phaseFeedback(a.main, b.main, v, witnesses) : null;
+    return { kind: 'incorrect', code, feedback: phase ?? msg(explanation, witnesses) };
 }
 
 // An expression and its declared guards define a partial function. The

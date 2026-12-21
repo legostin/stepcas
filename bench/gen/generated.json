@@ -22370,5 +22370,1193 @@
   "answer": {
    "set": "[asin(1/11); acos(1/3)) U [pi-asin(1/11); 2pi-acos(1/3))"
   }
+ },
+ {
+  "id": "gen-phase-trig-eq-1-01",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 1,
+  "seed": 41100,
+  "op": "solve",
+  "task": "5sin(x) + 3cos(x) = 0",
+  "answer": {
+   "families": [
+    [
+     "pi-atan(3/5)",
+     "pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-1-02",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 1,
+  "seed": 41101,
+  "op": "solve",
+  "task": "4sin(x) - 2cos(x) = 0",
+  "answer": {
+   "families": [
+    [
+     "atan(2/4)",
+     "pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-1-03",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 1,
+  "seed": 41102,
+  "op": "solve",
+  "task": "9sin(x) + 7cos(x) = 0",
+  "answer": {
+   "families": [
+    [
+     "pi-atan(7/9)",
+     "pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-1-04",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 1,
+  "seed": 41103,
+  "op": "solve",
+  "task": "9sin(x) + 6cos(x) = 0",
+  "answer": {
+   "families": [
+    [
+     "pi-atan(6/9)",
+     "pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-1-05",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 1,
+  "seed": 41104,
+  "op": "solve",
+  "task": "8sin(x) - 4cos(x) = 0",
+  "answer": {
+   "families": [
+    [
+     "atan(4/8)",
+     "pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-1-06",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 1,
+  "seed": 41105,
+  "op": "solve",
+  "task": "8sin(x) + 2cos(x) = 0",
+  "answer": {
+   "families": [
+    [
+     "pi-atan(2/8)",
+     "pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-1-07",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 1,
+  "seed": 41106,
+  "op": "solve",
+  "task": "6sin(x) - cos(x) = 0",
+  "answer": {
+   "families": [
+    [
+     "atan(1/6)",
+     "pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-1-08",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 1,
+  "seed": 41107,
+  "op": "solve",
+  "task": "5sin(x) - 2cos(x) = 0",
+  "answer": {
+   "families": [
+    [
+     "atan(2/5)",
+     "pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-1-09",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 1,
+  "seed": 41108,
+  "op": "solve",
+  "task": "10sin(x) + 8cos(x) = 0",
+  "answer": {
+   "families": [
+    [
+     "pi-atan(8/10)",
+     "pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-1-10",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 1,
+  "seed": 41109,
+  "op": "solve",
+  "task": "6sin(x) - 2cos(x) = 0",
+  "answer": {
+   "families": [
+    [
+     "atan(2/6)",
+     "pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-1-11",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 1,
+  "seed": 41110,
+  "op": "solve",
+  "task": "3sin(x) - cos(x) = 0",
+  "answer": {
+   "families": [
+    [
+     "atan(1/3)",
+     "pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-1-12",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 1,
+  "seed": 41111,
+  "op": "solve",
+  "task": "7sin(x) - 2cos(x) = 0",
+  "answer": {
+   "families": [
+    [
+     "atan(2/7)",
+     "pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-2-01",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 2,
+  "seed": 41200,
+  "op": "solve",
+  "task": "10sin(3x) - 4cos(3x) = -4",
+  "answer": {
+   "families": [
+    [
+     "0",
+     "2pi/3"
+    ],
+    [
+     "(pi+2*atan(4/10))/3",
+     "2pi/3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-2-02",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 2,
+  "seed": 41201,
+  "op": "solve",
+  "task": "2sin(3x) - cos(3x) = -1",
+  "answer": {
+   "families": [
+    [
+     "0",
+     "2pi/3"
+    ],
+    [
+     "(pi+2*atan(1/2))/3",
+     "2pi/3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-2-03",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 2,
+  "seed": 41202,
+  "op": "solve",
+  "task": "2sin(5x) + cos(5x) = 1",
+  "answer": {
+   "families": [
+    [
+     "0",
+     "2pi/5"
+    ],
+    [
+     "(pi-2*atan(1/2))/5",
+     "2pi/5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-2-04",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 2,
+  "seed": 41203,
+  "op": "solve",
+  "task": "11sin(4x) - 10cos(4x) = -10",
+  "answer": {
+   "families": [
+    [
+     "0",
+     "2pi/4"
+    ],
+    [
+     "(pi+2*atan(10/11))/4",
+     "2pi/4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-2-05",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 2,
+  "seed": 41204,
+  "op": "solve",
+  "task": "5sin(4x) - cos(4x) = -1",
+  "answer": {
+   "families": [
+    [
+     "0",
+     "2pi/4"
+    ],
+    [
+     "(pi+2*atan(1/5))/4",
+     "2pi/4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-2-06",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 2,
+  "seed": 41205,
+  "op": "solve",
+  "task": "3sin(2x) + cos(2x) = 1",
+  "answer": {
+   "families": [
+    [
+     "0",
+     "2pi/2"
+    ],
+    [
+     "(pi-2*atan(1/3))/2",
+     "2pi/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-2-07",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 2,
+  "seed": 41206,
+  "op": "solve",
+  "task": "6sin(3x) - 2cos(3x) = -2",
+  "answer": {
+   "families": [
+    [
+     "0",
+     "2pi/3"
+    ],
+    [
+     "(pi+2*atan(2/6))/3",
+     "2pi/3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-2-08",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 2,
+  "seed": 41207,
+  "op": "solve",
+  "task": "11sin(3x) + 6cos(3x) = 6",
+  "answer": {
+   "families": [
+    [
+     "0",
+     "2pi/3"
+    ],
+    [
+     "(pi-2*atan(6/11))/3",
+     "2pi/3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-2-09",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 2,
+  "seed": 41208,
+  "op": "solve",
+  "task": "3sin(2x) - cos(2x) = -1",
+  "answer": {
+   "families": [
+    [
+     "0",
+     "2pi/2"
+    ],
+    [
+     "(pi+2*atan(1/3))/2",
+     "2pi/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-2-10",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 2,
+  "seed": 41209,
+  "op": "solve",
+  "task": "6sin(2x) - 2cos(2x) = -2",
+  "answer": {
+   "families": [
+    [
+     "0",
+     "2pi/2"
+    ],
+    [
+     "(pi+2*atan(2/6))/2",
+     "2pi/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-2-11",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 2,
+  "seed": 41210,
+  "op": "solve",
+  "task": "2sin(5x) - cos(5x) = -1",
+  "answer": {
+   "families": [
+    [
+     "0",
+     "2pi/5"
+    ],
+    [
+     "(pi+2*atan(1/2))/5",
+     "2pi/5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-2-12",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 2,
+  "seed": 41211,
+  "op": "solve",
+  "task": "11sin(2x) + 8cos(2x) = 8",
+  "answer": {
+   "families": [
+    [
+     "0",
+     "2pi/2"
+    ],
+    [
+     "(pi-2*atan(8/11))/2",
+     "2pi/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-3-01",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 3,
+  "seed": 41300,
+  "op": "solve",
+  "task": "-21sin(x) + 20cos(x) = 26",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "roots": [
+    "pi+asin(26/29)+atan(20/21)",
+    "2pi-asin(26/29)+atan(20/21)"
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-3-02",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 3,
+  "seed": 41301,
+  "op": "solve",
+  "task": "-40sin(x) - 9cos(x) = 37",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "roots": [
+    "pi+asin(37/41)-atan(9/40)",
+    "2pi-asin(37/41)-atan(9/40)"
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-3-03",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 3,
+  "seed": 41302,
+  "op": "solve",
+  "task": "-15sin(x) + 8cos(x) = 11",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "roots": [
+    "pi+asin(11/17)+atan(8/15)",
+    "2pi-asin(11/17)+atan(8/15)"
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-3-04",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 3,
+  "seed": 41303,
+  "op": "solve",
+  "task": "4sin(x) + 3cos(x) = 4",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "roots": [
+    "asin(4/5)-atan(3/4)",
+    "pi-asin(4/5)-atan(3/4)"
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-3-05",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 3,
+  "seed": 41304,
+  "op": "solve",
+  "task": "40sin(x) - 9cos(x) = 13",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "roots": [
+    "asin(13/41)+atan(9/40)",
+    "pi-asin(13/41)+atan(9/40)"
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-3-06",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 3,
+  "seed": 41305,
+  "op": "solve",
+  "task": "35sin(x) + 12cos(x) = 20",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "roots": [
+    "asin(20/37)-atan(12/35)",
+    "pi-asin(20/37)-atan(12/35)"
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-3-07",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 3,
+  "seed": 41306,
+  "op": "solve",
+  "task": "-15sin(x) - 8cos(x) = 12",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "roots": [
+    "pi+asin(12/17)-atan(8/15)",
+    "2pi-asin(12/17)-atan(8/15)"
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-3-08",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 3,
+  "seed": 41307,
+  "op": "solve",
+  "task": "35sin(x) - 12cos(x) = 19",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "roots": [
+    "asin(19/37)+atan(12/35)",
+    "pi-asin(19/37)+atan(12/35)"
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-3-09",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 3,
+  "seed": 41308,
+  "op": "solve",
+  "task": "-4sin(x) + 3cos(x) = 4",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "roots": [
+    "pi+asin(4/5)+atan(3/4)",
+    "2pi-asin(4/5)+atan(3/4)"
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-3-10",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 3,
+  "seed": 41309,
+  "op": "solve",
+  "task": "-40sin(x) - 9cos(x) = 15",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "roots": [
+    "pi+asin(15/41)-atan(9/40)",
+    "2pi-asin(15/41)-atan(9/40)"
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-3-11",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 3,
+  "seed": 41310,
+  "op": "solve",
+  "task": "-24sin(x) - 7cos(x) = 12",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "roots": [
+    "pi+asin(12/25)-atan(7/24)",
+    "2pi-asin(12/25)-atan(7/24)"
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-eq-3-12",
+  "source": "generated",
+  "topic": "phase-trig-eq",
+  "level": 3,
+  "seed": 41311,
+  "op": "solve",
+  "task": "-12sin(x) - 5cos(x) = 12",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "roots": [
+    "pi+asin(12/13)-atan(5/12)",
+    "2pi-asin(12/13)-atan(5/12)"
+   ]
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-1-01",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 1,
+  "seed": 42100,
+  "op": "ineq",
+  "task": "6sin(x) + 3cos(x) < 0",
+  "answer": {
+   "base": "(pi-atan(3/6); 2pi-atan(3/6))",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-1-02",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 1,
+  "seed": 42101,
+  "op": "ineq",
+  "task": "3sin(x) - 2cos(x) < 0",
+  "answer": {
+   "base": "[0; atan(2/3)) U (pi+atan(2/3); 2pi)",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-1-03",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 1,
+  "seed": 42102,
+  "op": "ineq",
+  "task": "7sin(x) + 4cos(x) >= 0",
+  "answer": {
+   "base": "[0; pi-atan(4/7)] U [2pi-atan(4/7); 2pi)",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-1-04",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 1,
+  "seed": 42103,
+  "op": "ineq",
+  "task": "4sin(x) - 2cos(x) >= 0",
+  "answer": {
+   "base": "[atan(2/4); pi+atan(2/4)]",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-1-05",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 1,
+  "seed": 42104,
+  "op": "ineq",
+  "task": "4sin(x) - 3cos(x) >= 0",
+  "answer": {
+   "base": "[atan(3/4); pi+atan(3/4)]",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-1-06",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 1,
+  "seed": 42105,
+  "op": "ineq",
+  "task": "8sin(x) + 3cos(x) <= 0",
+  "answer": {
+   "base": "[pi-atan(3/8); 2pi-atan(3/8)]",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-1-07",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 1,
+  "seed": 42106,
+  "op": "ineq",
+  "task": "10sin(x) + 8cos(x) < 0",
+  "answer": {
+   "base": "(pi-atan(8/10); 2pi-atan(8/10))",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-1-08",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 1,
+  "seed": 42107,
+  "op": "ineq",
+  "task": "9sin(x) - 3cos(x) > 0",
+  "answer": {
+   "base": "(atan(3/9); pi+atan(3/9))",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-1-09",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 1,
+  "seed": 42108,
+  "op": "ineq",
+  "task": "7sin(x) + 5cos(x) <= 0",
+  "answer": {
+   "base": "[pi-atan(5/7); 2pi-atan(5/7)]",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-1-10",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 1,
+  "seed": 42109,
+  "op": "ineq",
+  "task": "12sin(x) - 7cos(x) >= 0",
+  "answer": {
+   "base": "[atan(7/12); pi+atan(7/12)]",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-1-11",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 1,
+  "seed": 42110,
+  "op": "ineq",
+  "task": "11sin(x) + cos(x) >= 0",
+  "answer": {
+   "base": "[0; pi-atan(1/11)] U [2pi-atan(1/11); 2pi)",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-1-12",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 1,
+  "seed": 42111,
+  "op": "ineq",
+  "task": "7sin(x) - 6cos(x) <= 0",
+  "answer": {
+   "base": "[0; atan(6/7)] U [pi+atan(6/7); 2pi)",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-2-01",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 2,
+  "seed": 42200,
+  "op": "ineq",
+  "task": "12sin(3x) + 6cos(3x) < 6",
+  "answer": {
+   "base": "((pi-2*atan(6/12))/3; 2pi/3)",
+   "period": "2pi/3"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-2-02",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 2,
+  "seed": 42201,
+  "op": "ineq",
+  "task": "7sin(2x) - 2cos(2x) > -2",
+  "answer": {
+   "base": "(0; (pi+2*atan(2/7))/2)",
+   "period": "2pi/2"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-2-03",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 2,
+  "seed": 42202,
+  "op": "ineq",
+  "task": "12sin(5x) - cos(5x) >= -1",
+  "answer": {
+   "base": "[0; (pi+2*atan(1/12))/5]",
+   "period": "2pi/5"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-2-04",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 2,
+  "seed": 42203,
+  "op": "ineq",
+  "task": "3sin(3x) - cos(3x) <= -1",
+  "answer": {
+   "base": "{0} U [(pi+2*atan(1/3))/3; 2pi/3)",
+   "period": "2pi/3"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-2-05",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 2,
+  "seed": 42204,
+  "op": "ineq",
+  "task": "11sin(5x) + 9cos(5x) > 9",
+  "answer": {
+   "base": "(0; (pi-2*atan(9/11))/5)",
+   "period": "2pi/5"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-2-06",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 2,
+  "seed": 42205,
+  "op": "ineq",
+  "task": "2sin(3x) + cos(3x) > 1",
+  "answer": {
+   "base": "(0; (pi-2*atan(1/2))/3)",
+   "period": "2pi/3"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-2-07",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 2,
+  "seed": 42206,
+  "op": "ineq",
+  "task": "8sin(4x) - 2cos(4x) > -2",
+  "answer": {
+   "base": "(0; (pi+2*atan(2/8))/4)",
+   "period": "2pi/4"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-2-08",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 2,
+  "seed": 42207,
+  "op": "ineq",
+  "task": "8sin(2x) + cos(2x) >= 1",
+  "answer": {
+   "base": "[0; (pi-2*atan(1/8))/2]",
+   "period": "2pi/2"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-2-09",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 2,
+  "seed": 42208,
+  "op": "ineq",
+  "task": "5sin(5x) + 2cos(5x) > 2",
+  "answer": {
+   "base": "(0; (pi-2*atan(2/5))/5)",
+   "period": "2pi/5"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-2-10",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 2,
+  "seed": 42209,
+  "op": "ineq",
+  "task": "5sin(5x) + 2cos(5x) <= 2",
+  "answer": {
+   "base": "{0} U [(pi-2*atan(2/5))/5; 2pi/5)",
+   "period": "2pi/5"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-2-11",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 2,
+  "seed": 42210,
+  "op": "ineq",
+  "task": "7sin(4x) - 2cos(4x) > -2",
+  "answer": {
+   "base": "(0; (pi+2*atan(2/7))/4)",
+   "period": "2pi/4"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-2-12",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 2,
+  "seed": 42211,
+  "op": "ineq",
+  "task": "10sin(3x) + 3cos(3x) >= 3",
+  "answer": {
+   "base": "[0; (pi-2*atan(3/10))/3]",
+   "period": "2pi/3"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-3-01",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 3,
+  "seed": 42300,
+  "op": "ineq",
+  "task": "-4sin(x) + 3cos(x) <= 4",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[0; pi+asin(4/5)+atan(3/4)] U [2pi-asin(4/5)+atan(3/4); 2pi]"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-3-02",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 3,
+  "seed": 42301,
+  "op": "ineq",
+  "task": "-12sin(x) + 5cos(x) < 12",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[0; pi+asin(12/13)+atan(5/12)) U (2pi-asin(12/13)+atan(5/12); 2pi]"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-3-03",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 3,
+  "seed": 42302,
+  "op": "ineq",
+  "task": "-15sin(x) + 8cos(x) > 12",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "(pi+asin(12/17)+atan(8/15); 2pi-asin(12/17)+atan(8/15))"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-3-04",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 3,
+  "seed": 42303,
+  "op": "ineq",
+  "task": "-15sin(x) - 8cos(x) > 12",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "(pi+asin(12/17)-atan(8/15); 2pi-asin(12/17)-atan(8/15))"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-3-05",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 3,
+  "seed": 42304,
+  "op": "ineq",
+  "task": "40sin(x) - 9cos(x) > 29",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "(asin(29/41)+atan(9/40); pi-asin(29/41)+atan(9/40))"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-3-06",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 3,
+  "seed": 42305,
+  "op": "ineq",
+  "task": "24sin(x) - 7cos(x) >= 22",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[asin(22/25)+atan(7/24); pi-asin(22/25)+atan(7/24)]"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-3-07",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 3,
+  "seed": 42306,
+  "op": "ineq",
+  "task": "-40sin(x) - 9cos(x) > 28",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "(pi+asin(28/41)-atan(9/40); 2pi-asin(28/41)-atan(9/40))"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-3-08",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 3,
+  "seed": 42307,
+  "op": "ineq",
+  "task": "-4sin(x) - 3cos(x) < 4",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[0; pi+asin(4/5)-atan(3/4)) U (2pi-asin(4/5)-atan(3/4); 2pi]"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-3-09",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 3,
+  "seed": 42308,
+  "op": "ineq",
+  "task": "-4sin(x) - 3cos(x) > 4",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "(pi+asin(4/5)-atan(3/4); 2pi-asin(4/5)-atan(3/4))"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-3-10",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 3,
+  "seed": 42309,
+  "op": "ineq",
+  "task": "40sin(x) - 9cos(x) > 34",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "(asin(34/41)+atan(9/40); pi-asin(34/41)+atan(9/40))"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-3-11",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 3,
+  "seed": 42310,
+  "op": "ineq",
+  "task": "21sin(x) + 20cos(x) <= 21",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[0; asin(21/29)-atan(20/21)] U [pi-asin(21/29)-atan(20/21); 2pi]"
+  }
+ },
+ {
+  "id": "gen-phase-trig-ineq-3-12",
+  "source": "generated",
+  "topic": "phase-trig-ineq",
+  "level": 3,
+  "seed": 42311,
+  "op": "ineq",
+  "task": "-12sin(x) + 5cos(x) >= 9",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[pi+asin(9/13)+atan(5/12); 2pi-asin(9/13)+atan(5/12)]"
+  }
  }
 ]

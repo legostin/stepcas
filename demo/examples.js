@@ -2,6 +2,12 @@
 // and expects an answer with steps, so an example that stops working fails the build.
 export const EXAMPLES = {
     equation: [
+        { tag: 'Combine into one sine', ru: 'Сводим к одному синусу', f: { q: '3sin(x)+4cos(x)=3' } },
+        { tag: 'Choose the quadrant', ru: 'Определяем четверть', f: { q: '-3sin(2x)+4cos(2x)=2' } },
+        { tag: 'A whole period after rotation', ru: 'Полный период после сдвига', f: { q: '4sin(x)+3cos(x)=4', interval: '[0;2pi]' } },
+        { tag: 'A root at zero', ru: 'Ноль среди корней', f: { q: '2sin(3x)+cos(3x)=1' } },
+        { tag: 'A shifted argument', ru: 'Аргумент со сдвигом', f: { q: 'sin(x+1)+2cos(x+1)=1' } },
+        { tag: 'A negative auxiliary angle', ru: 'Отрицательный вспомогательный угол', f: { q: '5sin(x)-12cos(x)=7' } },
         { tag: 'Arcsine and reflection', ru: 'Арксинус и отражение', f: { q: '3sin(x)=1' } },
         { tag: 'Negative cosine', ru: 'Отрицательный косинус', f: { q: '5cos(2x)=-2' } },
         { tag: 'Arctangent with a shift', ru: 'Арктангенс со сдвигом', f: { q: 'tan(3x-1)=2' } },
@@ -50,6 +56,76 @@ export const EXAMPLES = {
         { tag: 'complex roots', f: { q: 'x^3 = 1', complex: true } },
     ],
     check: [
+        {
+            tag: 'Amplitude and shift',
+            ru: 'Амплитуда и сдвиг',
+            f: {
+                q: '3sin(x)+4cos(x)>3\n\n  R=sqrt(3^2+4^2)=5\n  φ=atan(4/3)\n  cos(φ)=3/R; sin(φ)=4/R\n\nR sin(x+φ)>3\nsin(x+φ)>3/5\n\nα=asin(3/5)\nx∈(α-φ;pi-α-φ)+2pi*k',
+            },
+        },
+        { tag: 'A mistake inside a chain', ru: 'Ошибка внутри цепочки', f: { q: '3sin(x)+4cos(x)>3\n\n  R=sqrt(3^2+3^2)=5' }, review: 'incorrect' },
+        {
+            tag: 'The wrong quadrant',
+            ru: 'Перепутана четверть',
+            f: { q: '3sin(x)+4cos(x)>3\n\n  R=sqrt(3^2+4^2)=5\n  φ=-atan(4/3)\n  cos(φ)=3/R; sin(φ)=4/R' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'The same wave as a cosine',
+            ru: 'То же выражение через косинус',
+            f: { q: '3sin(x)+4cos(x)>3\nφ=atan(3/4)\n5cos(x-φ)>3\nx∈(φ-acos(3/5);φ+acos(3/5))+2pi*k' },
+        },
+        { tag: 'Two ways to rotate', ru: 'Два способа ввести сдвиг', f: { q: '3sin(x)+4cos(x)\n5sin(x+atan(4/3))\n5cos(x-atan(3/4))' } },
+        { tag: 'A swapped ratio', ru: 'Перепутаны коэффициенты', f: { q: '3sin(x)+4cos(x)\n5sin(x+atan(3/4))' }, review: 'incorrect' },
+        {
+            tag: 'The alternating formula after a shift',
+            ru: 'Чередование знаков после сдвига',
+            f: { q: '3sin(x)+4cos(x)=3\nφ=atan(4/3)\n5sin(x+φ)=3\nα=asin(3/5)\nx=(-1)^n*α+pi*n-φ' },
+        },
+        {
+            tag: 'One missing family after a shift',
+            ru: 'Пропущена вторая серия',
+            f: { q: '3sin(x)+4cos(x)=3\nφ=atan(4/3)\n5sin(x+φ)=3\nα=asin(3/5)\nx=α-φ+2pi*n' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A negative cosine coefficient',
+            ru: 'Отрицательный коэффициент при косинусе',
+            f: { q: 'sin(x)-2cos(x)>=0\nφ=atan(2)\nsqrt(5)sin(x-φ)>=0\nx∈[φ;pi+φ]+2pi*k' },
+        },
+        { tag: 'The second quadrant', ru: 'Вторая четверть', f: { q: '-3sin(x)+4cos(x)>0\nφ=pi-atan(4/3)\n5sin(x+φ)>0\nx∈(-φ;pi-φ)+2pi*k' } },
+        {
+            tag: 'Retain the tangent restriction',
+            ru: 'Сохраняем ограничение тангенса',
+            f: { q: '(tan(x)-2)cos(x)>=0\nsin(x)-2cos(x)>=0;cos(x)!=0\nφ=atan(2)\n  sqrt(5)sin(x-φ)>=0; cos(x)!=0\n\nx∈[φ;pi/2)+2pi*k ∪ (pi/2;pi+φ]+2pi*k' },
+        },
+        { tag: 'A lost tangent restriction', ru: 'Потеря ограничения тангенса', f: { q: '(tan(x)-2)cos(x)>=0\nsin(x)-2cos(x)>=0' }, review: 'incorrect' },
+        {
+            tag: 'A shift by a quarter of pi',
+            ru: 'Сдвиг на четверть π',
+            f: { q: 'sin(x)+cos(x)>=1\nφ=pi/4\nsqrt(2)sin(x+φ)>=1\nsin(x+φ)>=sqrt(2)/2\nx∈[0;pi/2]+2pi*k' },
+        },
+        {
+            tag: 'One point at the peak',
+            ru: 'Одна точка на вершине',
+            f: { q: '3sin(x)+4cos(x)>=5\nR=5\nφ=atan(4/3)\nsin(x+φ)>=1\nsin(x+φ)=1\nx=pi/2-φ+2pi*k' },
+        },
+        { tag: 'Above the maximum', ru: 'Выше максимума', f: { q: '3sin(x)+4cos(x)>5\nR=5\nφ=atan(4/3)\nsin(x+φ)>1\n∅' } },
+        {
+            tag: 'An open endpoint at zero',
+            ru: 'Открытая граница в нуле',
+            f: { q: '2sin(3x)+cos(3x)>1\nR=sqrt(5)\nφ=atan(1/2)\nR sin(3x+φ)>1\nsin(3x+φ)>sin(φ)\nx∈(0;(pi-2φ)/3)+2pi*k/3' },
+        },
+        {
+            tag: 'Select both roots after rotation',
+            ru: 'Отбор двух корней после сдвига',
+            f: { q: '4sin(x)+3cos(x)=4; x∈[0;2pi]\nφ=atan(3/4)\n5sin(x+φ)=4\nα=asin(4/5)\nx=(-1)^n*α+pi*n-φ\n{α-φ;pi-α-φ}' },
+        },
+        {
+            tag: 'A shift before dividing',
+            ru: 'Сдвиг до деления на частоту',
+            f: { q: '2sin(3x)+cos(3x)>=1\nφ=atan(1/2)\nα=asin(1/sqrt(5))\nα+2pi*k<=3x+φ<=pi-α+2pi*k\nx∈[0;(pi-2φ)/3]+2pi*k/3' },
+        },
         {
             tag: 'Two signs of the denominator',
             ru: 'Два знака знаменателя',
@@ -492,6 +568,18 @@ export const EXAMPLES = {
         { tag: 'interval', f: { q: '-1 < 2x + 3 <= 7\n-4 < 2x <= 4\n-2 < x <= 2\n(-2; 2]' } },
     ],
     inequality: [
+        { tag: 'A sine with a phase shift', ru: 'Синус со сдвигом', f: { q: '3sin(x)+4cos(x)>3' } },
+        { tag: 'The height at zero', ru: 'Высота при нулевом угле', f: { q: '2sin(3x)+cos(3x)<=1' } },
+        { tag: 'A negative cosine term', ru: 'Минус перед косинусом', f: { q: 'sin(x)-2cos(x)>=0' } },
+        { tag: 'A shift into quadrant two', ru: 'Сдвиг во вторую четверть', f: { q: '-3sin(x)+4cos(x)>0' } },
+        { tag: 'A single maximum', ru: 'Единственный максимум за оборот', f: { q: '3sin(x)+4cos(x)>=5' } },
+        { tag: 'Out of range', ru: 'Выше амплитуды', f: { q: '3sin(x)+4cos(x)>5' } },
+        { tag: 'A double inequality in a wave', ru: 'Двойное неравенство со сдвигом', f: { q: '-3<=3sin(x)+4cos(x)<=3' } },
+        { tag: 'Different signs of the argument', ru: 'Противоположные аргументы', f: { q: '3sin(-2x+1)+4cos(2x-1)>=3' } },
+        { tag: 'A shifted numerator', ru: 'Сдвиг в числителе', f: { q: '(sin(x)-2cos(x))/cos(x)>=0' } },
+        { tag: 'A square root as a coefficient', ru: 'Корень в коэффициенте', f: { q: 'sqrt(3)sin(x)+cos(x)>=1', interval: '[0;2pi]' } },
+        { tag: 'Both ends of a turn', ru: 'Обе границы полного оборота', f: { q: '-4sin(x)+3cos(x)<4', interval: '[0;2pi]' } },
+        { tag: 'Equal sine and cosine coefficients', ru: 'Равные коэффициенты', f: { q: 'sin(x)+cos(x)>1/3' } },
         { tag: 'The sign of a sine fraction', ru: 'Знак дроби с синусом', f: { q: '(3sin(x)-1)/(2sin(x)+1)>=0' } },
         { tag: 'A hole after cancellation', ru: 'Выколотая точка после сокращения', f: { q: '(3sin(x)-1)^2/(3sin(x)-1)>=0', interval: '[0;pi]' } },
         { tag: 'Two cosine levels', ru: 'Два уровня косинуса', f: { q: '(3cos(x)-1)/(4cos(x)-1)<=0' } },

@@ -12,6 +12,7 @@ import { mkRoot, rootsTex } from './roots.js';
 import { msg, notation, eachLanguage } from '../i18n/index.js';
 import { radicalSign } from './surd.js';
 import { piNode } from './periods.js';
+import { auxiliaryAngle, auxiliarySteps } from './trigphase.js';
 import { exactTrig, recognizeAngle } from './trigexact.js';
 import { ZZ, familyTex, familiesTex, mergeFamilies, mkFamily, periodN, plusTex, signedTex } from './families.js';
 import { step } from '../core/steps.js';
@@ -564,19 +565,9 @@ function sinCosCore(bv, u, ctx, depth) {
         const a = bv.get('1,0');
         const b = bv.get('0,1');
         const cRight = simpOr(neg(c0 ?? N0));
-        const R = simpOr(pow(add(pow(a, num(2)), pow(b, num(2))), num(Q.HALF)));
-        const cosPhi = simpOr(div(a, R));
-        let phi = simpOr(fn('acos', cosPhi));
-        if (approxOf(b) < 0) phi = simpOr(neg(phi));
-        const u2 = simpOr(add(u, phi));
-        const rhs2 = simpOr(div(cRight, R));
-        const pre = step({
-            title: msg('solve.trig.auxiliary_angle_method'),
-            tex: eachLanguage((l) => `${tex(simpOr(add(mul(a, fn('sin', u)), mul(b, fn('cos', u)))), l)} = ${tex(R, l)}\\sin\\left(${tex(u2, l)}\\right)`),
-            text: msg('solve.trig.with_here', { R: (lng) => tex(R, lng), phi: (lng) => tex(phi, lng) }),
-        });
-        const r = basicTrig('sin', u2, rhs2, ctx);
-        return done(r, [pre]);
+        const phase = auxiliaryAngle(a, b, u, cRight, radicalSign(b) ?? Math.sign(approxOf(b)));
+        const r = basicTrig('sin', phase.shifted, phase.value, ctx);
+        return done(r, auxiliarySteps(phase));
     }
     return null;
 }

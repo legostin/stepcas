@@ -10,6 +10,7 @@ import { indexedChain, integerSuffix, restrictArcs } from './arcwork.js';
 import { holds, trigRelation, periodicInequality } from './trigineq.js';
 import { asArcs, combineArcs, constantArcs, offset, reduceArcs } from './arcs.js';
 import { exactTrig, trigAtom } from './trigexact.js';
+import { phaseFeedback } from './trigphase.js';
 
 const unknown = () => ({ kind: 'unsupported', code: 'periodic', feedback: msg('solve.student.periodicUnknown') });
 const fail = (code, feedback) => ({ kind: 'incorrect', code, feedback });
@@ -124,7 +125,8 @@ export function comparePeriodic(a, b, v) {
                 : lost.length
                   ? ['lost-series', 'solve.student.lostSeries']
                   : ['extra-series', 'solve.student.extraSeries'];
-        return { ...fail(code, msg(key, p)), lostSeries: lost, addedSeries: added };
+        const phase = lost.length && added.length ? phaseFeedback(a.main, b.main, v, p) : null;
+        return { ...fail(code, phase ?? msg(key, p)), lostSeries: lost, addedSeries: added };
     }
     return pass('same-series', msg('solve.student.sameSeries'));
 }

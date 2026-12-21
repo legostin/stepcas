@@ -8,6 +8,7 @@ import { coupledRadicals } from './radicalsystem.js';
 import { symbolicTurn } from './turns.js';
 import { angle } from './periods.js';
 import { trigAtom } from './trigexact.js';
+import { harmonicForm } from './trigphase.js';
 import { radicalSign } from './surd.js';
 import { hasVariableDenominator, isGuard, squareCondition } from './systemdomain.js';
 
@@ -211,7 +212,13 @@ function trigHint(row) {
 
 export function nextHint(row, pending) {
     if (pending) return msg(row.system ? 'solve.student.hint.verifyPairs' : 'solve.student.hint.verify');
+    if (row.definition?.lhs.name === 'R') return msg('solve.trigIneq.phaseHint');
+    if (row.definition?.lhs.type === 'fn') return msg('solve.trigIneq.coordinate');
     if (row.definition) return msg('solve.student.hint.rewrite', { name: texB(row.definition.lhs) });
+    if ((row.arcs || row.restrictedArcs || row.series || row.periodic) && row.node?.type === 'rel' && !row.index) {
+        const form = harmonicForm(row.node, freeVars(row.node)[0]);
+        if (form?.sa && form.sb) return msg('solve.trigIneq.amplitudeHint');
+    }
     const used = row.using ?? row.branches?.find((b) => b.using)?.using;
     if (used) {
         const n = row.written;

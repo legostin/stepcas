@@ -5,6 +5,7 @@ import { eachLanguage, msg, notation } from '../i18n/index.js';
 import { arcs, arcAnswer, arcDifference, constantArcs, combineArcs, fullArcs, radians, reduceArcs, selectArcs } from './arcs.js';
 import { simpOr, tex, texB } from './common.js';
 import { IntervalSet, intervalTex } from './intervals.js';
+import { auxiliarySteps, harmonicChart } from './trigphase.js';
 import { membership, valueReduction } from './trigvalues.js';
 import { compareTurns, minusTurn } from './turns.js';
 import { piNode } from './periods.js';
@@ -121,9 +122,10 @@ function substitutionReduction(node, v, withSteps, original) {
 const flip = { '<': '>', '>': '<', '<=': '>=', '>=': '<=', '=': '=', '!=': '!=' };
 
 function deriveBoundary(node, chart, v) {
+    if (chart.fixed) return [step({ title: msg('solve.trigIneq.fixed'), tex: chart.fixed, rule: 'trig-constant' })];
     if (chart.name) {
         const isolated = rel(chart.sign < 0 ? flip[node.op] : node.op, chart.atom, simpOr(chart.value));
-        const steps = [];
+        const steps = chart.phase ? auxiliarySteps(chart.phase) : [];
         if (!nodeEquals(node, isolated)) {
             steps.push(
                 step({
@@ -133,6 +135,10 @@ function deriveBoundary(node, chart, v) {
                     text: chart.sign < 0 && node.op !== '=' && node.op !== '!=' ? msg('solve.trigIneq.flip') : undefined,
                 }),
             );
+        }
+        if (chart.phase && !chart.cuts.some((cut) => cut.at === 0)) {
+            steps.push(step({ title: msg('solve.trigIneq.compareRange'), text: msg('solve.trigIneq.range'), tex: isolated }));
+            return steps;
         }
         const key = { sin: 'solve.trigIneq.sine', cos: 'solve.trigIneq.cosine', tan: 'solve.trigIneq.tangent', cot: 'solve.trigIneq.cotangent' }[chart.name];
         steps.push(step({ title: msg('solve.trigIneq.boundary'), tex: rel('=', isolated.lhs, isolated.rhs), text: msg(key) }));
@@ -196,14 +202,14 @@ function chartSteps(node, v, chart, data) {
     const { cells, zeros, poles, period, cycle } = data;
     const steps = [];
     const list = (points) => eachLanguage((l) => tex(sym(v), l) + ' \\in ' + intervalTex(IntervalSet.points(points.map(piNode)), l));
-    const substitution = !chart.name && !poles.length && substitutionReduction(node, v, true, cycle)?.steps;
+    const substitution = !chart.fixed && !chart.name && !poles.length && substitutionReduction(node, v, true, cycle)?.steps;
     const constant = chart.cuts.every((c) => c.after === 0);
     steps.push(
         step({
             title: msg('solve.trigIneq.cycle'),
             rule: 'trig-period',
             tex: eachLanguage((l) => tex(node, l) + ',\\quad T=' + tex(piNode(period), l)),
-            text: msg(substitution ? 'solve.trigIneq.valuePeriod' : chart.name ? 'solve.trigIneq.unit' : 'solve.trigIneq.rational'),
+            text: msg(substitution ? 'solve.trigIneq.valuePeriod' : chart.name || chart.fixed ? 'solve.trigIneq.unit' : 'solve.trigIneq.rational'),
         }),
     );
     steps.push(...(substitution || deriveBoundary(node, chart, v)));
@@ -258,6 +264,17 @@ function chartSteps(node, v, chart, data) {
     return steps;
 }
 
+function directChart(node, v) {
+    const chart = trigSignChart(node, v);
+    if (chart?.name) return chart;
+    const harmonic = harmonicChart(node, v);
+    if (!chart) return harmonic;
+    if (!harmonic?.phase) return chart;
+    // Keep the original sign chart unless the shifted sine agrees everywhere.
+    const diff = arcDifference(chartIntervals(chart, node.op).cycle, chartIntervals(harmonic, node.op).cycle);
+    return diff?.lost.set.isEmpty() && diff.added.set.isEmpty() ? harmonic : chart;
+}
+
 function signPairs(op, quotient) {
     if (op === '!=') return [['!=', '!=']];
     if (op === '=') {
@@ -293,7 +310,7 @@ function signCases(node, v, withSteps) {
     for (const pair of signPairs(op, quotient)) {
         const conditions = pair.map((sign, i) => rel(sign, factors[i], num(0)));
         const results = conditions.map((condition) => {
-            const chart = trigSignChart(condition, v);
+            const chart = directChart(condition, v);
             return chart ? chartIntervals(chart, condition.op).cycle : substitutionReduction(condition, v, false)?.cycle;
         });
         const cycle = combineArcs(results, 'and');
@@ -353,7 +370,7 @@ export function periodicInequality(node, v, steps = false) {
                 : [],
         };
     }
-    const chart = trigSignChart(node, v);
+    const chart = directChart(node, v);
     if (!chart) {
         const reduced = substitutionReduction(node, v, steps) ?? signCases(node, v, steps);
         if (reduced && steps)

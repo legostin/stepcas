@@ -177,6 +177,37 @@ function submissions(a, lang) {
     add('Mixed trig signs', 'incorrect', mixed, split, named, beta, wrong('[α;β] ∪ [pi-α;2pi-β)'));
     add('Mixed trig signs', 'incorrect', mixed, wrong('sin(x)>=' + height + '; cos(x)>' + height));
     add('Mixed trig signs', 'incorrect', mixed, split, named, beta, wrong('[α;β)'));
+    // (a²-1, 2a, a²+1) is a right triangle. The sine wave passes
+    // through height 2a at zero and at pi-2φ. Its peak is a²+1.
+    const u = A - 1,
+        v = 2 * a,
+        radius = A + 1;
+    const wave = u + 'sin(x)+' + v + 'cos(x)';
+    const higher = wave + '>' + v;
+    const radiusLine = pass('  R=sqrt(' + u + '^2+' + v + '^2)=' + radius);
+    const phi = pass('  φ=atan(' + v + '/' + u + ')');
+    const complementary = pass('φ=atan(' + u + '/' + v + ')');
+    const coordinates = pass('  cos(φ)=' + u + '/R; sin(φ)=' + v + '/R');
+    const rotated = pass('R sin(x+φ)>' + v);
+    const shiftedArc = pass('x∈(0;pi-2φ)+2pi*k');
+    add('Amplitude and phase', 'finished', higher, radiusLine, phi, coordinates, rotated, pass('sin(x+φ)>sin(φ)'), shiftedArc);
+    add('Amplitude and phase', 'progress', higher, radiusLine, phi, coordinates);
+    add('Amplitude and phase', 'incorrect', higher, wrong('R=sqrt(' + u + '^2+' + (v + 1) + '^2)=' + radius));
+    add('Amplitude and phase', 'incorrect', higher, radiusLine, phi, wrong('sin(φ)=' + u + '/R'));
+    add('Amplitude and phase', 'incorrect', higher, radiusLine, complementary, wrong('R sin(x+φ)>' + v));
+    add('Rotated intervals', 'finished', higher, radiusLine, complementary, pass('R cos(x-φ)>' + v), pass('x∈(0;2φ)+2pi*k'));
+    add('Rotated intervals', 'incorrect', higher, radiusLine, phi, rotated, wrong('x∈[0;pi-2φ)+2pi*k'));
+    add('Rotated intervals', 'finished', higher + '; x∈[0;2pi]', phi, shiftedArc, pass('(0;pi-2φ)'));
+    add('Rotated intervals', 'incorrect', higher + '; x∈[0;2pi]', phi, shiftedArc, wrong('(0;pi-2φ]'));
+    const peak = wave + '>=' + radius;
+    add('Peaks and roots', 'finished', peak, radiusLine, phi, pass('sin(x+φ)=1'), pass('x=pi/2-φ+2pi*n'));
+    add('Peaks and roots', 'incorrect', peak, phi, wrong('x=pi/2-φ+pi*n'));
+    add('Peaks and roots', 'finished', wave + '>' + radius, radiusLine, pass('∅'));
+    const levelEq = wave + '=' + v;
+    add('Peaks and roots', 'finished', levelEq, radiusLine, phi, pass('sin(x+φ)=sin(φ)'), pass('x=2pi*k ' + or + ' x=pi-2φ+2pi*k'));
+    add('Peaks and roots', 'incorrect', levelEq, phi, wrong('x=2pi*k'));
+    add('Rotation identities', 'identity', wave, radiusLine, phi, pass('R sin(x+φ)'), pass('R cos(x-atan(' + u + '/' + v + '))'));
+    add('Rotation identities', 'incorrect', wave, radiusLine, phi, wrong('R sin(x-φ)'));
     add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=pi/4', kind: 'unsupported' });
     return tasks;
 }

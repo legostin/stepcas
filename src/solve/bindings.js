@@ -1,5 +1,5 @@
 // solve/bindings — introduce a local name without changing the current solution set.
-import { freeVars, isConst, nodeSize, nodeSome, numValue, fn, num, rel, substitute, sym } from '../core/ast.js';
+import { add, freeVars, isConst, neg, nodeSize, nodeSome, numValue, fn, num, rel, substitute, sym } from '../core/ast.js';
 import { parse } from '../core/parse.js';
 import { MathError } from '../core/rational.js';
 import { inLanguage, msg, wordsPattern } from '../i18n/index.js';
@@ -8,7 +8,8 @@ import { asArcs, arcAnswer, arcDifference, combineArcs, selectArcs } from './arc
 import { periodicInequality } from './trigineq.js';
 import { intervalTex } from './intervals.js';
 import { comparable, expandNames, studentLine } from './student.js';
-import { exactTrig, tableValue, trigAtom } from './trigexact.js';
+import { exactTrig, phaseCoordinates, tableValue, trigAtom } from './trigexact.js';
+import { amplitude, harmonicForm } from './trigphase.js';
 import { phaseOf, shiftedAngle, angle, combinePeriods, piCoefficient, piNode, seriesTex } from './periods.js';
 import { symbolicTurn } from './turns.js';
 import { radicalSign } from './surd.js';
@@ -124,11 +125,58 @@ function feedback(definition) {
     return msg('solve.student.defined', { name });
 }
 
+// Intermediate facts about the rotation leave the problem in x unchanged.
+// Check every equality in R = sqrt(a²+b²) = r, even if the last r is right.
+function phaseFact(written, previous, ctx, names) {
+    if (nodeSize(written) > 128) return null;
+    const formula = texB(written);
+    const fail = (code, key) => ({ formula, result: { kind: 'incorrect', code, feedback: msg(key) } });
+    const parts = written.type === 'chain' && written.ops.every((op) => op === '=') ? written.items : written.op === '=' ? [written.lhs, written.rhs] : [];
+    const lhs = parts[0];
+    if (lhs?.type === 'sym' && lhs.name === 'R' && ctx.v !== 'R') {
+        const form = harmonicForm(previous.trigDomain ? rel('=', previous.main, num(0)) : previous.main, ctx.v);
+        if (!names?.R && (!form?.sa || !form.sb)) return null;
+        const radius = names?.R ?? amplitude(form.a, form.b);
+        for (const value of parts.slice(1)) {
+            const sign = radicalSign(add(expandNames(value, names).node, neg(radius)));
+            if (sign === null) return { formula, result: unknown() };
+            if (sign) return fail('wrong-amplitude', 'solve.trigIneq.wrongAmplitude');
+        }
+        return {
+            formula,
+            written,
+            definition: rel('=', lhs, radius),
+            names: { ...names, R: radius },
+            result: { kind: 'correct', code: 'amplitude', feedback: msg('solve.trigIneq.phaseHint') },
+        };
+    }
+    const rows = written.type === 'list' ? written.items : [written];
+    if (
+        !rows.every(
+            (r) => r.op === '=' && r.lhs.type === 'fn' && ['cos', 'sin'].includes(r.lhs.name) && r.lhs.args[0].type === 'sym' && names?.[r.lhs.args[0].name],
+        )
+    )
+        return null;
+    if (freeVars(expandNames(written, names).node).length) return null;
+    for (const row of rows) {
+        const delta = phaseOf(names[row.lhs.args[0].name]);
+        const coordinates = delta && phaseCoordinates(delta);
+        if (!coordinates) return { formula, result: unknown() };
+        const { s, c } = coordinates;
+        const sign = radicalSign(add(row.lhs.name === 'cos' ? c : s, neg(expandNames(row.rhs, names).node)));
+        if (sign === null) return { formula, result: unknown() };
+        if (sign) return fail('wrong-coordinate', 'solve.trigIneq.wrongCoordinate');
+    }
+    return { formula, written, definition: rows[0], names, result: { kind: 'correct', code: 'angle-coordinate', feedback: msg('solve.trigIneq.coordinate') } };
+}
+
 // A plain "t = ..." only introduces a fresh name. Once bound, t=1 is
 // a mathematical claim to check, even if it appears in a case heading.
 export function definitionOf(input, previous, ctx, names) {
-    if (previous?.kind || !(previous?.set || previous?.periodic || previous?.arcs || previous?.system) || !(ctx.v || ctx.vars)) return null;
+    if (previous?.kind || !(previous?.set || previous?.periodic || previous?.arcs || previous?.system || previous?.trigDomain) || !(ctx.v || ctx.vars))
+        return null;
     const variables = ctx.vars ?? [ctx.v];
+    const trig = previous.arcs || previous.periodic || ctx.range || previous.trigDomain;
     let written = input;
     let explicit = false;
     let offset = 0;
@@ -138,9 +186,16 @@ export function definitionOf(input, previous, ctx, names) {
             explicit = !!prefix;
             offset = prefix?.[0].length ?? 0;
             const source = input.slice(offset);
+            if (trig && (/^\s*R\s*=/.test(source) || (names && /^\s*(?:sin|cos)\s*\(/.test(source)))) {
+                const fact = phaseFact(parse(source, { lang: ctx.lang, vars: variables }), previous, ctx, names);
+                if (fact) return fact;
+            }
             const name = /^\s*(\\?[a-zA-Z]+|[αβγθφ])\s*=/.exec(source)?.[1];
             if (!name || variables.includes(name) || names?.[name] || isConst(sym(name))) return explicit ? { result: invalid() } : null;
             written = parse(source, { lang: ctx.lang, vars: variables });
+        } else if (trig && written?.type) {
+            const fact = phaseFact(written, previous, ctx, names);
+            if (fact) return fact;
         }
         const [first, ...restrictions] = written?.type === 'list' ? written.items : [written];
         const guards = restrictions.flatMap((g) => (g.type === 'chain' ? g.ops.map((op, i) => rel(op, g.items[i], g.items[i + 1])) : [g]));
@@ -148,26 +203,29 @@ export function definitionOf(input, previous, ctx, names) {
         // A named constant is part of the final answer, unlike t = sin(x).
         // Resolve it only inside the current scope, never as an integer index.
         if (
-            (previous.arcs || previous.periodic || ctx.range) &&
+            trig &&
             first?.op === '=' &&
             first.lhs.type === 'sym' &&
             ['alpha', 'beta', 'gamma', 'theta', 'phi', 'a', 'b'].includes(name) &&
             !variables.includes(name) &&
             !names?.[name] &&
             !guards.length &&
-            !freeVars(first.rhs).length &&
-            nodeSome(first.rhs, (n) => n.type === 'fn' && ['asin', 'acos', 'atan', 'acot'].includes(n.name))
+            nodeSome(first.rhs, (n) => (n.type === 'fn' && ['asin', 'acos', 'atan', 'acot'].includes(n.name)) || (n.type === 'sym' && n.name === 'pi'))
         ) {
             const formula = texB(written);
-            if (nodeSize(first.rhs) > 64 || !phaseOf(first.rhs)) return { formula, result: unknown() };
-            return {
-                formula,
-                written,
-                definition: first,
-                names: { ...names, [name]: first.rhs },
-                result: { kind: 'correct', code: 'angle-name', feedback: msg('solve.trigIneq.angleName', { name: texB(first.lhs) }) },
-            };
+            const value = expandNames(first.rhs, names).node;
+            if (!freeVars(value).length) {
+                if (nodeSize(value) > 64 || !phaseOf(value)) return { formula, result: unknown() };
+                return {
+                    formula,
+                    written,
+                    definition: first,
+                    names: { ...names, [name]: value },
+                    result: { kind: 'correct', code: 'angle-name', feedback: msg('solve.trigIneq.angleName', { name: texB(first.lhs) }) },
+                };
+            }
         }
+        if (previous.trigDomain) return null;
         if (
             first?.type !== 'rel' ||
             first.op !== '=' ||

@@ -252,6 +252,14 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   result. `solve/periods.js` compares offsets modulo a common rational period and selects
   interval roots by exact integer bounds. `solve/trigwork.js` reads integer indices, splits alternating
   signs by parity and produces witnesses for incorrect families.
+  `solve/trigphase.js` collects sine and cosine terms at one frequency from the original
+  relation. Only certified real constants can scale a term. A divisor must also be nonzero.
+  `solve/trigexact.js` expands supported differences of phases into exact coordinates.
+  The rotation uses both coefficients to choose a quadrant. If a half-angle chart also
+  exists, its periodic set must agree with the rotated chart before the rotation is used.
+  `solve/bindings.js` checks amplitude equalities and coordinates of named angles while
+  preserving the current problem. The subsequent equation or inequality still needs an
+  independent comparison of solution sets.
   For inequalities, `solve/trigineq.js` uses a unit circle or the sign of the half-angle fraction.
   If a quadratic substitution in sine or cosine yields two distinct real roots, the worked solution
   shows the allowed function values and each corresponding set of angles. Where the original
@@ -270,6 +278,9 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   The generator constructs keys from an angular grid or a right triangle independently of the solver. The SymPy check in
   `bench/verify.py` finds the domain and roots, then checks the endpoints and one point per open
   interval where the sign is constant.
+  For generated auxiliary-angle tasks the verifier counts the two simple intersections
+  of a line with the unit circle. It substitutes the proposed boundaries into the original
+  wave and uses the derivative at each crossing to determine the sign to its right.
   `solve/verify.js` compares adjacent states. `solve/coach.js` reads the submitted form to recognise explicit
   answers and suggest the next move. Parsed nodes live in `step.data`, independently of the solver’s TeX.
   Matching a student's method to a specific solver trace would require richer data in those traces.

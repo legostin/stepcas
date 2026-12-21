@@ -172,6 +172,79 @@ function inverseTask(g, level, inequality) {
     return { op: 'ineq', task, answer: { base, period }, prompt: msg('generate.tasks.solve_inequality') };
 }
 
+// Construct crossings geometrically. At level 2 the line passes through
+// the point at angle zero. At level 3 it cuts a Pythagorean triangle above
+// the value at both endpoints, so both roots lie inside the chosen turn.
+function phaseTask(g, level, inequality) {
+    let a = g.int(2, 12),
+        b = g.int(1, a - 1),
+        c = 0;
+    const k = level === 2 ? g.int(2, 5) : 1;
+    const positive = g.pick([true, false]),
+        closed = g.pick([true, false]);
+    const negative = g.pick([true, false]),
+        reflected = level === 3 && g.pick([true, false]);
+    const atom = kx(k);
+    const bounded = level === 3;
+    let r;
+    if (bounded) {
+        [a, b, r] = g.pick([
+            [4, 3, 5],
+            [12, 5, 13],
+            [15, 8, 17],
+            [24, 7, 25],
+            [21, 20, 29],
+            [35, 12, 37],
+            [40, 9, 41],
+        ]);
+        c = g.int(b + 1, r - 1);
+    } else if (level === 2) c = negative ? -b : b;
+    const lhs = (reflected ? '-' : '') + a + 'sin(' + atom + ')' + (negative ? ' - ' : ' + ') + (b === 1 ? '' : b) + 'cos(' + atom + ')';
+    const task = lhs + ' ' + (inequality ? (positive ? '>' : '<') + (closed ? '=' : '') : '=') + ' ' + c;
+    const phi = 'atan(' + b + '/' + a + ')';
+    const period = k === 1 ? '2pi' : '2pi/' + k;
+    const interval = ['0', '2pi'];
+    let lo, hi;
+    if (level === 1) {
+        lo = negative ? phi : 'pi-' + phi;
+        hi = negative ? 'pi+' + phi : '2pi-' + phi;
+    } else if (level === 2) {
+        lo = '0';
+        hi = '(pi' + (negative ? '+' : '-') + '2*' + phi + ')/' + k;
+    } else {
+        const alpha = 'asin(' + c + '/' + r + ')';
+        const shift = (negative !== reflected ? '+' : '-') + phi;
+        lo = (reflected ? 'pi+' : '') + alpha + shift;
+        hi = (reflected ? '2pi-' : 'pi-') + alpha + shift;
+    }
+    if (!inequality) {
+        if (bounded)
+            return { op: 'solve', task, interval, prompt: msg('generate.tasks.solve_and_find_roots_on', { lo: '0', hi: '2pi' }), answer: { roots: [lo, hi] } };
+        return {
+            op: 'solve',
+            task,
+            prompt: SOLVE,
+            answer: {
+                families:
+                    level === 1
+                        ? [[lo, 'pi']]
+                        : [
+                              [lo, period],
+                              [hi, period],
+                          ],
+            },
+        };
+    }
+    const band = (l, h, lc, hc) => (lc ? '[' : '(') + l + '; ' + h + (hc ? ']' : ')');
+    const inside = positive === (level !== 1 || negative);
+    const parts = inside ? [band(lo, hi, closed, closed)] : [band(hi, period, closed, bounded)];
+    if (!inside && lo !== '0') parts.unshift(band('0', lo, true, closed));
+    if (!inside && lo === '0' && closed) parts.unshift('{0}');
+    if (bounded)
+        return { op: 'ineq', task, interval, prompt: msg('generate.tasks.solve_on_interval', { lo: '0', hi: '2pi' }), answer: { set: setText(parts) } };
+    return { op: 'ineq', task, prompt: msg('generate.tasks.solve_inequality'), answer: { base: setText(parts), period } };
+}
+
 const GEN = {
     'linear-eq'(g, level) {
         const r = level >= 3 ? q(g.nz(-9, 9)).div(q(g.pick([2, 3, 4, 5]))) : q(g.int(-9, 9));
@@ -1176,6 +1249,8 @@ const GEN = {
             prompt: msg('generate.tasks.solve_on_interval', { lo: '0', hi: '2pi' }),
         };
     },
+    'phase-trig-eq': (g, level) => phaseTask(g, level, false),
+    'phase-trig-ineq': (g, level) => phaseTask(g, level, true),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

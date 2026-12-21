@@ -258,6 +258,20 @@ export default {
         both_sides_are_positive_so_we: 'Both sides are positive, so we may take logarithms; $\\ln a^{f} = f\\ln a$.',
     },
     trigIneq: {
+        changedPhase:
+            'Expand the shifted angle and check its sign. The original coefficients of $\\sin(%{u})$ and $\\cos(%{u})$ were $%{a}$ and $%{b}$. Account for any common factor. This step loses $%{lost}$ and adds $%{added}$.',
+        amplitudeHint:
+            'Collect the sine and cosine terms on one side. For $a\\sin t+b\\cos t$, first compute $R=\\sqrt{a^2+b^2}$ and then look for a shifted sine.',
+        phaseHint: 'Choose a shift with $\\cos\\varphi=a/R$ and $\\sin\\varphi=b/R$. Use both signs to determine the quadrant.',
+        wrongAmplitude: 'Check every equality in the amplitude calculation. The positive amplitude is $\\sqrt{a^2+b^2}$.',
+        coordinate: 'The coordinates match the named angle. Apply the addition formula and return to the original comparison.',
+        wrongCoordinate: 'This coordinate disagrees with the named angle. Check the quadrant and which coefficient belongs to sine.',
+        amplitude: 'Find the amplitude',
+        amplitudeText: 'Divide both coefficients by the positive amplitude. Their squares now add up to one.',
+        choosePhase: 'Choose the angle using both signs',
+        phaseSigns: 'The sine coefficient gives the cosine of the shift. The cosine coefficient gives its sine. Use both signs to choose the quadrant.',
+        fixed: 'The variable terms cancel',
+        compareRange: 'Compare with the range of sine',
         splitSigns: 'Separate the sign cases',
         quotientSigns: 'A positive denominator preserves the inequality. A negative denominator reverses it. Always exclude a zero denominator.',
         productSigns:

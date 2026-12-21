@@ -255,6 +255,74 @@ def numeric_solve_check(eq, var, t, ans):
     return ('ok', 'numeric') if same_numbers(got, want) else ('MISMATCH', f'numeric roots {got[:8]}')
 
 
+def phase_check(t, rel, var, ans):
+    """Certify crossings directly in the original wave, without finding its phase."""
+    expr = rel.lhs - rel.rhs
+    terms = expr.atoms(sin, cos)
+    args = {term.args[0] for term in terms}
+    if len(args) != 1:
+        return 'unverified', 'expected a common argument'
+    u, = args
+    k = u.coeff(var)
+    a, b = expr.coeff(sin(u)), expr.coeff(cos(u))
+    c = expr - a*sin(u) - b*cos(u)
+    if u != k*var or k.is_positive is not True or not all(v.is_Rational for v in (a, b, c, k)):
+        return 'unverified', 'expected one sinusoid with rational coefficients'
+    # A line at distance |c|/sqrt(a²+b²) < 1 from the origin cuts
+    # the unit circle twice. Both crossings are simple.
+    if a*a + b*b <= c*c:
+        return 'unverified', 'expected two simple crossings'
+    period = 2*pi/k
+    bounded = 'interval' in t
+    window = Interval(0, period) if bounded else Interval.Ropen(0, period)
+    if bounded and list(map(ev, t['interval'])) != [0, period]:
+        return 'unverified', 'expected one full turn'
+    if 'families' in ans:
+        pts = []
+        for base, step in ans['families']:
+            base, step = ev(base), ev(step)
+            count = simplify(period/step)
+            if count not in (1, 2):
+                return 'MISMATCH', 'incompatible period'
+            pts.extend(base + i*step for i in range(int(count)))
+        want = FiniteSet(*pts)
+    elif 'roots' in ans:
+        want = FiniteSet(*map(ev, ans['roots']))
+    else:
+        if not bounded and ev(ans['period']) != period:
+            return 'MISMATCH', 'wrong period'
+        want = parse_set(ans.get('base', ans.get('set')))
+    if want - window != EmptySet:
+        return 'MISMATCH', 'answer outside one turn'
+    cuts = sorted(set(want.boundary) | {S.Zero, period}, key=lambda p: N(p, 40))
+    if any(simplify(q-p).is_positive is not True for p, q in zip(cuts, cuts[1:])):
+        return 'unverified', 'angle order'
+    values = [simplify(sp.expand_trig(expr.subs(var, p))) for p in cuts]
+    if any(v.is_zero is None for v in values):
+        return 'unverified', 'unresolved crossing'
+    if sum(v.is_zero for v in values[:-1]) != 2:
+        return 'MISMATCH', 'expected two distinct crossings in one turn'
+    for i, (p, value) in enumerate(zip(cuts, values)):
+        if p == period and not bounded:
+            break
+        expected = rel.func(value, 0)
+        if expected not in (S.false, S.true):
+            return 'unverified', 'endpoint sign'
+        if want.contains(p) != expected:
+            return 'MISMATCH', f'wrong bracket at {p}'
+        if p == period:
+            break
+        # The sign just to the right of a simple zero is the sign of
+        # its derivative. No further zero is possible inside this cell.
+        right = simplify(sp.expand_trig(diff(expr, var).subs(var, p))) if value.is_zero else value
+        expected = rel.func(right, 0)
+        if expected not in (S.false, S.true):
+            return 'unverified', 'derivative sign'
+        if want.contains((p+cuts[i+1])/2) != expected:
+            return 'MISMATCH', f'wrong interval after {p}'
+    return 'ok', None
+
+
 def trig_inequality_check(t, rel, var, ans):
     """Recompute sign cells with SymPy, checking the bracket at each boundary exactly."""
     from sympy.calculus.util import continuous_domain
@@ -421,6 +489,8 @@ def check(t):
     ans = t.get('answer', {})
     v = Symbol(t.get('v', 'x'), real=True)
     NS[t.get('v', 'x')] = v
+    if t['id'].startswith('gen-phase-trig-'):
+        return phase_check(t, ev(t['task']), v, ans)
     if op == 'solve':
         e = ev(t['task'])
         eq = e if isinstance(e, sp.Equality) else Eq(e, 0)
