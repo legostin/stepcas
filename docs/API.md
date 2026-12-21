@@ -754,6 +754,11 @@ For two equations linear in the same pair of square roots or absolute values, th
 one repeated expression at a time using rational coefficients. For example, `sqrt(x)+sqrt(y)=5; sqrt(x)-sqrt(y)=1`
 yields `(9,4)`. If one equation is linear in `y^2` and the other is quadratic in `y^2`, the solver
 can eliminate the square and recover both signs. This also works with the coordinates exchanged.
+For higher powers, `(x-1)^4+(y+2)^4=17; (x-1)^2*(y+2)^2=4` reduces to
+`u^2+v^2=17; uv=4` with `u=(x-1)^2` and `v=(y+2)^2`. The step with rule `system-powers`
+records the definitions in `data.definitions`. The reduced solution appears under
+`system-power-reduction` in `sub`. Each `system-power-back` shows the candidate coordinates
+for one reduced pair. The original restrictions apply to the recovered pairs.
 For fractions, the solver records nonzero denominators before cancellation and clears the equations.
 For example, `x^2/x=y; x+y=0` has no solution because the only candidate makes the original denominator zero.
 `solveLinearSystem` declines variable denominators even if they cancel. Use `solveSystem2` or automatic mode.
@@ -942,11 +947,22 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
   The checker eliminates the parameters by exact
   row reduction and compares the entire solution space. A smaller dimension gives `missing-parameters`.
   Nonlinear maps and restricted parameter domains are outside this check.
-- Elimination supports polynomials of degree at most four that split into linear or quadratic factors
+- Direct elimination supports polynomials of degree at most four that split into linear or quadratic factors
   over the rationals, and biquadratics via the substitution `t=x^2`. A single projection can suffice
   when substitution leaves a linear or quadratic equation for each value. For example, after
   `x^2+y^2=1 and y=x^2`, use `1) y+y^2=1` or `1) x^4+x^2=1`. Each candidate is checked against
   both equations. An unsupported elimination or infinite nonlinear family gives `unsupported`.
+- When direct elimination fails, the solver tries substitutions of the form `u=(x-h)^d` and
+  `v=(y-k)^e` on one or both axes. The centers are rational and the powers can be 2, 4 or 8.
+  The search accepts at most 256 syntax nodes, total degree 16 and 64 monomials per polynomial,
+  with at most 16 pairs in the reduced system. These are search limits. The reduced equations
+  must still admit an exact solution. Negative values of even powers are discarded, zero gives
+  one coordinate and a positive value gives two. Every combination is checked in both equations.
+- For `x^4+y^4=17 and xy=2`, the edit `2) x^2*y^2=4` introduces four pairs with `xy=-2`.
+  Raising both sides of one polynomial equation to power 2, 4 or 8 with the companion unchanged
+  gives a conditional `squared` when the only new pairs violate the original sign condition.
+  Keep `xy>=0` or check the pairs to resolve the condition. An unfinished group of cases has
+  code `missing-cases` and reports missing coordinates in `lostPairs` for finite systems.
 - Exact coordinate comparison handles rational arithmetic, nested square roots and equivalent
   representations such as `sqrt(sqrt(2))`, `2^(1/4)`, `root(2;4)` and `∜2`. Multiple root signs are
   independent unless linked by an equation. With `x^2=2 and y^2=x`, only the positive value of `x`
@@ -1232,7 +1248,11 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `abs-trig-eq` and `abs-trig-ineq` use absolute sine or cosine at level 1, tangent or
   cotangent with poles at level 2, and two absolute values on [0, 2π] at level 3.
   The answer fields follow the same convention as the auxiliary-angle tasks above.
-- `TASK_KINDS` includes 44 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `power-system` uses sums and differences of fourth powers at level 1, independent signs at
+  level 2 and sums of fourth and eighth powers at level 3. `shifted-power-system` moves the
+  centers on both axes and links the signs by a product at levels 1 and 3. Both return
+  `answer.solutions` as an array of coordinate pairs.
+- `TASK_KINDS` includes 46 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.

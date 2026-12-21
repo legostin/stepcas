@@ -305,6 +305,42 @@ function absoluteTrigTask(g, level, inequality) {
     return { op: 'ineq', task, prompt: msg('generate.tasks.solve_inequality'), answer: { period, base } };
 }
 
+// Pick the two absolute distances from the centers first. An even sum
+// and a product fix the unordered pair of distances. A signed product
+// fixes their relative signs too. Construct all preimages independently.
+function powerSystem(g, level, shifted) {
+    const [a, b] = g.distinct(2, 1, 7);
+    const h = shifted ? g.nz(-5, 5) : 0,
+        k = shifted ? g.nz(-5, 5) : 0;
+    const x = h ? '(' + lin(h) + ')' : 'x',
+        y = k ? '(' + lin(k, 'y') + ')' : 'y';
+    const degree = level === 3 ? 8 : 4;
+    const first = x + '^' + degree + ' + ' + y + '^' + degree + ' = ' + (a ** degree + b ** degree);
+    const fixed = !shifted && level === 1;
+    const linked = shifted && level !== 2;
+    const sign = linked ? g.pick([-1, 1]) : 1;
+    const second = fixed
+        ? 'x^4 - y^4 = ' + (a ** 4 - b ** 4)
+        : linked
+          ? x + ' ' + y + ' = ' + sign * a * b
+          : level === 3
+            ? 'x^4 + y^4 = ' + (a ** 4 + b ** 4)
+            : x + '^2 ' + y + '^2 = ' + (a * b) ** 2;
+    const pairs = [];
+    for (const [p, q] of fixed
+        ? [[a, b]]
+        : [
+              [a, b],
+              [b, a],
+          ]) {
+        for (const i of [-1, 1])
+            for (const j of [-1, 1]) {
+                if (!linked || i * j === sign) pairs.push([h + i * p, k + j * q]);
+            }
+    }
+    return pairTask(first + '; ' + second, pairs);
+}
+
 const GEN = {
     'linear-eq'(g, level) {
         const r = level >= 3 ? q(g.nz(-9, 9)).div(q(g.pick([2, 3, 4, 5]))) : q(g.int(-9, 9));
@@ -1313,6 +1349,8 @@ const GEN = {
     'phase-trig-ineq': (g, level) => phaseTask(g, level, true),
     'abs-trig-eq': (g, level) => absoluteTrigTask(g, level, false),
     'abs-trig-ineq': (g, level) => absoluteTrigTask(g, level, true),
+    'power-system': (g, level) => powerSystem(g, level, false),
+    'shifted-power-system': (g, level) => powerSystem(g, level, true),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

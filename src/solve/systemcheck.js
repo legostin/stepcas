@@ -1,12 +1,13 @@
 // solve/systemcheck — preserve simultaneous constraints, including finite sets of ordered pairs.
 
-import { add, freeVars, mul, neg, nodeEquals, num, numValue, rel, substitute, sym } from '../core/ast.js';
+import { add, freeVars, mul, neg, nodeEquals, nodeSize, num, numValue, pow, rel, substitute, sym } from '../core/ast.js';
 import { linearForm } from '../core/poly.js';
 import { msg, notation } from '../i18n/index.js';
 import { matRref } from '../linalg/index.js';
 import { exactZero, tex } from './common.js';
 import { solutions } from './student.js';
 import { distinctPairs, includesPair } from './pairs.js';
+import { radicalSign } from './surd.js';
 import { excludedBy, isGuard, polynomialEquation, squareCondition, systemPairs } from './systemdomain.js';
 
 // The real image of v = D*t + c has one constraint for each row left after
@@ -29,7 +30,7 @@ function simultaneous(nodes, variables) {
     const forms = nodes.map((n) => polynomialEquation(n, variables) && linearForm(n, variables));
     if (forms.some((f) => !f)) {
         const result = systemPairs(nodes, variables);
-        return result && { pairs: result.pairs, guards: result.guards, empty: !result.pairs.length, nonlinear: true };
+        return result && { pairs: result.pairs, guards: result.guards, empty: !result.pairs.length, nonlinear: true, powers: result.powers?.axes };
     }
     const matrix = forms.map((form) => [...variables.map((v) => form.coeffs[v]), form.constant.neg()]);
     const reduced = matRref(matrix);
@@ -132,13 +133,35 @@ export function compareSystems(a, b) {
 function singleEdit(a, b) {
     if (a.join !== 'and' || b.join !== 'and' || a.branches.length !== b.branches.length) return null;
     const changed = a.branches.map(({ node }, i) => [node, b.branches[i].node]).filter(([n, m]) => !nodeEquals(n, m));
-    if (changed.length !== 1 || changed[0].some((n) => n?.type !== 'rel' || n.op !== '=')) return null;
-    return changed[0];
+    // Expanding u=x² changes the syntax of u² to (x²)². Only ignore
+    // such a companion edit after proving the residuals identical.
+    const edits =
+        changed.length > 1
+            ? changed.filter(
+                  ([x, y]) => ![x, y].every((n) => n?.type === 'rel' && polynomialEquation(n, freeVars(n))) || !sameUpToSign(residual(x), residual(y)),
+              )
+            : changed;
+    if (edits.length !== 1 || edits[0].some((n) => n?.type !== 'rel' || n.op !== '=')) return null;
+    return edits[0];
 }
 
 const residual = (n) => add(n.lhs, neg(n.rhs));
 const equal = (x, y) => nodeEquals(x, y) || exactZero(add(x, neg(y))) === true;
 const sameUpToSign = (x, y) => equal(x, y) || equal(x, neg(y));
+
+// F^d=G^d for an even d also admits F=-G. A genuine powering
+// is provisional only when all new pairs violate that sign condition.
+function evenPowerEdit(before, after, result) {
+    if (result.code !== 'extra-pairs' || ![before, after].every((n) => nodeSize(n) <= 128 && polynomialEquation(n, freeVars(n)))) return result;
+    const { lhs, rhs } = before;
+    const sign = radicalSign(rhs);
+    const guard = sign ? rel(sign > 0 ? '>=' : '<=', lhs, num(0)) : rel('>=', mul(lhs, rhs), num(0));
+    if (!result.addedPairs.every((p) => excludedBy([guard], p))) return result;
+    const exponent = [2, 4, 8].find((k) => sameUpToSign(add(pow(lhs, k), neg(pow(rhs, k))), residual(after)));
+    if (!exponent) return result;
+    const feedback = msg('solve.student.powerPairs', { exponent, added: showPairs(result.addedPairs), condition: (l) => tex(guard, l) });
+    return { ...result, kind: 'conditional', code: 'squared', feedback };
+}
 
 function cancelledFactor(before, after, lost) {
     const factors = [before.lhs, before.rhs].flatMap((n) => (n.type === 'mul' ? n.args : []));
@@ -158,7 +181,7 @@ function explainEdit([before, after], result) {
     if (result.code !== 'same-system' && result.code !== 'extra-pairs') return result;
     const change = squareCondition(before, freeVars(before));
     const first = change?.stages[0];
-    if (!first) return result;
+    if (!first) return evenPowerEdit(before, after, result);
     const { isolated } = first;
     if (result.kind === 'correct' && !nodeEquals(before, isolated) && equal(after.lhs, isolated.lhs) && equal(after.rhs, isolated.rhs)) {
         return { ...result, feedback: msg('solve.student.isolatedTerm', { condition: (l) => tex(first.guard, l) }) };

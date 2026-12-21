@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 478 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 508 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -115,7 +115,7 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 63 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 69 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
 From a supported equation, inequality or system, **Try this problem in Check steps** opens a fresh attempt
@@ -348,6 +348,39 @@ x=3:
 Try the [English example](https://legostin.github.io/stepcas/#m=check&lang=en&q=x%2By%3D5%20and%20xy%3D6%0A1%29%20y%3D5-x%0A2%29%20x%285-x%29%3D6%0A2%29%20x%5E2-5x%2B6%3D0%0A2%29%20x%3D2%20or%20x%3D3%0A%0Ax%3D2%3A%0A%20%20y%3D5-2%0A%20%20y%3D3%0A%0Ax%3D3%3A%0A%20%20y%3D5-3%0A%20%20y%3D2)
 or the [Russian example](https://legostin.github.io/stepcas/#m=check&lang=ru&q=x%2By%3D5%20%D0%B8%20xy%3D6%0A1%29%20y%3D5-x%0A2%29%20x%285-x%29%3D6%0A2%29%20x%5E2-5x%2B6%3D0%0A2%29%20x%3D2%20%D0%B8%D0%BB%D0%B8%20x%3D3%0A%0Ax%3D2%3A%0A%20%20y%3D5-2%0A%20%20y%3D3%0A%0Ax%3D3%3A%0A%20%20y%3D5-3%0A%20%20y%3D2).
 Both input languages work with either feedback language.
+
+For **even powers**, introduce two nonnegative variables. Here `(u+v)^2 = 17 + 2·4 = 25`,
+so only `u+v=5` is possible. Each case gives four ordered pairs when you return to `x` and `y`.
+
+```text
+x^4+y^4=17 and x^2*y^2=4
+
+  u=x^2; u>=0
+  v=y^2; v>=0
+u^2+v^2=17 and uv=4
+
+1) (u+v)^2=25
+1) u+v=5
+1) v=5-u
+2) u(5-u)=4
+2) (u-1)(u-4)=0
+2) u=1 or u=4
+
+u=1:
+  v=4
+  x=±1 and y=±2
+
+u=4:
+  v=1
+  x=±2 and y=±1
+```
+
+Try [one branch for each value of x](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=power-system-2&q=x%5E4%2By%5E4%3D17%20%D0%B8%20x%5E2%2Ay%5E2%3D4%0A%0A%20%20u%3Dx%5E2%3B%20u%3E%3D0%0A%20%20v%3Dy%5E2%3B%20v%3E%3D0%0Au%5E2%2Bv%5E2%3D17%20%D0%B8%20uv%3D4%0A%0A1%29%20%28u%2Bv%29%5E2%3D25%0A1%29%20u%2Bv%3D5%0A1%29%20v%3D5-u%0A2%29%20u%285-u%29%3D4%0A2%29%20%28u-1%29%28u-4%29%3D0%0A2%29%20u%3D1%20%D0%B8%D0%BB%D0%B8%20u%3D4%0A%0Au%3D1%3A%0A%20%20v%3D4%0A%20%20x%3D1%3A%0A%20%20%20%20y%3D%C2%B12%0A%20%20x%3D-1%3A%0A%20%20%20%20y%3D%C2%B12%0A%0Au%3D4%3A%0A%20%20v%3D1%0A%20%20x%3D2%3A%0A%20%20%20%20y%3D%C2%B11%0A%20%20x%3D-2%3A%0A%20%20%20%20y%3D%C2%B11)
+or [two rounds of substitution](https://legostin.github.io/stepcas/#m=check&lang=en&topic=power-system-3&q=x%5E8%2By%5E8%3D257%20and%20x%5E4%2By%5E4%3D17%0A%0A%20%20u%3Dx%5E2%0A%20%20v%3Dy%5E2%0Au%5E4%2Bv%5E4%3D257%20and%20u%5E2%2Bv%5E2%3D17%0A%0A%20%20s%3Du%5E2%0A%20%20t%3Dv%5E2%0As%5E2%2Bt%5E2%3D257%20and%20s%2Bt%3D17%0A1%29%20st%3D16%0A2%29%20t%3D17-s%0A1%29%20s%2817-s%29%3D16%0A1%29%20s%3D1%20or%20s%3D16%0A%0As%3D1%3A%0A%20%20t%3D16%0A%20%20u%3D1%20and%20v%3D4%0A%20%20x%3D%C2%B11%20and%20y%3D%C2%B12%0A%0As%3D16%3A%0A%20%20t%3D1%0A%20%20u%3D4%20and%20v%3D1%0A%20%20x%3D%C2%B12%20and%20y%3D%C2%B11).
+If you leave out a branch, the feedback lists the missing pairs.
+When the original equation is `xy=2`, squaring gives `uv=4` but also allows `xy=-2`.
+Keep [the sign condition](https://legostin.github.io/stepcas/#m=check&lang=en&topic=power-system-2&q=x%5E4%2By%5E4%3D17%20and%20xy%3D2%0Au%3Dx%5E2%0Av%3Dy%5E2%0Au%5E2%2Bv%5E2%3D17%20and%20uv%3D4%0Au%5E2%2Bv%5E2%3D17%20and%20uv%3D4%20and%20xy%3E%3D0%0Au%2Bv%3D5%20and%20uv%3D4%20and%20xy%3E%3D0%0A%281%2C2%29%20or%20%282%2C1%29%20or%20%28-1%2C-2%29%20or%20%28-2%2C-1%29)
+or test the candidates in the original equations before finishing.
 
 For a [circle and a parabola](https://legostin.github.io/stepcas/#m=check&topic=nested-system-2&q=x%5E2%2By%5E2%3D1%20and%20y%3Dx%5E2%0A),
 replace the square in equation 1 by `y`. Both roots of the quadratic are candidates, but only the
@@ -614,7 +647,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-There are 44 families of exam-style tasks. The generators construct the expected answers independently
+There are 46 families of exam-style tasks. The generators construct the expected answers independently
 of the solver. The same seed gives the same task with a given generator version.
 
 ```js
@@ -654,7 +687,7 @@ with SymPy and flags cases it cannot verify. The benchmark uses numeric toleranc
 including system answers. Separate tests check exact signs, equivalence and case coverage.
 The [report](bench/REPORT.md) measures this corpus only.
 
-The 1596 generated cases include 1584 reproducible tasks and 12 earlier power exercises preserved
+The 1668 generated cases include 1656 reproducible tasks and 12 earlier power exercises preserved
 in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
 writing files. This check is part of `npm run check`.
 
@@ -662,6 +695,10 @@ To recompute just the systems with SymPy installed, run
 `node bench/prep-verify.mjs && python3 bench/verify.py --op system --all`.
 For systems with up to two absolute values, the verifier enumerates the possible signs and checks the
 resulting points in the original equations. The JavaScript solver uses squaring and sign conditions.
+For the 72 generated systems with even powers, SymPy eliminates one variable from the original
+equations and uses a Sturm count to check that all real roots were found. It checks each pair
+exactly and compares the full set against the generated key. Use the prefixes `gen-power-system-`
+and `gen-shifted-power-system-` with `--prefix` to run the two groups separately.
 
 To check the 36 generated trigonometric fractions independently, run
 `node bench/prep-verify.mjs && python3 bench/verify.py --prefix gen-fraction-trig- --all`.
@@ -684,7 +721,7 @@ It checks each quadrant separately and excludes the original poles.
 | ОГЭ | 54 | 100% | 0 | 100% |
 | ЕНТ | 67 | 100% | 0 | 100% |
 | First-year course | 190 | 100% | 0 | 100% |
-| Generated | 1596 | 100% | 0 | 100% |
+| Generated | 1668 | 100% | 0 | 100% |
 
 A wrong answer counts against the engine. A refusal only counts as unsolved. Separate tests check
 the printed solutions, including whether the checker accepts the solver's own answers.
@@ -696,10 +733,10 @@ The suite checks each transition, the first issue line and whether a derivation 
 It includes a wrong intermediate step followed by the right answer, a missing case and a squaring
 step that needs a later check. The expected verdicts are specified independently of the solver.
 
-On the same 112 synthetic templates with eight choices of constants in two languages,
-[the previous version](https://github.com/legostin/stepcas/commit/e48d4678811d2add3b53442dd547bfa8df1de8c2)
-matched 1600 of 1792 submissions. With trigonometric absolute values, the checker matches all 1792,
-grades all 4400 transitions as labelled and locates the first error in all 928 incorrect
+On the same 128 synthetic templates with eight choices of constants in two languages,
+[the previous version](https://github.com/legostin/stepcas/commit/f096448de3314ef8e573bcda537187474f94cffc)
+matched 1792 of 2048 submissions. With even-power systems, the checker matches all 2048,
+grades all 5728 transitions as labelled and locates the first error in all 1056 incorrect
 submissions. The templates share structure across constants and languages. Classroom accuracy
 and performance relative to other checkers remain unmeasured.
 
@@ -714,7 +751,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 2139 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 2211 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 

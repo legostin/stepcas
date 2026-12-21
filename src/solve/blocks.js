@@ -4,6 +4,7 @@ import { msg } from '../i18n/index.js';
 import { definitionOf } from './bindings.js';
 import { mergeCases, workLine } from './branches.js';
 import { equalAtPair } from './pairs.js';
+import { showPairs } from './systemcheck.js';
 import { comparable } from './student.js';
 
 const invalid = (code) => ({ kind: 'invalid', code, feedback: msg(`solve.student.${code}`) });
@@ -103,7 +104,10 @@ export function readWork(input, ctx, compare) {
                 (coverage.lost && !coverage.lost.isEmpty() && coverage.added?.isEmpty())
             ) {
                 missing ??= lastHeader.row.line;
-                lastHeader.result = { kind: 'conditional', code: 'missing-cases', feedback: msg('solve.student.missingCases') };
+                const { lostPairs } = coverage;
+                lastHeader.result = lostPairs?.length
+                    ? { kind: 'conditional', code: 'missing-cases', lostPairs, feedback: msg('solve.student.missingPairCases', { lost: showPairs(lostPairs) }) }
+                    : { kind: 'conditional', code: 'missing-cases', feedback: msg('solve.student.missingCases') };
             } else lastHeader.result = coverage;
             return { ...base, line: last.line };
         }

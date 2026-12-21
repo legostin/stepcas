@@ -62,6 +62,97 @@ export const EXAMPLES = {
         { tag: 'complex roots', f: { q: 'x^3 = 1', complex: true } },
     ],
     check: [
+        {
+            tag: 'All eight sign choices',
+            ru: 'Все восемь сочетаний',
+            f: {
+                q: 'x^4+y^4=17 and x^2*y^2=4\n\n  u=x^2; u>=0\n  v=y^2; v>=0\nu^2+v^2=17 and uv=4\n\n1) (u+v)^2=25\n1) u+v=5\n1) v=5-u\n2) u(5-u)=4\n2) (u-1)(u-4)=0\n2) u=1 or u=4\n\nu=1:\n  v=4\n  x=±1 and y=±2\n\nu=4:\n  v=1\n  x=±2 and y=±1',
+            },
+        },
+        {
+            tag: 'Find y for each x',
+            ru: 'Находим y для каждого x',
+            f: {
+                q: 'x^4+y^4=17 and xy=-2\n\nu=x^4\nv=y^4\nu+v=17 and uv=16 and xy<=0\n\nx=1:\n  y=-2/1\n  y=-2\nx=-1:\n  y=-2/(-1)\n  y=2\nx=2:\n  y=-2/2\n  y=-1\nx=-2:\n  y=-2/(-2)\n  y=1',
+            },
+        },
+        {
+            tag: 'Nested cases after substitution',
+            ru: 'Вложенные случаи после замены',
+            f: {
+                q: 'x^4+y^4=17 and x^2*y^2=4\n\n  u=x^2; u>=0\n  v=y^2; v>=0\nu^2+v^2=17 and uv=4\n\n1) (u+v)^2=25\n1) u+v=5\n1) v=5-u\n2) u(5-u)=4\n2) (u-1)(u-4)=0\n2) u=1 or u=4\n\nu=1:\n  v=4\n  x=1:\n    y=±2\n  x=-1:\n    y=±2\n\nu=4:\n  v=1\n  x=2:\n    y=±1\n  x=-2:\n    y=±1',
+            },
+        },
+        {
+            tag: 'An unfinished branch',
+            ru: 'Не все ветви разобраны',
+            f: {
+                q: 'x^4+y^4=17 and x^2*y^2=4\n\n  u=x^2; u>=0\n  v=y^2; v>=0\nu^2+v^2=17 and uv=4\n\n1) (u+v)^2=25\n1) u+v=5\n1) v=5-u\n2) u(5-u)=4\n2) (u-1)(u-4)=0\n2) u=1 or u=4\n\nu=1:\n  v=4\n  x=1:\n    y=±2\n  x=-1:\n    y=±2\n\nu=4:\n  v=1\n  x=2:\n    y=±1',
+            },
+            review: 'conditional',
+        },
+        {
+            tag: 'One sign lost inside a case',
+            ru: 'Пропущен знак внутри случая',
+            f: {
+                q: 'x^4+y^4=17 and x^2*y^2=4\n\n  u=x^2; u>=0\n  v=y^2; v>=0\nu^2+v^2=17 and uv=4\n\n1) (u+v)^2=25\n1) u+v=5\n1) v=5-u\n2) u(5-u)=4\n2) (u-1)(u-4)=0\n2) u=1 or u=4\n\nu=1:\n  v=4\n  x=1:\n    y=±2\n  x=-1:\n    y=2\n\nu=4:\n  v=1\n  x=2:\n    y=±1\n  x=-2:\n    y=±1',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Check the product sign',
+            ru: 'Проверяем знак произведения',
+            f: {
+                q: 'x^4+y^4=17 and xy=2\nu=x^2\nv=y^2\nu^2+v^2=17 and uv=4\nu^2+v^2=17 and uv=4 and xy>=0\nu+v=5 and uv=4 and xy>=0\n(1,2) or (2,1) or (-1,-2) or (-2,-1)',
+            },
+        },
+        {
+            tag: 'The sign still needs checking',
+            ru: 'Осталось проверить знак',
+            f: { q: 'x^4+y^4=17 and xy=2\nu=x^2\nv=y^2\nu^2+v^2=17 and uv=4' },
+            review: 'conditional',
+        },
+        {
+            tag: 'A shift on each axis',
+            ru: 'Сдвиг по каждой оси',
+            f: {
+                q: '(x-1)^4+(y+2)^4=17 and (x-1)^2*(y+2)^2=4\n\n  u=(x-1)^2\n  v=(y+2)^2\nu^2+v^2=17 and uv=4\n1) u+v=5\n\nu=1:\n  v=4\n  (x=0 or x=2) and (y=0 or y=-4)\n\nu=4:\n  v=1\n  (x=-1 or x=3) and (y=-1 or y=-3)',
+            },
+        },
+        {
+            tag: 'A sign flipped after a shift',
+            ru: 'Ошибка знака после сдвига',
+            f: {
+                q: '(x-1)^4+(y+2)^4=17 and (x-1)^2*(y+2)^2=4\n\n  u=(x-1)^2\n  v=(y-2)^2\nu^2+v^2=17 and uv=4\n1) u+v=5\n\nu=1:\n  v=4\n  (x=0 or x=2) and (y=0 or y=-4)\n\nu=4:\n  v=1\n  (x=-1 or x=3) and (y=-1 or y=-3)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Two fourth powers',
+            ru: 'Две четвёртые степени',
+            f: { q: 'x^4+y^4=17 and x^4-y^4=15\nu=x^4\nv=y^4\nu+v=17 and u-v=15\n1) 2u=32\n1) u=16\n2) v=1\nx=±2 and y=±1' },
+        },
+        { tag: 'A negative fourth power', ru: 'Отрицательная четвёртая степень', f: { q: 'x^4+y^4=1 and x^4-y^4=3\n∅' } },
+        { tag: 'The center occurs once', ru: 'Центр учитываем один раз', f: { q: 'x^4+y^4=16 and xy=0\n\nx=0:\n  y^4=16\n  y=±2\n\ny=0:\n  x^4=16\n  x=±2' } },
+        {
+            tag: 'Two successive substitutions',
+            ru: 'Две последовательные замены',
+            f: {
+                q: 'x^8+y^8=257 and x^4+y^4=17\n\n  u=x^2\n  v=y^2\nu^4+v^4=257 and u^2+v^2=17\n\n  s=u^2\n  t=v^2\ns^2+t^2=257 and s+t=17\n1) st=16\n2) t=17-s\n1) s(17-s)=16\n1) s=1 or s=16\n\ns=1:\n  t=16\n  u=1 and v=4\n  x=±1 and y=±2\n\ns=16:\n  t=1\n  u=4 and v=1\n  x=±2 and y=±1',
+            },
+        },
+        { tag: 'Do not divide by zero', ru: 'Деление на ноль в системе', f: { q: 'x^4+y^4=16 and xy=0\n2) y=0/x' }, review: 'incorrect' },
+        {
+            tag: 'Which signs go together?',
+            ru: 'Какие знаки совместимы?',
+            f: { q: 'x^4+y^4=17 and xy=2\n(1,2) or (2,1) or (1,-2) or (2,-1)' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Two cases with square roots',
+            ru: 'Два случая с корнями',
+            f: { q: 'x^4+y^4=5 and x^2*y^2=2\n\nx^2=1:\n  y^2=2\n  x=±1 and y=±sqrt(2)\n\nx^2=2:\n  y^2=1\n  x=±sqrt(2) and y=±1' },
+        },
         { tag: 'Both signs of sine', ru: 'Оба знака синуса', f: { q: '|sin(x)|=1/3\nsin(x)=1/3 or sin(x)=-1/3\n\n  α=asin(1/3)\n  x=±α+pi*k' } },
         { tag: 'One sign is missing', ru: 'Забыли второй знак', f: { q: '|sin(x)|=1/3\n\n  sin(x)=1/3\n  x=(-1)^k*asin(1/3)+pi*k' }, review: 'incorrect' },
         {
@@ -680,6 +771,20 @@ export const EXAMPLES = {
         { tag: 'radical', f: { q: 'sqrt(x + 2) > x' } },
     ],
     system: [
+        { tag: 'Fourth powers by addition', ru: 'Четвёртые степени и сложение', f: { q: 'x^4+y^4=17\nx^4-y^4=15' } },
+        { tag: 'All eight pairs', ru: 'Все восемь пар', f: { q: 'x^4+y^4=17\nx^2*y^2=4' } },
+        { tag: 'Paired signs', ru: 'Связанные знаки', f: { q: 'x^4+y^4=17\nxy=2' } },
+        { tag: 'Negative product', ru: 'Отрицательное произведение', f: { q: 'x^4+y^4=17\nxy=-2' } },
+        { tag: 'A zero coordinate', ru: 'Одна из координат равна нулю', f: { q: 'x^4+y^4=16\nxy=0' } },
+        { tag: 'One point at the origin', ru: 'Только начало координат', f: { q: 'x^4+y^4=0\nx^2*y^2=0' } },
+        { tag: 'A negative power value', ru: 'Недопустимое значение степени', f: { q: 'x^4+y^4=1\nx^4-y^4=3' } },
+        { tag: 'A shifted pair of squares', ru: 'Пара квадратов со сдвигом', f: { q: '(x-1)^4+(y+2)^4=17\n(x-1)^2*(y+2)^2=4' } },
+        { tag: 'Shift and sign', ru: 'Сдвиг и знак', f: { q: '(x-1)^4+(y+2)^4=17\n(x-1)(y+2)=2' } },
+        { tag: 'Fourth and eighth powers', ru: 'Четвёртые и восьмые степени', f: { q: 'x^8+y^8=257\nx^4+y^4=17' } },
+        { tag: 'A cubic in two squares', ru: 'Кубы двух квадратов', f: { q: 'x^6+y^6=65\nx^2+y^2=5' } },
+        { tag: 'Fourth powers and a fraction', ru: 'Четвёртые степени и дробь', f: { q: 'x^4+y^4=17\n1/(xy)=1/2' } },
+        { tag: 'Irrational magnitudes', ru: 'Иррациональные значения координат', f: { q: 'x^4+y^4=5\nx^2*y^2=2' } },
+        { tag: 'Shifted eighth powers', ru: 'Восьмые степени со сдвигом', f: { q: '(x-2)^8+(y+3)^8=6562\n(x-2)(y+3)=-3' } },
         { tag: 'linear', f: { q: 'x + y = 3\nx - y = 1' } },
         { tag: 'addition', f: { q: '2x + 3y = 7\n4x - y = 7', method: 'addition' } },
         { tag: 'Cramer', f: { q: '3x - 2y = 4\nx + 4y = 6', method: 'cramer' } },

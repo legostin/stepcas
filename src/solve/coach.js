@@ -3,7 +3,7 @@
 import { add, freeVars, isConst, mapNode, neg, nodeEquals, nodeSome, numValue, pow, rel, substitute, sym } from '../core/ast.js';
 import { linearForm, Poly } from '../core/poly.js';
 import { msg } from '../i18n/index.js';
-import { exactZero, texB } from './common.js';
+import { exactZero, tex, texB } from './common.js';
 import { coupledRadicals } from './radicalsystem.js';
 import { symbolicTurn } from './turns.js';
 import { angle } from './periods.js';
@@ -243,6 +243,10 @@ export function nextHint(row, pending) {
             if (!(same(first.isolated.lhs, change.original.lhs) && same(first.isolated.rhs, change.original.rhs)))
                 return msg('solve.student.hint.isolateRadical', { part, equation: texB(first.isolated), condition: texB(first.guard) });
             return msg('solve.student.hint.squareSystem', { part, condition: texB(first.guard) });
+        }
+        if (row.system.powers) {
+            const axes = row.system.powers.filter((a) => a.degree > 1);
+            return msg('solve.systems.powerHint', { definitions: (l) => axes.map((a) => tex(rel('=', sym(a.name), a.expression), l)).join(',\\quad ') });
         }
         const i = row.branches.findIndex((b) => !isGuard(b.node) && b.node.type !== 'list' && !isolated(b.node) && freeVars(b.node).length === 1);
         if (i >= 0) return msg('solve.student.hint.part', { part: i + 1, move: suggest(row.branches[i].node) });

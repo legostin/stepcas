@@ -231,8 +231,52 @@ function submissions(a, lang) {
     const twoAngle = pass('α=atan(1/' + a + ')');
     add('Two absolute values', 'finished', twoAbs, pass(a + 'sin(x)=cos(x) ' + or + ' ' + a + 'sin(x)=-cos(x)'), twoAngle, bothHeights);
     add('Two absolute values', 'incorrect', twoAbs, twoAngle, wrong('x=α+pi*k'));
+    powerSubmissions(a, b, and, or, letWord, add);
     add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=pi/4', kind: 'unsupported' });
     return tasks;
+}
+
+function powerSubmissions(a, b, and, or, letWord, add) {
+    const A = a * a,
+        B = b * b,
+        product = a * b;
+    const fourthSum = 'x^4+y^4=' + (A * A + B * B);
+    const independent = fourthSum + ' ' + and + ' x^2*y^2=' + A * B;
+    const linked = fourthSum + ' ' + and + ' xy=' + product;
+    const squares = [pass(letWord + ' u=x^2; u>=0'), pass('v=y^2; v>=0')];
+    const reduced = 'u^2+v^2=' + (A * A + B * B) + ' ' + and + ' uv=' + A * B;
+    const branch = (s, p, t, r) => [pass('u=' + s + ':'), pass('  v=' + t), pass('  x=±' + p + ' ' + and + ' y=±' + r)];
+    const low = branch(A, a, B, b),
+        high = branch(B, b, A, a);
+    const splitPower = [pass(reduced), pass('1) (u+v)^2=' + (A + B) ** 2), pass('1) u+v=' + (A + B))];
+    add('Two power substitutions', 'finished', independent, ...squares, ...splitPower, ...low, ...high);
+    add('Two power substitutions', 'progress', independent, ...squares, pass(reduced));
+    add('Two power substitutions', 'incorrect', independent, ...squares, wrong(reduced.replace('uv=' + A * B, 'uv=' + product)));
+    add('Two power substitutions', 'incorrect', independent, ...squares, ...splitPower, wrong('1) u=' + A));
+    add('Power cases', 'conditional', independent, ...squares, pending(low[0].text), ...low.slice(1));
+    add('Power cases', 'incorrect', independent, ...squares, ...low, high[0], high[1], wrong('  x=' + b + ' ' + and + ' y=±' + a));
+    const inner = [pass('  x=' + a + ':'), pass('    y=±' + b), pass('  x=-' + a + ':')];
+    add('Power cases', 'finished', independent, ...squares, low[0], low[1], ...inner, pass('    y=±' + b), ...high);
+    add('Power cases', 'incorrect', independent, ...squares, low[0], low[1], ...inner, wrong('    y=' + b), ...high);
+    const linkedPairs = [
+        [a, b],
+        [b, a],
+        [-a, -b],
+        [-b, -a],
+    ]
+        .map((p) => '(' + p.join(',') + ')')
+        .join(' ' + or + ' ');
+    add('Product sign', 'conditional', linked, ...squares, pending(reduced));
+    add('Product sign', 'finished', linked, ...squares, pending(reduced), pass(reduced + ' ' + and + ' xy>=0'), pass(linkedPairs));
+    add('Product sign', 'finished', linked, pending('2) x^4*y^4=' + product ** 4), pass(linkedPairs));
+    add('Product sign', 'incorrect', linked, ...squares, wrong(reduced + ' ' + and + ' xy<=0'));
+    add('Product sign', 'incorrect', linked, pending('2) x^2*y^2=' + A * B), wrong('(' + a + ',' + b + ')'));
+    const shifted = '(x-1)^4+(y+1)^4=' + (A * A + B * B) + ' ' + and + ' (x-1)^2*(y+1)^2=' + A * B;
+    const shiftU = pass('u=(x-1)^2'),
+        shiftV = pass('v=(y+1)^2');
+    add('Shifted powers', 'progress', shifted, shiftU, shiftV, pass(reduced));
+    add('Shifted powers', 'incorrect', shifted, shiftU, pass('v=(y-1)^2'), wrong(reduced));
+    add('Shifted powers', 'incorrect', shifted, shiftU, shiftV, pass(reduced), wrong('x=±' + a + ' ' + and + ' y=±' + b));
 }
 
 const outcomes = {

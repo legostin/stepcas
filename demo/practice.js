@@ -64,6 +64,12 @@ const choices = [
     ['absolute-system', 'Isolate an absolute value', 'Выделение модуля', 1],
     ['absolute-system', 'Two absolute values', 'Два модуля', 2],
     ['absolute-system', 'Eight intersections', 'Восемь точек пересечения', 3],
+    ['power-system', 'Two fourth powers', 'Две четвёртые степени', 1],
+    ['power-system', 'Squares and all eight pairs', 'Квадраты и восемь пар', 2],
+    ['power-system', 'Eighth powers by substitution', 'Замена в системе восьмой степени', 3],
+    ['shifted-power-system', 'Shifted powers and a signed product', 'Сдвиг и знак произведения', 1],
+    ['shifted-power-system', 'Independent signs after a shift', 'Независимые знаки после сдвига', 2],
+    ['shifted-power-system', 'Eighth powers and linked signs', 'Восьмые степени и связанные знаки', 3],
 ];
 
 export const TOPICS = choices.map(([family, en, ru, level]) => ({ id: level ? family + '-' + level : family, family, en, ru, level }));

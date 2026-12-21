@@ -235,7 +235,15 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   directly when both equations are linear in them. The domain checker applies all restrictions and
   verifies the remaining pairs in the original radical equations. `solve/verify.js` remembers the original pairs separately for each case
   until the student has ruled out every extra pair. `solve/pairs.js` eliminates variables in polynomial systems
-  and checks each pair against both equations. `solve/surd.js` represents constants using nested real
+  and checks each pair against both equations. When that fails, `solve/powerpairs.js` proposes
+  rational centers from leading coefficients and re-expands the translated polynomials. It tries
+  even powers on one or both axes and sends the reduced equations through the same direct
+  elimination once. A single equation may require an even power to remove a signed factor.
+  The inverse substitution enumerates all real signs, verifies the original polynomial equations
+  and hands the surviving pairs back to the domain checker. Independently, `bench/verify.py`
+  uses a resultant and a polynomial gcd for the generated power systems. It certifies the
+  completeness of each rational root list with a real root count on the square-free polynomial.
+  `solve/surd.js` represents constants using nested real
   square roots and compares opposite signs by reducing to earlier radicals. Over-budget comparisons
   give no verdict. `solve/elimination.js` explains each branch of the substitution and
   displays the rejected candidates. The system solver and checker share this exact analysis.

@@ -341,12 +341,12 @@ function texFactor(f, o, first) {
     return s;
 }
 
-function texProduct(factors, o) {
+function texProduct(factors, o, afterPrefix = false) {
     let out = '';
     let prev = null;
     for (let k = 0; k < factors.length; k++) {
         const f = factors[k];
-        const s = texFactor(f, o, k === 0);
+        const s = texFactor(f, o, k === 0 && !afterPrefix);
         if (prev === null) out = s;
         else {
             let dot = o.mulDot;
@@ -379,7 +379,8 @@ function texMul(n, o) {
             while (k < top.length - 1 && constFactor(top[k])) k++;
             const upper = cNum !== 1n || !k ? [num(cNum), ...top.slice(0, k)] : top.slice(0, k);
             const head = upper.length === 1 ? tex(upper[0], o) : texProduct(upper, o);
-            const rest = texProduct(top.slice(k), o);
+            // Substitution can leave a negative factor immediately after the fraction.
+            const rest = texProduct(top.slice(k), o, true);
             // a number after the fraction needs a dot: \frac{1}{2} \cdot \frac{1}{2}
             s = `\\frac{${head}}{${cDen}}` + (/^[\d.]|^\\[dt]?frac|^\\left\(-|^\(-/.test(rest) ? ' \\cdot ' : '') + rest;
         } else {
@@ -390,7 +391,7 @@ function texMul(n, o) {
         }
     } else {
         const fs = !coef.isOne() || !top.length ? [num(coef), ...top] : top;
-        s = texProduct(fs, o);
+        s = texProduct(fs, o, sign);
     }
     return (sign ? '-' : '') + s;
 }
@@ -576,6 +577,7 @@ function textMul(n, o) {
         s = `${u}/${l}`;
     } else {
         s = textProduct(!coef.isOne() || !top.length ? [num(coef), ...top] : top, o);
+        if (sign && s.startsWith('-')) s = '(' + s + ')';
     }
     return (sign ? '-' : '') + s;
 }

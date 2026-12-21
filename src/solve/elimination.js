@@ -210,7 +210,72 @@ function radicalSteps(steps, plans, coupled) {
     }
 }
 
-export function eliminationSteps({ equations: nodes, axes, back, lifted, pairs, rejected, guards, excluded, squared, coupled }) {
+function powerSteps({ axes, changes, equations, reduced, cases }) {
+    const definitions = axes.filter((a) => a.degree > 1).map((a) => rel('=', sym(a.name), a.expression));
+    const steps = [
+        step({
+            title: msg('solve.systems.evenPowers'),
+            rule: 'system-powers',
+            text: msg('solve.systems.evenRange'),
+            tex: eachLanguage((l) => aligned(definitions.map((d) => tex(d, l) + '\\ge 0'))),
+            data: { definitions },
+        }),
+    ];
+    for (const [index, change] of changes.entries()) {
+        if (!change.isolated) continue;
+        const { isolated, exponent, equation } = change;
+        steps.push(
+            step({
+                title: msg('solve.systems.raisePower', { index: index + 1, exponent }),
+                rule: 'system-power-condition',
+                text: msg('solve.systems.restoreSigns'),
+                tex: eachLanguage((l) => tex(isolated, l) + '\\quad\\Longrightarrow\\quad ' + tex(equation, l)),
+            }),
+        );
+    }
+    const coordinates = (pair, l) => axes.map(({ name }) => tex(rel('=', sym(name), pair[name]), l)).join(',\\quad ');
+    steps.push(
+        step({
+            title: msg('solve.systems.solveReduced'),
+            rule: 'system-power-reduction',
+            tex: eachLanguage((l) => aligned(equations.map((eq) => tex(eq, l)))),
+            sub: eliminationSteps({ ...reduced, equations }),
+        }),
+    );
+    if (!cases.length) {
+        steps.push(step({ title: msg('solve.systems.noPowerPairs'), rule: 'system-power-empty', tex: '\\varnothing' }));
+        return steps;
+    }
+    for (const { values, options, kept } of cases) {
+        const invalid = options.findIndex((o) => !o.length);
+        const description =
+            invalid >= 0
+                ? 'solve.systems.powerNegative'
+                : axes.some((a, i) => a.degree > 1 && options[i].length === 1)
+                  ? 'solve.systems.powerZero'
+                  : 'solve.systems.powerBoth';
+        steps.push(
+            step({
+                title: msg('solve.systems.restorePowerPair', { pair: (l) => coordinates(values, l) }),
+                rule: invalid >= 0 ? 'system-power-excluded' : 'system-power-back',
+                text: msg(description),
+                tex: eachLanguage((l) => {
+                    if (invalid >= 0) return tex(rel('=', axes[invalid].expression, values[axes[invalid].name]), l) + '<0';
+                    const lines = axes.map(({ v, expression, name }, i) => {
+                        const roots = options[i].map((n) => tex(n, l));
+                        const output = tex(sym(v), l) + (roots.length === 1 ? ' = ' + roots[0] : ' \\in \\{' + roots.join(notation(l).listTex) + '\\}');
+                        return axes[i].degree === 1 ? output : tex(rel('=', expression, values[name]), l) + '\\quad\\Rightarrow\\quad ' + output;
+                    });
+                    return aligned(lines);
+                }),
+                data: { values, options, kept },
+            }),
+        );
+    }
+    return steps;
+}
+
+export function eliminationSteps({ equations: nodes, axes, back, lifted, pairs, rejected, guards = [], excluded = [], squared = [], coupled, powers }) {
     const steps = [];
     radicalSteps(steps, squared, coupled);
     const denominators = guards.filter((g) => g.op === '!=');
@@ -229,6 +294,7 @@ export function eliminationSteps({ equations: nodes, axes, back, lifted, pairs, 
             }),
         );
     }
+    if (powers) steps.push(...powerSteps(powers));
     for (const axis of axes) {
         if (axis.linear || axis.quadratic) steps.push(eliminate(axis, nodes));
         if (axis.isolation) {

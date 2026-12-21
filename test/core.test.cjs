@@ -801,6 +801,16 @@ test('toTex: parsed input in both languages', () => {
     assert.equal(E.toTex(P('2x y'), { mulDot: true }), '2 \\cdot x \\cdot y');
 });
 
+test('products after substitution keep a negative factor distinct from subtraction', () => {
+    const product = (x) => E.substitute(P('xy'), { x: E.num(x), y: E.num(-2) });
+    for (const lang of ['en', 'ru']) {
+        assert.equal(E.toTex(product(-1), { lang }), '-(-2)');
+        assert.equal(E.toTex(product('1/2'), { lang }), '\\frac{1}{2} \\cdot (-2)');
+        assert.equal(E.toTex(product('-1/2'), { lang }), '-\\frac{1}{2} \\cdot (-2)');
+    }
+    assert.equal(E.toText(product(-1)), '-(-2)');
+});
+
 test('toTex: canonical forms (fractions, radicals, signs)', () => {
     table(
         [

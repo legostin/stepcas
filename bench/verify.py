@@ -522,6 +522,35 @@ def ode_check(raw, f):
     return 'ok', None
 
 
+def exact_power_system(eqs, vs, ans):
+    """Project the original system without introducing powers as variables."""
+    x, y = vs
+    first, second = [eq.lhs - eq.rhs for eq in eqs]
+
+    def rational_roots(poly):
+        if poly.is_zero:
+            raise ValueError('the projection is not finite')
+        # The generated keys are rational. Use a Sturm count to ensure that
+        # looking at rational roots cannot miss another real coordinate.
+        roots = poly.ground_roots()
+        if poly.sqf_part().count_roots(-oo, oo) != len(roots):
+            raise ValueError('non-rational real projection')
+        return roots
+
+    projection = sp.Poly(sp.resultant(first, second, y), x, domain=sp.QQ)
+    actual = set()
+    for a in rational_roots(projection):
+        curves = [sp.Poly(e.subs(x, a), y, domain=sp.QQ) for e in (first, second)]
+        for b in rational_roots(sp.gcd(*curves)):
+            if any(e.subs({x: a, y: b}) != 0 for e in (first, second)):
+                return 'unverified', 'failed exact substitution'
+            actual.add((a, b))
+    expected = [tuple(map(ev, p)) for p in ans['solutions']]
+    if len(actual) != len(expected) or actual != set(expected):
+        return 'MISMATCH', f'expected the real pairs {sorted(actual)}'
+    return 'ok', None
+
+
 def system_solutions(eqs, vs):
     # SymPy can fail in Piecewise substitution for e.g. |x|+|y|=5, |x|-|y|=1.
     # Enumerate signs independently of the engine's squaring method. Require
@@ -661,6 +690,8 @@ def check(t):
         for q, s in zip(t['vars'], vs):
             NS[q] = s
         eqs = [ev(s) for s in t['task']]
+        if t['id'].startswith(('gen-power-system-', 'gen-shifted-power-system-')):
+            return exact_power_system(eqs, vs, ans)
         sols = system_solutions(eqs, vs)
         sols = [s for s in sols if all(sp.im(N(s.get(q, 0))) == 0 for q in vs)]
         if ans.get('none'):

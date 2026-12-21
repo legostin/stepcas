@@ -5,6 +5,7 @@ import { numDen } from '../core/fractions.js';
 import { expd, simpOr } from './common.js';
 import { coupledRadicals, maskRadicals, radicalPlan } from './radicalsystem.js';
 import { analyzePairs, equalAtPair } from './pairs.js';
+import { powerPairs } from './powerpairs.js';
 import { radicalSign } from './surd.js';
 
 function denominator(n) {
@@ -105,7 +106,7 @@ export function systemPairs(nodes, variables) {
         equations.push(equation);
     }
     if (equations.length !== 2) return null;
-    const result = analyzePairs(equations, variables);
+    const result = analyzePairs(equations, variables) ?? powerPairs(equations, variables);
     if (!result) return null;
     const guards = [...restrictions.values()];
     const pairs = [];
