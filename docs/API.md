@@ -669,8 +669,8 @@ For a repeating answer the result has `kind: 'periodic'`, `set: null` and
 Translate every piece of the base set on [0, T) by kT for all integers k. A connected interval
 across zero can appear as two pieces in `base`. The displayed answer joins them.
 The optional `interval` accepts one bounded interval as text, a closed pair or an `IntervalSet`.
-The result on that interval has `kind: 'set'`. Periodic selection needs rational multiples of π
-at both ends and allows at most 400 candidate pieces.
+The result on that interval has `kind: 'set'`. A periodic selection accepts rational radians,
+rational multiples of π and supported inverse angles, with at most 400 candidate pieces.
 
 ```js
 const r = solveInequality('sin(x)>=1/2');
@@ -729,7 +729,7 @@ For example, `x^2/x=y; x+y=0` has no solution because the only candidate makes t
 inequalities passed to `solveEquation` and vice versa, systems passed to `solveEquation`,
 trigonometric equations with unrelated arguments or other structures (cubic in sin with mixed terms,
 sin 3x + sin x + cos x = 0) and mixed algebraic–transcendental equations (they go to the
-numeric fallback), trigonometric inequalities without a certified sign chart (such as `sin(x)>1/3`),
+numeric fallback), trigonometric inequalities without a certified sign chart or substitution (such as `sin(x)>pi/4`),
 radical inequalities beyond √f ≶ c and nonlinear systems with no supported exact elimination or substitution.
 
 ### Checking student work
@@ -755,13 +755,33 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
 - To select roots, put a single bounded interval on the **problem line**, for example
   `sin(x)=0; x∈[0;2pi)`. This interval applies to every periodic step. Finish with `0; pi` or
   `{0; pi}`. Writing `x=pi*k` is valid progress. Including `2pi` in the final list is an error.
-  Both endpoints must be rational multiples of π, including zero.
+  An endpoint can contain a rational number of radians, a rational multiple of π or a supported
+  inverse angle. For example, `sin(x)=1/3; x∈(asin(1/3);pi]` has just the root `pi-asin(1/3)`.
+- Use `asin`, `acos`, `atan` or `acot` for exact inverse angles. Long names such as `arcsin` also work.
+  The principal ranges are [−π/2, π/2], [0, π], (−π/2, π/2) and (0, π), respectively.
+  In addition to table values, the checker supports rational inputs and many real square roots
+  with rational square. The period must be a rational multiple of π. An equivalent angle can be
+  recognised through a complementary function, a sign change or the same right triangle.
+  For example, `asin(3/5)`, `acos(4/5)` and `atan(3/4)` agree exactly.
+- A fresh `α`, `β`, `γ`, `θ`, `φ`, `a` or `b` can name an exact inverse angle inside a periodic
+  derivation. The Greek name can also be typed as `alpha` or `beta`, etc. A name belongs to its
+  current block. The definition alone leaves work to do. A name for a constant angle may remain
+  in the final answer, unlike a substitution for a variable such as `t=sin(x)`.
+
+  ```text
+  cos(2x)=1/3
+  α=arccos(1/3)
+  2x=±α+2pi*k
+  x=±α/2+pi*k
+  ```
 - The periodic checker supports isolated sin, cos, tan and cot with exact table values including multiples
   of π/12, π/8 and π/10, known angles such as `cos(x)=cos(pi/7)` and some rational expressions in these functions. The polynomial route requires arguments
   of the form mθ + jπ/2 with integers m and j, |m| ≤ 16 and θ = ax + bπ for rational a and b.
   It removes poles, including those of cancelled factors. It requires all real roots to be accounted
-  for on certified angle grids. Identities, unrecognised angles such as `arcsin(1/3)` and problems
-  beyond the limits can return `unsupported`. Limits include degree 48, 4096 terms expanded per
+  for on certified angle grids. A separate quadratic substitution in sine or cosine can also recover
+  inverse angles directly from the two real roots. Some angle sums, such as `atan(1/2)+atan(1/3)`,
+  can remain unproved. When exact cancellation and rational bounds cannot decide an ordering
+  the checker returns `unsupported`. Limits include degree 48, 4096 terms expanded per
   common-period comparison and 400 candidates per interval selection. Sampled agreement cannot pass a step.
 - For trigonometric inequalities, `pi/6+2pi*k<=x<=5pi/6+2pi*k`,
   `x∈[pi/6+2pi*k;5pi/6+2pi*k]` and `x∈[pi/6;5pi/6]+2pi*k` describe the same set.
@@ -1116,7 +1136,11 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `generateTask('trig-ineq', {level, seed})` gives sine or cosine at level 1, tangent or cotangent at
   level 2 and squared sine or cosine on a closed interval at level 3. The first two levels return
   `answer.base` and `answer.period` as strings. The third gives `interval: [lo, hi]` and `answer.set`.
-- `TASK_KINDS` includes 37 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `inverse-trig-eq` and `inverse-trig-ineq` practise non-table sine or cosine values at level 1,
+  tangent or cotangent at level 2 and squared sine or cosine on [0, π] at level 3.
+  Equations have `answer.families` or `answer.roots`. Inequalities have `answer.base` and
+  `answer.period` or a bounded `answer.set`. Each answer key uses exact angles in radians.
+- `TASK_KINDS` includes 39 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.

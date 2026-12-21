@@ -5,7 +5,8 @@ import { Poly } from '../core/poly.js';
 import { bigBitLength, bigGcd, bigLcm, Q } from '../core/rational.js';
 import { approxOf } from './common.js';
 import { radicalSign } from './surd.js';
-import { angle, piCoefficient, progression } from './periods.js';
+import { angle, piCoefficient, progression, shiftedAngle } from './periods.js';
+import { inverseTurn, minusTurn, symbolicTurn } from './turns.js';
 
 const one = new Poly([1]);
 const zero = new Poly();
@@ -254,9 +255,9 @@ export function tableValue(name, q) {
 }
 
 function angleSolutions(name, q) {
-    if (pole(name, q)) return null;
+    if (!symbolicTurn(q) && pole(name, q)) return null;
     if (name === 'tan' || name === 'cot') return [progression(q, Q.ONE)];
-    const other = name === 'sin' ? Q.ONE.sub(q) : q.neg();
+    const other = name === 'sin' ? minusTurn(Q.ONE, q) : q.neg();
     const first = progression(q, Q.TWO);
     return other.sub(q).div(2).isInt() ? [first] : [first, progression(other, Q.TWO)];
 }
@@ -285,9 +286,9 @@ export function recognizeAngle(name, r, value) {
 }
 
 function fromAngle(atom, q, v) {
-    const a = angle(atom.args[0], v);
+    const a = shiftedAngle(atom.args[0], v);
     if (!a) return null;
-    return angleSolutions(atom.name, q)?.map((f) => progression(f.base.sub(a.s).div(a.k), f.period.div(a.k))) ?? null;
+    return angleSolutions(atom.name, q)?.map((f) => progression(minusTurn(f.base, a.s).div(a.k), f.period.div(a.k))) ?? null;
 }
 
 function tableAngle(name, value) {
@@ -297,9 +298,9 @@ function tableAngle(name, value) {
     return recognizeAngle(name, angle / Math.PI, value);
 }
 
-function tableAngles(atom, value, v) {
+function isolatedAngles(atom, value, v) {
     if ((atom.name === 'sin' || atom.name === 'cos') && radicalSign(add(mul(value, value), num(-1))) === 1) return [];
-    const q = tableAngle(atom.name, value);
+    const q = tableAngle(atom.name, value) ?? inverseTurn('a' + atom.name, value);
     return q ? fromAngle(atom, q, v) : null;
 }
 
@@ -334,11 +335,10 @@ export function exactTrig(n, v, proof) {
         const expression = add(n.lhs, neg(n.rhs));
         if (atoms.length === 1) {
             const value = isolate(expression, atoms[0], num(0));
-            if (value && !numValue(value)) return tableAngles(atoms[0], value, v);
-            // For rational values only 0, ±1/2 and ±1 are possible
-            // for sine and cosine of rational multiples of pi.
-            const rational = value && numValue(value);
-            if (rational && !rational.mul(2).isInt() && rational.abs().lt(1)) return null;
+            if (value) {
+                const solutions = isolatedAngles(atoms[0], value, v);
+                if (solutions) return solutions;
+            }
         }
         const coords = coordinates(atoms, v);
         if (!coords) return null;
@@ -352,7 +352,7 @@ export function exactTrig(n, v, proof) {
 // On each open arc we know a sign. At each boundary the value can
 // instead vanish, be undefined (null), or be regular at the chart seam.
 function unitChart(expr, atom, v, known) {
-    const arg = angle(atom.args[0], v);
+    const arg = shiftedAngle(atom.args[0], v);
     if (!arg) return null;
     const direction = { sign: 1 },
         name = atom.name;
@@ -366,11 +366,28 @@ function unitChart(expr, atom, v, known) {
         if (!s) return null;
         return { ...basic, period: Q.TWO, cuts: [{ q: Q.ZERO, at: s, after: s }] };
     }
-    const q = known ?? tableAngle(name, value);
+    const q = known ?? tableAngle(name, value) ?? inverseTurn('a' + name, value);
     if (!q) return null;
+    if (symbolicTurn(q)) {
+        basic.principal = q;
+        // Principal asin lies in (-π/2,π/2), acos in (0,π).
+        // The endpoints are distinct because the extrema are table values.
+        if (bounded) {
+            const lo = name === 'sin' ? q : q.neg();
+            const hi = name === 'sin' ? minusTurn(Q.ONE, q) : q;
+            return {
+                ...basic,
+                period: Q.TWO,
+                cuts: [
+                    { q: lo, at: 0, after: sign },
+                    { q: hi, at: 0, after: -sign },
+                ],
+            };
+        }
+    }
     if (!bounded) {
         const start = name === 'tan' ? Q.HALF.neg() : Q.ZERO;
-        const root = start.add(progression(q.sub(start), Q.ONE).base);
+        const root = symbolicTurn(q) ? q : start.add(progression(q.sub(start), Q.ONE).base);
         const above = name === 'tan' ? sign : -sign;
         if (root.eq(start)) return null;
         return {

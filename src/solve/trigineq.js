@@ -1,5 +1,5 @@
 // solve/trigineq — convert a complete sign chart into repeating intervals and teach the endpoint choices.
-import { add, mul, div, num, neg, mapNode, numValue, nodeEquals, nodeSome, freeVars, rel, sym } from '../core/ast.js';
+import { add, mul, div, num, neg, mapNode, nodeSize, numValue, nodeEquals, nodeSome, freeVars, rel, sym } from '../core/ast.js';
 import { Poly } from '../core/poly.js';
 import { step } from '../core/steps.js';
 import { eachLanguage, msg, notation } from '../i18n/index.js';
@@ -9,7 +9,8 @@ import { IntervalSet, intervalTex } from './intervals.js';
 import { quadSolve } from './polynomial.js';
 import { setFromChart } from './signs.js';
 import { radicalSign } from './surd.js';
-import { piNode } from './periods.js';
+import { compareTurns, minusTurn } from './turns.js';
+import { piNode, shiftedAngle } from './periods.js';
 import { trigAtom, trigSignChart } from './trigexact.js';
 
 const holds = (op, s) => s !== null && { '<': s < 0, '<=': s <= 0, '>': s > 0, '>=': s >= 0, '!=': s !== 0, '=': s === 0 }[op];
@@ -24,7 +25,7 @@ function chartIntervals(chart, op) {
         cuts,
         arg: { k, s },
     } = chart;
-    const x = (q) => q.sub(s).div(k);
+    const x = (q) => minusTurn(q, s).div(k);
     const cells = [],
         bands = [],
         poles = [],
@@ -42,7 +43,7 @@ function chartIntervals(chart, op) {
         if (holds(op, c.after)) bands.push({ ...cell, loC: false, hiC: false });
     }
     const p = period.div(k.abs());
-    return { cycle: reduceArcs(arcs(p, bands)), cells: cells.sort((a, b) => a.lo.cmp(b.lo)), poles, zeros, period: p };
+    return { cycle: reduceArcs(arcs(p, bands)), cells: cells.sort((a, b) => compareTurns(a.lo, b.lo)), poles, zeros, period: p };
 }
 
 // The letter in a substitution ranges over the original function values.
@@ -66,9 +67,10 @@ export function trigPreimage(value, set, v) {
 }
 
 // When the original problem is quadratic in a single sine or cosine,
-// show the familiar substitution. Certify its inverse image against the
-// original chart before using the shorter explanation.
-function quadraticSteps(node, v, cycle) {
+// solve it on [-1,1]. This also works when the boundary values have
+// inverse angles outside the half-angle polynomial's certified grids.
+function quadraticReduction(node, v, withSteps, original) {
+    if (nodeSize(node) > 200) return null;
     const name = v === 't' ? 'u' : 't';
     const t = sym(name);
     let atom;
@@ -77,7 +79,19 @@ function quadraticSteps(node, v, cycle) {
         atom ??= n;
         if (nodeEquals(n, atom)) return t;
     });
-    if (!atom) return null;
+    // Do not let expansion cancel an excluded denominator or a second
+    // function. Only a genuine polynomial in t has domain all of [-1,1].
+    if (!atom || !shiftedAngle(atom.args[0], v) || freeVars(reduced).some((x) => x !== name)) return null;
+    if (
+        nodeSome(
+            reduced,
+            (n) =>
+                n.type === 'fn' ||
+                (n.type === 'div' && !numValue(n.den)?.sign()) ||
+                (n.type === 'pow' && (!numValue(n.exp)?.isInt() || numValue(n.exp).isNeg() || numValue(n.exp).gt(8))),
+        )
+    )
+        return null;
     const equation = rel('=', reduced.lhs, reduced.rhs);
     const polynomial = Poly.fromNode(equation, name);
     if (polynomial?.degree !== 2) return null;
@@ -104,10 +118,15 @@ function quadraticSteps(node, v, cycle) {
               'or',
           )
         : constantArcs(false);
-    const diff = arcDifference(cycle, image);
-    if (!diff?.lost.set.isEmpty() || !diff.added.set.isEmpty()) return null;
+    if (!image) return null;
+    const cycle = reduceArcs(image);
+    if (original) {
+        const diff = arcDifference(original, cycle);
+        if (!diff?.lost.set.isEmpty() || !diff.added.set.isEmpty()) return null;
+    }
+    if (!withSteps) return { cycle, steps: [] };
     const membership = (x, set, l) => tex(x, l) + ' \\in ' + intervalTex(set, l);
-    return [
+    const explanation = [
         step({
             title: msg('solve.trigIneq.replace'),
             rule: 'trig-values',
@@ -136,6 +155,7 @@ function quadraticSteps(node, v, cycle) {
             }),
         }),
     ];
+    return { cycle, steps: explanation };
 }
 
 function deriveBoundary(node, chart, v) {
@@ -155,6 +175,36 @@ function deriveBoundary(node, chart, v) {
         }
         const key = { sin: 'solve.trigIneq.sine', cos: 'solve.trigIneq.cosine', tan: 'solve.trigIneq.tangent', cot: 'solve.trigIneq.cotangent' }[chart.name];
         steps.push(step({ title: msg('solve.trigIneq.boundary'), tex: rel('=', isolated.lhs, isolated.rhs), text: msg(key) }));
+        if (chart.principal) {
+            const label = v === 'alpha' ? '\\beta' : '\\alpha';
+            const k = v === 'k' ? 'n' : 'k';
+            steps.push(
+                step({
+                    title: msg('solve.trigIneq.principal'),
+                    rule: 'inverse-angle',
+                    tex: eachLanguage((l) => label + ' = ' + tex(piNode(chart.principal), l)),
+                    text: msg('solve.trigIneq.keepExact'),
+                }),
+            );
+            const repeated = chart.name === 'sin' || chart.name === 'cos';
+            const family =
+                chart.name === 'sin'
+                    ? label + ' + 2\\pi ' + k + ',\\quad \\pi - ' + label + ' + 2\\pi ' + k
+                    : chart.name === 'cos'
+                      ? '\\pm ' + label + ' + 2\\pi ' + k
+                      : label + ' + \\pi ' + k;
+            steps.push(
+                step({
+                    title: msg('solve.trigIneq.allBoundaries'),
+                    rule: 'inverse-branches',
+                    tex: eachLanguage(
+                        (l) =>
+                            tex(chart.atom.args[0], l) + (chart.name === 'sin' ? '\\in\\{' + family + '\\}' : '=' + family) + ',\\quad ' + k + '\\in\\mathbb Z',
+                    ),
+                    text: msg(repeated ? 'solve.trigIneq.reflect' : 'solve.trigIneq.oneBranch'),
+                }),
+            );
+        }
         return steps;
     }
     const t = v === 't' ? 'u' : 't';
@@ -185,7 +235,7 @@ function chartSteps(node, v, chart, data) {
     const { cells, zeros, poles, period, cycle } = data;
     const steps = [];
     const list = (points) => eachLanguage((l) => tex(sym(v), l) + ' \\in ' + intervalTex(IntervalSet.points(points.map(piNode)), l));
-    const substitution = !chart.name && !poles.length && quadraticSteps(node, v, cycle);
+    const substitution = !chart.name && !poles.length && quadraticReduction(node, v, true, cycle)?.steps;
     const constant = chart.cuts.every((c) => c.after === 0);
     steps.push(
         step({
@@ -268,7 +318,19 @@ export function periodicInequality(node, v, steps = false) {
         };
     }
     const chart = trigSignChart(node, v);
-    if (!chart) return null;
+    if (!chart) {
+        const reduced = quadraticReduction(node, v, steps);
+        if (reduced && steps)
+            reduced.steps.push(
+                step({
+                    title: msg('solve.trigIneq.repeat'),
+                    rule: 'trig-repeat',
+                    tex: arcAnswer(reduced.cycle, v).tex,
+                    text: msg('solve.trigIneq.repeatText'),
+                }),
+            );
+        return reduced;
+    }
     const data = chartIntervals(chart, node.op);
     return { cycle: data.cycle, steps: steps ? chartSteps(node, v, chart, data) : [] };
 }

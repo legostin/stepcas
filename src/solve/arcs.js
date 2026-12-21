@@ -1,15 +1,28 @@
-// solve/arcs — periodic intervals, represented once on [0, period) in rational units of pi.
-import { add, mul, sym } from '../core/ast.js';
+// solve/arcs — periodic intervals, represented once on [0, period) in units of π.
+import { add, div, mul, sym } from '../core/ast.js';
 import { toText } from '../core/print.js';
 import { Q, bigGcd, bigLcm } from '../core/rational.js';
 import { eachLanguage, notation } from '../i18n/index.js';
-import { simpOr, tex } from './common.js';
+import { PI, approxOf, simpOr, tex } from './common.js';
 import { endOf, IntervalSet } from './intervals.js';
-import { piCoefficient, piNode, progression } from './periods.js';
+import { phaseOf, piNode, progression } from './periods.js';
+import { compareTurns, minusTurn, plusTurn, symbolicTurn } from './turns.js';
 
 const zero = Q.ZERO;
 const turn = (p) => IntervalSet.interval(zero, p, true, false);
-const part = (lo, hi, loC, hiC) => ({ lo: endOf(lo), hi: endOf(hi), loC, hiC });
+// Internal coordinates are measured in turns of π. Keep symbolic offsets
+// separate from the rational .q field and convert to radians only on output.
+const coordinates = new WeakMap();
+function coordinate(t) {
+    if (!symbolicTurn(t)) return endOf(t);
+    if (!coordinates.has(t)) {
+        const node = div(piNode(t), PI);
+        coordinates.set(t, Object.freeze({ turn: t, node, x: approxOf(node), q: null }));
+    }
+    return coordinates.get(t);
+}
+export const offset = (e) => e.turn ?? e.q;
+const part = (lo, hi, loC, hiC) => ({ lo: coordinate(lo), hi: coordinate(hi), loC, hiC });
 export const constantArcs = (all) => ({ period: Q.ONE, set: all ? turn(Q.ONE) : IntervalSet.empty() });
 export const fullArcs = (a) => a.set.equals(turn(a.period));
 
@@ -19,12 +32,13 @@ export function arcs(period, bands) {
     if (!period.isPos()) return null;
     const parts = [];
     for (const { lo, hi, loC, hiC } of bands) {
-        const width = hi.sub(lo);
+        const width = minusTurn(hi, lo);
         if (width.isNeg()) return null;
-        if (width.gt(period) || (width.eq(period) && (loC || hiC))) return { period, set: turn(period) };
+        const size = compareTurns(width, period);
+        if (size > 0 || (size === 0 && (loC || hiC))) return { period, set: turn(period) };
         const a = progression(lo, period).base,
-            b = a.add(width);
-        if (b.lt(period)) parts.push(part(a, b, loC, hiC));
+            b = plusTurn(a, width);
+        if (compareTurns(b, period) < 0) parts.push(part(a, b, loC, hiC));
         else {
             parts.push(part(a, period, loC, false));
             parts.push(part(zero, b.sub(period), true, hiC));
@@ -42,7 +56,7 @@ function expand(a, period) {
     const out = [];
     for (let i = 0; i < Number(n.n); i++) {
         const delta = a.period.mul(i);
-        for (const p of a.set.parts) out.push(part(p.lo.q.add(delta), p.hi.q.add(delta), p.loC, p.hiC));
+        for (const p of a.set.parts) out.push(part(offset(p.lo).add(delta), offset(p.hi).add(delta), p.loC, p.hiC));
     }
     return new IntervalSet(out);
 }
@@ -111,35 +125,35 @@ export function reduceArcs(a) {
 }
 
 export function radians(set) {
-    return new IntervalSet(set.parts.map((p) => part(piNode(p.lo.q), piNode(p.hi.q), p.loC, p.hiC)));
+    return new IntervalSet(set.parts.map((p) => part(piNode(offset(p.lo)), piNode(offset(p.hi)), p.loC, p.hiC)));
 }
 
 export function selectArcs(a, range) {
     const bound = range.parts[0];
     if (range.parts.length !== 1 || !bound.lo || !bound.hi) return null;
-    const l = piCoefficient(bound.lo.node),
-        h = piCoefficient(bound.hi.node);
+    const l = phaseOf(bound.lo.node),
+        h = phaseOf(bound.hi.node);
     if (!l || !h) return null;
     if (fullArcs(a)) return range;
     const out = [];
     let budget = 400;
     for (const p of a.set.parts) {
-        const start = l.sub(p.hi.q).div(a.period).ceil(),
-            end = h.sub(p.lo.q).div(a.period).floor();
+        const start = minusTurn(l, offset(p.hi)).div(a.period).ceil(),
+            end = minusTurn(h, offset(p.lo)).div(a.period).floor();
         if (end.sub(start).ge(budget)) return null;
         for (let i = start.n; i <= end.n; i++) {
-            const offset = a.period.mul(i);
-            out.push(part(p.lo.q.add(offset), p.hi.q.add(offset), p.loC, p.hiC));
+            const delta = a.period.mul(i);
+            out.push(part(offset(p.lo).add(delta), offset(p.hi).add(delta), p.loC, p.hiC));
             budget--;
         }
     }
-    const slice = new IntervalSet(out).intersect(IntervalSet.interval(l, h, bound.loC, bound.hiC));
+    const slice = new IntervalSet(out).intersect(new IntervalSet([part(l, h, bound.loC, bound.hiC)]));
     return radians(slice);
 }
 
 // Join across zero for the usual compact answer, e.g. -pi/2 < x < pi/2 modulo 2pi.
 export function bandsOf(a) {
-    const bands = a.set.parts.map((p) => ({ lo: p.lo.q, hi: p.hi.q, loC: p.loC, hiC: p.hiC }));
+    const bands = a.set.parts.map((p) => ({ lo: offset(p.lo), hi: offset(p.hi), loC: p.loC, hiC: p.hiC }));
     if (bands.length > 1 && bands[0].lo.isZero() && bands[0].loC && bands.at(-1).hi.eq(a.period)) {
         const last = bands.pop();
         bands[0].lo = last.lo.sub(a.period);
@@ -161,7 +175,7 @@ export function arcAnswer(a, v, index = v === 'k' ? 'n' : 'k') {
         const sep = math ? notation(l).intervalTex : notation(l).listText;
         const content = bands
             .map(({ lo, hi, loC, hiC }) => {
-                if (lo.eq(hi)) return math ? '\\{' + end(lo) + '\\}' : '{' + end(lo) + '}';
+                if (compareTurns(lo, hi) === 0) return math ? '\\{' + end(lo) + '\\}' : '{' + end(lo) + '}';
                 return (loC ? '[' : '(') + end(lo) + sep + end(hi) + (hiC ? ']' : ')');
             })
             .join(math ? ' \\cup ' : ' ∪ ');

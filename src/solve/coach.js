@@ -5,6 +5,7 @@ import { linearForm, Poly } from '../core/poly.js';
 import { msg } from '../i18n/index.js';
 import { exactZero, texB } from './common.js';
 import { coupledRadicals } from './radicalsystem.js';
+import { symbolicTurn } from './turns.js';
 import { angle } from './periods.js';
 import { trigAtom } from './trigexact.js';
 import { radicalSign } from './surd.js';
@@ -204,6 +205,7 @@ function trigHint(row) {
         const substitution = quadraticSubstitution(n);
         if (substitution) return substitution;
     }
+    if (series.some((f) => symbolicTurn(f.base))) return msg('solve.trigIneq.equationHint');
     return msg('solve.student.hint.period');
 }
 
@@ -245,6 +247,7 @@ export function nextHint(row, pending) {
             const sub = quadraticSubstitution(row.node);
             if (sub) return sub;
         }
+        if ((row.arcs ?? row.restrictedArcs)?.set.parts.some((p) => p.lo.turn || p.hi.turn)) return msg('solve.trigIneq.inverseHint');
         return msg('solve.trigIneq.hint');
     }
     if (row.series || row.periodic) return trigHint(row);

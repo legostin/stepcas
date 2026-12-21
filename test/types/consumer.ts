@@ -2,6 +2,7 @@
 import {
     solveEquation,
     solveInequality,
+    parseIntervalSet,
     integrate,
     limit,
     checkRoot,
@@ -61,3 +62,6 @@ if (periodic.ok && periodic.kind === 'periodic') {
     const noFiniteSet: null = periodic.set;
     void [period, noFiniteSet, periodic.periodic.base.contains(0)];
 }
+
+const exactAngles = parseIntervalSet('[asin(1/3);pi-asin(1/3)]');
+void exactAngles.contains('pi/2');

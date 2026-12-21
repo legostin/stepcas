@@ -193,7 +193,7 @@ test('a worked example only receives the first nonblank problem and preserves de
     assert.equal(run('equation', { q: 'x^2-1' }).practice, 'x^2-1 = 0');
     assert.equal(run('equation', { q: 'x^2+1=0', complex: true }).practice, undefined);
     assert.equal(run('equation', { q: 'sin(x)=0', interval: '[0;pi]' }).practice, 'sin(x)=0; x∈[0;pi]');
-    assert.equal(run('equation', { q: 'sin(x)=0', interval: '[0;1]' }).practice, undefined);
+    assert.equal(run('equation', { q: 'sin(x)=0', interval: '[0;1]' }).practice, 'sin(x)=0; x∈[0;1]');
 });
 
 test('the three quadratic practice topics suggest different first moves without revealing the solutions', () => {

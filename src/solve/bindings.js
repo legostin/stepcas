@@ -4,12 +4,13 @@ import { parse } from '../core/parse.js';
 import { MathError } from '../core/rational.js';
 import { inLanguage, msg, wordsPattern } from '../i18n/index.js';
 import { tex, texB } from './common.js';
-import { arcAnswer, arcDifference, combineArcs, selectArcs } from './arcs.js';
+import { asArcs, arcAnswer, arcDifference, combineArcs, selectArcs } from './arcs.js';
 import { periodicInequality } from './trigineq.js';
 import { intervalTex } from './intervals.js';
 import { comparable, expandNames, studentLine } from './student.js';
 import { exactTrig, tableValue, trigAtom } from './trigexact.js';
-import { angle, combinePeriods, piCoefficient, piNode, seriesTex } from './periods.js';
+import { phaseOf, shiftedAngle, angle, combinePeriods, piCoefficient, piNode, seriesTex } from './periods.js';
+import { symbolicTurn } from './turns.js';
 import { radicalSign } from './surd.js';
 import { allowedAt } from './systemdomain.js';
 import { showPairs } from './systemcheck.js';
@@ -56,8 +57,9 @@ function checkRange(previous, value, arg, name, guards, ctx, failure) {
 
 function checkDomain(previous, value, guards, ctx, name) {
     const failure = (excluded) => ({ kind: 'incorrect', code: 'substitution-domain', feedback: msg('solve.student.substitutionDomain', { excluded }) });
-    if (previous.arcs || previous.restrictedArcs) {
-        if (!trigAtom(value) || !angle(value.args[0], ctx.v)) return unknown();
+    const symbolic = (previous.periodic ?? previous.series)?.some((f) => symbolicTurn(f.base));
+    if (previous.arcs || previous.restrictedArcs || symbolic) {
+        if (!trigAtom(value) || !shiftedAngle(value.args[0], ctx.v)) return unknown();
         const conditions = guards.map((g) => expandNames(g, ctx.names).node);
         if (value.name === 'tan' || value.name === 'cot') {
             const denominator = fn(value.name === 'tan' ? 'cos' : 'sin', value.args[0]);
@@ -69,8 +71,8 @@ function checkDomain(previous, value, guards, ctx, name) {
             'and',
         );
         if (!domain) return unknown();
-        if (previous.arcs) {
-            const lost = arcDifference(previous.arcs, domain)?.lost;
+        if (previous.arcs || previous.periodic) {
+            const lost = arcDifference(asArcs(previous), domain)?.lost;
             if (!lost) return unknown();
             return lost.set.isEmpty() ? null : failure((l) => inLanguage(arcAnswer(lost, ctx.v).tex, l));
         }
@@ -136,13 +138,36 @@ export function definitionOf(input, previous, ctx, names) {
             explicit = !!prefix;
             offset = prefix?.[0].length ?? 0;
             const source = input.slice(offset);
-            const name = /^\s*([a-zA-Z])\s*=/.exec(source)?.[1];
+            const name = /^\s*(\\?[a-zA-Z]+|[αβγθφ])\s*=/.exec(source)?.[1];
             if (!name || variables.includes(name) || names?.[name] || isConst(sym(name))) return explicit ? { result: invalid() } : null;
             written = parse(source, { lang: ctx.lang, vars: variables });
         }
         const [first, ...restrictions] = written?.type === 'list' ? written.items : [written];
         const guards = restrictions.flatMap((g) => (g.type === 'chain' ? g.ops.map((op, i) => rel(op, g.items[i], g.items[i + 1])) : [g]));
         const name = first?.lhs?.name;
+        // A named constant is part of the final answer, unlike t = sin(x).
+        // Resolve it only inside the current scope, never as an integer index.
+        if (
+            (previous.arcs || previous.periodic || ctx.range) &&
+            first?.op === '=' &&
+            first.lhs.type === 'sym' &&
+            ['alpha', 'beta', 'gamma', 'theta', 'phi', 'a', 'b'].includes(name) &&
+            !variables.includes(name) &&
+            !names?.[name] &&
+            !guards.length &&
+            !freeVars(first.rhs).length &&
+            nodeSome(first.rhs, (n) => n.type === 'fn' && ['asin', 'acos', 'atan', 'acot'].includes(n.name))
+        ) {
+            const formula = texB(written);
+            if (nodeSize(first.rhs) > 64 || !phaseOf(first.rhs)) return { formula, result: unknown() };
+            return {
+                formula,
+                written,
+                definition: first,
+                names: { ...names, [name]: first.rhs },
+                result: { kind: 'correct', code: 'angle-name', feedback: msg('solve.trigIneq.angleName', { name: texB(first.lhs) }) },
+            };
+        }
         if (
             first?.type !== 'rel' ||
             first.op !== '=' ||

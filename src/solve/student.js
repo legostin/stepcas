@@ -8,8 +8,8 @@ import { eachLanguage, msg, wordsPattern } from '../i18n/index.js';
 import { approxOf, exactZero, simp, tex } from './common.js';
 import { solveEquation } from './equation.js';
 import { domainSet, solveInequality } from './inequality.js';
-import { IntervalSet, intervalTex, parseIntervalSet } from './intervals.js';
-import { piCoefficient } from './periods.js';
+import { IntervalSet, intervalTex, parseIntervalSet, parseNamedSet } from './intervals.js';
+import { phaseOf } from './periods.js';
 import { expressionDomain, indexedIntervals, integerSuffix } from './arcwork.js';
 import { trigPreimage } from './trigineq.js';
 import { trigAtom } from './trigexact.js';
@@ -152,6 +152,10 @@ export function studentLine(input, ctx) {
             new RegExp(`^\\s*(?:${wordsPattern('none')}|${wordsPattern('all')})\\.\\s*$`, 'i').test(input)
         )
             input = input.trimEnd().slice(0, -1);
+        if (ctx.names) {
+            const constants = Object.entries(ctx.names).filter(([, n]) => !freeVars(n).length);
+            if (constants.length) ctx = { ...ctx, angles: Object.fromEntries(constants) };
+        }
         const range = functionRange(input, ctx);
         if (range) return range;
         const indexedSet = indexedIntervals(input, ctx);
@@ -165,7 +169,7 @@ export function studentLine(input, ctx) {
             const v = ctx.v ?? 'x';
             const letter = /^\s*([a-zA-Z])\s*(?:∈|\\in\b|\bin\b)/.exec(input)?.[1];
             const name = letter && ctx.names?.[letter] ? letter : v;
-            const set = parseIntervalSet(input, ctx.lang, name);
+            const set = parseNamedSet(input, ctx.lang, name, ctx.angles);
             formula = eachLanguage((l) => `${tex(sym(name), l)} \\in ${intervalTex(set, l)}`);
             if (name === v) return { set, formula };
             const value = ctx.names[name];
@@ -188,7 +192,7 @@ export function studentLine(input, ctx) {
                 return studentLine(list(first, ...rest.map((n) => rel('=', first.lhs, n))), ctx);
             }
             const row = studentLine(node, { ...ctx, names: undefined });
-            return { ...row, written, using, formula };
+            return { ...row, written, using: using.some((def) => freeVars(def.rhs).length) ? using : undefined, formula };
         }
         const vars = freeVars(node);
         if (vars.length > 1 || (vars.length && ctx.v && vars[0] !== ctx.v)) {
@@ -235,6 +239,7 @@ export function studentLine(input, ctx) {
         if (!set && domain.isEmpty()) return { formula, ...unknown() };
         return { formula, node, main: count > 1 ? null : main, domain, set: set?.intersect(domain) };
     } catch (e) {
+        if (e.code === 'angle-limit') return { kind: 'unsupported', code: e.code, feedback: e.msg };
         if (e instanceof MathError && !formula) return { kind: 'invalid', code: e.code, feedback: e.msg, pos: e.pos, len: e.len };
         return { formula, ...unknown() };
     }
@@ -247,7 +252,7 @@ export function comparable(a, b) {
     for (const x of ends(a)) {
         for (const y of right) {
             if ((x.q && y.q) || Math.abs(x.x - y.x) > 1e-10 * Math.max(1, Math.abs(x.x), Math.abs(y.x))) continue;
-            if (piCoefficient(x.node) && piCoefficient(y.node)) continue;
+            if (phaseOf(x.node) && phaseOf(y.node)) continue;
             const difference = add(x.node, neg(y.node));
             if (radicalSign(difference) === null && exactZero(difference) !== true) return false;
         }

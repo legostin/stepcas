@@ -285,6 +285,7 @@ export function workLine(input, ctx, previous, scope = {}) {
         branches[part - 1] = row;
         return { ...combine(branches, join), part };
     } catch (e) {
+        if (e.code === 'angle-limit') return { kind: 'unsupported', code: e.code, feedback: e.msg };
         if (e instanceof MathError) return movedError({ kind: 'invalid', code: e.code, feedback: e.msg, pos: e.pos, len: e.len }, offset);
         return unsupported();
     }

@@ -1,9 +1,10 @@
 // solve/intervals — IntervalSet (unions of intervals with exact ends), printing and reading sets typed by people.
 
-import { piCoefficient } from './periods.js';
+import { phaseOf } from './periods.js';
+import { compareTurns } from './turns.js';
 import { radicalSign } from './surd.js';
 import { Q, MathError } from '../core/rational.js';
-import { num, numValue, add, neg, nodeSome } from '../core/ast.js';
+import { num, numValue, add, neg, nodeSome, substitute } from '../core/ast.js';
 import { parse } from '../core/parse.js';
 import { toText, plainText } from '../core/print.js';
 import { approxNode, approxOf, exactZero, isConstNode, simp, tex } from './common.js';
@@ -27,15 +28,22 @@ export function endOf(v) {
     return Object.freeze({ node: q ? num(q) : s, x: q ? q.toNumber() : approxOf(s), q: q ?? null });
 }
 
+const inverseEndpoint = (n) => nodeSome(n, (x) => x.type === 'fn' && ['asin', 'acos', 'atan', 'acot'].includes(x.name));
 export function cmpEnd(a, b) {
     if (a === b) return 0;
+    if (a.turn || b.turn) return compareTurns(a.turn ?? a.q, b.turn ?? b.q);
     if (a.q && b.q) return a.q.cmp(b.q);
+    if (a.node && b.node && !a.approx && !b.approx && (inverseEndpoint(a.node) || inverseEndpoint(b.node))) {
+        const left = phaseOf(a.node),
+            right = phaseOf(b.node);
+        if (left && right) return compareTurns(left, right);
+    }
     const d = a.x - b.x;
     if (Math.abs(d) <= 1e-10 * Math.max(1, Math.abs(a.x), Math.abs(b.x))) {
         if (a.node && b.node && !a.approx && !b.approx) {
-            const left = piCoefficient(a.node),
-                right = piCoefficient(b.node);
-            if (left && right) return left.cmp(right);
+            const left = phaseOf(a.node),
+                right = phaseOf(b.node);
+            if (left && right) return compareTurns(left, right);
             const sign = radicalSign(add(a.node, neg(b.node)));
             if (sign !== null) return sign;
         }
@@ -206,7 +214,12 @@ export class IntervalSet {
     equals(other, tol = 1e-9) {
         other = other instanceof IntervalSet ? other : parseIntervalSet(String(other));
         if (this.parts.length !== other.parts.length) return false;
-        const eq = (a, b) => (a === null || b === null ? a === b : a.q && b.q ? a.q.eq(b.q) : Math.abs(a.x - b.x) <= tol * Math.max(1, Math.abs(a.x)));
+        const eq = (a, b) => {
+            if (a === null || b === null) return a === b;
+            if (a.q && b.q) return a.q.eq(b.q);
+            if (a.turn || b.turn || inverseEndpoint(a.node) || inverseEndpoint(b.node)) return cmpEnd(a, b) === 0;
+            return Math.abs(a.x - b.x) <= tol * Math.max(1, Math.abs(a.x));
+        };
         return this.parts.every((p, k) => {
             const o = other.parts[k];
             return eq(p.lo, o.lo) && eq(p.hi, o.hi) && p.loC === o.loC && p.hiC === o.hiC;
@@ -285,13 +298,14 @@ const SET_ERR = (text) => new MathError(msg('solve.intervals.could_not_read_set'
 // built on use, so that languages registered later add their words
 const infRe = () => new RegExp(`^([+-]?)\\s*(?:∞|${wordsPattern('infinity')})$`, 'i');
 
-function readEnd(s, v) {
+function readEnd(s, v, constants) {
     const t = s.trim().replace(/[−–—]/g, '-');
     const m = infRe().exec(t);
     if (m) return m[1] === '-' ? '-inf' : '+inf';
     let node;
     try {
         node = parse(t, { vars: v ? [v] : [] });
+        if (constants) node = substitute(node, constants);
     } catch {
         throw SET_ERR(s);
     }
@@ -379,7 +393,7 @@ function setFromRelation(node, v, piece) {
     throw SET_ERR(piece);
 }
 
-function readPiece(piece, lang, v) {
+function readPiece(piece, lang, v, constants) {
     let s = piece.trim();
     if (!s) throw SET_ERR(piece);
     s = s.replace(new RegExp(`^${v}\\s*(?:∈|\\\\in\\b|in\\b)\\s*`, 'i'), '').trim();
@@ -395,7 +409,7 @@ function readPiece(piece, lang, v) {
             items
                 .filter((x) => x.trim())
                 .map((x) => {
-                    const e = readEnd(x, v);
+                    const e = readEnd(x, v, constants);
                     if (typeof e === 'string') throw SET_ERR(piece);
                     return e;
                 }),
@@ -406,8 +420,8 @@ function readPiece(piece, lang, v) {
     if (iv) {
         const parts = splitPair(iv[2], lang);
         if (parts.length !== 2) throw SET_ERR(piece);
-        const a = readEnd(parts[0], v);
-        const b = readEnd(parts[1], v);
+        const a = readEnd(parts[0], v, constants);
+        const b = readEnd(parts[1], v, constants);
         if (a === '+inf' || b === '-inf') throw SET_ERR(piece);
         return IntervalSet.interval(a === '-inf' ? null : a, b === '+inf' ? null : b, a !== '-inf' && iv[1] === '[', b !== '+inf' && iv[3] === ']');
     }
@@ -425,7 +439,7 @@ function readPiece(piece, lang, v) {
     } catch {
         throw SET_ERR(piece);
     }
-    return setFromRelation(node, v, piece);
+    return setFromRelation(constants ? substitute(node, constants) : node, v, piece);
 }
 
 /**
@@ -433,6 +447,11 @@ function readPiece(piece, lang, v) {
  * "{1; 2}", "x < 2", "-1 < x <= 3", "x < 2 или x > 3", "x ≠ 1", "∅", "R". Throws MathError('interval').
  */
 export function parseIntervalSet(text, lang = DEFAULT_LANGUAGE, v = 'x') {
+    return parseNamedSet(text, lang, v);
+}
+
+// Only the student editor supplies names for exact constant angles.
+export function parseNamedSet(text, lang = DEFAULT_LANGUAGE, v = 'x', constants = undefined) {
     if (text instanceof IntervalSet) return text;
     if (typeof text !== 'string' || !text.trim()) throw SET_ERR(text ?? '');
     let s = text
@@ -456,7 +475,7 @@ export function parseIntervalSet(text, lang = DEFAULT_LANGUAGE, v = 'x') {
         if (alt.length > 1 && alt.every((a) => new RegExp(`(^|[^a-zA-Z])${v}($|[^a-zA-Z])`).test(a))) pieces = alt;
     }
     let set = IntervalSet.empty();
-    for (const p of pieces) set = set.union(readPiece(p, lang, v));
+    for (const p of pieces) set = set.union(readPiece(p, lang, v, constants));
     return set;
 }
 

@@ -154,6 +154,15 @@ function explainSubstitution(a, b, verdict) {
 }
 
 function compare(a, b, v, required) {
+    try {
+        return compareRows(a, b, v, required);
+    } catch (e) {
+        if (e.code !== 'angle-limit') throw e;
+        return { kind: 'unsupported', code: e.code, feedback: e.msg };
+    }
+}
+
+function compareRows(a, b, v, required) {
     if (b.kind) return b;
     if (a.kind) return { kind: 'unsupported', code: 'previous', feedback: msg('solve.student.previous') };
     if (a.system && b.system) {

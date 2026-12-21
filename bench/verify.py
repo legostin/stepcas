@@ -75,6 +75,8 @@ def parse_set(text):
 
 def prep(s):
     s = s.replace('^', '**')
+    # Preserve exact fractions inside inverse functions in text answer keys.
+    s = re.sub(r'((?:asin|acos|atan|acot)\()(-?\d+)/(\d+)\)', r'\1Rational(\2,\3))', s)
     s = re.sub(r'(\d)(pi|sqrt)', r'\1*\2', s)
     return s
 
@@ -273,11 +275,24 @@ def trig_inequality_check(t, rel, var, ans):
     roots = solveset(expr, var, domain=window)
     if roots.is_finite_set is not True:
         return 'unverified', str(roots)[:120]
-    cuts = set(roots) | set(domain.boundary) | set(window.boundary) | set(want.boundary)
-    # All cuts in these constructions are rational multiples of pi.
-    if any(not (q / pi).is_rational for q in cuts):
-        return 'unverified', 'non-rational angle'
-    cuts = sorted(cuts, key=lambda q: q / pi)
+    # SymPy can return acos(-u) where the key gives pi - acos(u).
+    # The principal-branch reflection puts both cuts in the same form.
+    def reflect(q):
+        return q.replace(lambda f: f.func == acos and f.args[0].is_negative is True,
+                         lambda f: pi - acos(-f.args[0]))
+    cuts = {reflect(q) for q in roots} | set(domain.boundary) | set(window.boundary) | set(want.boundary)
+    # Use a numerical ordering proposal only. Confirm the comparisons
+    # and any duplicate boundary symbolically before testing open cells.
+    ordered = sorted(cuts, key=lambda q: N(q, 40))
+    cuts = []
+    for q in ordered:
+        if cuts:
+            delta = simplify(q - cuts[-1])
+            if delta.is_zero:
+                continue
+            if delta.is_positive is not True:
+                return 'unverified', 'angle order'
+        cuts.append(q)
     for q in cuts + [(a + b) / 2 for a, b in zip(cuts, cuts[1:])]:
         actual = simplify(rel.subs(var, q)) if q in domain else S.false
         if actual not in (S.true, S.false):

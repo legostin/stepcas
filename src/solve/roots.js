@@ -6,7 +6,7 @@ import { Poly } from '../core/poly.js';
 import { toText } from '../core/print.js';
 import { approxC, approxOf, approxTex, close, exactZero, simpOr, tex } from './common.js';
 import { IntervalSet, intervalTex, intervalText, parseIntervalSet } from './intervals.js';
-import { piCoefficient, selectPeriods } from './periods.js';
+import { phaseOf, piCoefficient, selectPeriods } from './periods.js';
 import { N_SYM, familiesTex } from './families.js';
 import { msg, notation, eachLanguage, decimalIn, DEFAULT_LANGUAGE } from '../i18n/index.js';
 
@@ -152,8 +152,8 @@ export function toIntervalOpt(iv, lang = DEFAULT_LANGUAGE) {
 /** Roots of the families that lie in a bounded interval (exact nodes, ascending). */
 export function rootsOnInterval(fams, set) {
     const p = set.parts[0];
-    const series = fams.map((f) => ({ base: piCoefficient(f.base), period: piCoefficient(f.period) }));
-    if (series.every((f) => f.base && f.period) && piCoefficient(p.lo.node) && piCoefficient(p.hi.node)) {
+    const series = fams.map((f) => ({ base: phaseOf(f.base), period: piCoefficient(f.period) }));
+    if (series.every((f) => f.base && f.period) && phaseOf(p.lo.node) && phaseOf(p.hi.node)) {
         const exact = selectPeriods(series, p);
         return exact?.map((n) => mkRoot(n)) ?? null;
     }

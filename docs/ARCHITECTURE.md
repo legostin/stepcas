@@ -243,19 +243,26 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   half the angle. It removes repeated and forbidden factors, counts real roots with a Sturm sequence,
   and matches factors against sine grids. Floating point only proposes rational cuts for those grids.
   Exact signs between every pair of cuts certify the order of the roots. The omitted angle π gets a
-  separate check. `solve/periods.js` compares rational offsets modulo a common period and selects
+  separate check. `solve/turns.js` represents each supported inverse angle by a rational multiple
+  of π and a signed acute angle atan(√r), where r is the squared tangent or its reciprocal.
+  Complementary angles share the same acute term. Equal terms cancel exactly. To order the rest,
+  the engine encloses each square root with integer arithmetic, halves the angle and bounds
+  the alternating arctangent series with outward rounding. It uses the same method for π.
+  Working precision increases from 96 to 768 bits. Overlap at the limit gives an unsupported
+  result. `solve/periods.js` compares offsets modulo a common rational period and selects
   interval roots by exact integer bounds. `solve/trigwork.js` reads integer indices, splits alternating
   signs by parity and produces witnesses for incorrect families.
   For inequalities, `solve/trigineq.js` uses a unit circle or the sign of the half-angle fraction.
   If a quadratic substitution in sine or cosine yields two distinct real roots, the worked solution
-  can also show the allowed function values and each corresponding set of angles. The union of
-  these sets must match the original sign chart exactly before this explanation is used.
+  shows the allowed function values and each corresponding set of angles. Where the original
+  sign chart exists, the union must match it exactly. For non-table roots a polynomial in one sine
+  or cosine can be solved directly on [−1, 1], then lifted through its exact inverse images.
   Odd multiplicities reverse the sign. Every original denominator contributes exclusions, including
-  nested reciprocals. `solve/arcs.js` stores intervals on one half-open turn in rational units of π.
+  nested reciprocals. `solve/arcs.js` stores intervals on one half-open turn in units of π.
   It compares sets over a common period and clips them to a requested interval by integer bounds.
   `solve/arcwork.js` reads indexed intervals and checks the domains of trigonometric identities
   before comparing values. A wrong identity can have a witness inside an arc of disagreement.
-  The generator constructs keys on an angular grid independently of the solver. The SymPy check in
+  The generator constructs keys from an angular grid or a right triangle independently of the solver. The SymPy check in
   `bench/verify.py` finds the domain and roots, then checks the endpoints and one point per open
   interval where the sign is constant.
   `solve/verify.js` compares adjacent states. `solve/coach.js` reads the submitted form to recognise explicit

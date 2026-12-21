@@ -123,8 +123,34 @@ function submissions(a, lang) {
     const cancelled = 'tan(' + a + 'x)cos(' + a + 'x)';
     add('Trig identities', 'identity', cancelled, pass('sin(' + a + 'x); cos(' + a + 'x)!=0'));
     add('Trig identities', 'incorrect', cancelled, wrong('sin(' + a + 'x)'));
-    // Non-table angles still need a different proof.
-    add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=1/3', kind: 'unsupported' });
+    // A non-table height has two distinct preimages on the circle.
+    const height = '1/' + b;
+    const sine = 'sin(x)=' + height;
+    const named = pass(letWord + ' α=arcsin(' + height + ')');
+    const alternate = pass('x=(-1)^k*α+pi*k');
+    const plus = pass('x=α+2pi*k ' + or + ' x=pi-α+2pi*k');
+    add('Inverse equations', 'finished', sine, named, plus, alternate);
+    add('Inverse equations', 'incorrect', sine, named, wrong('x=α+2pi*k'));
+    add('Inverse equations', 'incorrect', sine, wrong('x=pi/6+2pi*k'));
+    add('Inverse equations', 'incorrect', 'x^2=' + A, wrong('sin(x)=1/3'));
+    add('Complementary angles', 'finished', sine, pass('x=(-1)^k*(pi/2-acos(' + height + '))+pi*k'));
+    add('Complementary angles', 'finished', 'tan(x)=' + a, pass('x=pi/2-atan(1/' + a + ')+pi*n'));
+    add('Complementary angles', 'incorrect', 'tan(x)=' + a, wrong('x=atan(1/' + a + ')+pi*n'));
+    const above = 'sin(x)>' + height;
+    add('Inverse inequalities', 'finished', above, named, pass('α+2pi*n<x<pi-α+2pi*n'), pass('x∈(α;pi-α)+2pi*n'));
+    add('Inverse inequalities', 'incorrect', above, named, wrong('x∈[α;pi-α]+2pi*n'));
+    add('Inverse inequalities', 'incorrect', above, named, wrong('x∈(α;pi-α)+pi*n'));
+    add('Inverse inequalities', 'finished', 'cos(x)>=' + height, pass('x∈[-acos(' + height + ');acos(' + height + ')]+2pi*n'));
+    const segment = above + '; x∈[0;pi]';
+    add('Inverse bounds', 'finished', segment, named, pass('(α;pi-α)'));
+    add('Inverse bounds', 'incorrect', segment, named, wrong('(α;pi-α]'));
+    add('Inverse bounds', 'finished', sine + '; x∈(asin(' + height + ');pi]', named, pass('{pi-α}'));
+    const squareTrig = B + 'sin(x)^2>=1';
+    const sub = pass('t=sin(x); -1<=t<=1');
+    const both = '[-1;-' + height + ']∪[' + height + ';1]';
+    add('Inverse substitution', 'finished', squareTrig, sub, pass(B + 't^2>=1'), pass('t∈' + both), named, pass('x∈[α;pi-α]+pi*k'));
+    add('Inverse substitution', 'incorrect', squareTrig, sub, pass(B + 't^2>=1'), wrong('t∈[' + height + ';1]'));
+    add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=pi/4', kind: 'unsupported' });
     return tasks;
 }
 

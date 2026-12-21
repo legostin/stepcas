@@ -1,29 +1,30 @@
 // solve/arcwork — read indexed intervals and compare their full periodic solution sets.
-import { add, freeVars, rel, sym } from '../core/ast.js';
+import { add, freeVars, rel, substitute, sym } from '../core/ast.js';
 import { parse } from '../core/parse.js';
 import { eachLanguage, inLanguage, msg, notation } from '../i18n/index.js';
-import { arcs, arcAnswer, arcDifference, asArcs, combineArcs, constantArcs, selectArcs } from './arcs.js';
+import { arcs, arcAnswer, arcDifference, asArcs, combineArcs, constantArcs, offset, selectArcs } from './arcs.js';
 import { tex } from './common.js';
-import { angle, linearPi, piNode } from './periods.js';
+import { shiftedAngle, indexedOffset, piNode } from './periods.js';
+import { compareTurns, minusTurn, plusTurn } from './turns.js';
 import { periodicInequality } from './trigineq.js';
 
 export const integerSuffix = /\s*[,;]?\s*\b([a-zA-Z])\s*(?:∈|\\in\b|\bin\b)\s*(?:ℤ|Z|\\mathbb\s*\{Z\})\s*$/u;
 const unknown = () => ({ kind: 'unsupported', code: 'periodic-interval', feedback: msg('solve.trigIneq.notation') });
 
 function indexedBand(left, right, loC, hiC, index, variable) {
-    const l = linearPi(left, index),
-        h = linearPi(right, index);
-    if (!l || !h || !l[0].isZero() || !l[2].isZero() || !h[0].isZero() || !h[2].isZero() || l[3].isZero() || !l[3].eq(h[3]) || l[1].gt(h[1])) return null;
-    const a = l[1].sub(variable.s).div(variable.k),
-        b = h[1].sub(variable.s).div(variable.k);
+    const l = indexedOffset(left, index),
+        h = indexedOffset(right, index);
+    if (!l || !h || l.period.isZero() || !l.period.eq(h.period) || compareTurns(l.base, h.base) > 0) return null;
+    const a = minusTurn(l.base, variable.s).div(variable.k),
+        b = minusTurn(h.base, variable.s).div(variable.k);
     const band = variable.k.isPos() ? { lo: a, hi: b, loC, hiC } : { lo: b, hi: a, loC: hiC, hiC: loC };
-    return arcs(l[3].div(variable.k).abs(), [band]);
+    return arcs(l.period.div(variable.k).abs(), [band]);
 }
 
 export function indexedChain(node, v, index, formula) {
     if (node.items.length !== 3) return unknown();
     const [l, m, h] = node.items;
-    const variable = angle(m, v);
+    const variable = shiftedAngle(m, v);
     if (!variable) return unknown();
     const [a, b] = node.ops;
     const cycle =
@@ -63,7 +64,7 @@ function readBand(s, ctx) {
     if (items.length !== (point ? 1 : 2)) return null;
     const ends = items.map((t) => (offset ? add(read(t), offset) : read(t)));
     const formula = (l) => (point ? '\\{' + tex(ends[0], l) + '\\}' : open + ends.map((x) => tex(x, l)).join(notation(l).intervalTex) + close);
-    return { ends, formula, loC: point || open === '[', hiC: point || close === ']' };
+    return { ends: ctx.angles ? ends.map((n) => substitute(n, ctx.angles)) : ends, formula, loC: point || open === '[', hiC: point || close === ']' };
 }
 
 export function indexedIntervals(input, ctx) {
@@ -87,7 +88,7 @@ export function indexedIntervals(input, ctx) {
     const index = suffix?.[1] ?? ctx.index ?? names[0];
     if (names.length !== 1 || index !== names[0] || index === ctx.v || ctx.names?.[index] || (!suffix && !ctx.index && !['n', 'k', 'm'].includes(index)))
         return unknown();
-    const variable = angle(sym(ctx.v), ctx.v);
+    const variable = shiftedAngle(sym(ctx.v), ctx.v);
     const sets = parts.map(({ ends, loC, hiC }) => indexedBand(ends[0], ends.at(-1), loC, hiC, index, variable));
     if (sets.some((s) => !s)) return unknown();
     const cycle = combineArcs(sets, 'or');
@@ -161,7 +162,7 @@ export function compareTrigExpressions(a, b, v) {
     if (!unequal) return null;
     if (unequal.set.isEmpty()) return { kind: 'correct', code: 'identity', feedback: msg('solve.trigIneq.identity') };
     const { lo, hi } = unequal.set.parts[0];
-    const witness = piNode(lo.q.add(hi.q).div(2));
+    const witness = piNode(plusTurn(offset(lo), offset(hi)).div(2));
     const at = (l) => tex(sym(v), l) + ' = ' + tex(witness, l);
     return { kind: 'incorrect', code: 'value-changed', witness, feedback: msg('solve.trigIneq.counterexample', { at }) };
 }

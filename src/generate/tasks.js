@@ -118,6 +118,60 @@ function pairTask(task, solutions) {
     return { op: 'system', task, prompt: msg('generate.tasks.solve_system'), answer: { solutions: solutions.map((pair) => pair.map(String)) } };
 }
 
+// The right triangle determines the principal angle. Non-table heights
+// have odd prime denominators. Build the reflected values independently.
+function inverseTask(g, level, inequality) {
+    const d = g.pick([3, 5, 7, 11, 13]);
+    const n = g.int(1, d - 1);
+    const f = g.pick(level === 2 ? ['tan', 'cot'] : ['sin', 'cos']);
+    const a = level === 3 ? 1 : g.int(1, 4);
+    const divide = (s) => (a === 1 ? s : s + '/' + a);
+    const alpha = divide('a' + f + '(' + n + '/' + d + ')');
+    const half = divide('pi');
+    const period = level === 1 ? divide('2pi') : half;
+    const atom = f + '(' + kx(a) + ')';
+    const interval = ['0', 'pi'];
+    const lhs = level === 3 ? d * d + atom + '^2' : d + atom;
+    const rhs = level === 3 ? n * n : n;
+    if (!inequality) {
+        const task = lhs + ' = ' + rhs;
+        if (level === 3)
+            return {
+                op: 'solve',
+                task,
+                interval,
+                answer: { roots: [alpha, 'pi-' + alpha] },
+                prompt: msg('generate.tasks.solve_and_find_roots_on', { lo: '0', hi: 'pi' }),
+            };
+        const families = [[alpha, period]];
+        if (level === 1) families.push([f === 'sin' ? half + '-' + alpha : '-' + alpha, period]);
+        return { op: 'solve', task, answer: { families }, prompt: SOLVE };
+    }
+    const above = g.pick([true, false]),
+        closed = g.pick([true, false]);
+    const task = lhs + (above ? ' >' : ' <') + (closed ? '= ' : ' ') + rhs;
+    const left = closed ? '[' : '(',
+        right = closed ? ']' : ')';
+    const band = (lo, hi, lc = left, hc = right) => lc + lo + '; ' + hi + hc;
+    // Between α and π−α sine is larger, while |cos| is smaller.
+    if (level === 3) {
+        const end = 'pi-' + alpha;
+        const set = above === (f === 'sin') ? band(alpha, end) : setText([band('0', alpha, '['), band(end, 'pi', left, ']')]);
+        return { op: 'ineq', task, interval, answer: { set }, prompt: msg('generate.tasks.solve_on_interval', { lo: '0', hi: 'pi' }) };
+    }
+    let base;
+    if (level === 1) {
+        const end = (f === 'sin' ? half : period) + '-' + alpha;
+        base = above === (f === 'sin') ? band(alpha, end) : setText([band('0', alpha, '['), band(end, period, left, ')')]);
+    } else if (f === 'tan') {
+        const pole = 'pi/' + 2 * a;
+        base = above ? band(alpha, pole, left, ')') : setText([band('0', alpha, '['), band(pole, period, '(', ')')]);
+    } else {
+        base = above ? band('0', alpha, '(') : band(alpha, period, left, ')');
+    }
+    return { op: 'ineq', task, answer: { base, period }, prompt: msg('generate.tasks.solve_inequality') };
+}
+
 const GEN = {
     'linear-eq'(g, level) {
         const r = level >= 3 ? q(g.nz(-9, 9)).div(q(g.pick([2, 3, 4, 5]))) : q(g.int(-9, 9));
@@ -1058,6 +1112,8 @@ const GEN = {
             };
         return { op: 'ineq', task, answer: { base: set, period: pi(period) }, prompt: msg('generate.tasks.solve_inequality') };
     },
+    'inverse-trig-eq': (g, level) => inverseTask(g, level, false),
+    'inverse-trig-ineq': (g, level) => inverseTask(g, level, true),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

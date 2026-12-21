@@ -2,6 +2,12 @@
 // and expects an answer with steps, so an example that stops working fails the build.
 export const EXAMPLES = {
     equation: [
+        { tag: 'Arcsine and reflection', ru: 'Арксинус и отражение', f: { q: '3sin(x)=1' } },
+        { tag: 'Negative cosine', ru: 'Отрицательный косинус', f: { q: '5cos(2x)=-2' } },
+        { tag: 'Arctangent with a shift', ru: 'Арктангенс со сдвигом', f: { q: 'tan(3x-1)=2' } },
+        { tag: 'Arccotangent', ru: 'Арккотангенс', f: { q: 'cot(2x)=-3' } },
+        { tag: 'Four angles on a circle', ru: 'Четыре угла на окружности', f: { q: '9sin(x)^2=1', interval: '[0;2pi]' } },
+        { tag: 'An inverse angle at the boundary', ru: 'Обратная функция на границе', f: { q: 'sin(x)=1/3', interval: '(asin(1/3);pi]' } },
         { tag: 'quadratic', f: { q: 'x^2 - 5x + 6 = 0' } },
         { tag: 'quadratic', f: { q: '2x^2 + 3x - 2 = 0' } },
         { tag: 'biquadratic', f: { q: 'x^4 - 5x^2 + 4 = 0' } },
@@ -44,6 +50,60 @@ export const EXAMPLES = {
         { tag: 'complex roots', f: { q: 'x^3 = 1', complex: true } },
     ],
     check: [
+        {
+            tag: 'Name the principal angle',
+            ru: 'Обозначаем главный угол',
+            f: { q: '3sin(x)=1\nsin(x)=1/3\n\nα=arcsin(1/3)\n    x=α+2pi*k or x=pi-α+2pi*k\n\nx=(-1)^n*α+pi*n' },
+        },
+        { tag: 'The reflected angle', ru: 'Симметричный угол', f: { q: 'sin(x)=1/3\nα=arcsin(1/3)\nx=α+2pi*k' }, review: 'incorrect' },
+        { tag: 'Two cosine branches', ru: 'Две ветви косинуса', f: { q: 'cos(2x)=1/3\nα=arccos(1/3)\n2x=±α+2pi*k\nx=±α/2+pi*k' } },
+        { tag: 'Divide the shift as well', ru: 'Делим и сдвиг', f: { q: 'cos(2x)=1/3\nα=arccos(1/3)\n2x=±α+2pi*k\nx=±α/2+2pi*k' }, review: 'incorrect' },
+        { tag: 'Tangent with a shift', ru: 'Тангенс со сдвигом', f: { q: 'tan(3x-1)=2\nα=arctan(2)\n3x-1=α+pi*n\nx=(α+1+pi*n)/3' } },
+        { tag: 'Negative cotangent', ru: 'Отрицательный котангенс', f: { q: 'cot(x)=-2\nx=pi-arccot(2)+pi*k' } },
+        {
+            tag: 'One triangle, three ratios',
+            ru: 'Три отношения одного треугольника',
+            f: { q: 'sin(x)=3/5\nx=(-1)^k*asin(3/5)+pi*k\nx=(-1)^k*acos(4/5)+pi*k\nx=(-1)^k*atan(3/4)+pi*k' },
+        },
+        { tag: 'A decimal is not exact', ru: 'Потеря точности при округлении', f: { q: 'sin(x)=1/3\nx=(-1)^k*0.33983690945412194+pi*k' }, review: 'incorrect' },
+        {
+            tag: 'Square on a closed interval',
+            ru: 'Квадрат функции на отрезке',
+            f: { q: '9cos(x)^2=1; x∈[0;pi]\ncos(x)=1/3 or cos(x)=-1/3\nα=acos(1/3)\n{α;pi-α}' },
+        },
+        { tag: 'The angle at the left endpoint', ru: 'Угол на левой границе', f: { q: 'sin(x)=1/3; x∈(asin(1/3);pi]\nα=asin(1/3)\nx=(-1)^n*α+pi*n\n{pi-α}' } },
+        {
+            tag: 'Arcsine as an endpoint',
+            ru: 'Арксинус на границе',
+            f: { q: '3sin(x)>1\nsin(x)>1/3\n\nα=arcsin(1/3)\n  α+2pi*k<x<pi-α+2pi*k\n\nx∈(α;pi-α)+2pi*k' },
+        },
+        {
+            tag: 'Brackets after taking arcsine',
+            ru: 'Скобки после перехода к арксинусу',
+            f: { q: 'sin(x)>1/3\nα=asin(1/3)\nx∈[α;pi-α]+2pi*k' },
+            review: 'incorrect',
+        },
+        { tag: 'An arc across zero', ru: 'Дуга через ноль', f: { q: 'cos(x)>=2/5\nα=acos(2/5)\nx∈[-α;α]+2pi*k' } },
+        { tag: 'A pole is not included', ru: 'Точка разрыва не входит в ответ', f: { q: 'tan(x)>=2\nα=atan(2)\nx∈[α;pi/2]+pi*k' }, review: 'incorrect' },
+        { tag: 'Cotangent decreases', ru: 'Котангенс убывает', f: { q: 'cot(2x)>3\nα=acot(3)\npi*k<2x<α+pi*k\nx∈(0;α/2)+pi*k/2' } },
+        {
+            tag: 'Two named angles',
+            ru: 'Два обозначения для углов',
+            f: { q: '1/3<=sin(x)<2/3\n\nα=arcsin(1/3)\nβ=arcsin(2/3)\n\nx∈[α;β)+2pi*k ∪ (pi-β;pi-α]+2pi*k' },
+        },
+        { tag: 'Two arcs on a segment', ru: 'Две дуги на отрезке', f: { q: '1/3<=sin(x)<2/3; x∈[0;pi]\nα=asin(1/3)\nβ=asin(2/3)\n[α;β) ∪ (pi-β;pi-α]' } },
+        {
+            tag: 'Both signs with a non-table angle',
+            ru: 'Оба знака и нетабличный угол',
+            f: { q: '9sin(x)^2>=1\n\nt=sin(x); -1<=t<=1\n  9t^2>=1\n  t∈[-1;-1/3]∪[1/3;1]\n\nα=asin(1/3)\nx∈[α;pi-α]+pi*k' },
+        },
+        {
+            tag: 'The missing negative interval',
+            ru: 'Пропущен отрицательный промежуток',
+            f: { q: '9sin(x)^2>=1\nt=sin(x); -1<=t<=1\n9t^2>=1\nt∈[1/3;1]' },
+            review: 'incorrect',
+        },
+        { tag: 'A rational number of radians', ru: 'Рациональное число радиан', f: { q: 'sin(x)>1/3; x∈[0;1]\nα=asin(1/3)\nx∈(α;pi-α)+2pi*k\n(α;1]' } },
         {
             tag: 'Separate cases',
             ru: 'Разбор по случаям',
@@ -360,6 +420,14 @@ export const EXAMPLES = {
         { tag: 'interval', f: { q: '-1 < 2x + 3 <= 7\n-4 < 2x <= 4\n-2 < x <= 2\n(-2; 2]' } },
     ],
     inequality: [
+        { tag: 'An exact arcsine', ru: 'Точный арксинус', f: { q: '3sin(x)>1' } },
+        { tag: 'Cosine and a negative threshold', ru: 'Косинус и отрицательная граница', f: { q: '5cos(2x)<=-2' } },
+        { tag: 'A tangent interval', ru: 'Промежуток для тангенса', f: { q: 'tan(2x)>=2' } },
+        { tag: 'A reflected cotangent interval', ru: 'Отражённый промежуток котангенса', f: { q: 'cot(-2x)<-3' } },
+        { tag: 'Two inverse boundaries', ru: 'Две нетабличные границы', f: { q: '1/3<=sin(x)<2/3', interval: '[0;2pi]' } },
+        { tag: 'Back to both arcs', ru: 'Возвращаемся к обеим дугам', f: { q: '9sin(x)^2>=1' } },
+        { tag: 'An irrational threshold', ru: 'Иррациональная граница', f: { q: 'sin(x)^2>=2/3' } },
+        { tag: 'From zero to one radian', ru: 'От нуля до одного радиана', f: { q: 'sin(x)>1/3', interval: '[0;1]' } },
         { tag: 'quadratic', f: { q: 'x^2 - 3x - 4 < 0' } },
         { tag: 'Sine above a threshold', ru: 'Синус выше заданного значения', f: { q: '2sin(x)>=1' } },
         { tag: 'Cosine around zero', ru: 'Косинус вблизи нуля', f: { q: 'cos(x)>sqrt(2)/2' } },

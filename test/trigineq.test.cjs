@@ -63,7 +63,7 @@ test('clip double inequalities, closed right endpoints, open left endpoints and 
 });
 
 test('uncertified angles and large outputs never give a partial set or a rounded equality', () => {
-    for (const [q, interval] of [['sin(x)>1/3'], ['sin(x)>0.50000000000000001'], ['sin(x*x)>0'], ['sin(x)>0', '[0;1000pi]'], ['cos(x)<0', '[0;1]']])
+    for (const [q, interval] of [['sin(x)>pi/4'], ['sin(x*x)>0'], ['sin(x)>0', '[0;1000pi]'], ['cos(x)<0', '[0;sqrt(2)]']])
         assert.equal(E.solveInequality(q, null, { interval }).kind, 'unsupported', q);
     for (const answer of ['x∈(2pi*k;pi+2pi*j)', 'x∈(2pi*k;pi+2pi*k), k∈R', 'x∈(2pi*k;pi+4pi*k)', 'x∈(2pi*k;pi+2pi*k), j∈Z'])
         assert.notEqual(E.checkSolution('sin(x)>0\n' + answer).kind, 'correct', answer);

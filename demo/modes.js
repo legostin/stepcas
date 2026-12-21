@@ -51,6 +51,7 @@ export const MODES = [
             'abs-eq',
             'trig-eq-interval',
             'trig-series-eq',
+            'inverse-trig-eq',
             'shifted-power-eq',
             'function-substitution-eq',
         ],
@@ -70,7 +71,7 @@ export const MODES = [
             V,
             { key: 'interval', label: 'Restrict to', placeholder: '[0; 2pi]', size: 'sm' },
         ],
-        families: ['linear-ineq', 'quad-ineq', 'rat-ineq', 'log-ineq', 'exp-ineq', 'trig-ineq'],
+        families: ['linear-ineq', 'quad-ineq', 'rat-ineq', 'log-ineq', 'exp-ineq', 'trig-ineq', 'inverse-trig-ineq'],
     },
     {
         id: 'system',

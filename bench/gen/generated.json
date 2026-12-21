@@ -20678,5 +20678,1193 @@
   "answer": {
    "set": "[0; pi/3] U [2pi/3; 4pi/3] U [5pi/3; 2pi]"
   }
+ },
+ {
+  "id": "gen-inverse-trig-eq-1-01",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 1,
+  "seed": 38100,
+  "op": "solve",
+  "task": "13sin(4x) = 6",
+  "answer": {
+   "families": [
+    [
+     "asin(6/13)/4",
+     "2pi/4"
+    ],
+    [
+     "pi/4-asin(6/13)/4",
+     "2pi/4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-1-02",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 1,
+  "seed": 38101,
+  "op": "solve",
+  "task": "13cos(3x) = 5",
+  "answer": {
+   "families": [
+    [
+     "acos(5/13)/3",
+     "2pi/3"
+    ],
+    [
+     "-acos(5/13)/3",
+     "2pi/3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-1-03",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 1,
+  "seed": 38102,
+  "op": "solve",
+  "task": "11sin(4x) = 1",
+  "answer": {
+   "families": [
+    [
+     "asin(1/11)/4",
+     "2pi/4"
+    ],
+    [
+     "pi/4-asin(1/11)/4",
+     "2pi/4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-1-04",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 1,
+  "seed": 38103,
+  "op": "solve",
+  "task": "5cos(x) = 1",
+  "answer": {
+   "families": [
+    [
+     "acos(1/5)",
+     "2pi"
+    ],
+    [
+     "-acos(1/5)",
+     "2pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-1-05",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 1,
+  "seed": 38104,
+  "op": "solve",
+  "task": "7sin(x) = 6",
+  "answer": {
+   "families": [
+    [
+     "asin(6/7)",
+     "2pi"
+    ],
+    [
+     "pi-asin(6/7)",
+     "2pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-1-06",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 1,
+  "seed": 38105,
+  "op": "solve",
+  "task": "5cos(2x) = 2",
+  "answer": {
+   "families": [
+    [
+     "acos(2/5)/2",
+     "2pi/2"
+    ],
+    [
+     "-acos(2/5)/2",
+     "2pi/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-1-07",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 1,
+  "seed": 38106,
+  "op": "solve",
+  "task": "3sin(3x) = 1",
+  "answer": {
+   "families": [
+    [
+     "asin(1/3)/3",
+     "2pi/3"
+    ],
+    [
+     "pi/3-asin(1/3)/3",
+     "2pi/3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-1-08",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 1,
+  "seed": 38107,
+  "op": "solve",
+  "task": "11cos(4x) = 9",
+  "answer": {
+   "families": [
+    [
+     "acos(9/11)/4",
+     "2pi/4"
+    ],
+    [
+     "-acos(9/11)/4",
+     "2pi/4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-1-09",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 1,
+  "seed": 38108,
+  "op": "solve",
+  "task": "13sin(2x) = 12",
+  "answer": {
+   "families": [
+    [
+     "asin(12/13)/2",
+     "2pi/2"
+    ],
+    [
+     "pi/2-asin(12/13)/2",
+     "2pi/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-1-10",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 1,
+  "seed": 38109,
+  "op": "solve",
+  "task": "5sin(2x) = 4",
+  "answer": {
+   "families": [
+    [
+     "asin(4/5)/2",
+     "2pi/2"
+    ],
+    [
+     "pi/2-asin(4/5)/2",
+     "2pi/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-1-11",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 1,
+  "seed": 38110,
+  "op": "solve",
+  "task": "5cos(3x) = 4",
+  "answer": {
+   "families": [
+    [
+     "acos(4/5)/3",
+     "2pi/3"
+    ],
+    [
+     "-acos(4/5)/3",
+     "2pi/3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-1-12",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 1,
+  "seed": 38112,
+  "op": "solve",
+  "task": "5cos(x) = 2",
+  "answer": {
+   "families": [
+    [
+     "acos(2/5)",
+     "2pi"
+    ],
+    [
+     "-acos(2/5)",
+     "2pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-2-01",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 2,
+  "seed": 38200,
+  "op": "solve",
+  "task": "13tan(3x) = 4",
+  "answer": {
+   "families": [
+    [
+     "atan(4/13)/3",
+     "pi/3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-2-02",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 2,
+  "seed": 38201,
+  "op": "solve",
+  "task": "7tan(x) = 4",
+  "answer": {
+   "families": [
+    [
+     "atan(4/7)",
+     "pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-2-03",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 2,
+  "seed": 38202,
+  "op": "solve",
+  "task": "11cot(2x) = 6",
+  "answer": {
+   "families": [
+    [
+     "acot(6/11)/2",
+     "pi/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-2-04",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 2,
+  "seed": 38203,
+  "op": "solve",
+  "task": "11cot(x) = 1",
+  "answer": {
+   "families": [
+    [
+     "acot(1/11)",
+     "pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-2-05",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 2,
+  "seed": 38204,
+  "op": "solve",
+  "task": "7tan(4x) = 3",
+  "answer": {
+   "families": [
+    [
+     "atan(3/7)/4",
+     "pi/4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-2-06",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 2,
+  "seed": 38205,
+  "op": "solve",
+  "task": "11cot(3x) = 7",
+  "answer": {
+   "families": [
+    [
+     "acot(7/11)/3",
+     "pi/3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-2-07",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 2,
+  "seed": 38206,
+  "op": "solve",
+  "task": "11cot(3x) = 8",
+  "answer": {
+   "families": [
+    [
+     "acot(8/11)/3",
+     "pi/3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-2-08",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 2,
+  "seed": 38207,
+  "op": "solve",
+  "task": "11tan(x) = 8",
+  "answer": {
+   "families": [
+    [
+     "atan(8/11)",
+     "pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-2-09",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 2,
+  "seed": 38208,
+  "op": "solve",
+  "task": "3tan(3x) = 2",
+  "answer": {
+   "families": [
+    [
+     "atan(2/3)/3",
+     "pi/3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-2-10",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 2,
+  "seed": 38209,
+  "op": "solve",
+  "task": "13tan(4x) = 2",
+  "answer": {
+   "families": [
+    [
+     "atan(2/13)/4",
+     "pi/4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-2-11",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 2,
+  "seed": 38210,
+  "op": "solve",
+  "task": "7cot(2x) = 4",
+  "answer": {
+   "families": [
+    [
+     "acot(4/7)/2",
+     "pi/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-2-12",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 2,
+  "seed": 38211,
+  "op": "solve",
+  "task": "11cot(3x) = 2",
+  "answer": {
+   "families": [
+    [
+     "acot(2/11)/3",
+     "pi/3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-3-01",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 3,
+  "seed": 38300,
+  "op": "solve",
+  "task": "49sin(x)^2 = 9",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "roots": [
+    "asin(3/7)",
+    "pi-asin(3/7)"
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-3-02",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 3,
+  "seed": 38301,
+  "op": "solve",
+  "task": "25cos(x)^2 = 4",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "roots": [
+    "acos(2/5)",
+    "pi-acos(2/5)"
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-3-03",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 3,
+  "seed": 38302,
+  "op": "solve",
+  "task": "25sin(x)^2 = 9",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "roots": [
+    "asin(3/5)",
+    "pi-asin(3/5)"
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-3-04",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 3,
+  "seed": 38303,
+  "op": "solve",
+  "task": "121sin(x)^2 = 9",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "roots": [
+    "asin(3/11)",
+    "pi-asin(3/11)"
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-3-05",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 3,
+  "seed": 38304,
+  "op": "solve",
+  "task": "9cos(x)^2 = 1",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "roots": [
+    "acos(1/3)",
+    "pi-acos(1/3)"
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-3-06",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 3,
+  "seed": 38305,
+  "op": "solve",
+  "task": "49sin(x)^2 = 16",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "roots": [
+    "asin(4/7)",
+    "pi-asin(4/7)"
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-3-07",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 3,
+  "seed": 38306,
+  "op": "solve",
+  "task": "169cos(x)^2 = 81",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "roots": [
+    "acos(9/13)",
+    "pi-acos(9/13)"
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-3-08",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 3,
+  "seed": 38307,
+  "op": "solve",
+  "task": "9sin(x)^2 = 1",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "roots": [
+    "asin(1/3)",
+    "pi-asin(1/3)"
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-3-09",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 3,
+  "seed": 38308,
+  "op": "solve",
+  "task": "169sin(x)^2 = 100",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "roots": [
+    "asin(10/13)",
+    "pi-asin(10/13)"
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-3-10",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 3,
+  "seed": 38310,
+  "op": "solve",
+  "task": "121cos(x)^2 = 100",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "roots": [
+    "acos(10/11)",
+    "pi-acos(10/11)"
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-3-11",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 3,
+  "seed": 38312,
+  "op": "solve",
+  "task": "25cos(x)^2 = 9",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "roots": [
+    "acos(3/5)",
+    "pi-acos(3/5)"
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-eq-3-12",
+  "source": "generated",
+  "topic": "inverse-trig-eq",
+  "level": 3,
+  "seed": 38313,
+  "op": "solve",
+  "task": "169sin(x)^2 = 9",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "roots": [
+    "asin(3/13)",
+    "pi-asin(3/13)"
+   ]
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-1-01",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 1,
+  "seed": 39100,
+  "op": "ineq",
+  "task": "11cos(2x) <= 3",
+  "answer": {
+   "base": "[acos(3/11)/2; 2pi/2-acos(3/11)/2]",
+   "period": "2pi/2"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-1-02",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 1,
+  "seed": 39101,
+  "op": "ineq",
+  "task": "5cos(2x) < 4",
+  "answer": {
+   "base": "(acos(4/5)/2; 2pi/2-acos(4/5)/2)",
+   "period": "2pi/2"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-1-03",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 1,
+  "seed": 39102,
+  "op": "ineq",
+  "task": "3sin(3x) < 1",
+  "answer": {
+   "base": "[0; asin(1/3)/3) U (pi/3-asin(1/3)/3; 2pi/3)",
+   "period": "2pi/3"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-1-04",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 1,
+  "seed": 39103,
+  "op": "ineq",
+  "task": "7sin(2x) <= 3",
+  "answer": {
+   "base": "[0; asin(3/7)/2] U [pi/2-asin(3/7)/2; 2pi/2)",
+   "period": "2pi/2"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-1-05",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 1,
+  "seed": 39104,
+  "op": "ineq",
+  "task": "3sin(2x) <= 1",
+  "answer": {
+   "base": "[0; asin(1/3)/2] U [pi/2-asin(1/3)/2; 2pi/2)",
+   "period": "2pi/2"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-1-06",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 1,
+  "seed": 39105,
+  "op": "ineq",
+  "task": "7sin(4x) >= 3",
+  "answer": {
+   "base": "[asin(3/7)/4; pi/4-asin(3/7)/4]",
+   "period": "2pi/4"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-1-07",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 1,
+  "seed": 39106,
+  "op": "ineq",
+  "task": "13sin(4x) < 7",
+  "answer": {
+   "base": "[0; asin(7/13)/4) U (pi/4-asin(7/13)/4; 2pi/4)",
+   "period": "2pi/4"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-1-08",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 1,
+  "seed": 39107,
+  "op": "ineq",
+  "task": "11sin(4x) < 4",
+  "answer": {
+   "base": "[0; asin(4/11)/4) U (pi/4-asin(4/11)/4; 2pi/4)",
+   "period": "2pi/4"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-1-09",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 1,
+  "seed": 39108,
+  "op": "ineq",
+  "task": "7sin(x) > 6",
+  "answer": {
+   "base": "(asin(6/7); pi-asin(6/7))",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-1-10",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 1,
+  "seed": 39109,
+  "op": "ineq",
+  "task": "13cos(4x) < 2",
+  "answer": {
+   "base": "(acos(2/13)/4; 2pi/4-acos(2/13)/4)",
+   "period": "2pi/4"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-1-11",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 1,
+  "seed": 39110,
+  "op": "ineq",
+  "task": "13sin(x) <= 3",
+  "answer": {
+   "base": "[0; asin(3/13)] U [pi-asin(3/13); 2pi)",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-1-12",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 1,
+  "seed": 39111,
+  "op": "ineq",
+  "task": "5sin(3x) < 2",
+  "answer": {
+   "base": "[0; asin(2/5)/3) U (pi/3-asin(2/5)/3; 2pi/3)",
+   "period": "2pi/3"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-2-01",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 2,
+  "seed": 39200,
+  "op": "ineq",
+  "task": "7tan(2x) < 6",
+  "answer": {
+   "base": "[0; atan(6/7)/2) U (pi/4; pi/2)",
+   "period": "pi/2"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-2-02",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 2,
+  "seed": 39201,
+  "op": "ineq",
+  "task": "11tan(x) <= 10",
+  "answer": {
+   "base": "[0; atan(10/11)] U (pi/2; pi)",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-2-03",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 2,
+  "seed": 39202,
+  "op": "ineq",
+  "task": "5tan(3x) < 1",
+  "answer": {
+   "base": "[0; atan(1/5)/3) U (pi/6; pi/3)",
+   "period": "pi/3"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-2-04",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 2,
+  "seed": 39203,
+  "op": "ineq",
+  "task": "7tan(4x) > 3",
+  "answer": {
+   "base": "(atan(3/7)/4; pi/8)",
+   "period": "pi/4"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-2-05",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 2,
+  "seed": 39204,
+  "op": "ineq",
+  "task": "3cot(2x) <= 1",
+  "answer": {
+   "base": "[acot(1/3)/2; pi/2)",
+   "period": "pi/2"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-2-06",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 2,
+  "seed": 39205,
+  "op": "ineq",
+  "task": "5cot(2x) > 1",
+  "answer": {
+   "base": "(0; acot(1/5)/2)",
+   "period": "pi/2"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-2-07",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 2,
+  "seed": 39206,
+  "op": "ineq",
+  "task": "7tan(x) > 2",
+  "answer": {
+   "base": "(atan(2/7); pi/2)",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-2-08",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 2,
+  "seed": 39207,
+  "op": "ineq",
+  "task": "13cot(x) < 4",
+  "answer": {
+   "base": "(acot(4/13); pi)",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-2-09",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 2,
+  "seed": 39208,
+  "op": "ineq",
+  "task": "5cot(3x) > 3",
+  "answer": {
+   "base": "(0; acot(3/5)/3)",
+   "period": "pi/3"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-2-10",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 2,
+  "seed": 39209,
+  "op": "ineq",
+  "task": "3tan(2x) < 2",
+  "answer": {
+   "base": "[0; atan(2/3)/2) U (pi/4; pi/2)",
+   "period": "pi/2"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-2-11",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 2,
+  "seed": 39210,
+  "op": "ineq",
+  "task": "13tan(4x) >= 2",
+  "answer": {
+   "base": "[atan(2/13)/4; pi/8)",
+   "period": "pi/4"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-2-12",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 2,
+  "seed": 39211,
+  "op": "ineq",
+  "task": "7tan(x) <= 6",
+  "answer": {
+   "base": "[0; atan(6/7)] U (pi/2; pi)",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-3-01",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 3,
+  "seed": 39300,
+  "op": "ineq",
+  "task": "49sin(x)^2 >= 25",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "set": "[asin(5/7); pi-asin(5/7)]"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-3-02",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 3,
+  "seed": 39301,
+  "op": "ineq",
+  "task": "121sin(x)^2 >= 1",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "set": "[asin(1/11); pi-asin(1/11)]"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-3-03",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 3,
+  "seed": 39302,
+  "op": "ineq",
+  "task": "121cos(x)^2 <= 36",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "set": "[acos(6/11); pi-acos(6/11)]"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-3-04",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 3,
+  "seed": 39304,
+  "op": "ineq",
+  "task": "25sin(x)^2 >= 9",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "set": "[asin(3/5); pi-asin(3/5)]"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-3-05",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 3,
+  "seed": 39305,
+  "op": "ineq",
+  "task": "9cos(x)^2 <= 4",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "set": "[acos(2/3); pi-acos(2/3)]"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-3-06",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 3,
+  "seed": 39306,
+  "op": "ineq",
+  "task": "9cos(x)^2 > 4",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "set": "[0; acos(2/3)) U (pi-acos(2/3); pi]"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-3-07",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 3,
+  "seed": 39307,
+  "op": "ineq",
+  "task": "121cos(x)^2 > 16",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "set": "[0; acos(4/11)) U (pi-acos(4/11); pi]"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-3-08",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 3,
+  "seed": 39308,
+  "op": "ineq",
+  "task": "169cos(x)^2 > 9",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "set": "[0; acos(3/13)) U (pi-acos(3/13); pi]"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-3-09",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 3,
+  "seed": 39309,
+  "op": "ineq",
+  "task": "49cos(x)^2 >= 25",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "set": "[0; acos(5/7)] U [pi-acos(5/7); pi]"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-3-10",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 3,
+  "seed": 39310,
+  "op": "ineq",
+  "task": "49cos(x)^2 <= 16",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "set": "[acos(4/7); pi-acos(4/7)]"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-3-11",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 3,
+  "seed": 39311,
+  "op": "ineq",
+  "task": "121sin(x)^2 > 100",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "set": "(asin(10/11); pi-asin(10/11))"
+  }
+ },
+ {
+  "id": "gen-inverse-trig-ineq-3-12",
+  "source": "generated",
+  "topic": "inverse-trig-ineq",
+  "level": 3,
+  "seed": 39312,
+  "op": "ineq",
+  "task": "121sin(x)^2 < 49",
+  "interval": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "set": "[0; asin(7/11)) U (pi-asin(7/11); pi]"
+  }
  }
 ]

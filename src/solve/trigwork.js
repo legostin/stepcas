@@ -1,12 +1,14 @@
 // solve/trigwork — read integer-indexed answers and check exact periodic steps.
-import { freeVars, mapNode, num, numValue, nodeSome } from '../core/ast.js';
+import { freeVars, mapNode, substitute, num, numValue, nodeSome } from '../core/ast.js';
 import { parse } from '../core/parse.js';
 import { eachLanguage, msg } from '../i18n/index.js';
 import { IntervalSet, intervalTex, parseIntervalSet } from './intervals.js';
 import { tex } from './common.js';
-import { angle, comparePeriods, linearPi, progression, selectPeriods, seriesTex } from './periods.js';
+import { shiftedAngle, indexedOffset, comparePeriods, linearPi, progression, selectPeriods, seriesTex } from './periods.js';
+import { minusTurn } from './turns.js';
 import { indexedChain, integerSuffix, restrictArcs } from './arcwork.js';
 import { trigRelation, periodicInequality } from './trigineq.js';
+import { offset } from './arcs.js';
 import { exactTrig, trigAtom } from './trigexact.js';
 
 const unknown = () => ({ kind: 'unsupported', code: 'periodic', feedback: msg('solve.student.periodicUnknown') });
@@ -16,7 +18,7 @@ const pass = (code, feedback) => ({ kind: 'correct', code, feedback });
 // coefficients and a genuine linear progression in each parity class.
 function family(n, v, index) {
     if (n.type !== 'rel' || n.op !== '=') return null;
-    const lhs = angle(n.lhs, v);
+    const lhs = shiftedAngle(n.lhs, v);
     if (!lhs) return null;
     const alternating = nodeSome(n.rhs, (x) => x.type === 'pow' && numValue(x.base)?.eq(-1) && freeVars(x.exp).includes(index));
     const series = [];
@@ -29,10 +31,10 @@ function family(n, v, index) {
                   return num(parts[0].add(parts[2].mul(parity)).n % 2n ? -1 : 1);
               })
             : n.rhs;
-        const terms = linearPi(rhs, index);
-        if (!terms || !terms[0].isZero() || !terms[2].isZero() || terms[3].isZero()) return null;
-        const base = terms[1].sub(lhs.s).add(terms[3].mul(parity)).div(lhs.k);
-        const step = terms[3].mul(alternating ? 2 : 1).div(lhs.k);
+        const terms = indexedOffset(rhs, index);
+        if (!terms || terms.period.isZero()) return null;
+        const base = minusTurn(terms.base, lhs.s).add(terms.period.mul(parity)).div(lhs.k);
+        const step = terms.period.mul(alternating ? 2 : 1).div(lhs.k);
         series.push(progression(base, step));
     }
     return series;
@@ -44,13 +46,14 @@ export function indexedLine(input, ctx) {
     if (!suffix && !ctx.index && typeof input === 'string' && !/[nkm]/.test(input)) return null;
     if (!suffix && typeof input === 'string' && /[∈∪∅ℝ]|\\in\b/.test(input)) return null;
     const source = suffix ? input.slice(0, suffix.index) : input;
-    const node = typeof source === 'string' ? parse(source, { lang: ctx.lang, vars: [ctx.v] }) : source;
+    const written = typeof source === 'string' ? parse(source, { lang: ctx.lang, vars: [ctx.v] }) : source;
+    const node = ctx.angles ? substitute(written, ctx.angles) : written;
     const names = freeVars(node).filter((v) => v !== ctx.v);
     if (!names.length && !suffix) return null;
     const index = suffix?.[1] ?? ctx.index ?? names[0];
     if (!suffix && !ctx.index && (!['n', 'k', 'm'].includes(index) || ctx.names?.[index])) return null;
     if (names.length !== 1 || index !== names[0] || ctx.names?.[index]) return suffix ? unknown() : null;
-    const formula = eachLanguage((l) => tex(node, l) + ',\\quad ' + index + '\\in\\mathbb{Z}');
+    const formula = eachLanguage((l) => tex(written, l) + ',\\quad ' + index + '\\in\\mathbb{Z}');
     if (node.type === 'chain') return indexedChain(node, ctx.v, index, formula);
     const rows = node.type === 'list' ? node.items : [node];
     const parts = rows.map((n) => family(n, ctx.v, index));
@@ -74,7 +77,11 @@ export function trigLine(node, v, formula) {
     if (!periodic) {
         // An identity may hold everywhere except at the original poles.
         const cycle = periodicInequality(node, v)?.cycle;
-        if (cycle && !cycle.set.isFinite()) return { node, main: node, arcs: cycle, formula };
+        if (cycle) {
+            if (!cycle.set.isFinite()) return { node, main: node, arcs: cycle, formula };
+            const points = cycle.set.parts.map((p) => ({ base: offset(p.lo), period: cycle.period }));
+            return { node, main: node, periodic: points, formula };
+        }
     }
     return periodic ? { node, main: node, periodic, formula } : { formula, ...unknown() };
 }
