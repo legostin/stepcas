@@ -3,7 +3,7 @@ import { freeVars, mapNode, substitute, num, numValue, nodeSome } from '../core/
 import { parse } from '../core/parse.js';
 import { eachLanguage, msg } from '../i18n/index.js';
 import { IntervalSet, intervalTex, parseIntervalSet } from './intervals.js';
-import { tex } from './common.js';
+import { tex, texB } from './common.js';
 import { shiftedAngle, indexedOffset, comparePeriods, linearPi, progression, selectPeriods, seriesTex } from './periods.js';
 import { minusTurn } from './turns.js';
 import { indexedChain, integerSuffix, restrictArcs } from './arcwork.js';
@@ -125,8 +125,15 @@ export function comparePeriodic(a, b, v) {
                 : lost.length
                   ? ['lost-series', 'solve.student.lostSeries']
                   : ['extra-series', 'solve.student.extraSeries'];
-        const phase = lost.length && added.length ? phaseFeedback(a.main, b.main, v, p) : null;
-        return { ...fail(code, phase ?? msg(key, p)), lostSeries: lost, addedSeries: added };
+        let feedback = lost.length && added.length ? phaseFeedback(a.main, b.main, v, p) : null;
+        if (a.main?.op === '=') {
+            const { lhs, rhs } = a.main;
+            const bound = lhs.name === 'abs' ? rhs : rhs.name === 'abs' ? lhs : null;
+            if (bound && code === 'lost-series') feedback = msg('solve.trigIneq.absLost', p);
+            if (bound && code === 'extra-series' && bound.name !== 'abs' && freeVars(bound).includes(v))
+                feedback = msg('solve.trigIneq.absExtra', { ...p, bound: texB(bound) });
+        }
+        return { ...fail(code, feedback ?? msg(key, p)), lostSeries: lost, addedSeries: added };
     }
     return pass('same-series', msg('solve.student.sameSeries'));
 }

@@ -2,6 +2,12 @@
 // and expects an answer with steps, so an example that stops working fails the build.
 export const EXAMPLES = {
     equation: [
+        { tag: 'Two signs of sine', ru: 'Два знака синуса', f: { q: '|sin(x)|=1/3' } },
+        { tag: 'Four roots on a turn', ru: 'Четыре корня за оборот', f: { q: '|sin(x)|=1/3', interval: '[0;2pi]' } },
+        { tag: 'A shorter period', ru: 'Меньший период', f: { q: '|tan(x)|=1' } },
+        { tag: 'Keep the right side nonnegative', ru: 'Неотрицательная правая часть', f: { q: '|sin(x)|=cos(x)' } },
+        { tag: 'A sum of absolute values', ru: 'Сумма модулей', f: { q: '|sin(x)|+|cos(x)|=sqrt(2)' } },
+        { tag: 'Intervals of roots', ru: 'Промежутки корней', f: { q: '|tan(x)|=tan(x)', interval: '[0;2pi]' } },
         { tag: 'Combine into one sine', ru: 'Сводим к одному синусу', f: { q: '3sin(x)+4cos(x)=3' } },
         { tag: 'Choose the quadrant', ru: 'Определяем четверть', f: { q: '-3sin(2x)+4cos(2x)=2' } },
         { tag: 'A whole period after rotation', ru: 'Полный период после сдвига', f: { q: '4sin(x)+3cos(x)=4', interval: '[0;2pi]' } },
@@ -56,6 +62,41 @@ export const EXAMPLES = {
         { tag: 'complex roots', f: { q: 'x^3 = 1', complex: true } },
     ],
     check: [
+        { tag: 'Both signs of sine', ru: 'Оба знака синуса', f: { q: '|sin(x)|=1/3\nsin(x)=1/3 or sin(x)=-1/3\n\n  α=asin(1/3)\n  x=±α+pi*k' } },
+        { tag: 'One sign is missing', ru: 'Забыли второй знак', f: { q: '|sin(x)|=1/3\n\n  sin(x)=1/3\n  x=(-1)^k*asin(1/3)+pi*k' }, review: 'incorrect' },
+        {
+            tag: 'Two cases, one period',
+            ru: 'Два случая и один период',
+            f: { q: '|tan(x)|=1\ntan(x)=1 or tan(x)=-1\n\n1) x=pi/4+pi*k\n2) x=-pi/4+pi*k\n\nx=pi/4+pi*k/2' },
+        },
+        { tag: 'Equal absolute values', ru: 'Равные модули', f: { q: '|sin(x)|=|cos(x)|\nsin(x)=cos(x) or sin(x)=-cos(x)\nx=pi/4+pi*k/2' } },
+        { tag: 'A signed right side', ru: 'Знак правой части', f: { q: '|sin(x)|=cos(x)\nsin(x)=cos(x);sin(x)=-cos(x);cos(x)>=0\nx=±pi/4+2pi*k' } },
+        {
+            tag: 'A sign lost by squaring',
+            ru: 'Потеря условия при возведении в квадрат',
+            f: { q: '|sin(x)|=cos(x)\n  sin(x)^2=cos(x)^2' },
+            review: 'incorrect',
+        },
+        { tag: 'Close to the origin', ru: 'Между двумя границами', f: { q: '|sin(x)|<1/3\n-1/3<sin(x)<1/3\n\nα=asin(1/3)\nx∈(-α;α)+pi*k' } },
+        { tag: 'Keep both outer arcs', ru: 'Две внешние дуги', f: { q: '|sin(x)|>=1/3\nsin(x)<=-1/3 or sin(x)>=1/3\n\nα=asin(1/3)\nx∈[α;pi-α]+pi*k' } },
+        {
+            tag: 'The pole stays excluded',
+            ru: 'Точка разрыва исключена',
+            f: { q: '|tan(x)|>=1\ntan(x)<=-1 or tan(x)>=1\nx∈[pi/4;pi/2)+pi*k ∪ (pi/2;3pi/4]+pi*k' },
+        },
+        { tag: 'Forgot the pole', ru: 'Забыли про разрыв', f: { q: '|tan(x)|>=1\n\ntan(x)<=-1 or tan(x)>=1\n  x∈[pi/4;3pi/4]+pi*k' }, review: 'incorrect' },
+        { tag: 'A nonnegative sine', ru: 'Синус без смены знака', f: { q: '|sin(x)|=sin(x); x∈[0;2pi]\n  sin(x)>=0\n  [0;pi]∪{2pi}' } },
+        {
+            tag: 'Shift inside an absolute value',
+            ru: 'Сдвиг внутри модуля',
+            f: { q: '|3sin(x)+4cos(x)|<=2\nφ=atan(4/3)\n|5sin(x+φ)|<=2\n-2/5<=sin(x+φ)<=2/5\nα=asin(2/5)\nx∈[-α-φ;α-φ]+pi*k' },
+        },
+        { tag: 'A sum of two distances', ru: 'Сумма двух модулей', f: { q: '|sin(x)|+|cos(x)|=1\nsin(x)cos(x)=0\nsin(2x)=0\nx=pi*k/2' } },
+        {
+            tag: 'Absolute values in a chain',
+            ru: 'Цепочка с модулем',
+            f: { q: '0<|cos(x)|<=1/2\n-1/2<=cos(x)<=1/2;cos(x)!=0\nx∈[pi/3;pi/2)+pi*k ∪ (pi/2;2pi/3]+pi*k' },
+        },
         {
             tag: 'Amplitude and shift',
             ru: 'Амплитуда и сдвиг',
@@ -568,6 +609,14 @@ export const EXAMPLES = {
         { tag: 'interval', f: { q: '-1 < 2x + 3 <= 7\n-4 < 2x <= 4\n-2 < x <= 2\n(-2; 2]' } },
     ],
     inequality: [
+        { tag: 'Between two sine bounds', ru: 'Синус между двумя границами', f: { q: '|sin(x)|<1/3' } },
+        { tag: 'Tangent with a missing point', ru: 'Тангенс с выколотой точкой', f: { q: '|tan(x)|>=1' } },
+        { tag: 'Shifted sine in absolute value', ru: 'Сдвинутый синус под модулем', f: { q: '|3sin(x)+4cos(x)|<=2' } },
+        { tag: 'A negative factor', ru: 'Отрицательный множитель', f: { q: '-3|cos(x)|+2>1' } },
+        { tag: 'Four quadrants', ru: 'Четыре четверти', f: { q: '|sin(x)|+|cos(x)|>1' } },
+        { tag: 'Two competing magnitudes', ru: 'Сравниваем два модуля', f: { q: '|3sin(x)|>=|4cos(x)|', interval: '[0;2pi]' } },
+        { tag: 'Absolute value with one exclusion', ru: 'Модуль с исключённым значением', f: { q: '0<|cos(x)|<=1/2' } },
+        { tag: 'A variable bound', ru: 'Переменная граница', f: { q: '|sin(x)|<cos(x)' } },
         { tag: 'A sine with a phase shift', ru: 'Синус со сдвигом', f: { q: '3sin(x)+4cos(x)>3' } },
         { tag: 'The height at zero', ru: 'Высота при нулевом угле', f: { q: '2sin(3x)+cos(3x)<=1' } },
         { tag: 'A negative cosine term', ru: 'Минус перед косинусом', f: { q: 'sin(x)-2cos(x)>=0' } },

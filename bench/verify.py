@@ -323,6 +323,69 @@ def phase_check(t, rel, var, ans):
     return 'ok', None
 
 
+def abs_trig_check(t, rel, var, ans):
+    """Check a nonnegative comparison on each monotone quadrant of sin²(kx)."""
+    # Abs(tan u) and Abs(cot u) are nonnegative on their domains. SymPy
+    # cannot infer the global sign because the argument has real poles.
+    if not all(side.func == Abs or side.is_nonnegative for side in (rel.lhs, rel.rhs)):
+        return 'unverified', 'squaring needs two nonnegative sides'
+    args = {f.args[0] for f in rel.atoms(sin, cos, tan, cot)}
+    if len(args) != 1:
+        return 'unverified', 'expected one angle'
+    u, = args
+    k = u.coeff(var)
+    if k.is_Integer is not True or k <= 0 or u != k*var:
+        return 'unverified', 'expected a positive multiple of x'
+    # Squaring preserves the comparison here. The original poles stay excluded.
+    z = Symbol('z', real=True)
+    def square(side):
+        return (side.args[0] if side.func == Abs else side)**2
+    expr = (square(rel.lhs) - square(rel.rhs)).xreplace({
+        sin(u)**2: z, cos(u)**2: 1-z, tan(u)**2: z/(1-z), cot(u)**2: (1-z)/z})
+    if expr.free_symbols != {z}:
+        return 'unverified', 'could not reduce to sine squared'
+    num, den = sp.fraction(sp.cancel(expr))
+    roots = solveset(num, z, Interval.open(0, 1))
+    if roots.is_finite_set is not True or len(roots) != 1 or solveset(den, z, Interval.open(0, 1)) != EmptySet:
+        return 'unverified', 'expected one crossing in each quadrant'
+    crossing, = roots
+    period = pi/k
+    bounded = 'interval' in t
+    if bounded and list(map(ev, t['interval'])) != [0, 2*pi]:
+        return 'unverified', 'expected a closed turn'
+    window = Interval(0, 2*pi) if bounded else Interval.Ropen(0, period)
+    if 'families' in ans:
+        if any(ev(p) != period for _, p in ans['families']):
+            return 'MISMATCH', 'incorrect family period'
+        want = FiniteSet(*(ev(b) for b, _ in ans['families']))
+    elif 'roots' in ans:
+        want = FiniteSet(*map(ev, ans['roots']))
+    else:
+        if not bounded and ev(ans['period']) != period:
+            return 'MISMATCH', 'incorrect interval period'
+        want = parse_set(ans.get('base', ans.get('set')))
+    if want - window != EmptySet:
+        return 'MISMATCH', 'answer outside the window'
+    axes = [period*i/2 for i in range(4*k + 1 if bounded else 3)]
+    points = sorted(set(want.boundary) - set(axes), key=lambda q: N(q, 40))
+    if len(points) + 1 != len(axes):
+        return 'MISMATCH', 'wrong number of crossings'
+    for i, p in enumerate(points):
+        a, b = axes[i:i+2]
+        if simplify(p-a).is_positive is not True or simplify(b-p).is_positive is not True:
+            return 'MISMATCH', 'crossing outside the quadrant'
+        if simplify(sin(k*p)**2 - crossing) != 0:
+            return 'MISMATCH', f'wrong crossing at {p}'
+        start, end = i % 2, 1 - i % 2
+        # The open cells have constant signs. Evaluate at interior z values.
+        for q, value in [(a, start), ((a+p)/2, (start+crossing)/2), (p, crossing), ((p+b)/2, (end+crossing)/2), (b, end)]:
+            pole = (value == 1 and rel.has(tan)) or (value == 0 and rel.has(cot))
+            expected = S.false if pole or q not in window else rel.func(expr.subs(z, value), 0)
+            if want.contains(q) != expected:
+                return 'MISMATCH', f'wrong endpoint or cell at {q}'
+    return 'ok', None
+
+
 def trig_inequality_check(t, rel, var, ans):
     """Recompute sign cells with SymPy, checking the bracket at each boundary exactly."""
     from sympy.calculus.util import continuous_domain
@@ -491,6 +554,8 @@ def check(t):
     NS[t.get('v', 'x')] = v
     if t['id'].startswith('gen-phase-trig-'):
         return phase_check(t, ev(t['task']), v, ans)
+    if t['id'].startswith('gen-abs-trig-'):
+        return abs_trig_check(t, ev(t['task']), v, ans)
     if op == 'solve':
         e = ev(t['task'])
         eq = e if isinstance(e, sp.Equality) else Eq(e, 0)

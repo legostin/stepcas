@@ -252,7 +252,7 @@ export function solveEquation(input, v = 'x', opts = {}) {
     if (opts.onlyTrig && !nodeSome(node, (n) => n.type === 'fn' && TRIG_FN.includes(n.name))) {
         return finish(UNSUP(msg('solve.equation.there_are_no_trigonometric_functions_in')), v, withSteps);
     }
-    const ctx = { v, domain: opts.domain === 'complex' ? 'complex' : 'real', depth: 0, rejected: [] };
+    const ctx = { v, domain: opts.domain === 'complex' ? 'complex' : 'real', depth: 0, rejected: [], interval: () => toIntervalOpt(opts.interval, opts.lang) };
     const steps = [];
     const conds = collectConds(node, v);
     let odz = null;
@@ -277,7 +277,10 @@ export function solveEquation(input, v = 'x', opts = {}) {
     steps.push(...core.steps);
     const res = { ...core, steps, odz, check: [] };
     if (core.kind === 'roots' && core.periodic) {
-        const f = filterFamilies(core.families, node, v, conds);
+        // Absolute-value cases already intersected the exact sign charts of
+        // the original expressions. Sampling near a pole can erase a whole
+        // certified family when the root rounds to the pole in binary64.
+        const f = core.type === 'abs' ? { kept: core.families, dropped: [], checks: [] } : filterFamilies(core.families, node, v, conds);
         res.check = f.checks.map((c) => ({ root: approxNode(c.x), approx: c.x, n: c.n, ok: c.ok }));
         if (f.dropped.length) {
             steps.push(
@@ -292,7 +295,7 @@ export function solveEquation(input, v = 'x', opts = {}) {
         res.families = fams;
         res.roots = familiesToRoots(fams);
         if (!fams.length) res.kind = 'none';
-        else {
+        else if (f.checks.length) {
             steps.push(
                 step({
                     title: msg('solve.equation.check'),
@@ -302,7 +305,7 @@ export function solveEquation(input, v = 'x', opts = {}) {
                 }),
             );
         }
-        const iv = toIntervalOpt(opts.interval, opts.lang);
+        const iv = ctx.interval();
         if (iv && fams.length) {
             const sel = rootsOnInterval(fams, iv);
             if (sel) {

@@ -657,6 +657,15 @@ For a reduction of `a sin(u) + b cos(u)` to a shifted sine, the steps
 both coordinates of the shift φ and the resulting identity. The sign of b fixes
 the sign of φ when starting from `acos(a/R)`.
 
+For trigonometric absolute values, StepCAS compares the signs on a full period.
+`solveTrig('|sin(x)|=1/3')` gives two families of period π. With `interval: '[0;2pi]'`
+there are four roots in `inInterval`. A sum such as `|sin(x)|+|cos(x)|=1` has a
+single family of period π/2. Here the original signs and poles are checked by the
+periodic sets themselves. The numeric spot-check list `check` stays empty.
+Some equalities have entire intervals of roots. For example, `|sin(x)|=sin(x)`
+on [0, 2π] gives `kind: 'set'` with `[0;pi]∪{2pi}`. Without a bounded interval the
+equation API currently reports `unsupported` for this repeating interval answer.
+
 **`solveInequality(input, v = 'x', {steps, interval})`** returns
 `{ok, kind: 'set', set: IntervalSet, steps, signChart, answer, type, odz?, approx?}` for ordinary sets,
 including the empty set and the whole real line. A chain `a < f ≤ b` is split and intersected, `f ≠ g` is the
@@ -682,6 +691,13 @@ auxiliary angle as an equation. For example, `solveInequality('3sin(x)+4cos(x)>=
 returns one point per turn. Changing the comparison to `>5` gives the empty set.
 This reduction requires affine arguments, exact real coefficients and a supported
 shift and boundary angle. A divisor containing the variable needs a separate domain check.
+
+For `|f| < g`, intersect `f < g` and `f > -g`. For `|f| >= g`, take the union of
+`f >= g` and `f <= -g`. This also works with a variable bound such as `|sin(x)|<cos(x)`.
+Comparisons and sums of up to two distinct, non-nested absolute values can use separate
+sign cases if every resulting condition has a certified periodic solution. Poles stay
+excluded even for `|tan(x)|>=0`. An absolute value around an affine combination of sine
+and cosine can use the auxiliary-angle reduction in each branch.
 
 A rational expression in a single sine, cosine, tangent or cotangent can use a sign chart
 in the function value. For example, `(3sin(x)-1)/(2sin(x)+1)>=0` accepts values in
@@ -822,6 +838,17 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
   can remain unproved. When exact cancellation and rational bounds cannot decide an ordering
   the checker returns `unsupported`. Limits include degree 48, 4096 terms expanded per
   common-period comparison and 400 candidates per interval selection. Sampled agreement cannot pass a step.
+- For `|sin(x)|=cos(x)`, the line `sin(x)=cos(x); sin(x)=-cos(x); cos(x)>=0`
+  applies the nonnegative sign condition to both alternatives. Omitting it gives extra
+  solutions. The final answer is `x=±pi/4+2pi*k`. For an inequality you can write
+  both cases explicitly, including the original exclusions.
+
+  ```text
+  |tan(x)|>=1
+  tan(x)<=-1 or tan(x)>=1
+
+  x∈[pi/4;pi/2)+pi*k ∪ (pi/2;3pi/4]+pi*k
+  ```
 - For trigonometric inequalities, `pi/6+2pi*k<=x<=5pi/6+2pi*k`,
   `x∈[pi/6+2pi*k;5pi/6+2pi*k]` and `x∈[pi/6;5pi/6]+2pi*k` describe the same set.
   The index must be an integer and both endpoints must move by the same amount. Append
@@ -1202,7 +1229,10 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
   signed coefficients from a Pythagorean triple and a closed interval [0, 2π].
   The first two levels return `answer.families` for equations or `answer.base` and
   `answer.period` for inequalities. Level 3 returns `answer.roots` or `answer.set`.
-- `TASK_KINDS` includes 42 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `abs-trig-eq` and `abs-trig-ineq` use absolute sine or cosine at level 1, tangent or
+  cotangent with poles at level 2, and two absolute values on [0, 2π] at level 3.
+  The answer fields follow the same convention as the auxiliary-angle tasks above.
+- `TASK_KINDS` includes 44 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.

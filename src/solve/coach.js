@@ -216,6 +216,7 @@ export function nextHint(row, pending) {
     if (row.definition?.lhs.type === 'fn') return msg('solve.trigIneq.coordinate');
     if (row.definition) return msg('solve.student.hint.rewrite', { name: texB(row.definition.lhs) });
     if ((row.arcs || row.restrictedArcs || row.series || row.periodic) && row.node?.type === 'rel' && !row.index) {
+        if (nodeSome(row.node, (n) => n.type === 'fn' && n.name === 'abs' && !constant(n))) return msg('solve.trigIneq.absSign');
         const form = harmonicForm(row.node, freeVars(row.node)[0]);
         if (form?.sa && form.sb) return msg('solve.trigIneq.amplitudeHint');
     }

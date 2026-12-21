@@ -258,6 +258,17 @@ export default {
         both_sides_are_positive_so_we: 'Both sides are positive, so we may take logarithms; $\\ln a^{f} = f\\ln a$.',
     },
     trigIneq: {
+        openAbs: 'Remove the absolute value',
+        absLost: 'Check both signs when removing the absolute value. One missing family is $%{lost}$.',
+        absExtra: 'An absolute value cannot be negative. Keep the condition $%{bound}\\ge 0$ and check the extra family $%{added}$ in the original equation.',
+        absZero: 'The absolute value is zero exactly when its argument is zero.',
+        absNeither: 'Exclude both equal and opposite values.',
+        absSign: 'When the expression inside the absolute value is negative, change its sign. Keep the sign restriction in each case.',
+        absBoth: 'Compare one expression with both the other expression and its negative. The two comparisons must point in the same direction.',
+        absInside: 'Both bounds must hold at once. Intersect the two sets and exclude any poles.',
+        absOutside: 'Either outer inequality is enough. Take the union and exclude any poles.',
+        absUnion: 'Combine the cases and check the period',
+        absIntervals: 'The solutions include repeating intervals. This equation needs more than a list of root families.',
         changedPhase:
             'Expand the shifted angle and check its sign. The original coefficients of $\\sin(%{u})$ and $\\cos(%{u})$ were $%{a}$ and $%{b}$. Account for any common factor. This step loses $%{lost}$ and adds $%{added}$.',
         amplitudeHint:

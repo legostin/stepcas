@@ -6,6 +6,7 @@ import { arcs, arcAnswer, arcDifference, constantArcs, combineArcs, fullArcs, ra
 import { simpOr, tex, texB } from './common.js';
 import { IntervalSet, intervalTex } from './intervals.js';
 import { auxiliarySteps, harmonicChart } from './trigphase.js';
+import { absoluteCases } from './trigabs.js';
 import { membership, valueReduction } from './trigvalues.js';
 import { compareTurns, minusTurn } from './turns.js';
 import { piNode } from './periods.js';
@@ -370,6 +371,7 @@ export function periodicInequality(node, v, steps = false) {
                 : [],
         };
     }
+    if (nodeSome(node, (n) => n.type === 'fn' && n.name === 'abs' && freeVars(n).includes(v))) return absoluteCases(node, v, steps, periodicInequality);
     const chart = directChart(node, v);
     if (!chart) {
         const reduced = substitutionReduction(node, v, steps) ?? signCases(node, v, steps);

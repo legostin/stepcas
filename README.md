@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 450 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 478 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -115,7 +115,7 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 57 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 63 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
 From a supported equation, inequality or system, **Try this problem in Check steps** opens a fresh attempt
@@ -215,6 +215,26 @@ Try [вспомогательный угол](https://legostin.github.io/stepcas
 or [find the sign error on line 5](https://legostin.github.io/stepcas/#m=check&lang=en&topic=phase-trig-ineq-2&q=3sin%28x%29%2B4cos%28x%29%3E3%0A%0A%20%20R%3Dsqrt%283%5E2%2B4%5E2%29%3D5%0A%20%20%CF%86%3D-atan%284%2F3%29%0A%20%20cos%28%CF%86%29%3D3%2FR%3B%20sin%28%CF%86%29%3D4%2FR).
 The checker tests each equality in the amplitude calculation. Naming an angle leaves the
 problem open until you use it to give all the solutions.
+
+An absolute value can give two signs and a shorter period. For example, `|tan(x)|=1`
+has two roots in each interval of length π with one end excluded. You can solve the
+branches on separate lines and then combine them.
+
+```text
+|tan(x)|=1
+tan(x)=1 or tan(x)=-1
+
+1) x=pi/4+pi*k
+2) x=-pi/4+pi*k
+
+x=pi/4+pi*k/2
+```
+
+Try [оба знака синуса](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=abs-trig-eq-1&q=%7Csin%28x%29%7C%3D1%2F3%0Asin%28x%29%3D1%2F3%20%D0%B8%D0%BB%D0%B8%20sin%28x%29%3D-1%2F3%0A%0A%20%20%CE%B1%3Dasin%281%2F3%29%0A%20%20x%3D%C2%B1%CE%B1%2Bpi%2Ak),
+[a sum of absolute values](https://legostin.github.io/stepcas/#m=check&lang=en&topic=abs-trig-eq-3&q=%7Csin%28x%29%7C%2B%7Ccos%28x%29%7C%3D1%0Asin%28x%29cos%28x%29%3D0%0Asin%282x%29%3D0%0Ax%3Dpi%2Ak%2F2)
+or [пропущенный разрыв тангенса](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=abs-trig-ineq-2&q=%7Ctan%28x%29%7C%3E%3D1%0A%0Atan%28x%29%3C%3D-1%20%D0%B8%D0%BB%D0%B8%20tan%28x%29%3E%3D1%0A%20%20x%E2%88%88%5Bpi%2F4%3B3pi%2F4%5D%2Bpi%2Ak).
+If the other side can change sign, keep its sign condition. Squaring `|sin(x)|=cos(x)`
+alone would add roots with negative cosine.
 
 For a trigonometric fraction, the denominator can be positive or negative. Both cases
 contribute angles here. The numerator can vanish, so the left end of each interval is
@@ -594,7 +614,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-There are 42 families of exam-style tasks. The generators construct the expected answers independently
+There are 44 families of exam-style tasks. The generators construct the expected answers independently
 of the solver. The same seed gives the same task with a given generator version.
 
 ```js
@@ -634,7 +654,7 @@ with SymPy and flags cases it cannot verify. The benchmark uses numeric toleranc
 including system answers. Separate tests check exact signs, equivalence and case coverage.
 The [report](bench/REPORT.md) measures this corpus only.
 
-The 1524 generated cases include 1512 reproducible tasks and 12 earlier power exercises preserved
+The 1596 generated cases include 1584 reproducible tasks and 12 earlier power exercises preserved
 in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
 writing files. This check is part of `npm run check`.
 
@@ -652,6 +672,11 @@ For the 72 auxiliary-angle tasks, run
 Each generated line cuts the unit circle twice. The verifier substitutes both crossings
 into the original expression and checks the signs between them using the derivative.
 
+For the 72 generated tasks with trigonometric absolute values, run
+`node bench/prep-verify.mjs && python3 bench/verify.py --prefix gen-abs-trig- --all`.
+The verifier squares the two nonnegative sides and solves for the squared sine.
+It checks each quadrant separately and excludes the original poles.
+
 | | tasks | solved | wrong | with steps |
 |---|---:|---:|---:|---:|
 | ЕГЭ, профиль | 212 | 100% | 0 | 100% |
@@ -659,10 +684,10 @@ into the original expression and checks the signs between them using the derivat
 | ОГЭ | 54 | 100% | 0 | 100% |
 | ЕНТ | 67 | 100% | 0 | 100% |
 | First-year course | 190 | 100% | 0 | 100% |
-| Generated | 1524 | 100% | 0 | 100% |
+| Generated | 1596 | 100% | 0 | 100% |
 
-A wrong answer counts against the engine. A refusal only counts as unsolved. New methods check their answers by
-substituting them back.
+A wrong answer counts against the engine. A refusal only counts as unsolved. Separate tests check
+the printed solutions, including whether the checker accepts the solver's own answers.
 
 ### Grading student work
 
@@ -671,10 +696,10 @@ The suite checks each transition, the first issue line and whether a derivation 
 It includes a wrong intermediate step followed by the right answer, a missing case and a squaring
 step that needs a later check. The expected verdicts are specified independently of the solver.
 
-On the same 100 synthetic templates with eight choices of constants in two languages,
-[the previous version](https://github.com/legostin/stepcas/commit/84b35400bfe51e57b2675a000c10f552ed67866a)
-matched 1344 of 1600 submissions. With auxiliary angles, the checker matches all 1600,
-grades all 3920 transitions as labelled and locates the first error in all 832 incorrect
+On the same 112 synthetic templates with eight choices of constants in two languages,
+[the previous version](https://github.com/legostin/stepcas/commit/e48d4678811d2add3b53442dd547bfa8df1de8c2)
+matched 1600 of 1792 submissions. With trigonometric absolute values, the checker matches all 1792,
+grades all 4400 transitions as labelled and locates the first error in all 928 incorrect
 submissions. The templates share structure across constants and languages. Classroom accuracy
 and performance relative to other checkers remain unmeasured.
 
@@ -689,7 +714,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 2067 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 2139 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 

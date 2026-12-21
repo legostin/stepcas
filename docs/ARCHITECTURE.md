@@ -260,6 +260,14 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   `solve/bindings.js` checks amplitude equalities and coordinates of named angles while
   preserving the current problem. The subsequent equation or inequality still needs an
   independent comparison of solution sets.
+  `solve/trigabs.js` splits absolute-value comparisons into unions of intersections.
+  An isolated absolute value uses the two bounds directly. Sums keep the sign of each
+  argument as a separate restriction, with up to four branches. This operates on the
+  original expression before cancellation. The solver and checker share these periodic
+  sets. For a finite set per period, `solve/abs.js` converts the exact points to root
+  families. A floating-point sample can coincide with a pole even when the exact point
+  lies beside it, so these families skip the ordinary numeric filter. A bounded window
+  can also select intervals of equality.
   For inequalities, `solve/trigineq.js` uses a unit circle or the sign of the half-angle fraction.
   If a quadratic substitution in sine or cosine yields two distinct real roots, the worked solution
   shows the allowed function values and each corresponding set of angles. Where the original
@@ -281,6 +289,9 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   For generated auxiliary-angle tasks the verifier counts the two simple intersections
   of a line with the unit circle. It substitutes the proposed boundaries into the original
   wave and uses the derivative at each crossing to determine the sign to its right.
+  For generated absolute-value tasks it independently reduces the squared comparison
+  to a rational function of sin²(kx), checks one crossing per quadrant and tests
+  both sides of every cut with the original domain restrictions.
   `solve/verify.js` compares adjacent states. `solve/coach.js` reads the submitted form to recognise explicit
   answers and suggest the next move. Parsed nodes live in `step.data`, independently of the solver’s TeX.
   Matching a student's method to a specific solver trace would require richer data in those traces.

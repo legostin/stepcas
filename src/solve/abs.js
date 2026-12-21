@@ -1,6 +1,6 @@
 // solve/abs — equations with absolute values.
 
-import { containsVar, sym, div, neg, substitute, add, mul, mapNode } from '../core/ast.js';
+import { containsVar, sym, div, neg, substitute, add, mul, mapNode, rel } from '../core/ast.js';
 import { Poly } from '../core/poly.js';
 import { N0, N1, TMP, approxOf, exactZero, isolated, linearIn, orTex, outermost, replaceNode, simpOr, tex } from './common.js';
 import { reject, mergeRoots, rootsTex } from './roots.js';
@@ -8,6 +8,10 @@ import { IntervalSet } from './intervals.js';
 import { partStep, pushPart, solveAnyPoly } from './polynomial.js';
 import { msg, notation, eachLanguage } from '../i18n/index.js';
 import { step } from '../core/steps.js';
+import { fullArcs, offset, selectArcs } from './arcs.js';
+import { familiesToRoots, mkFamily } from './families.js';
+import { piNode } from './periods.js';
+import { periodicInequality, trigRelation } from './trigineq.js';
 
 // ---------------------------------------------------------------- absolute value
 
@@ -15,6 +19,26 @@ export function solveAbs(lhs, rhs, E, ctx) {
     const v = ctx.v;
     const A = outermost(E, (n) => n.type === 'fn' && n.name === 'abs' && containsVar(n, v));
     if (!A.length) return null;
+    // Never pass an integer-indexed family to the ordinary finite-root filter.
+    // The two signs can even meet in a single family with a shorter period.
+    const original = rel('=', lhs, rhs);
+    if (trigRelation(original, v)) {
+        const result = periodicInequality(original, v, true);
+        if (result) {
+            const { cycle, steps } = result;
+            if (fullArcs(cycle)) return { kind: 'all', roots: [], steps, type: 'abs' };
+            if (!cycle.set.isFinite()) {
+                const range = ctx.depth === 0 && ctx.interval?.();
+                const set = range && selectArcs(cycle, range);
+                if (!set) return { kind: 'unsupported', roots: [], steps, reason: msg('solve.trigIneq.absIntervals') };
+                steps.push(step({ title: msg('solve.trigIneq.restrict'), rule: 'trig-restrict', text: msg('solve.trigIneq.restrictText') }));
+                return { kind: set.isEmpty() ? 'none' : 'set', set, roots: [], steps, type: 'abs' };
+            }
+            const families = cycle.set.parts.map((p) => mkFamily(piNode(offset(p.lo)), piNode(cycle.period)));
+            return { kind: families.length ? 'roots' : 'none', roots: familiesToRoots(families), families, steps, type: 'abs', periodic: true };
+        }
+        return null;
+    }
     const steps = [];
     if (A.length === 1) {
         const f = A[0].args[0];

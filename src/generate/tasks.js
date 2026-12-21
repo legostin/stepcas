@@ -245,6 +245,66 @@ function phaseTask(g, level, inequality) {
     return { op: 'ineq', task, prompt: msg('generate.tasks.solve_inequality'), answer: { base: setText(parts), period } };
 }
 
+// One crossing in each quadrant, with opposite points identified by |f|.
+// Solve the last level on a closed turn so the endpoints can both belong.
+function absoluteTrigTask(g, level, inequality) {
+    const bounded = level === 3;
+    const d = g.pick([3, 5, 7, 11, 13, 17]),
+        n = g.int(1, d - 1);
+    const k = bounded ? 1 : g.int(1, 4);
+    const f = g.pick(level === 2 ? ['tan', 'cot'] : ['sin', 'cos']);
+    const atom = '|' + f + '(' + kx(k) + ')|';
+    const lhs = bounded ? '|' + d + 'sin(x)|' : atom;
+    const rhs = bounded ? '|' + (n === 1 ? '' : n) + 'cos(x)|' : n + '/' + d;
+    const divide = (s) => (k === 1 ? s : s + '/' + k);
+    const period = divide('pi');
+    const alpha = divide((bounded ? 'atan' : 'a' + f) + '(' + n + '/' + d + ')');
+    const beta = period + '-' + alpha;
+    const interval = ['0', '2pi'];
+    if (!inequality) {
+        const task = lhs + ' = ' + rhs;
+        if (bounded)
+            return {
+                op: 'solve',
+                task,
+                interval,
+                answer: { roots: [alpha, beta, 'pi+' + alpha, '2pi-' + alpha] },
+                prompt: msg('generate.tasks.solve_and_find_roots_on', { lo: '0', hi: '2pi' }),
+            };
+        return {
+            op: 'solve',
+            task,
+            prompt: SOLVE,
+            answer: {
+                families: [
+                    [alpha, period],
+                    [beta, period],
+                ],
+            },
+        };
+    }
+    const above = g.pick([true, false]),
+        closed = g.pick([true, false]);
+    const task = lhs + (above ? ' >' : ' <') + (closed ? '= ' : ' ') + rhs;
+    const left = closed ? '[' : '(',
+        right = closed ? ']' : ')';
+    const band = (lo, hi, l = left, r = right) => l + lo + '; ' + hi + r;
+    if (bounded) {
+        const gamma = 'pi+' + alpha,
+            delta = '2pi-' + alpha;
+        const parts = above ? [band(alpha, beta), band(gamma, delta)] : [band('0', alpha, '['), band(beta, gamma), band(delta, '2pi', left, ']')];
+        return { op: 'ineq', task, interval, answer: { set: setText(parts) }, prompt: msg('generate.tasks.solve_on_interval', { lo: '0', hi: '2pi' }) };
+    }
+    const middle = above === (f === 'sin' || f === 'tan');
+    const pole = 'pi/' + 2 * k;
+    const base = !middle
+        ? setText([band('0', alpha, f === 'cot' ? '(' : '['), band(beta, period, left, ')')])
+        : f === 'tan'
+          ? setText([band(alpha, pole, left, ')'), band(pole, beta, '(')])
+          : band(alpha, beta);
+    return { op: 'ineq', task, prompt: msg('generate.tasks.solve_inequality'), answer: { period, base } };
+}
+
 const GEN = {
     'linear-eq'(g, level) {
         const r = level >= 3 ? q(g.nz(-9, 9)).div(q(g.pick([2, 3, 4, 5]))) : q(g.int(-9, 9));
@@ -1251,6 +1311,8 @@ const GEN = {
     },
     'phase-trig-eq': (g, level) => phaseTask(g, level, false),
     'phase-trig-ineq': (g, level) => phaseTask(g, level, true),
+    'abs-trig-eq': (g, level) => absoluteTrigTask(g, level, false),
+    'abs-trig-ineq': (g, level) => absoluteTrigTask(g, level, true),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));
