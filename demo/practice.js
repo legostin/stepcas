@@ -24,6 +24,12 @@ const choices = [
     ['radical-system', 'Systems with absolute values', 'Системы с модулем', 1],
     ['radical-system', 'Circle and square root', 'Окружность и квадратный корень', 2],
     ['radical-system', 'Two square roots', 'Два квадратных корня', 3],
+    ['combined-root-system', 'Isolate a square root', 'Выделение корня', 1],
+    ['combined-root-system', 'Elimination with two roots', 'Исключение одного из корней', 2],
+    ['combined-root-system', 'Sum of square roots', 'Сумма квадратных корней', 3],
+    ['absolute-system', 'Isolate an absolute value', 'Выделение модуля', 1],
+    ['absolute-system', 'Two absolute values', 'Два модуля', 2],
+    ['absolute-system', 'Eight intersections', 'Восемь точек пересечения', 3],
 ];
 
 export const TOPICS = choices.map(([family, en, ru, level]) => ({ id: level ? family + '-' + level : family, family, en, ru, level }));

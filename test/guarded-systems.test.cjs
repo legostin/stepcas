@@ -94,6 +94,7 @@ test('root notation on either side, multiple guards and unsupported forms', () =
         assert.equal(E.checkStep(q, '(2,-2) or (-2,0)').valid, false, q);
     }
     for (const [q, answer] of [
+        ['x^2=2 and y=1+sqrt(x)', '(sqrt(2),1+sqrt(sqrt(2)))'],
         ['x=|y| and y=|x-2|', '(1,1)'],
         ['x=sqrt(y+2) and y=sqrt(x+2)', '(2,2)'],
         ['x^2=4 and y=-|x-2|', '(-2,-4) or (2,0)'],
@@ -101,7 +102,7 @@ test('root notation on either side, multiple guards and unsupported forms', () =
         ['x^2=4 and y=sqrt(x-3)', '∅'],
     ])
         assert.equal(E.checkStep(q, answer).complete, true, q);
-    for (const q of ['x^2=2; y=sqrt(1/(x+1))', 'x^2=2; y=1+sqrt(x)', 'x^2=2; y=abs(x/x)']) {
+    for (const q of ['x^2=2; y=sqrt(1/(x+1))', 'x^2=2; y=abs(x/x)']) {
         assert.equal(E.solveSystem2(q).kind, 'unsupported', q);
         assert.equal(E.checkStep(q.replace(';', ' and'), '(1,1)').valid, null, q);
     }

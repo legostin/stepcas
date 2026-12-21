@@ -1,7 +1,7 @@
 // solve/elimination — explain exact elimination and the matching of coordinates in polynomial systems.
 
 import { Poly } from '../core/poly.js';
-import { add, div, mul, neg, num, pow, rel, substitute, sym } from '../core/ast.js';
+import { add, div, mapNode, mul, neg, nodeEquals, num, numValue, pow, rel, substitute, sym } from '../core/ast.js';
 import { step } from '../core/steps.js';
 import { eachLanguage, msg, notation } from '../i18n/index.js';
 import { approxOf, simpOr, tex, texB } from './common.js';
@@ -29,10 +29,24 @@ function eliminate({ x, y, polynomial: p, linear, quadratic }, nodes) {
     const title = msg('solve.systems.eliminate', { y });
     if (linear) {
         const { c, d, index, degree } = linear;
+        const variable = linear.square ? square(sym(y)) : sym(y);
         const D = d.toNode(x);
         const C = c.neg().toNode(x);
         if (!d.degree) {
             const value = simpOr(div(C, D));
+            if (linear.square) {
+                const next = mapNode(nodes[1 - index], (n) => {
+                    if (n.type !== 'pow' || !nodeEquals(n.base, sym(y))) return;
+                    const k = numValue(n.exp);
+                    if (k?.eq(2)) return value;
+                    if (k?.eq(4)) return square(value);
+                });
+                return step({
+                    title,
+                    text: msg('solve.systems.replacePower', { power: texB(variable), first: index + 1, second: 2 - index }),
+                    tex: eachLanguage((l) => aligned([tex(rel('=', variable, value), l), tex(next, l), tex(result, l)])),
+                });
+            }
             return step({
                 title,
                 text: msg('solve.systems.replace', { first: index + 1, second: 2 - index }),
@@ -41,7 +55,7 @@ function eliminate({ x, y, polynomial: p, linear, quadratic }, nodes) {
         }
         // d may vanish. The polynomial is necessary and may introduce extra roots.
         const factor = degree === 1 ? D : pow(D, num(degree));
-        const dy = product(D, sym(y));
+        const dy = product(D, variable);
         const scaled = linear.other.flatMap((coefficient, i) => {
             if (coefficient.isZero()) return [];
             const q = coefficient.mul(d.pow(degree - i)).toNode(x);
@@ -90,6 +104,10 @@ function eliminate({ x, y, polynomial: p, linear, quadratic }, nodes) {
 // A substitution may leave irrational coefficients. Show the completed
 // square and its sign, including the branches with no real continuation.
 function solveBranch(y, branch, title) {
+    if (branch.polynomial) {
+        const sub = solveAxis({ x: y, values: branch.values, polynomial: branch.polynomial });
+        return step({ title, tex: branch.equation, sub: [sub] });
+    }
     const { equation, center, radicand, sign, values, contradiction } = branch;
     let text;
     if (contradiction) text = msg('solve.systems.inconsistentBranch');
@@ -130,17 +148,71 @@ function solveAxis({ x, values, polynomial, local }) {
     });
 }
 
-export function eliminationSteps({ equations: nodes, axes, back, lifted, pairs, rejected, guards, excluded, squared }) {
-    const steps = [];
-    for (const { original, equation, guard, index, absolute } of squared) {
+function radicalSteps(steps, plans, coupled) {
+    if (coupled) {
+        const { isolated, weights, det } = coupled;
         steps.push(
             step({
-                title: msg('solve.systems.squareWithSign', { n: index + 1 }),
-                text: absolute ? msg('solve.systems.absoluteSign') : msg('solve.systems.rootSign'),
-                tex: eachLanguage((l) => aligned([tex(original, l), tex(equation, l) + notation(l).listWideTex + tex(guard, l)])),
+                title: msg('solve.systems.combineRadicals'),
+                text: msg('solve.systems.treatAsUnknowns'),
+                tex: eachLanguage((l) =>
+                    aligned(
+                        isolated.map((equation, i) => {
+                            const [a, b] = weights[i].map((q) => new Poly([q.div(det)]));
+                            return combination(a, b, 'x', l) + '\\quad\\Rightarrow\\quad ' + tex(equation, l);
+                        }),
+                    ),
+                ),
             }),
         );
     }
+    for (const { original, domains, stages, equation, index } of plans) {
+        const n = index + 1;
+        if (domains.length)
+            steps.push(
+                step({
+                    title: msg('solve.systems.rootDomain', { n }),
+                    text: msg('solve.systems.beforeSquaring'),
+                    tex: eachLanguage((l) => domains.map((g) => tex(g, l)).join(notation(l).listWideTex)),
+                }),
+            );
+        if (!stages.length) {
+            steps.push(step({ title: msg('solve.systems.simplifyRadicals', { n }), tex: equation }));
+            continue;
+        }
+        let previous = original;
+        for (const stage of stages) {
+            const { isolated, guard, absolute, variable, product, equation } = stage;
+            if (!nodeEquals(previous, isolated))
+                steps.push(
+                    step({
+                        title: msg('solve.systems.isolateRadical', { n }),
+                        text: msg('solve.systems.separateTerms'),
+                        tex: eachLanguage((l) => aligned([tex(previous, l), tex(isolated, l)])),
+                    }),
+                );
+            const text = variable
+                ? msg('solve.systems.keepFactor')
+                : product
+                  ? msg('solve.systems.rootProduct')
+                  : absolute
+                    ? msg('solve.systems.absoluteSign')
+                    : msg('solve.systems.rootSign');
+            steps.push(
+                step({
+                    title: msg('solve.systems.squareWithSign', { n }),
+                    text,
+                    tex: eachLanguage((l) => aligned([tex(isolated, l), tex(equation, l) + notation(l).listWideTex + tex(guard, l)])),
+                }),
+            );
+            previous = equation;
+        }
+    }
+}
+
+export function eliminationSteps({ equations: nodes, axes, back, lifted, pairs, rejected, guards, excluded, squared, coupled }) {
+    const steps = [];
+    radicalSteps(steps, squared, coupled);
     const denominators = guards.filter((g) => g.op === '!=');
     if (denominators.length) {
         steps.push(

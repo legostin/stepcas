@@ -1,6 +1,6 @@
 // solve/systemcheck — preserve simultaneous constraints, including finite sets of ordered pairs.
 
-import { add, freeVars, neg, nodeEquals, num, rel, sym } from '../core/ast.js';
+import { add, freeVars, mul, neg, nodeEquals, num, numValue, rel, substitute, sym } from '../core/ast.js';
 import { linearForm } from '../core/poly.js';
 import { msg, notation } from '../i18n/index.js';
 import { matRref } from '../linalg/index.js';
@@ -87,7 +87,9 @@ export function compareSystems(a, b) {
     if (a.empty && b.empty) return same;
     if (b.free && a.pairs) return lostCondition;
     if ((a.free || b.free) && !a.pairs && !b.pairs) return { kind: 'unsupported', code: 'system', feedback: msg('solve.student.system') };
-    if ((a.nonlinear || b.nonlinear) && a.pairs && b.pairs) {
+    // A single remaining tuple is represented as a linear system. Removing
+    // that last candidate still needs the pair comparison against the empty set.
+    if ((a.nonlinear || b.nonlinear || a.empty || b.empty) && a.pairs && b.pairs) {
         const kept = a.pairs.map((p) => includesPair(b.pairs, p));
         const known = b.pairs.map((p) => includesPair(a.pairs, p));
         if (kept.includes(null) || known.includes(null)) return { kind: 'unsupported', code: 'system', feedback: msg('solve.student.system') };
@@ -125,29 +127,57 @@ export function compareSystems(a, b) {
     return { kind: 'incorrect', code: 'system-changed', feedback: msg('solve.student.systemChanged') };
 }
 
-// A temporary enlargement is justified only when a single isolated root
-// or absolute value was squared and all companion equations stayed intact.
-function squaredGuard(a, b) {
+// Inspect only one changed equality. The full solution-set comparison always
+// determines whether this step preserves the original solutions.
+function singleEdit(a, b) {
     if (a.join !== 'and' || b.join !== 'and' || a.branches.length !== b.branches.length) return null;
     const changed = a.branches.map(({ node }, i) => [node, b.branches[i].node]).filter(([n, m]) => !nodeEquals(n, m));
-    if (changed.length !== 1) return null;
-    const [[before, after]] = changed;
+    if (changed.length !== 1 || changed[0].some((n) => n?.type !== 'rel' || n.op !== '=')) return null;
+    return changed[0];
+}
+
+const residual = (n) => add(n.lhs, neg(n.rhs));
+const equal = (x, y) => nodeEquals(x, y) || exactZero(add(x, neg(y))) === true;
+const sameUpToSign = (x, y) => equal(x, y) || equal(x, neg(y));
+
+function cancelledFactor(before, after, lost) {
+    const factors = [before.lhs, before.rhs].flatMap((n) => (n.type === 'mul' ? n.args : []));
+    return factors.find(
+        (f) => freeVars(f).length && lost.every((p) => exactZero(substitute(f, p)) === true) && sameUpToSign(residual(before), mul(f, residual(after))),
+    );
+}
+
+// Only a recognised squaring with unchanged companion equations may add
+// candidates. Also allow dividing both sides by a numerical coefficient first.
+function explainEdit([before, after], result) {
+    if (result.code === 'lost-pairs') {
+        const factor = cancelledFactor(before, after, result.lostPairs);
+        if (factor) return { ...result, feedback: msg('solve.student.cancelledFactor', { factor: (l) => tex(factor, l), lost: showPairs(result.lostPairs) }) };
+        return result;
+    }
+    if (result.code !== 'same-system' && result.code !== 'extra-pairs') return result;
     const change = squareCondition(before, freeVars(before));
-    if (!change || !polynomialEquation(after, freeVars(before))) return null;
-    const lhs = add(change.equation.lhs, neg(change.equation.rhs));
-    const rhs = add(after.lhs, neg(after.rhs));
-    return exactZero(add(lhs, neg(rhs))) || exactZero(add(lhs, rhs)) ? change.guard : null;
+    const first = change?.stages[0];
+    if (!first) return result;
+    const { isolated } = first;
+    if (result.kind === 'correct' && !nodeEquals(before, isolated) && equal(after.lhs, isolated.lhs) && equal(after.rhs, isolated.rhs)) {
+        return { ...result, feedback: msg('solve.student.isolatedTerm', { condition: (l) => tex(first.guard, l) }) };
+    }
+    const lhs = residual(first.equation);
+    const rhs = residual(after);
+    const k = first.coefficient && numValue(first.coefficient);
+    if (!sameUpToSign(lhs, rhs) && (!k || k.isZero() || !sameUpToSign(lhs, mul(num(k.mul(k)), rhs)))) return result;
+    if (result.kind === 'correct') return { ...result, feedback: msg('solve.student.squarePreserved', { condition: (l) => tex(first.guard, l) }) };
+    const guard = [first.guard, ...change.domains].find((g) => result.addedPairs.every((p) => excludedBy([g], p)));
+    if (!guard) return result;
+    const feedback = msg('solve.student.squaredPairs', { added: showPairs(result.addedPairs), condition: (l) => tex(guard, l) });
+    return { ...result, kind: 'conditional', code: 'squared', feedback };
 }
 
 export function systemTransition(a, b, required) {
-    const result = compareSystems(a.system, b.system);
-    if (result.code === 'extra-pairs') {
-        const guard = squaredGuard(a, b);
-        if (guard && result.addedPairs.every((p) => excludedBy([guard], p))) {
-            const feedback = msg('solve.student.squaredPairs', { added: showPairs(result.addedPairs), condition: (l) => tex(guard, l) });
-            return { ...result, kind: 'conditional', code: 'squared', feedback };
-        }
-    }
+    const comparison = compareSystems(a.system, b.system);
+    const edit = singleEdit(a, b);
+    const result = edit ? explainEdit(edit, comparison) : comparison;
     if (!required || result.code !== 'lost-pairs') return result;
     // Candidate removal is safe only if every original pair is still present.
     const remaining = compareSystems(required, b.system);

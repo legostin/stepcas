@@ -689,6 +689,10 @@ For an isolated square root or absolute value the solver retains a sign conditio
 For example, `x^2=4; y=-sqrt(x+2)` yields `(-2,0)` and `(2,-2)`. The condition `y<=0` rules out `(2,2)`.
 The solver can also substitute from a relation such as `x+y=sqrt(10)` into `xy=2` and solve the
 resulting quadratic with exact radical coefficients.
+For two equations linear in the same pair of square roots or absolute values, the solver can eliminate
+one repeated expression at a time using rational coefficients. For example, `sqrt(x)+sqrt(y)=5; sqrt(x)-sqrt(y)=1`
+yields `(9,4)`. If one equation is linear in `y^2` and the other is quadratic in `y^2`, the solver
+can eliminate the square and recover both signs. This also works with the coordinates exchanged.
 For fractions, the solver records nonzero denominators before cancellation and clears the equations.
 For example, `x^2/x=y; x+y=0` has no solution because the only candidate makes the original denominator zero.
 `solveLinearSystem` declines variable denominators even if they cancel. Use `solveSystem2` or automatic mode.
@@ -773,12 +777,21 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
   `G=abs(F)` use `G^2=F^2` and the same sign condition. Either side can contain the isolated function.
   A leading minus reverses the sign condition. Here `F` and `G` are polynomials and the squared system
   must admit the finite-pair check. The solver and checker also accept two such equations together.
-- In a full line of work append polynomial restrictions with `and` or `и`, for example
+- The checker can isolate terms in `A R + B S = C`, where each of `R` and `S` is a square root or
+  absolute value with polynomial argument. Coefficients may depend on the variables. For `A R = U`
+  the squared equation needs `A U >= 0` and the original root domains. The case `A=0` stays in the
+  system. For example, dividing `x sqrt(y)=x` by `x` in the presence of `x+y=3` loses `(0,3)`.
+  A product of two roots is supported as a single term. `sqrt(x)sqrt(y)` requires both `x>=0` and
+  `y>=0`, including when `xy` is positive. Higher powers, nested variable radicals, variable denominators
+  inside a root and systems beyond the exact elimination limits may return `unsupported`.
+- In a full line of work append restrictions with `and` or `и`, for example
   `x^2+y^2=8 and y^2=x^2 and y>=0`. Numbered edits keep the other equations and restrictions in force.
   If squaring a single isolated function leaves its companion unchanged but adds candidates, the check
   has code `squared` and kind `conditional`. Removing some extra pairs gives `filtered`. Removing all
   of them gives `verified`. Every step must retain every original pair. Each indented case tracks its own
-  pending check. Explicitly adding a wrong pair to an answer gives `extra-pairs`.
+  pending check. Repeated squaring retains the original solutions until all candidates have been
+  checked. A condition such as `1-sqrt(y)>=0` can be kept on a full line. Explicitly adding a wrong
+  pair to an answer gives `extra-pairs`.
 - Fractions with polynomial denominators and negative integer powers are supported if the cleared
   equations admit the same finite-pair check. Denominators containing other variable denominators are
   unsupported. Original nonzero conditions survive cancellation, including `x/x` and `0/x`. After
@@ -1009,9 +1022,13 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
   a parabola with a circle at two points (level 2) or four points (level 3).
 - `generateTask('radical-system', {level, seed})` uses an absolute value at level 1, a circle and a
   square root at level 2, and two square roots at level 3.
-- `TASK_KINDS` includes 31 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `generateTask('combined-root-system', {level, seed})` asks students to isolate a square root, eliminate
+  a repeated root or find both possible orders of two coordinates from a sum of square roots.
+- `generateTask('absolute-system', {level, seed})` starts with a shifted absolute value, then uses two
+  absolute values giving four sign choices, then a circle with eight intersections.
+- `TASK_KINDS` includes 33 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
-  powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with isolated roots or absolute values, factoring,
+  powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.
 - `generateTask(kind, {seed, level})` → `{family, level, seed, op, task, prompt (a message), answer, …}` — built
   backwards from the answer (roots → equation), never through the solver; the same seed gives the same task.

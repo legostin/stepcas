@@ -114,6 +114,10 @@ function sum(terms) {
 
 /* ------------------------------------------------------------------ generators */
 
+function pairTask(task, solutions) {
+    return { op: 'system', task, prompt: msg('generate.tasks.solve_system'), answer: { solutions: solutions.map((pair) => pair.map(String)) } };
+}
+
 const GEN = {
     'linear-eq'(g, level) {
         const r = level >= 3 ? q(g.nz(-9, 9)).div(q(g.pick([2, 3, 4, 5]))) : q(g.int(-9, 9));
@@ -805,16 +809,10 @@ const GEN = {
         return { op: 'system', task, prompt, answer: { solutions } };
     },
     'radical-system'(g, level) {
-        const make = (task, solutions) => ({
-            op: 'system',
-            task,
-            prompt: msg('generate.tasks.solve_system'),
-            answer: { solutions: solutions.map((pair) => pair.map(String)) },
-        });
         const a = g.int(1, 8);
         const b = g.int(1, 6);
         if (level === 1) {
-            return make(`x^2 = ${a * a}; y = abs(${lin(b)})`, [
+            return pairTask(`x^2 = ${a * a}; y = abs(${lin(b)})`, [
                 [a, Math.abs(a - b)],
                 [-a, a + b],
             ]);
@@ -826,7 +824,7 @@ const GEN = {
             const d = b * b - 2 * a - 1;
             const pairs = [[a, b]];
             if (d >= 0) pairs.push([-a - 1, d ? 'sqrt(' + d + ')' : '0']);
-            return make(task, pairs);
+            return pairTask(task, pairs);
         }
         // Squaring and subtracting gives (x-y)(x+y+s)=0. Nonnegative
         // coordinates and c >= 2 exclude x+y = -s for either sign s.
@@ -834,7 +832,60 @@ const GEN = {
         const s = g.pick([-1, 1]);
         const side = (v) => 'sqrt(' + c + (s === 1 ? '+' : '-') + v + ')';
         const root = '(' + s + '+sqrt(' + (4 * c + 1) + '))/2';
-        return make('x = ' + side('y') + '; y = ' + side('x'), [[root, root]]);
+        return pairTask('x = ' + side('y') + '; y = ' + side('x'), [[root, root]]);
+    },
+    'combined-root-system'(g, level) {
+        const [a, b] = g.distinct(2, 1, 9);
+        if (level === 1) {
+            // At x=-a the radical vanishes, so a strict sign would lose a solution.
+            const k = g.nz(-4, 4);
+            const expr = sum([
+                [b, ''],
+                [k, `sqrt(x + ${a})`],
+            ]);
+            const y = sum([
+                [b, ''],
+                [k, `sqrt(${2 * a})`],
+            ]);
+            return pairTask(`x^2 = ${a * a}; y = ${expr}`, [
+                [-a, b],
+                [a, y],
+            ]);
+        }
+        const first = `sqrt(x) + sqrt(y) = ${a + b}`;
+        if (level === 2) {
+            const k = g.int(1, 4);
+            return pairTask(first + '; ' + kx(k, 'sqrt(x)') + ' - sqrt(y) = ' + (k * a - b), [[a * a, b * b]]);
+        }
+        // The sum and the sum of squares determine the unordered pair of roots.
+        return pairTask(first + '; x + y = ' + (a * a + b * b), [
+            [a * a, b * b],
+            [b * b, a * a],
+        ]);
+    },
+    'absolute-system'(g, level) {
+        const [a, b] = g.distinct(2, 1, 9);
+        if (level === 1) {
+            const k = g.nz(-4, 4);
+            const expr = sum([
+                [a, ''],
+                [k, `abs(${lin(b)})`],
+            ]);
+            return pairTask(`x^2 = ${a * a}; y = ${expr}`, [
+                [-a, a + k * (a + b)],
+                [a, a + k * Math.abs(a - b)],
+            ]);
+        }
+        const first = `abs(x) + abs(y) = ${a + b}`;
+        const signs = (x, y) => [
+            [x, y],
+            [-x, y],
+            [x, -y],
+            [-x, -y],
+        ];
+        if (level === 2) return pairTask(first + '; abs(x) - abs(y) = ' + (a - b), signs(a, b));
+        // a and b are distinct and positive, so exchanging magnitudes doubles the count.
+        return pairTask(first + '; x^2 + y^2 = ' + (a * a + b * b), [...signs(a, b), ...signs(b, a)]);
     },
 };
 

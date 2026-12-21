@@ -226,8 +226,11 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   part in `solve/student.js`. `solve/blocks.js` groups indented work and checks case coverage while
   preserving source positions. `solve/branches.js` carries unchanged parts forward. `solve/systemcheck.js`
   compares exact row reductions or finite solution sets. `solve/systemdomain.js` saves restrictions before
-  clearing denominators or squaring isolated square roots and absolute values. It tests each candidate
-  against those restrictions. `solve/verify.js` remembers the original pairs separately for each case
+  clearing denominators or squaring square roots and absolute values. `solve/radicalsystem.js` records
+  root domains before expansion, then collects coefficients of up to two repeated expressions per
+  equation. Each squaring retains its sign condition. The solver can also eliminate repeated expressions
+  directly when both equations are linear in them. The domain checker applies all restrictions and
+  verifies the remaining pairs in the original radical equations. `solve/verify.js` remembers the original pairs separately for each case
   until the student has ruled out every extra pair. `solve/pairs.js` eliminates variables in polynomial systems
   and checks each pair against both equations. `solve/surd.js` represents constants using nested real
   square roots and compares opposite signs by reducing to earlier radicals. Over-budget comparisons

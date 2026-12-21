@@ -1,9 +1,10 @@
 // solve/coach — recognise explicit answers and suggest a next move without exposing the solver's result.
 
-import { add, freeVars, isConst, neg, nodeSome, numValue, pow } from '../core/ast.js';
+import { add, freeVars, isConst, neg, nodeEquals, nodeSome, numValue, pow } from '../core/ast.js';
 import { linearForm, Poly } from '../core/poly.js';
 import { msg } from '../i18n/index.js';
-import { texB } from './common.js';
+import { exactZero, texB } from './common.js';
+import { coupledRadicals } from './radicalsystem.js';
 import { radicalSign } from './surd.js';
 import { hasVariableDenominator, isGuard, squareCondition } from './systemdomain.js';
 
@@ -147,9 +148,17 @@ export function nextHint(row, pending) {
         if (row.join === 'or') return msg('solve.student.hint.pairs');
         if (row.system.rows && row.system.rows.length < row.system.variableCount) return msg('solve.student.hint.parameters');
         if (row.branches.some((b) => hasVariableDenominator(b.node))) return msg('solve.student.hint.denominator');
-        for (const [index, { node }] of row.branches.entries()) {
-            const change = squareCondition(node, freeVars(node));
-            if (change) return msg('solve.student.hint.squareSystem', { part: index + 1, condition: texB(change.guard) });
+        const plans = row.branches.map(({ node }) => squareCondition(node, freeVars(node)));
+        if (coupledRadicals(plans)) return msg('solve.student.hint.combineRadicals');
+        for (const [index, change] of plans.entries()) {
+            const first = change?.stages[0];
+            if (!first) continue;
+            const part = index + 1;
+            if (first.variable) return msg('solve.student.hint.factorZero', { part });
+            const same = (x, y) => nodeEquals(x, y) || exactZero(add(x, neg(y))) === true;
+            if (!(same(first.isolated.lhs, change.original.lhs) && same(first.isolated.rhs, change.original.rhs)))
+                return msg('solve.student.hint.isolateRadical', { part, equation: texB(first.isolated), condition: texB(first.guard) });
+            return msg('solve.student.hint.squareSystem', { part, condition: texB(first.guard) });
         }
         const i = row.branches.findIndex((b) => !isGuard(b.node) && b.node.type !== 'list' && !isolated(b.node) && freeVars(b.node).length === 1);
         if (i >= 0) return msg('solve.student.hint.part', { part: i + 1, move: suggest(row.branches[i].node) });

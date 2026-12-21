@@ -1,9 +1,10 @@
 // solve/systemdomain — record nonzero and sign conditions before clearing fractions or squaring in a system.
 
-import { add, freeVars, isConst, mul, neg, nodeKey, nodeSome, num, numValue, pow, rel, substitute } from '../core/ast.js';
+import { add, freeVars, isConst, mul, neg, nodeKey, nodeSome, num, numValue, rel, substitute } from '../core/ast.js';
 import { numDen } from '../core/fractions.js';
 import { expd, simpOr } from './common.js';
-import { analyzePairs } from './pairs.js';
+import { coupledRadicals, maskRadicals, radicalPlan } from './radicalsystem.js';
+import { analyzePairs, equalAtPair } from './pairs.js';
 import { radicalSign } from './surd.js';
 
 function denominator(n) {
@@ -52,28 +53,8 @@ function clearEquation(n, variables) {
     return polynomialEquation(result, variables) ? result : null;
 }
 
-// For an isolated square root or absolute value, the sign on the other side
-// is part of the equivalence. In sqrt(F) = G the equation F = G² already
-// enforces F >= 0. Do not simplify either side before screening its domain.
 export function squareCondition(n, variables) {
-    if (n.type !== 'rel' || n.op !== '=') return null;
-    for (const [side, other] of [
-        [n.lhs, n.rhs],
-        [n.rhs, n.lhs],
-    ]) {
-        const negative = side.type === 'neg';
-        const f = negative ? side.arg : side;
-        const absolute = f.type === 'fn' && f.name === 'abs';
-        const root = f.type === 'fn' && (f.name === 'sqrt' || (f.name === 'root' && numValue(f.args[1])?.eq(2)));
-        const half = f.type === 'pow' && numValue(f.exp)?.eq('1/2');
-        if (!absolute && !root && !half) continue;
-        const argument = half ? f.base : f.args[0];
-        if (!freeVars(argument).length || !allowed(argument, variables) || !allowed(other, variables)) continue;
-        const guard = rel(negative ? '<=' : '>=', other, num(0));
-        const equation = rel('=', pow(other, 2), absolute ? pow(argument, 2) : argument);
-        return { original: n, equation, guard, absolute };
-    }
-    return null;
+    return radicalPlan(n, variables, allowed);
 }
 
 export const isGuard = (n) => n.type === 'rel' && n.op !== '=';
@@ -93,16 +74,28 @@ export function systemPairs(nodes, variables) {
     const restrictions = new Map();
     const equations = [];
     const squared = [];
+    const originals = nodes.filter((n) => !isGuard(n));
+    if (originals.length !== 2) return null;
+    const plans = originals.map((n) => squareCondition(n, variables));
+    const coupled = coupledRadicals(plans);
+    const keep = (g) => restrictions.set(nodeKey(g), g);
     for (const n of nodes) {
         if (n.type !== 'rel') return null;
-        if (isGuard(n) && allowed(n, variables)) {
-            restrictions.set(nodeKey(n), n);
+        if (isGuard(n)) {
+            if (!allowed(n, variables)) {
+                const info = maskRadicals(n, variables, allowed);
+                if (!info) return null;
+                info.domains.forEach(keep);
+            }
+            keep(n);
             continue;
         }
-        const change = squareCondition(n, variables);
+        const index = equations.length;
+        const change = coupled ? squareCondition(coupled.isolated[index], variables) : plans[index];
         if (change) {
-            squared.push({ ...change, index: equations.length });
-            restrictions.set(nodeKey(change.guard), change.guard);
+            squared.push({ ...change, index });
+            change.domains.forEach(keep);
+            for (const { guard } of change.stages) keep(guard);
             equations.push(change.equation);
             continue;
         }
@@ -121,7 +114,8 @@ export function systemPairs(nodes, variables) {
         const guard = excludedBy(guards, pair);
         if (guard) excluded.push({ pair, guard });
         else if (guards.some((g) => allowedAt(g, pair) === null)) return null;
+        else if (squared.some(({ index }) => equalAtPair(originals[index], pair) !== true)) return null;
         else pairs.push(pair);
     }
-    return { ...result, pairs, guards, excluded, equations, squared };
+    return { ...result, pairs, guards, excluded, equations, squared, coupled };
 }

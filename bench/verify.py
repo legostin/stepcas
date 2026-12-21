@@ -1,6 +1,6 @@
 """stepcas bench: recompute every expected answer with SymPy, independently of the engine.
 
-    node bench/prep-verify.mjs && bench/.venv/bin/python bench/verify.py [--id ID]
+    node bench/prep-verify.mjs && bench/.venv/bin/python bench/verify.py [--id ID] [--op system]
 
 Prints MISMATCH lines (a wrong expected answer in the corpus) and a summary. Tasks SymPy can't settle are
 'unverified' (they keep the hand-computed answer).
@@ -9,6 +9,7 @@ import json
 import re
 import signal
 import sys
+from itertools import product
 from pathlib import Path
 
 import sympy as sp
@@ -332,6 +333,31 @@ def ode_check(raw, f):
     return 'ok', None
 
 
+def system_solutions(eqs, vs):
+    # SymPy can fail in Piecewise substitution for e.g. |x|+|y|=5, |x|-|y|=1.
+    # Enumerate signs independently of the engine's squaring method. Require
+    # finite polynomial branches and recheck the original equations at each point.
+    absolute = sorted(set().union(*(eq.atoms(Abs) for eq in eqs)), key=sp.default_sort_key)
+    if not absolute or len(absolute) > 2:
+        return sp.solve(eqs, vs, dict=True)
+    points = set()
+    for signs in product((-1, 1), repeat=len(absolute)):
+        replacements = {term: s * term.args[0] for term, s in zip(absolute, signs)}
+        polys = [(eq.lhs - eq.rhs).xreplace(replacements) for eq in eqs]
+        for point in sp.solve_poly_system(polys, *vs, strict=True) or []:
+            if any(v.is_real is False for v in point):
+                continue
+            if any(v.is_real is None for v in point):
+                raise ValueError('undecidable real coordinate')
+            values = dict(zip(vs, point))
+            checks = [simplify(eq.subs(values)) for eq in eqs]
+            if any(c not in (S.true, S.false) for c in checks):
+                raise ValueError('undecidable substitution')
+            if all(checks):
+                points.add(point)
+    return [dict(zip(vs, p)) for p in points]
+
+
 def check(t):
     op = t['op']
     ans = t.get('answer', {})
@@ -436,12 +462,11 @@ def check(t):
         got = max(vals) if t['kind'] == 'max' else min(vals)
         return ('ok', None) if close(got, fnum(ev(ans['value']))) else ('MISMATCH', f'{got}')
     if op == 'system':
-        eqs = [ev(s) for s in t['task']]
         vs = [Symbol(q, real=True) for q in t['vars']]
         for q, s in zip(t['vars'], vs):
             NS[q] = s
         eqs = [ev(s) for s in t['task']]
-        sols = sp.solve(eqs, vs, dict=True)
+        sols = system_solutions(eqs, vs)
         sols = [s for s in sols if all(sp.im(N(s.get(q, 0))) == 0 for q in vs)]
         if ans.get('none'):
             return ('ok', None) if not sols else ('MISMATCH', str(sols))
@@ -506,9 +531,12 @@ def check(t):
 
 def main():
     only = sys.argv[sys.argv.index('--id') + 1] if '--id' in sys.argv else None
+    operation = sys.argv[sys.argv.index('--op') + 1] if '--op' in sys.argv else None
     tasks = json.loads((HERE / 'out' / 'verify.json').read_text())
     counts = {}
     for tk in tasks:
+        if operation and tk['op'] != operation:
+            continue
         if only and tk['id'] != only:
             continue
         if 'error' in tk:

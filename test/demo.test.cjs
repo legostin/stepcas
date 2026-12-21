@@ -339,3 +339,38 @@ test('sign conditions, candidate feedback and complete worked examples in both l
         assert.equal(run('check', { q: root.practice + '\n' + root.answerText }, lang).complete, true);
     }
 });
+
+test('combined radicals give bilingual next moves, complete cases, warnings and a precise division error', () => {
+    const byTag = (tag) => EXAMPLES.check.find((t) => t.tag === tag).f;
+    for (const lang of ['ru', 'en']) {
+        for (const tag of [
+            'Move the constant',
+            'Add the equations',
+            'Sum of two roots',
+            'Square twice',
+            'Two absolute values',
+            'Eight intersections',
+            'One sign too many',
+            'A coefficient that can vanish',
+        ]) {
+            const { q } = byTag(tag);
+            const r = run('check', { q: lang === 'ru' ? q.replaceAll(' and ', ' и ').replaceAll(' or ', ' или ') : q }, lang);
+            assert.equal(r.complete, true, tag);
+            assert.ok(r.worked, tag);
+            assert.deepEqual(structuredClone(r), r);
+        }
+        const c = run('check', byTag('A lost restriction'), lang);
+        assert.equal(c.kind, 'conditional');
+        assert.equal(c.firstIssueLine, 2);
+        const loss = run('check', byTag('Wrong division'), lang);
+        assert.equal(loss.firstIssueLine, 2);
+        assert.match(loss.steps[1].text, lang === 'ru' ? /делении/ : /Dividing/);
+        const start = run('check', { q: 'sqrt(x)+sqrt(y)=5 and sqrt(x)-sqrt(y)=1' }, lang);
+        assert.match(start.hint, lang === 'ru' ? /неизвестными/ : /unknowns/);
+        const solution = run(start.worked.mode, start.worked.fields, lang);
+        assert.match(solution.steps[0].text, lang === 'ru' ? /неотрицательным/ : /nonnegative/);
+        const isolate = run('check', { q: 'x^2=4 and y=5-2sqrt(x+2)' }, lang);
+        assert.match(isolate.hint, lang === 'ru' ? /Перепишите/ : /Rewrite/);
+        assert.match(run('check', { q: 'x*sqrt(y)=x and x+y=3' }, lang).hint, lang === 'ru' ? /перед делением/ : /before dividing/);
+    }
+});

@@ -72,6 +72,12 @@ function projection(a, b, index = 0) {
         const polynomial = b.reduce((p, q, i) => p.add(q.mul(c.neg().pow(i)).mul(d.pow(degree - i))), new Poly());
         return { polynomial, linear: { c, d, degree, index, other: b } };
     }
+    // A quadratic even in y is linear in y². In an even quartic we
+    // can substitute y² directly, keeping both signs for reconstruction.
+    if (a.length === 3 && a[1].isZero() && b.length === 5 && b[1].isZero() && b[3].isZero()) {
+        const result = projection([a[0], a[2]], [b[0], b[2], b[4]], index);
+        return { ...result, linear: { ...result.linear, square: true } };
+    }
     if (a.length !== 3 || b.length !== 3) return null;
     // A = B = 0 implies m21*y = -m20 and m21*y² = m10. When m21 vanishes
     // identically, subtraction alone eliminates y and we need not square m20.
@@ -226,7 +232,12 @@ function lift(nodes, { x, y, values }) {
         for (const [index, n] of nodes.entries()) {
             if (!freeVars(n).includes(y)) continue;
             const equation = substitute(n, { [x]: value });
-            const result = solveAt(equation, y);
+            let result = solveAt(equation, y);
+            if (!result) {
+                const polynomial = Poly.fromNode(equation, y);
+                const higher = roots(polynomial, true);
+                if (higher) result = { polynomial, values: higher };
+            }
             if (result) choices.push({ ...result, index, equation, value });
         }
         if (!choices.length) return null;

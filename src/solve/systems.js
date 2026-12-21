@@ -8,7 +8,7 @@ import { toText } from '../core/print.js';
 import { matSolveCramer, Matrix, matSolve } from '../linalg/index.js';
 import { approxOf, close, exactZero, simpOr, tex, monoNode, sumNode } from './common.js';
 import { sideValue } from './domain.js';
-import { hasVariableDenominator, squareCondition, systemPairs } from './systemdomain.js';
+import { hasVariableDenominator, polynomialEquation, squareCondition, systemPairs } from './systemdomain.js';
 import { eliminationSteps } from './elimination.js';
 import { solveEquation } from './equation.js';
 import { solveLinearSchool } from './polynomial.js';
@@ -40,7 +40,8 @@ function relsOf(input, varsHint = []) {
 /** Rows {a: Q[], b: Q} of a linear system (null for a non-linear equation). */
 function linearRows(rels, vars) {
     return rels.map((r) => {
-        if (r.type !== 'rel' || r.op !== '=' || hasVariableDenominator(r)) return null;
+        // Linear expansion can hide restrictions such as sqrt(x)^2 with x<0.
+        if (!polynomialEquation(r, vars)) return null;
         const lf = linearForm(r, vars);
         return lf && { a: vars.map((x) => lf.coeffs[x]), b: lf.constant.neg() };
     });

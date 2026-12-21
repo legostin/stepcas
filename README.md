@@ -115,7 +115,7 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 23 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 29 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
 From a supported equation, inequality or system, **Try this problem in Check steps** opens a fresh attempt
@@ -217,13 +217,33 @@ Line 2 introduces two extra pairs, `(-2,-2)` and `(2,-2)`. The checker marks tha
 The last line removes both and keeps the original solutions `(-2,2)` and `(2,2)`.
 Dropping either original solution is an error, even while the check is pending.
 
+When the same two roots appear in both equations, you can
+[eliminate them like linear unknowns](https://legostin.github.io/stepcas/#m=check&lang=en&topic=combined-root-system-2&q=sqrt%28x%29%2Bsqrt%28y%29%3D5%20and%20sqrt%28x%29-sqrt%28y%29%3D1%0A1%29%202sqrt%28x%29%3D6%0A1%29%20sqrt%28x%29%3D3%0A2%29%203-sqrt%28y%29%3D1%0A2%29%20sqrt%28y%29%3D2%0A%0A1%29%20x%3D9%0A2%29%20y%3D4).
+
+```text
+sqrt(x)+sqrt(y)=5 and sqrt(x)-sqrt(y)=1
+1) 2sqrt(x)=6
+1) sqrt(x)=3
+2) 3-sqrt(y)=1
+2) sqrt(y)=2
+
+1) x=9
+2) y=4
+```
+
+Try [two possible orders of the coordinates](https://legostin.github.io/stepcas/#m=check&lang=en&topic=combined-root-system-3&q=sqrt%28x%29%2Bsqrt%28y%29%3D5%20and%20x%2By%3D13%0A1%29%20x%2By%2B2sqrt%28xy%29%3D25%0A1%29%2013%2B2sqrt%28xy%29%3D25%0A1%29%20sqrt%28xy%29%3D6%0A1%29%20xy%3D36%0A%0A2%29%20y%3D13-x%0A1%29%20x%2813-x%29%3D36%0A1%29%20x%5E2-13x%2B36%3D0%0A1%29%20x%3D4%20or%20x%3D9%0A%0Ax%3D4%3A%0A%20%20y%3D13-4%0A%20%20y%3D9%0A%0Ax%3D9%3A%0A%20%20y%3D13-9%0A%20%20y%3D4)
+or [eight intersections with a circle](https://legostin.github.io/stepcas/#m=check&lang=en&topic=absolute-system-3&q=x%5E2%2By%5E2%3D25%20and%20%7Cx%7C%2B%7Cy%7C%3D7%0A).
+For the second problem you need both orders of 3 and 4 with all four sign choices.
+
 A denominator can change which pairs work. In `x+y=5 and xy=6`, writing `2) y=6/x` is safe because
 the product is nonzero. In `x+y=1 and xy=0`, writing `2) y=0/x` loses `(0, 1)`. To clear a denominator
 and keep its restriction, write a full line such as `x+y=1 and xy=0 and x!=0`.
 
 The checker covers real expressions, equations and inequalities in one variable, linear systems over the
 rationals and two equations in two variables when it can certify all real pairs exactly. These include
-polynomial and rational systems and some systems with isolated square roots or absolute values.
+polynomial and rational systems and some systems with up to two square roots or absolute values
+per equation. Restrictions still matter after cancellation. For example, `x=-1 and y=sqrt(x)^2` has
+no real solutions.
 See [student work in the API](docs/API.md#checking-student-work) for limits, notation and result fields.
 
 ## Showing the solution
@@ -425,7 +445,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-There are 31 families of exam-style tasks. The generators construct the expected answers independently
+There are 33 families of exam-style tasks. The generators construct the expected answers independently
 of the solver. The same seed gives the same task with a given generator version.
 
 ```js
@@ -465,9 +485,14 @@ with SymPy and flags cases it cannot verify. The benchmark uses numeric toleranc
 including system answers. Separate tests check exact signs, equivalence and case coverage.
 The [report](bench/REPORT.md) measures this corpus only.
 
-The 1128 generated cases include 1116 reproducible tasks and 12 earlier power exercises preserved
+The 1200 generated cases include 1188 reproducible tasks and 12 earlier power exercises preserved
 in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
 writing files. This check is part of `npm run check`.
+
+To recompute just the systems with SymPy installed, run
+`node bench/prep-verify.mjs && python3 bench/verify.py --op system --all`.
+For systems with up to two absolute values, the verifier enumerates the possible signs and checks the
+resulting points in the original equations. The JavaScript solver uses squaring and sign conditions.
 
 | | tasks | solved | wrong | with steps |
 |---|---:|---:|---:|---:|
@@ -476,7 +501,7 @@ writing files. This check is part of `npm run check`.
 | ОГЭ | 54 | 100% | 0 | 100% |
 | ЕНТ | 67 | 100% | 0 | 100% |
 | First-year course | 190 | 100% | 0 | 100% |
-| Generated | 1128 | 100% | 0 | 100% |
+| Generated | 1200 | 100% | 0 | 100% |
 
 A wrong answer counts against the engine. A refusal only counts as unsolved. New methods check their answers by
 substituting them back.
@@ -492,7 +517,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 1671 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 1743 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 
