@@ -42,6 +42,12 @@ export const MODES = [
         families: ['linear-eq', 'quadratic-eq', 'exp-eq', 'log-eq', 'radical-eq', 'rational-eq', 'abs-eq', 'trig-eq-interval'],
     },
     {
+        id: 'check',
+        label: 'Check steps',
+        fields: [{ key: 'q', label: 'Problem first, then one step per line', placeholder: '2x + 3 = 7\n2x = 4\nx = 2', main: true, lines: 6, noPreview: true }],
+        note: 'Use one variable. Repeat restrictions on each line, as in x + 1; x ≠ 1. Write multiple roots as x = ±2 or {−2; 2}.',
+    },
+    {
         id: 'inequality',
         label: 'Inequalities',
         fields: [{ key: 'q', label: 'Inequality', placeholder: '(x - 1)(x + 3)/(x - 5) >= 0', main: true }, V],

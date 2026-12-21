@@ -222,5 +222,7 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
 
 ## Known debts
 
-- Steps record the expression they arrive at only as TeX. A trainer that checks a student's own solution will
-  need the expression tree after each step, in `data`, next to the step's type.
+- The solvers still record many intermediate expressions only as TeX. The student checker reads each
+  submitted line independently in `solve/student.js` and compares adjacent lines in `solve/verify.js`.
+  It keeps parsed nodes in `step.data.node` and never tries to reconstruct expressions from a solver’s TeX.
+  Matching a student's method to a specific solver trace would require richer data in those traces.

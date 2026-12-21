@@ -6,6 +6,7 @@
 //   solveLinearSystem(rels, vars, {method})    → unique / none / infinite (parametric)
 //   solveSystem2(rels, vars)                   → a linear and a quadratic equation, by substitution
 //   checkRoot(rel, v, value)                   → substitution with steps
+//   checkStep(before, after), checkSolution(lines) → verdicts for the student's own transformations
 //   domainSet(f, v)                            → where a function is defined
 //   IntervalSet, intervalTex, intervalText, parseIntervalSet, intervalEquals — answers as sets
 //
@@ -22,3 +23,5 @@ export { checkRoot } from './domain.js';
 export { solveEquation, solveTrig } from './equation.js';
 export { domainSet, solveInequality } from './inequality.js';
 export { solveLinearSystem, solveSystem2 } from './systems.js';
+
+export * from './verify.js';

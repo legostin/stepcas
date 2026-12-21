@@ -728,3 +728,48 @@ h2 {
         font-size: 0.95rem;
     }
 }
+
+/* Student work keeps the same line numbers as the input, including gaps. */
+.review {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.review .ghost {
+    font-size: 0.85rem;
+    padding: 4px 10px;
+}
+
+.review p {
+    flex-basis: 100%;
+}
+
+.steps > li[data-line]::before {
+    content: attr(data-line);
+}
+
+.steps > :is(.incorrect, .invalid)::before {
+    background: var(--bad-soft);
+    color: var(--bad);
+}
+
+.steps > :is(.conditional, .unsupported)::before {
+    background: var(--warn-soft);
+    color: var(--warn);
+}
+
+:is(.incorrect, .invalid) .step-title {
+    color: var(--bad);
+}
+
+:is(.conditional, .unsupported) .step-title {
+    color: var(--warn);
+}
+
+.field-error {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}

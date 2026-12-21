@@ -7,6 +7,7 @@ const opt = (s) => (s == null || String(s).trim() === '' ? undefined : String(s)
 
 // mode → its call of the engine, on the fields of modes.js
 const SOLVE = {
+    check: (f, lang) => E.checkSolution(f.q, { lang }),
     equation: (f) => E.solveEquation(f.q, opt(f.v) ?? null, { domain: f.complex ? 'complex' : 'real', interval: opt(f.interval) }),
     inequality: (f) => E.solveInequality(f.q, opt(f.v) ?? null),
     system: (f) => {
@@ -222,8 +223,9 @@ function calc(op, s, b) {
 
 const texOf = (x) => (typeof x === 'string' ? x : null);
 
-function cleanSteps(steps) {
+function cleanSteps(steps, checking = false) {
     return (steps ?? []).map((s) => ({
+        ...(checking ? { verdict: s.data.kind, line: s.data.line } : {}),
         title: texOf(s.title) ?? '',
         tex: texOf(s.tex),
         text: texOf(s.text),
@@ -247,7 +249,7 @@ export function run(modeId, fields, lang = 'en') {
     let r;
     try {
         if (!mode) throw new Error(`Unknown mode ${modeId}`);
-        r = E.localize(SOLVE[modeId](f), lang);
+        r = E.localize(SOLVE[modeId](f, lang), lang);
     } catch (e) {
         const reason = e?.msg ? E.localize(e.msg, lang) : String(e?.message ?? e);
         r = { ok: false, kind: e?.msg ? 'invalid' : 'error', reason, steps: [] };
@@ -263,10 +265,18 @@ export function run(modeId, fields, lang = 'en') {
         reason: r.ok ? null : (texOf(r.reason) ?? 'No answer'),
         pos: !r.ok && !NO_POSITION.has(modeId) && Number.isInteger(r.pos) ? r.pos : null,
         len: !r.ok && Number.isInteger(r.len) ? r.len : null,
-        steps: cleanSteps(r.steps),
+        steps: cleanSteps(r.steps, modeId === 'check'),
         ms,
         read: null,
     };
+    if (modeId === 'check') {
+        view.firstIssueLine = r.firstIssueLine ?? null;
+        // The parser's position is relative to the bad line, not to the whole textarea.
+        if (view.pos != null && view.firstIssueLine) {
+            const rows = f.q.split('\n');
+            view.pos += rows.slice(0, view.firstIssueLine - 1).reduce((n, s) => n + s.length + 1, 0);
+        }
+    }
     if (r.ok && r.inInterval?.length) {
         const sep = lang === 'ru' ? ';\\ ' : ',\\ ';
         view.extras.push({

@@ -691,6 +691,46 @@ sin 3x + sin x + cos x = 0) and mixed algebraic–transcendental equations (they
 numeric fallback), trigonometric/radical inequalities other than √f ≶ c, non-linear systems other
 than linear + one non-linear equation, `solveSystem2` whose one-variable equation has no exact roots.
 
+### Checking student work
+
+`checkStep(before, after, options?)` checks one transition. `checkSolution(lines, options?)` takes a multiline
+string or an array of strings and AST nodes. The first nonblank line is the problem. Blank lines are ignored
+but count toward the one-based line numbers. Options include `v` (otherwise inferred), `lang` for parsing and
+`steps: false` to omit the display steps. Use `localize(result, lang)` to render messages.
+
+- Equations and inequalities are compared by their real solution sets. You can finish with `x=±2`,
+  `x=-2; x=2`, `{-2; 2}`, `∅`, `R`, an interval or a union. After a relation a bare constant or list
+  of constants is a set of candidate values. Separate equations on one line denote alternatives.
+- Expressions must agree in both value and domain. Append inequality restrictions after a semicolon, e.g.
+  `x+1; x!=1`. Restrictions only apply to that line. Repeat them wherever still needed. On a relation
+  restrictions narrow its solution set, e.g. `x+6=x^2; x>=0`.
+- Squaring both sides can introduce extra candidates. The checker records a conditional step and tracks
+  the required set through subsequent lines. Removing all extra candidates without losing any original
+  solutions resolves the condition. Use the whole chain for this, since `checkStep` has no earlier context.
+- A check concerns the mathematics of the written lines. It cannot tell whether a student has finished,
+  followed an assigned method or justified the reasoning in prose. Systems, changes of variable, periodic
+  solution families and numeric root searches fall outside the supported checks. Expression sampling only
+  provides counterexamples. Agreement at a few sample points cannot earn a positive verdict.
+
+Each entry of `checks` describes one transition with `fromLine`, `line`, `kind`, a stable `code` and a
+`feedback` message. Depending on the diagnosis it can include `lost` and `added` as IntervalSets, a
+counterexample `witness` as a node, or zero-based `pos` and `len` within the affected line. After a syntax
+error, the next transition is uncheckable. Later pairs are still compared. Each display step represents
+one written line, with its number and verdict in `data`, the AST in `data.node` when parsed as an expression
+or relation, and the applicable `data.domain` or `data.set` where available.
+
+The first incorrect, unreadable or unsupported step determines the overall failure and `firstIssueLine`.
+Otherwise that field points to an outstanding conditional step or is `null`. A resolved squaring keeps its
+local `conditional` record and the resolving transition has code `verified`.
+
+| Overall `kind` | `ok` | `valid` | Meaning |
+|---|---|---|---|
+| `correct` | true | true | All written transitions pass |
+| `incorrect` | true | false | A mathematical error was found |
+| `conditional` | true | null | Extra candidates still need checking |
+| `invalid` | false | null | Input is incomplete or cannot be parsed |
+| `unsupported` | false | null | The engine cannot verify the change |
+
 ## calculus — derivatives, integrals, limits
 
 The tests check 173 derivatives against central differences, differentiate 205 antiderivatives back
@@ -890,6 +930,7 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 | `solveInequality` | `set` | the set as intervals |
 | `solveLinearSystem` | `unique`, `none`, `infinite` | `(x; y) = (…)` or the general solution |
 | `solveSystem2` | `solutions`, `none` | the pairs |
+| `checkStep`, `checkSolution` | `correct`, `incorrect`, `conditional` | verdict, `valid`, `checks`, `firstIssueLine` |
 | `checkRoot` | `root`, `not-root` | the substitution; `isRoot`, `why` |
 | `solveWithParameter` | `set` | the values of the parameter |
 | `derivative`, `partialDerivative`, `derivativeN` | `derivative` | f′ |

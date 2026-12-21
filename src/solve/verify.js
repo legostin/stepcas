@@ -1,0 +1,226 @@
+// solve/verify — compare adjacent lines of a student's work, including domain restrictions and pending checks.
+
+import { add, neg, mul, pow, sym, num, nodeEquals, freeVars, substitute, rel } from '../core/ast.js';
+import { step } from '../core/steps.js';
+import { eachLanguage, msg } from '../i18n/index.js';
+import { exactZero, simp, tex } from './common.js';
+import { intervalTex } from './intervals.js';
+import { ratParts } from './signs.js';
+import { comparable, studentLine, solutions } from './student.js';
+
+const diff = (a, b) => add(a, neg(b));
+const equal = (a, b) => exactZero(diff(a, b)) === true;
+const pass = (code, feedback) => ({ kind: 'correct', code, feedback });
+const fail = (code, feedback, data) => ({ kind: 'incorrect', code, feedback, ...data });
+const unknown = () => ({ kind: 'unsupported', code: 'unknown', feedback: msg('solve.student.unknown') });
+
+function show(set, v) {
+    return (l) => {
+        const x = tex(sym(v), l);
+        return set.isFinite() && set.parts.length === 1 ? `${x} = ${tex(set.pointList[0].node, l)}` : `${x} \\in ${intervalTex(set, l)}`;
+    };
+}
+
+// Only exact differences can confirm an identity. Substitution can supply a counterexample, never a proof.
+function expressions(a, b, v) {
+    if (!comparable(a.domain, b.domain)) return unknown();
+    const lost = a.domain.minus(b.domain);
+    const added = b.domain.minus(a.domain);
+    if (!lost.isEmpty() || !added.isEmpty()) {
+        const p = { lost: show(lost, v), added: show(added, v) };
+        const message = lost.isEmpty() ? msg('solve.student.wider', p) : added.isEmpty() ? msg('solve.student.narrower', p) : msg('solve.student.domains', p);
+        return fail('domain-changed', message, { lost, added });
+    }
+    const d = diff(a.main, b.main);
+    const zero = exactZero(d);
+    const rational = zero === null ? ratParts(d, v) : null;
+    if (zero || rational?.N.isZero()) return pass('identity', msg('solve.student.identity'));
+    const finite = a.domain.isFinite();
+    const points = finite ? a.domain.pointList.map((p) => p.node) : [0, 1, -1, 2, -2, 3, -3, 5, 10].map((x) => num(x));
+    let proved = 0;
+    for (const x of points) {
+        if (!a.domain.contains(x)) continue;
+        const left = substitute(a.main, { [v]: x });
+        const right = substitute(b.main, { [v]: x });
+        const same = exactZero(diff(left, right));
+        if (same === true) proved++;
+        if (same !== false) continue;
+        const values = (l) => `${tex(simp(left) ?? left, l)} \\ne ${tex(simp(right) ?? right, l)}`;
+        if (!freeVars(d).length) return fail('value-changed', msg('solve.student.arithmetic', { values }));
+        const at = (l) => `${tex(sym(v), l)} = ${tex(x, l)}`;
+        return fail('value-changed', msg('solve.student.counterexample', { at, values }), { witness: x });
+    }
+    if (finite && proved === points.length) return pass('identity', msg('solve.student.identity'));
+    if (!finite && (zero === false || rational)) return fail('value-changed', msg('solve.student.different'));
+    if (!a.domain.isAll()) {
+        // For instance |x| equals x on x >= 0. Require the full stated domain to lie in the equality set.
+        const where = solutions(rel('=', a.main, b.main), v);
+        if (where && comparable(a.domain, where) && a.domain.minus(where).isEmpty()) return pass('identity', msg('solve.student.identity'));
+    }
+    return unknown();
+}
+
+const reverse = { '<': '>', '>': '<', '<=': '>=', '>=': '<=' };
+const single = (n) => n?.type === 'rel';
+const equation = (n) => single(n) && n.op === '=';
+
+function squared(a, b) {
+    if (!equation(a) || !equation(b)) return false;
+    const d = diff(pow(a.lhs, 2), pow(a.rhs, 2));
+    return equal(d, diff(b.lhs, b.rhs)) || equal(d, diff(b.rhs, b.lhs));
+}
+
+function missedSign(a, kept, lost) {
+    if (!equation(a) || !kept.isFinite() || !lost.isFinite() || kept.parts.length !== 1 || lost.parts.length !== 1) return false;
+    const square = (n) => n.type === 'pow' && n.base.type === 'sym' && equal(n.exp, num(2));
+    return (square(a.lhs) || square(a.rhs)) && equal(kept.pointList[0].node, neg(lost.pointList[0].node));
+}
+
+function movedWithWrongSign(a, b) {
+    if (!single(a) || !single(b) || a.op !== b.op) return false;
+    const change = diff(b.lhs, a.lhs);
+    return !equal(change, num(0)) && equal(change, diff(a.rhs, b.rhs));
+}
+
+function dividesOut(a, b, v, lost) {
+    if (!equation(a) || !equation(b) || !lost.isFinite() || lost.parts.length !== 1) return false;
+    const factor = diff(sym(v), lost.pointList[0].node);
+    return equal(a.lhs, mul(factor, b.lhs)) && equal(a.rhs, mul(factor, b.rhs));
+}
+
+function sameSolutions(a, b) {
+    if (single(a) && single(b)) {
+        if (a.op === b.op && equal(a.lhs, b.lhs) && equal(a.rhs, b.rhs)) return pass('simplified', msg('solve.student.simplified'));
+        if (a.op === b.op && equal(diff(a.lhs, b.lhs), diff(a.rhs, b.rhs))) return pass('balanced', msg('solve.student.balanced'));
+        if (reverse[a.op] === b.op && equal(diff(a.lhs, a.rhs), diff(b.rhs, b.lhs))) return pass('reversed', msg('solve.student.reversed'));
+    }
+    return pass('same-solutions', msg('solve.student.same'));
+}
+
+// A recognised squaring may temporarily add candidates. Keep the required solutions until all extras
+// have been removed. An unrelated error cannot be repaired simply by writing the right last line.
+function relations(a, b, v, required) {
+    const target = required ?? a.set;
+    if (!comparable(a.set, b.set) || !comparable(target, b.set)) return unknown();
+    const lost = target.minus(b.set);
+    const added = b.set.minus(a.set);
+    const p = { lost: show(lost, v), added: show(added, v) };
+    const changes = { lost, added };
+    if (!lost.isEmpty()) {
+        if (single(a.main) && reverse[a.main.op] && single(b.main) && reverse[b.main.op] && b.node === b.main && !required) {
+            const op = reverse[b.main.op];
+            const flipped = solutions(rel(op, b.main.lhs, b.main.rhs), v)?.intersect(b.domain);
+            if (flipped && comparable(target, flipped) && target.minus(flipped).isEmpty() && flipped.minus(target).isEmpty())
+                return fail('inequality-direction', msg('solve.student.direction', { op: { '<=': '\\le', '>=': '\\ge' }[op] ?? op }), changes);
+        }
+        if (!added.isEmpty() && movedWithWrongSign(a.main, b.main)) return fail('transfer-sign', msg('solve.student.transfer'), changes);
+        if (!added.isEmpty()) return fail('solutions-changed', msg('solve.student.changed', p), changes);
+        if (missedSign(a.main, b.set, lost)) return fail('lost-solutions', msg('solve.student.bothSigns', p), changes);
+        if (dividesOut(a.main, b.main, v, lost)) return fail('division-by-zero', msg('solve.student.division', p), changes);
+        return fail('lost-solutions', msg('solve.student.lost', p), changes);
+    }
+    if (!added.isEmpty()) {
+        const excluded = a.domain && added.minus(a.domain);
+        if (excluded && !excluded.isEmpty()) return fail('outside-domain', msg('solve.student.outside', { excluded: show(excluded, v) }), changes);
+        if (squared(a.main, b.main)) return { kind: 'conditional', code: 'squared', feedback: msg('solve.student.squared', p), added };
+        return fail('extra-solutions', msg('solve.student.extra', p), changes);
+    }
+    if (required && b.set.minus(required).isEmpty()) return pass('verified', msg('solve.student.verified'));
+    if (required && !a.set.minus(b.set).isEmpty()) return pass('filtered', msg('solve.student.filtered'));
+    return sameSolutions(a.main, b.main);
+}
+
+function compare(a, b, v, required) {
+    if (b.kind) return b;
+    if (a.kind) return { kind: 'unsupported', code: 'previous', feedback: msg('solve.student.previous') };
+    if (!!a.set !== !!b.set) return { kind: 'unsupported', code: 'mixed', feedback: msg('solve.student.mixed') };
+    try {
+        if (a.node && nodeEquals(a.node, b.node)) return pass('unchanged', msg('solve.student.unchanged'));
+        return a.set ? relations(a, b, v, required) : expressions(a, b, v);
+    } catch {
+        return unknown();
+    }
+}
+
+/**
+ * @import { Node } from '../core/ast.js'
+ * @import { Step } from '../core/steps.js'
+ * @import { Msg, Text } from '../i18n/index.js'
+ * @import { IntervalSet } from './intervals.js'
+ * @typedef {'correct'|'incorrect'|'conditional'|'invalid'|'unsupported'} CheckKind
+ * @typedef {{line: number, fromLine: number, kind: CheckKind, code: string, feedback: Msg, lost?: IntervalSet, added?: IntervalSet, witness?: Node, pos?: number, len?: number}} StepCheck
+ * @typedef {{v?: string, lang?: string, steps?: boolean}} CheckOptions
+ * @typedef {{checks: StepCheck[], steps: Step[], firstIssueLine: number|null, v: string} & (
+ *   {ok: true, kind: 'correct'|'incorrect'|'conditional', valid: boolean|null, answer: {text: Text, tex: Text}} |
+ *   {ok: false, kind: 'invalid'|'unsupported', valid: null, reason: Text, pos?: number, len?: number, code: string}
+ * )} SolutionCheck
+ */
+
+function display(row, result) {
+    const { line, node, set, domain, formula } = row;
+    const kind = result?.kind ?? 'start';
+    return step({
+        title: msg(`solve.student.title.${kind}`, { line }),
+        rule: 'student-' + kind,
+        tex: formula,
+        text: result?.feedback,
+        data: { line, kind, code: result?.code, node, set, domain },
+    });
+}
+
+/**
+ * Check each transition independently. Line numbers are one-based, including blank lines in pasted text.
+ * @param {string | readonly (string | Node)[]} input
+ * @param {CheckOptions} [opts]
+ * @returns {SolutionCheck}
+ */
+export function checkSolution(input, opts = {}) {
+    const rows = (typeof input === 'string' ? input.split(/\r\n?|\n/) : Array.isArray(input) ? input : [])
+        .map((value, i) => ({ value, line: i + 1 }))
+        .filter((r) => typeof r.value !== 'string' || r.value.trim());
+    const ctx = { v: opts.v, lang: opts.lang, afterRelation: false };
+    const checks = [];
+    const steps = [];
+    let previous;
+    let error;
+    let pending;
+    for (const { value, line } of rows) {
+        const row = { ...studentLine(value, ctx), line };
+        ctx.afterRelation = !!row.set;
+        const result = previous ? compare(previous, row, ctx.v ?? 'x', pending?.required) : row.kind ? row : null;
+        if (opts.steps !== false) steps.push(display(row, result));
+        if (previous) {
+            const { formula: _, ...detail } = result;
+            const check = { ...detail, fromLine: previous.line, line };
+            checks.push(check);
+            if (check.kind === 'conditional') pending ??= { required: previous.set, line };
+            if (check.code === 'verified') pending = null;
+        }
+        if (result && result.kind !== 'correct' && result.kind !== 'conditional') {
+            error ??= { ...result, line };
+            pending = null;
+        }
+        previous = row;
+    }
+    if (!error && rows.length < 2) error = { kind: 'invalid', line: null, feedback: msg('solve.student.input'), code: 'input' };
+    const line = error?.line ?? pending?.line ?? null;
+    const common = { v: ctx.v ?? 'x', steps, checks, firstIssueLine: line };
+    if (error && error.kind !== 'incorrect') {
+        return { ...common, ok: false, kind: error.kind, valid: null, reason: error.feedback, code: error.code, pos: error.pos, len: error.len };
+    }
+    const kind = error ? 'incorrect' : pending ? 'conditional' : 'correct';
+    const text = msg(`solve.student.summary.${kind}`, { line });
+    const answer = { text, tex: eachLanguage((l) => `\\text{${text.in(l)}}`) };
+    return { ...common, ok: true, kind, valid: pending && !error ? null : !error, answer };
+}
+
+/**
+ * Check a single transition using the same verdicts as checkSolution.
+ * @param {string | Node} before
+ * @param {string | Node} after
+ * @param {CheckOptions} [opts]
+ * @returns {SolutionCheck}
+ */
+export function checkStep(before, after, opts = {}) {
+    return checkSolution([before, after], opts);
+}

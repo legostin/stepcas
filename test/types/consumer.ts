@@ -25,3 +25,11 @@ if (c.ok) void (c.isRoot ? c.why : null);
 const own: Step = step({ title: msg('api.unsupported'), tex: parse('x^2'), rule: 'demo', data: { k: 1 } });
 void localize(own, 'en');
 void Q.of('3/4').add(1).toTex();
+
+import { checkStep, checkSolution, type StepCheck, type SolutionCheck } from '../../types/index.js';
+const work: SolutionCheck = checkSolution(['x(x-2)=0', parse('x-2=0'), 'x=2'], { lang: 'en' });
+const diagnosis: StepCheck = work.checks[0];
+void [diagnosis.feedback.in('en'), diagnosis.lost?.toText(), work.firstIssueLine, work.valid];
+const pair = checkStep('x^2=4', 'x=2');
+if (pair.ok) void pair.answer.text;
+else void pair.reason;

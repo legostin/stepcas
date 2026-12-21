@@ -75,9 +75,13 @@ function ask(message) {
 const mode = () => MODE[state.mode];
 const values = () => (state.fields[state.mode] ??= {});
 
+const checking = () => state.mode === 'check';
+const bilingual = (en, ru) => (state.lang === 'ru' ? ru : en);
+
 function renderTabs() {
     $('#tabs').innerHTML = MODES.map(
-        (m) => `<button type="button" role="tab" data-mode="${m.id}" aria-selected="${m.id === state.mode}">${escape(m.label)}</button>`,
+        (m) =>
+            `<button type="button" role="tab" data-mode="${m.id}" aria-selected="${m.id === state.mode}">${escape(m.id === 'check' ? bilingual(m.label, 'Проверка шагов') : m.label)}</button>`,
     ).join('');
 }
 
@@ -106,6 +110,19 @@ function renderForm() {
     $('#note').textContent = m.note ?? '';
     $('#random').hidden = !m.families;
     renderExamples();
+    updateLabels();
+}
+
+function updateLabels() {
+    $('.solve').textContent = checking() ? bilingual('Check steps', 'Проверить шаги') : 'Solve';
+    $('.out-head h2').textContent = checking() ? bilingual('Feedback', 'Проверка') : 'Solution';
+    $('.examples h2').textContent = checking() ? bilingual('Examples', 'Примеры') : 'Examples';
+    if (!checking()) return;
+    $('.field.main span').textContent = bilingual(mode().fields[0].label, 'Сначала условие, затем каждый шаг с новой строки');
+    $('#note').textContent = bilingual(
+        mode().note,
+        'Используйте одну переменную. Повторяйте ограничения в каждой строке, например x + 1; x ≠ 1. Несколько корней можно записать как x = ±2 или {−2; 2}.',
+    );
 }
 
 // fields shown only for some choices (b for Ax = b), and the hint of the chosen operation
@@ -160,9 +177,9 @@ function renderExamples() {
     const list = EXAMPLES[m.id] ?? [];
     $('#examples').innerHTML = list
         .map((ex, i) => {
-            const q = String(ex.f.q).replace(/\n/g, '; ');
+            const q = String(ex.f.q).replace(/\n/g, checking() ? ' → ' : '; ');
             const suffix = exampleSuffix(m, ex.f);
-            const tag = suffix.toLowerCase().includes(ex.tag.toLowerCase()) ? '' : ex.tag;
+            const tag = checking() || suffix.toLowerCase().includes(ex.tag.toLowerCase()) ? '' : ex.tag;
             return `<button type="button" class="chip" data-example="${i}"><span class="chip-q">${escape(q)}</span>${suffix ? `<span class="chip-x">${escape(suffix)}</span>` : ''}${tag ? `<span class="chip-tag">${escape(tag)}</span>` : ''}</button>`;
         })
         .join('');
@@ -182,12 +199,14 @@ async function solve({ scroll = false } = {}) {
     const fields = readForm();
     const main = mode().fields.find((fd) => fd.main);
     saveHash();
+    const ticket = ++latest;
+    status('');
     if (!fields[main.key]?.trim()) {
-        $('#result').innerHTML = '<p class="muted">Type a task or pick an example.</p>';
+        $('#field-error').hidden = true;
+        $('#result').innerHTML = checking() ? '' : '<p class="muted">Type a task or pick an example.</p>';
         $('#read').hidden = true;
         return;
     }
-    const ticket = ++latest;
     const slow = setTimeout(() => ticket === latest && status('Solving…'), 150);
     const res = await ask({ type: 'solve', mode: state.mode, fields, lang: state.lang });
     clearTimeout(slow);
@@ -205,8 +224,8 @@ function later() {
 function stepsHtml(steps) {
     return `<ol class="steps">${steps
         .map(
-            (s) => `<li class="${s.final ? 'final' : ''}">
-                <div class="step-title">${inline(s.title)}${s.rule && s.rule !== 'answer' ? `<span class="rule">${escape(s.rule)}</span>` : ''}</div>
+            (s) => `<li class="${s.final ? 'final' : s.verdict || ''}"${s.line ? ` data-line="${s.line}"` : ''}>
+                <div class="step-title">${inline(s.title)}${!s.verdict && s.rule && s.rule !== 'answer' ? `<span class="rule">${escape(s.rule)}</span>` : ''}</div>
                 ${s.tex ? `<div class="step-tex">${tex(s.tex, true)}</div>` : ''}
                 ${s.text ? `<p class="step-text">${inline(s.text)}</p>` : ''}
                 ${s.sub ? `<details class="sub"><summary>${s.sub.length === 1 ? 'Detail' : `${s.sub.length} details`}</summary>${stepsHtml(s.sub)}</details>` : ''}
@@ -227,6 +246,18 @@ function renderResult(res, fields) {
     read.hidden = !v.read;
     if (v.read) $('#read-tex').innerHTML = tex(`\\displaystyle ${v.read}`, false);
     markError(v, fields);
+
+    if (checking()) {
+        const tone = v.kind === 'correct' ? 'answer' : ['conditional', 'unsupported'].includes(v.kind) || !v.firstIssueLine ? 'warn' : 'bad';
+        const line = v.firstIssueLine;
+        const edit = bilingual(`Go to line ${line}`, `К строке ${line}`);
+        const title = v.ok ? v.answerText : line ? v.steps.find((s) => s.line === line)?.title : v.reason;
+        out.innerHTML = `<div class="card ${tone} review" role="status"><strong>${escape(title ?? v.reason)}</strong>
+            ${line ? `<button type="button" class="ghost" data-edit="${line}">${escape(edit)}</button>` : ''}
+            ${v.kind === 'incorrect' ? `<p class="muted small">${bilingual('Each line is compared with the previous one.', 'Каждая строка сравнивается с предыдущей.')}</p>` : ''}
+        </div>${v.steps.length ? stepsHtml(v.steps) : ''}`;
+        return;
+    }
 
     if (!v.ok) {
         // a parse error points into the input; anything else is a task the engine cannot solve
@@ -303,6 +334,8 @@ function switchMode(id) {
 
 function setLang(lang) {
     state.lang = lang;
+    renderTabs();
+    updateLabels();
     for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     solve();
 }
@@ -340,6 +373,18 @@ function wire() {
             e.preventDefault();
             solve({ scroll: true });
         }
+    });
+    $('#result').addEventListener('click', (e) => {
+        const edit = e.target.closest('[data-edit]');
+        if (!edit || !checking()) return;
+        const input = $('#f-q');
+        const lines = input.value.split('\n');
+        const index = Number(edit.dataset.edit) - 1;
+        if (index >= lines.length) return;
+        const start = lines.slice(0, index).reduce((n, s) => n + s.length + 1, 0);
+        input.focus();
+        input.setSelectionRange(start, start + lines[index].length);
+        input.scrollIntoView({ block: 'center', behavior: 'smooth' });
     });
     $('#examples').addEventListener('click', (e) => {
         const b = e.target.closest('[data-example]');

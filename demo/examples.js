@@ -27,6 +27,15 @@ export const EXAMPLES = {
         { tag: 'complex roots', f: { q: 'x^2 + 2x + 5 = 0', complex: true } },
         { tag: 'complex roots', f: { q: 'x^3 = 1', complex: true } },
     ],
+    check: [
+        { tag: 'lost root', f: { q: 'x(x - 2) = 0\nx - 2 = 0\nx = 2' } },
+        { tag: 'linear', f: { q: '2(x - 1) = 6\n2x - 2 = 6\n2x = 8\nx = 4' } },
+        { tag: 'inequality sign', f: { q: '5 - 2x > 9\n-2x > 4\nx > -2' } },
+        { tag: 'expansion', f: { q: '(x + 1)^2\nx^2 + 1' } },
+        { tag: 'domain', f: { q: '(x^2 - 1)/(x - 1)\nx + 1; x != 1' } },
+        { tag: 'squaring', f: { q: 'sqrt(x + 6) = x\nx + 6 = x^2\nx^2 - x - 6 = 0\n(x + 2)(x - 3) = 0\nx = 3' } },
+        { tag: 'interval', f: { q: '-1 < 2x + 3 <= 7\n-4 < 2x <= 4\n-2 < x <= 2\n(-2; 2]' } },
+    ],
     inequality: [
         { tag: 'quadratic', f: { q: 'x^2 - 3x - 4 < 0' } },
         { tag: 'intervals', f: { q: '(x - 1)(x + 3)/(x - 5) >= 0' } },

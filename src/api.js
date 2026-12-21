@@ -337,3 +337,11 @@ export const expandSteps = solver(expandSteps0, expressionSpec);
  * @type {(input: Input, opts?: Options) => Result<'expression', {result: Node}>}
  */
 export const simplifySteps = solver(simplifySteps0, expressionSpec);
+
+// Check a student's own steps, keeping the diagnosis for each line.
+/**
+ * @typedef {import('./solve/index.js').StepCheck} StepCheck
+ * @typedef {import('./solve/index.js').SolutionCheck} SolutionCheck
+ * @typedef {import('./solve/index.js').CheckOptions} CheckOptions
+ */
+export { checkStep, checkSolution } from './solve/index.js';

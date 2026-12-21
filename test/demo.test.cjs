@@ -56,3 +56,21 @@ test('a view is plain data: it survives structuredClone, and failures carry a re
     assert.equal(nt.ok, false);
     assert.match(nt.reason, /Type 2 numbers/);
 });
+
+test('student work: the view carries local feedback, absolute error positions and no engine objects', () => {
+    const v = run('check', { q: 'x(x-2)=0\nx-2=0\nx=2' }, 'ru');
+    assert.equal(v.kind, 'incorrect');
+    assert.equal(v.firstIssueLine, 2);
+    assert.match(v.steps[1].text, /потеряли корень/);
+    assert.deepEqual(
+        v.steps.map((s) => s.verdict),
+        ['start', 'incorrect', 'correct'],
+    );
+    assert.deepEqual(structuredClone(v), v);
+    const q = 'x=2\n\n2x + = 4';
+    const invalid = run('check', { q }, 'en');
+    assert.equal(invalid.pos, q.lastIndexOf('='));
+    assert.equal(invalid.firstIssueLine, 3);
+    assert.equal(invalid.steps[1].line, 3);
+    assert.equal(run('check', { q: 'sqrt(x+6)=x\nx+6=x^2' }, 'en').kind, 'conditional');
+});

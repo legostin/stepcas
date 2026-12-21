@@ -1,0 +1,146 @@
+// solve/student — read one line of a student's work, preserving its domain before any cancellation.
+
+import { add, neg, freeVars, isConst, nodeSome, numValue, rel, sym } from '../core/ast.js';
+import { parse } from '../core/parse.js';
+import { MathError } from '../core/rational.js';
+import { eachLanguage, msg, wordsPattern } from '../i18n/index.js';
+import { approxOf, exactZero, simp, tex } from './common.js';
+import { solveEquation } from './equation.js';
+import { domainSet, solveInequality } from './inequality.js';
+import { IntervalSet, intervalTex, parseIntervalSet } from './intervals.js';
+import { ratParts } from './signs.js';
+
+const relation = (n) => n.type === 'rel' || n.type === 'chain';
+const equation = (n) => n.type === 'rel' && n.op === '=';
+const unknown = () => ({ kind: 'unsupported', code: 'unknown', feedback: msg('solve.student.unknown') });
+
+// A numeric search can disprove a proposed root but cannot certify that no others exist.
+function usable(set) {
+    return set && set.parts.every((p) => [p.lo, p.hi].every((e) => !e || (!e.approx && Number.isFinite(e.x))));
+}
+
+export function solutions(n, v) {
+    if (n.type === 'chain') {
+        let set = IntervalSet.all();
+        for (const [i, op] of n.ops.entries()) {
+            const part = solutions(rel(op, n.items[i], n.items[i + 1]), v);
+            if (!part) return null;
+            set = set.intersect(part);
+        }
+        return set;
+    }
+    // An identity may become a constant only after expansion. The caller still intersects
+    // with the domain of the unsimplified line, e.g. (x²-1)/(x-1) = x+1.
+    const difference = add(n.lhs, neg(n.rhs));
+    const parts = ratParts(difference, v);
+    if (parts && (parts.N.isZero() || (parts.N.degree === 0 && parts.L.degree === 0))) {
+        const sign = parts.N.isZero() ? 0 : parts.N.lead.sign() * parts.L.lead.sign();
+        const holds = { '=': sign === 0, '!=': sign !== 0, '<': sign < 0, '>': sign > 0, '<=': sign <= 0, '>=': sign >= 0 };
+        return holds[n.op] ? IntervalSet.all() : IntervalSet.empty();
+    }
+    if (!freeVars(n).length) return null;
+    if (!equation(n)) {
+        const r = solveInequality(n, v, { steps: false });
+        return r.approx || r.signChart?.points.some((p) => p.approx) || !usable(r.set) ? null : r.set;
+    }
+    const r = solveEquation(n, v, { steps: false });
+    if (r.numeric || r.periodic || r.families || r.odzPartial || r.roots.some((x) => x.approxOnly || !Number.isFinite(x.approx))) return null;
+    if (r.kind === 'none') return IntervalSet.empty();
+    if (r.kind === 'roots') return IntervalSet.points(r.roots.map((x) => x.node));
+    return usable(r.set) ? r.set : null;
+}
+
+// domainSet handles variable restrictions. Refuse undefined constant parts (also 1/(x-x))
+// and functions with restrictions that the domain collector does not cover.
+function unsafe(n) {
+    if (isConst(n)) return n.name === 'i' || n.name === 'inf';
+    if (n.type === 'div' && exactZero(n.den) === true) return true;
+    if (n.type === 'fn') {
+        if (['fact', 'coth', 'acosh', 'atanh'].includes(n.name)) return true;
+        if (n.name === 'root' && !numValue(n.args[1])?.isPos()) return true;
+        if (n.name === 'log' && !freeVars(n.args[0]).length) {
+            const base = approxOf(n.args[0]);
+            if (!(base > 0) || base === 1) return true;
+        }
+    }
+    if (n.type === 'pow' && !freeVars(n.base).length && freeVars(n.exp).length && !(approxOf(n.base) > 0)) return true;
+    if (n.type !== 'fn' && n.type !== 'pow' && n.type !== 'div') return false;
+    const s = simp(n);
+    return !s || (!freeVars(s).length && !Number.isFinite(approxOf(s)));
+}
+
+function setNotation(s, afterRelation) {
+    return (
+        /[∈∪∅ℝ]|^\s*[{[]|\\(?:in\b|cup|emptyset|varnothing|mathbb)/.test(s) ||
+        (afterRelation && /^\s*\(.*[,;].*[)\]]\s*$/.test(s)) ||
+        new RegExp(`^\\s*(?:R|${wordsPattern('none')}|${wordsPattern('all')})\\s*$|\\s+(?:${wordsPattern('or')})\\s+`, 'i').test(s)
+    );
+}
+
+// The initial variable belongs to the whole derivation. Never silently solve the next line for a new letter.
+export function studentLine(input, ctx) {
+    let formula;
+    try {
+        if (typeof input === 'string' && setNotation(input, ctx.afterRelation)) {
+            const v = ctx.v ?? 'x';
+            const set = parseIntervalSet(input, ctx.lang, v);
+            return { set, formula: eachLanguage((l) => `${tex(sym(v), l)} \\in ${intervalTex(set, l)}`) };
+        }
+        const node = typeof input === 'string' ? parse(input, { lang: ctx.lang, vars: ctx.v ? [ctx.v] : [] }) : input;
+        if (!node?.type) return { kind: 'invalid', code: 'input', feedback: msg('solve.student.input') };
+        formula = eachLanguage((l) => tex(node, l));
+        const vars = freeVars(node);
+        if (vars.length > 1 || (vars.length && ctx.v && vars[0] !== ctx.v)) {
+            return { formula, kind: 'unsupported', code: 'variable', feedback: msg('solve.student.variable') };
+        }
+        ctx.v ??= vars[0];
+        const v = ctx.v ?? 'x';
+        const rows = node.type === 'list' ? node.items : [node];
+        const main = rows[0];
+        if (nodeSome(node, unsafe)) return { formula, ...unknown() };
+        // Accept a bare list of roots after an equation, including the shorthand x=2, -2.
+        const values = equation(main) && main.lhs.name === v && rows.length > 1 ? [main.rhs, ...rows.slice(1)] : rows;
+        if (ctx.afterRelation && values.every((n) => !relation(n) && !freeVars(n).length)) {
+            const set = IntervalSet.points(values);
+            if (!usable(set)) return { formula, ...unknown() };
+            return { set, formula: eachLanguage((l) => `${tex(sym(v), l)} \\in ${intervalTex(set, l)}`) };
+        }
+        // Leading equations are alternatives. Trailing inequalities restrict the whole line.
+        let count = 1;
+        if (equation(main)) while (count < rows.length && equation(rows[count])) count++;
+        if (rows.slice(count).some((n) => !relation(n) || equation(n))) {
+            return { formula, kind: 'unsupported', code: 'list', feedback: msg('solve.student.list') };
+        }
+        let domain = IntervalSet.all();
+        let set = count > 1 ? IntervalSet.empty() : null;
+        for (const [i, row] of rows.entries()) {
+            const d = domainSet(row, v);
+            if (!usable(d)) return { formula, ...unknown() };
+            const part = relation(row) ? solutions(row, v) : null;
+            if (relation(row) && !usable(part)) return { formula, ...unknown() };
+            if (count > 1 && i < count) set = set.union(part.intersect(d));
+            else if (i === 0) {
+                domain = d;
+                set = part;
+            } else domain = domain.intersect(d).intersect(part);
+        }
+        if (!set && domain.isEmpty()) return { formula, ...unknown() };
+        return { formula, node, main: count > 1 ? null : main, domain, set: set?.intersect(domain) };
+    } catch (e) {
+        if (e instanceof MathError && !formula) return { kind: 'invalid', code: e.code, feedback: e.msg, pos: e.pos, len: e.len };
+        return { formula, ...unknown() };
+    }
+}
+
+// Do not let the interval library's floating-point tolerance promote a near miss to an identity.
+export function comparable(a, b) {
+    const ends = (s) => s.parts.flatMap((p) => [p.lo, p.hi]).filter(Boolean);
+    const right = ends(b);
+    for (const x of ends(a)) {
+        for (const y of right) {
+            if ((x.q && y.q) || Math.abs(x.x - y.x) > 1e-10 * Math.max(1, Math.abs(x.x), Math.abs(y.x))) continue;
+            if (exactZero(add(x.node, neg(y.node))) !== true) return false;
+        }
+    }
+    return true;
+}

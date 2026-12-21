@@ -3,8 +3,8 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)**: 15 kinds of tasks and 174 examples, from
-quadratic equations to ODEs and matrices.
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 181 examples. Solve a task
+or open **Check steps** to check your own derivation line by line.
 
 ```js
 import { solveEquation, localize } from 'stepcas';
@@ -23,6 +23,7 @@ generated tests that explain the answer as a teacher would on the board.
 
 - [Install](#install)
 - [Quick start](#quick-start)
+- [Checking student work](#checking-student-work)
 - [Showing the solution](#showing-the-solution)
 - [Languages](#languages)
 - [What it can solve](#what-it-can-solve)
@@ -88,6 +89,33 @@ it) and `'unsupported'` when the engine cannot solve the task. The engine prefer
 answer is only numeric, it says so: the answer text starts with `≈`.
 
 Steps are on by default. Pass `{steps: false}` in the options when you only need the answer.
+
+## Checking student work
+
+Give the problem first, then one line per step. Different solution paths are welcome. The checker compares
+adjacent lines and reports the first problem even when the final answer is right.
+
+```js
+import { checkStep, checkSolution, localize } from 'stepcas';
+
+const r = localize(checkSolution(['x(x-2)=0', 'x-2=0', 'x=2']), 'en');
+r.valid;                      // false
+r.firstIssueLine;             // 2
+r.checks[0].code;             // 'division-by-zero'
+r.checks[0].feedback;         // 'You lost the root $x = 0$. The divisor is zero there. Consider that case separately.'
+r.checks[1].kind;             // 'correct' for this transition alone
+
+checkStep('-2x > 4', 'x < -2').valid;                    // true
+checkStep('(x^2-1)/(x-1)', 'x+1').valid;                 // false, missing restriction
+checkStep('(x^2-1)/(x-1)', 'x+1; x!=1').valid;           // true
+checkStep('sqrt(x+6)=x', 'x+6=x^2').kind;                // 'conditional'
+checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping the extra root
+```
+
+Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
+cannot verify it. A correct sequence can still be unfinished. This covers expressions, equations and
+inequalities in one real variable. See [student work in the API](docs/API.md#checking-student-work) for
+the accepted notation and result fields.
 
 ## Showing the solution
 
