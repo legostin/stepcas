@@ -1,13 +1,13 @@
 // solve/systemcheck — preserve simultaneous constraints, including finite sets of ordered pairs.
 
-import { freeVars, neg, num, rel, sym } from '../core/ast.js';
+import { add, freeVars, neg, nodeEquals, num, rel, sym } from '../core/ast.js';
 import { linearForm } from '../core/poly.js';
 import { msg, notation } from '../i18n/index.js';
 import { matRref } from '../linalg/index.js';
-import { tex } from './common.js';
+import { exactZero, tex } from './common.js';
 import { solutions } from './student.js';
 import { distinctPairs, includesPair } from './pairs.js';
-import { excludedBy, polynomialEquation, systemPairs } from './systemdomain.js';
+import { excludedBy, isGuard, polynomialEquation, squareCondition, systemPairs } from './systemdomain.js';
 
 // The real image of v = D*t + c has one constraint for each row left after
 // eliminating all parameter columns of [-D | I | c]. The remaining rows are
@@ -64,8 +64,8 @@ export function systemOf(nodes, variables) {
             choices.map(([n]) => n),
             variables,
         );
-    const guards = nodes.filter((n) => n.op === '!=');
-    const equations = choices.filter(([n]) => n.op !== '!=');
+    const guards = nodes.filter(isGuard);
+    const equations = choices.filter(([n]) => !isGuard(n));
     if (variables.length !== 2 || equations.length !== 2 || nodes.length !== guards.length + 2 || equations[0].length * equations[1].length > 32) return null;
     return unionSystems(equations[0].flatMap((a) => equations[1].map((b) => simultaneous([a, b, ...guards], variables))));
 }
@@ -97,10 +97,14 @@ export function compareSystems(a, b) {
         const lost = showPairs(lostPairs);
         const added = showPairs(addedPairs);
         const result = { kind: 'incorrect', lostPairs, addedPairs };
-        if (!addedPairs.length && lostPairs.every((p) => excludedBy(b.guards, p)))
+        if (!addedPairs.length && lostPairs.every((p) => excludedBy(b.guards, p)?.op === '!='))
             return { ...result, code: 'lost-pairs', feedback: msg('solve.student.dividedPairs', { lost }) };
-        if (!lostPairs.length && addedPairs.every((p) => excludedBy(a.guards, p)))
-            return { ...result, code: 'extra-pairs', feedback: msg('solve.student.excludedPairs', { added }) };
+        if (!lostPairs.length) {
+            const guard = a.guards?.find((g) => g.op !== '!=' && addedPairs.every((p) => excludedBy([g], p)));
+            if (guard) return { ...result, code: 'extra-pairs', feedback: msg('solve.student.signPairs', { added, condition: (l) => tex(guard, l) }) };
+            if (addedPairs.every((p) => excludedBy(a.guards, p)?.op === '!='))
+                return { ...result, code: 'extra-pairs', feedback: msg('solve.student.excludedPairs', { added }) };
+        }
         if (!addedPairs.length) {
             const v = Object.keys(lostPairs[0]).find((key) => lostPairs.every((p) => includesPair(b.pairs, { ...p, [key]: neg(p[key]) })));
             const feedback = v ? msg('solve.student.oppositePairs', { lost, v }) : msg('solve.student.lostPairs', { lost });
@@ -119,4 +123,35 @@ export function compareSystems(a, b) {
         }
     }
     return { kind: 'incorrect', code: 'system-changed', feedback: msg('solve.student.systemChanged') };
+}
+
+// A temporary enlargement is justified only when a single isolated root
+// or absolute value was squared and all companion equations stayed intact.
+function squaredGuard(a, b) {
+    if (a.join !== 'and' || b.join !== 'and' || a.branches.length !== b.branches.length) return null;
+    const changed = a.branches.map(({ node }, i) => [node, b.branches[i].node]).filter(([n, m]) => !nodeEquals(n, m));
+    if (changed.length !== 1) return null;
+    const [[before, after]] = changed;
+    const change = squareCondition(before, freeVars(before));
+    if (!change || !polynomialEquation(after, freeVars(before))) return null;
+    const lhs = add(change.equation.lhs, neg(change.equation.rhs));
+    const rhs = add(after.lhs, neg(after.rhs));
+    return exactZero(add(lhs, neg(rhs))) || exactZero(add(lhs, rhs)) ? change.guard : null;
+}
+
+export function systemTransition(a, b, required) {
+    const result = compareSystems(a.system, b.system);
+    if (result.code === 'extra-pairs') {
+        const guard = squaredGuard(a, b);
+        if (guard && result.addedPairs.every((p) => excludedBy([guard], p))) {
+            const feedback = msg('solve.student.squaredPairs', { added: showPairs(result.addedPairs), condition: (l) => tex(guard, l) });
+            return { ...result, kind: 'conditional', code: 'squared', feedback };
+        }
+    }
+    if (!required || result.code !== 'lost-pairs') return result;
+    // Candidate removal is safe only if every original pair is still present.
+    const remaining = compareSystems(required, b.system);
+    if (remaining.kind === 'correct') return { kind: 'correct', code: 'verified', feedback: msg('solve.student.verifiedPairs') };
+    if (remaining.code === 'extra-pairs') return { kind: 'correct', code: 'filtered', feedback: msg('solve.student.filteredPairs') };
+    return remaining;
 }

@@ -130,14 +130,24 @@ function solveAxis({ x, values, polynomial, local }) {
     });
 }
 
-export function eliminationSteps({ equations: nodes, axes, back, lifted, pairs, rejected, guards, excluded }) {
+export function eliminationSteps({ equations: nodes, axes, back, lifted, pairs, rejected, guards, excluded, squared }) {
     const steps = [];
-    if (guards.length) {
+    for (const { original, equation, guard, index, absolute } of squared) {
+        steps.push(
+            step({
+                title: msg('solve.systems.squareWithSign', { n: index + 1 }),
+                text: absolute ? msg('solve.systems.absoluteSign') : msg('solve.systems.rootSign'),
+                tex: eachLanguage((l) => aligned([tex(original, l), tex(equation, l) + notation(l).listWideTex + tex(guard, l)])),
+            }),
+        );
+    }
+    const denominators = guards.filter((g) => g.op === '!=');
+    if (denominators.length) {
         steps.push(
             step({
                 title: msg('solve.systems.recordDomain'),
                 text: msg('solve.systems.keepDomain'),
-                tex: eachLanguage((l) => guards.map((g) => tex(g, l)).join(notation(l).listWideTex)),
+                tex: eachLanguage((l) => denominators.map((g) => tex(g, l)).join(notation(l).listWideTex)),
             }),
         );
         steps.push(
@@ -149,6 +159,16 @@ export function eliminationSteps({ equations: nodes, axes, back, lifted, pairs, 
     }
     for (const axis of axes) {
         if (axis.linear || axis.quadratic) steps.push(eliminate(axis, nodes));
+        if (axis.isolation) {
+            const { index, expression } = axis.isolation;
+            steps.push(
+                step({
+                    title: msg('solve.systems.eliminate', { y: axis.y }),
+                    text: msg('solve.systems.replace', { first: index + 1, second: 2 - index }),
+                    tex: rel('=', sym(axis.y), expression),
+                }),
+            );
+        }
         if (axis.at) {
             const { index, value, equation } = axis.at;
             steps.push(step({ title: msg('solve.systems.substitute_into_equation_2', { v: axis.y, value: texB(value), n: index + 1 }), tex: equation }));
@@ -200,7 +220,7 @@ export function eliminationSteps({ equations: nodes, axes, back, lifted, pairs, 
                             .map((v) => tex(v, l))
                             .join(notation(l).listTex);
                         const n = substitute(guard, pair);
-                        return '(' + point + ')\\quad\\Rightarrow\\quad ' + tex(rel('=', n.lhs, n.rhs), l);
+                        return '(' + point + ')\\quad\\Rightarrow\\quad ' + tex(rel({ '!=': '=', '>=': '<', '<=': '>' }[n.op], n.lhs, n.rhs), l);
                     }),
                 }),
             );

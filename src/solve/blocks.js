@@ -71,7 +71,7 @@ export function readWork(input, ctx, compare) {
         let issue = false;
         let lastHeader;
         for (const item of items) {
-            const parsed = read(item, base, {});
+            const parsed = read(item, base, { selecting: !!base.system?.pairs });
             const selected = selectCase(base, parsed);
             let result = selected.kind ? selected : caseStart();
             if (!selected.kind) {

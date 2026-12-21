@@ -78,6 +78,10 @@ export function radicalSign(expression) {
         if (n.type === 'mul') return n.args.map(read).reduce(mul);
         if (n.type === 'div') return mul(read(n.num), inverse(read(n.den)));
         let base, e;
+        if (n.type === 'fn' && n.name === 'abs') {
+            const x = read(n.args[0]);
+            return sign(x) < 0 ? negative(x) : x;
+        }
         if (n.type === 'fn' && n.name === 'sqrt') return squareRoot(read(n.args[0]), nodeKey(n.args[0]));
         if (n.type === 'fn' && n.name === 'root') {
             const index = numValue(n.args[1]);

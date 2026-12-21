@@ -685,6 +685,10 @@ with pairs sorted by the given variables. The solver substitutes from a linear e
 For two polynomial equations it can also eliminate variables, solve the resulting equations and
 test the candidate pairs against both originals using exact arithmetic. If a coefficient might vanish,
 the solver keeps those candidates for checking. For example, `xy=0; x^2+y^2=9` gives four points.
+For an isolated square root or absolute value the solver retains a sign condition when squaring.
+For example, `x^2=4; y=-sqrt(x+2)` yields `(-2,0)` and `(2,-2)`. The condition `y<=0` rules out `(2,2)`.
+The solver can also substitute from a relation such as `x+y=sqrt(10)` into `xy=2` and solve the
+resulting quadratic with exact radical coefficients.
 For fractions, the solver records nonzero denominators before cancellation and clears the equations.
 For example, `x^2/x=y; x+y=0` has no solution because the only candidate makes the original denominator zero.
 `solveLinearSystem` declines variable denominators even if they cancel. Use `solveSystem2` or automatic mode.
@@ -725,7 +729,8 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
   a case. Indent its steps by any positive amount. A return to the same or a shallower level closes it.
   Put sibling headings at the same level. Cases can nest.
 - In a system, `x=2:` selects the previous solution pairs with that coordinate. Under it, `y=5-2` and
-  `y=3` both keep `x=2` in effect. The next sibling `x=3:` starts from the common parent. In a
+  `y=3` both keep `x=2` in effect. The next sibling `x=3:` starts from the common parent. A polynomial
+  condition like `x+y=sqrt(10):` can select several pairs from `x^2+y^2=6 and xy=2`. In a
   single-variable derivation, `2x-4=0:` can likewise introduce one branch of a factored equation.
   Every case must be valid on its own, and together they must cover the parent solutions. An incomplete
   group has `kind: 'conditional'` and a `missing-cases` check. An impossible coordinate gives `empty-case`.
@@ -764,12 +769,22 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
   survives. Omitting either value of `y` gives `lost-pairs`. Negative real radicands, zero divisors and
   expressions beyond the exact comparison budget can produce `unsupported`. The solver does not
   handle general quartics by radicals in this system check.
+- For an isolated square root `G=sqrt(F)`, the equivalent conditions are `G^2=F` and `G>=0`. For
+  `G=abs(F)` use `G^2=F^2` and the same sign condition. Either side can contain the isolated function.
+  A leading minus reverses the sign condition. Here `F` and `G` are polynomials and the squared system
+  must admit the finite-pair check. The solver and checker also accept two such equations together.
+- In a full line of work append polynomial restrictions with `and` or `и`, for example
+  `x^2+y^2=8 and y^2=x^2 and y>=0`. Numbered edits keep the other equations and restrictions in force.
+  If squaring a single isolated function leaves its companion unchanged but adds candidates, the check
+  has code `squared` and kind `conditional`. Removing some extra pairs gives `filtered`. Removing all
+  of them gives `verified`. Every step must retain every original pair. Each indented case tracks its own
+  pending check. Explicitly adding a wrong pair to an answer gives `extra-pairs`.
 - Fractions with polynomial denominators and negative integer powers are supported if the cleared
   equations admit the same finite-pair check. Denominators containing other variable denominators are
   unsupported. Original nonzero conditions survive cancellation, including `x/x` and `0/x`. After
   `x+y=1 and y=0/x`, the edit `2) xy=0` adds the forbidden pair `(0, 1)`. Keep the restriction by writing
   `x+y=1 and xy=0 and x!=0`. The extra conditions in a full line of student work may be polynomial
-  disequalities such as `x!=1`. The solver itself takes exactly two equalities.
+  disequalities such as `x!=1` or inequalities with `<`, `<=`, `>` or `>=`. The solver itself takes exactly two equalities.
 - The checker cannot assess an assigned method or a justification in prose. Changes of variable, periodic
   solution families and numeric root searches fall outside the supported checks. Expression sampling only
   provides counterexamples. Agreement at a few sample points cannot earn a positive verdict.
@@ -992,9 +1007,11 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
   Each task has `op: 'system'` and an array of coordinate pairs in `answer.solutions`.
 - `generateTask('nested-system', {level, seed})` starts with fourth roots at level 1, then intersects
   a parabola with a circle at two points (level 2) or four points (level 3).
-- `TASK_KINDS` — 30 families: linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `generateTask('radical-system', {level, seed})` uses an absolute value at level 1, a circle and a
+  square root at level 2, and two square roots at level 3.
+- `TASK_KINDS` includes 31 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
-  powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, factoring,
+  powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with isolated roots or absolute values, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.
 - `generateTask(kind, {seed, level})` → `{family, level, seed, op, task, prompt (a message), answer, …}` — built
   backwards from the answer (roots → equation), never through the solver; the same seed gives the same task.

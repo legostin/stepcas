@@ -804,6 +804,38 @@ const GEN = {
         });
         return { op: 'system', task, prompt, answer: { solutions } };
     },
+    'radical-system'(g, level) {
+        const make = (task, solutions) => ({
+            op: 'system',
+            task,
+            prompt: msg('generate.tasks.solve_system'),
+            answer: { solutions: solutions.map((pair) => pair.map(String)) },
+        });
+        const a = g.int(1, 8);
+        const b = g.int(1, 6);
+        if (level === 1) {
+            return make(`x^2 = ${a * a}; y = abs(${lin(b)})`, [
+                [a, Math.abs(a - b)],
+                [-a, a + b],
+            ]);
+        }
+        if (level === 2) {
+            // The circle passes through (a,b). Substituting y² = x + b² - a
+            // gives the other possible abscissa -a-1. Its radicand can be negative.
+            const task = `x^2 + y^2 = ${a * a + b * b}; y = sqrt(${lin(a - b * b)})`;
+            const d = b * b - 2 * a - 1;
+            const pairs = [[a, b]];
+            if (d >= 0) pairs.push([-a - 1, d ? 'sqrt(' + d + ')' : '0']);
+            return make(task, pairs);
+        }
+        // Squaring and subtracting gives (x-y)(x+y+s)=0. Nonnegative
+        // coordinates and c >= 2 exclude x+y = -s for either sign s.
+        const c = g.int(2, 28);
+        const s = g.pick([-1, 1]);
+        const side = (v) => 'sqrt(' + c + (s === 1 ? '+' : '-') + v + ')';
+        const root = '(' + s + '+sqrt(' + (4 * c + 1) + '))/2';
+        return make('x = ' + side('y') + '; y = ' + side('x'), [[root, root]]);
+    },
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

@@ -2,7 +2,7 @@
 // run(mode, fields, lang) always returns a plain view (strings, numbers, arrays) that crosses postMessage.
 import * as E from '../src/index.js';
 import { MODE } from './modes.js';
-import { TOPICS, practiceInput, workedProblem } from './practice.js';
+import { TOPICS, practiceInput, systemLines, workedProblem } from './practice.js';
 
 const opt = (s) => (s == null || String(s).trim() === '' ? undefined : String(s).trim());
 
@@ -12,7 +12,7 @@ const SOLVE = {
     equation: (f) => E.solveEquation(f.q, opt(f.v) ?? null, { domain: f.complex ? 'complex' : 'real', interval: opt(f.interval) }),
     inequality: (f) => E.solveInequality(f.q, opt(f.v) ?? null),
     system: (f) => {
-        const rels = f.q.split(/\n|;/).filter((s) => s.trim());
+        const rels = systemLines(f.q);
         const method = opt(f.method);
         const r = E.solveLinearSystem(rels, null, { method });
         // automatic: a system that is not linear goes to substitution or elimination

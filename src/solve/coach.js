@@ -5,7 +5,7 @@ import { linearForm, Poly } from '../core/poly.js';
 import { msg } from '../i18n/index.js';
 import { texB } from './common.js';
 import { radicalSign } from './surd.js';
-import { hasVariableDenominator } from './systemdomain.js';
+import { hasVariableDenominator, isGuard, squareCondition } from './systemdomain.js';
 
 const variable = (n) => n.type === 'sym' && !isConst(n);
 const constant = (n) => !freeVars(n).length;
@@ -36,7 +36,7 @@ export function completed(row, vars) {
         if (row.join === 'or') return row.branches.every((b) => completed(b, vars));
         if (row.system.rows && row.system.rows.length < vars.length) return null;
         const assigned = new Set(
-            row.branches.filter(({ node }) => node.op !== '!=').flatMap(({ node }) => (node.type === 'list' ? node.items.map(isolated) : [isolated(node)])),
+            row.branches.filter(({ node }) => !isGuard(node)).flatMap(({ node }) => (node.type === 'list' ? node.items.map(isolated) : [isolated(node)])),
         );
         return !assigned.has(null) && vars.every((v) => assigned.has(v));
     }
@@ -140,14 +140,18 @@ function nonlinearHint(branches) {
 }
 
 export function nextHint(row, pending) {
-    if (pending) return msg('solve.student.hint.verify');
+    if (pending) return msg(row.system ? 'solve.student.hint.verifyPairs' : 'solve.student.hint.verify');
     if (row.condition || row.branches?.some((b) => b.condition)) return msg('solve.student.hint.indent');
     if (row.system) {
         if (row.system.empty) return msg('solve.student.hint.contradiction');
         if (row.join === 'or') return msg('solve.student.hint.pairs');
         if (row.system.rows && row.system.rows.length < row.system.variableCount) return msg('solve.student.hint.parameters');
         if (row.branches.some((b) => hasVariableDenominator(b.node))) return msg('solve.student.hint.denominator');
-        const i = row.branches.findIndex((b) => b.node.op !== '!=' && b.node.type !== 'list' && !isolated(b.node) && freeVars(b.node).length === 1);
+        for (const [index, { node }] of row.branches.entries()) {
+            const change = squareCondition(node, freeVars(node));
+            if (change) return msg('solve.student.hint.squareSystem', { part: index + 1, condition: texB(change.guard) });
+        }
+        const i = row.branches.findIndex((b) => !isGuard(b.node) && b.node.type !== 'list' && !isolated(b.node) && freeVars(b.node).length === 1);
         if (i >= 0) return msg('solve.student.hint.part', { part: i + 1, move: suggest(row.branches[i].node) });
         if (row.system.nonlinear && row.branches.length === 2) return nonlinearHint(row.branches);
         return row.branches.some((b) => isolated(b.node)) ? msg('solve.student.hint.substitute') : msg('solve.student.hint.eliminate');

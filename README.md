@@ -115,7 +115,7 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 20 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 23 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
 From a supported equation, inequality or system, **Try this problem in Check steps** opens a fresh attempt
@@ -200,12 +200,30 @@ Another route starts with `1) x^4+x^2=1`. The checker accepts equivalent nested 
 It distinguishes exact constants such as `sqrt(2)` and `sqrt(2)+1/10^18` even when their
 floating-point values coincide.
 
+When you [square an equation with an absolute value](https://legostin.github.io/stepcas/#m=check&lang=en&topic=radical-system-1&q=x%5E2%2By%5E2%3D8%20and%20y%3D%7Cx%7C%0A2%29%20y%5E2%3Dx%5E2%0A1%29%20x%3D%C2%B12%0A2%29%20y%3D%C2%B12%0A%0A2%29%20y%3D2),
+remember that `y=|x|` requires `y>=0`. You can carry the condition forward by writing the whole
+system as `x^2+y^2=8 and y^2=x^2 and y>=0`. You can also check the candidate pairs at the end.
+
+```text
+x^2+y^2=8 and y=|x|
+2) y^2=x^2
+1) x=±2
+2) y=±2
+
+2) y=2
+```
+
+Line 2 introduces two extra pairs, `(-2,-2)` and `(2,-2)`. The checker marks that step as conditional.
+The last line removes both and keeps the original solutions `(-2,2)` and `(2,2)`.
+Dropping either original solution is an error, even while the check is pending.
+
 A denominator can change which pairs work. In `x+y=5 and xy=6`, writing `2) y=6/x` is safe because
 the product is nonzero. In `x+y=1 and xy=0`, writing `2) y=0/x` loses `(0, 1)`. To clear a denominator
 and keep its restriction, write a full line such as `x+y=1 and xy=0 and x!=0`.
 
 The checker covers real expressions, equations and inequalities in one variable, linear systems over the
-rationals and two polynomial or rational equations in two variables when it can certify all real pairs exactly.
+rationals and two equations in two variables when it can certify all real pairs exactly. These include
+polynomial and rational systems and some systems with isolated square roots or absolute values.
 See [student work in the API](docs/API.md#checking-student-work) for limits, notation and result fields.
 
 ## Showing the solution
@@ -301,6 +319,8 @@ generalised one.
 | `solveSystem2('x + y = 5; x y = 6')` | `(2, 3), (3, 2)` |
 | `solveSystem2('x^2 + y^2 = 25; x^2 - y^2 = 7')` | `(-4, -3), (-4, 3), (4, -3), (4, 3)` |
 | `solveSystem2('x^2 + y^2 = 5; xy = 2')` | `(-2, -1), (-1, -2), (1, 2), (2, 1)` |
+| `solveSystem2('x^2 + y^2 = 8; y = abs(x)')` | `(-2, 2), (2, 2)` |
+| `solveSystem2('x = sqrt(y + 2); y = sqrt(x + 2)')` | `(2, 2)` |
 | `solveSystem2('1/x + 1/y = 1; x + y = 4')` | `(2, 2)` |
 | `solveWithParameter({task: 'x^3 - 3x = a', want: 3})` | `(-2, 2)` (the graphical way) |
 | `solveWithParameter('x^2 - 2a x + a + 6 = 0', {want: 'two-roots'})` | `(-∞, -2) ∪ (3, +∞)` (the discriminant) |
@@ -405,7 +425,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-There are 30 families of exam-style tasks. The generators construct the expected answers independently
+There are 31 families of exam-style tasks. The generators construct the expected answers independently
 of the solver. The same seed gives the same task with a given generator version.
 
 ```js
@@ -445,7 +465,7 @@ with SymPy and flags cases it cannot verify. The benchmark uses numeric toleranc
 including system answers. Separate tests check exact signs, equivalence and case coverage.
 The [report](bench/REPORT.md) measures this corpus only.
 
-The 1092 generated cases include 1080 reproducible tasks and 12 earlier power exercises preserved
+The 1128 generated cases include 1116 reproducible tasks and 12 earlier power exercises preserved
 in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
 writing files. This check is part of `npm run check`.
 
@@ -456,7 +476,7 @@ writing files. This check is part of `npm run check`.
 | ОГЭ | 54 | 100% | 0 | 100% |
 | ЕНТ | 67 | 100% | 0 | 100% |
 | First-year course | 190 | 100% | 0 | 100% |
-| Generated | 1092 | 100% | 0 | 100% |
+| Generated | 1128 | 100% | 0 | 100% |
 
 A wrong answer counts against the engine. A refusal only counts as unsolved. New methods check their answers by
 substituting them back.
@@ -472,7 +492,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 1635 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 1671 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 

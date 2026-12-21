@@ -15662,5 +15662,689 @@
     ]
    ]
   }
+ },
+ {
+  "id": "gen-radical-system-1-01",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 1,
+  "seed": 31100,
+  "op": "system",
+  "task": "x^2 = 25; y = abs(x - 5)",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "0"
+    ],
+    [
+     "-5",
+     "10"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-1-02",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 1,
+  "seed": 31101,
+  "op": "system",
+  "task": "x^2 = 64; y = abs(x - 5)",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "3"
+    ],
+    [
+     "-8",
+     "13"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-1-03",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 1,
+  "seed": 31102,
+  "op": "system",
+  "task": "x^2 = 9; y = abs(x - 3)",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "0"
+    ],
+    [
+     "-3",
+     "6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-1-04",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 1,
+  "seed": 31103,
+  "op": "system",
+  "task": "x^2 = 1; y = abs(x - 4)",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "3"
+    ],
+    [
+     "-1",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-1-05",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 1,
+  "seed": 31104,
+  "op": "system",
+  "task": "x^2 = 64; y = abs(x - 1)",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "7"
+    ],
+    [
+     "-8",
+     "9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-1-06",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 1,
+  "seed": 31105,
+  "op": "system",
+  "task": "x^2 = 1; y = abs(x - 2)",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "1"
+    ],
+    [
+     "-1",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-1-07",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 1,
+  "seed": 31106,
+  "op": "system",
+  "task": "x^2 = 36; y = abs(x - 3)",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "3"
+    ],
+    [
+     "-6",
+     "9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-1-08",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 1,
+  "seed": 31107,
+  "op": "system",
+  "task": "x^2 = 4; y = abs(x - 4)",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "2"
+    ],
+    [
+     "-2",
+     "6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-1-09",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 1,
+  "seed": 31108,
+  "op": "system",
+  "task": "x^2 = 64; y = abs(x - 2)",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "6"
+    ],
+    [
+     "-8",
+     "10"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-1-10",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 1,
+  "seed": 31109,
+  "op": "system",
+  "task": "x^2 = 16; y = abs(x - 6)",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "2"
+    ],
+    [
+     "-4",
+     "10"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-1-11",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 1,
+  "seed": 31110,
+  "op": "system",
+  "task": "x^2 = 25; y = abs(x - 3)",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "2"
+    ],
+    [
+     "-5",
+     "8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-1-12",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 1,
+  "seed": 31111,
+  "op": "system",
+  "task": "x^2 = 36; y = abs(x - 1)",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "5"
+    ],
+    [
+     "-6",
+     "7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-2-01",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 2,
+  "seed": 31200,
+  "op": "system",
+  "task": "x^2 + y^2 = 61; y = sqrt(x + 31)",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "6"
+    ],
+    [
+     "-6",
+     "sqrt(25)"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-2-02",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 2,
+  "seed": 31201,
+  "op": "system",
+  "task": "x^2 + y^2 = 5; y = sqrt(x - 1)",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-2-03",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 2,
+  "seed": 31202,
+  "op": "system",
+  "task": "x^2 + y^2 = 52; y = sqrt(x + 10)",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "4"
+    ],
+    [
+     "-7",
+     "sqrt(3)"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-2-04",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 2,
+  "seed": 31203,
+  "op": "system",
+  "task": "x^2 + y^2 = 26; y = sqrt(x + 24)",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "5"
+    ],
+    [
+     "-2",
+     "sqrt(22)"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-2-05",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 2,
+  "seed": 31204,
+  "op": "system",
+  "task": "x^2 + y^2 = 41; y = sqrt(x + 11)",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "4"
+    ],
+    [
+     "-6",
+     "sqrt(5)"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-2-06",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 2,
+  "seed": 31205,
+  "op": "system",
+  "task": "x^2 + y^2 = 13; y = sqrt(x + 1)",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-2-07",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 2,
+  "seed": 31206,
+  "op": "system",
+  "task": "x^2 + y^2 = 17; y = sqrt(x - 3)",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-2-08",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 2,
+  "seed": 31207,
+  "op": "system",
+  "task": "x^2 + y^2 = 65; y = sqrt(x - 7)",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-2-09",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 2,
+  "seed": 31208,
+  "op": "system",
+  "task": "x^2 + y^2 = 20; y = sqrt(x)",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-2-10",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 2,
+  "seed": 31209,
+  "op": "system",
+  "task": "x^2 + y^2 = 45; y = sqrt(x + 33)",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "6"
+    ],
+    [
+     "-4",
+     "sqrt(29)"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-2-11",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 2,
+  "seed": 31210,
+  "op": "system",
+  "task": "x^2 + y^2 = 74; y = sqrt(x + 18)",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "5"
+    ],
+    [
+     "-8",
+     "sqrt(10)"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-2-12",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 2,
+  "seed": 31211,
+  "op": "system",
+  "task": "x^2 + y^2 = 29; y = sqrt(x - 1)",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-3-01",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 3,
+  "seed": 31300,
+  "op": "system",
+  "task": "x = sqrt(13+y); y = sqrt(13+x)",
+  "answer": {
+   "solutions": [
+    [
+     "(1+sqrt(53))/2",
+     "(1+sqrt(53))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-3-02",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 3,
+  "seed": 31301,
+  "op": "system",
+  "task": "x = sqrt(9+y); y = sqrt(9+x)",
+  "answer": {
+   "solutions": [
+    [
+     "(1+sqrt(37))/2",
+     "(1+sqrt(37))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-3-03",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 3,
+  "seed": 31302,
+  "op": "system",
+  "task": "x = sqrt(2-y); y = sqrt(2-x)",
+  "answer": {
+   "solutions": [
+    [
+     "(-1+sqrt(9))/2",
+     "(-1+sqrt(9))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-3-04",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 3,
+  "seed": 31303,
+  "op": "system",
+  "task": "x = sqrt(16-y); y = sqrt(16-x)",
+  "answer": {
+   "solutions": [
+    [
+     "(-1+sqrt(65))/2",
+     "(-1+sqrt(65))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-3-05",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 3,
+  "seed": 31304,
+  "op": "system",
+  "task": "x = sqrt(11-y); y = sqrt(11-x)",
+  "answer": {
+   "solutions": [
+    [
+     "(-1+sqrt(45))/2",
+     "(-1+sqrt(45))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-3-06",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 3,
+  "seed": 31305,
+  "op": "system",
+  "task": "x = sqrt(6-y); y = sqrt(6-x)",
+  "answer": {
+   "solutions": [
+    [
+     "(-1+sqrt(25))/2",
+     "(-1+sqrt(25))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-3-07",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 3,
+  "seed": 31306,
+  "op": "system",
+  "task": "x = sqrt(20+y); y = sqrt(20+x)",
+  "answer": {
+   "solutions": [
+    [
+     "(1+sqrt(81))/2",
+     "(1+sqrt(81))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-3-08",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 3,
+  "seed": 31307,
+  "op": "system",
+  "task": "x = sqrt(18+y); y = sqrt(18+x)",
+  "answer": {
+   "solutions": [
+    [
+     "(1+sqrt(73))/2",
+     "(1+sqrt(73))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-3-09",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 3,
+  "seed": 31308,
+  "op": "system",
+  "task": "x = sqrt(17+y); y = sqrt(17+x)",
+  "answer": {
+   "solutions": [
+    [
+     "(1+sqrt(69))/2",
+     "(1+sqrt(69))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-3-10",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 3,
+  "seed": 31309,
+  "op": "system",
+  "task": "x = sqrt(25-y); y = sqrt(25-x)",
+  "answer": {
+   "solutions": [
+    [
+     "(-1+sqrt(101))/2",
+     "(-1+sqrt(101))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-3-11",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 3,
+  "seed": 31310,
+  "op": "system",
+  "task": "x = sqrt(27+y); y = sqrt(27+x)",
+  "answer": {
+   "solutions": [
+    [
+     "(1+sqrt(109))/2",
+     "(1+sqrt(109))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-radical-system-3-12",
+  "source": "generated",
+  "topic": "radical-system",
+  "level": 3,
+  "seed": 31311,
+  "op": "system",
+  "task": "x = sqrt(13-y); y = sqrt(13-x)",
+  "answer": {
+   "solutions": [
+    [
+     "(-1+sqrt(53))/2",
+     "(-1+sqrt(53))/2"
+    ]
+   ]
+  }
  }
 ]

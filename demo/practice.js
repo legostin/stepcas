@@ -21,6 +21,9 @@ const choices = [
     ['nested-system', 'Fourth roots', 'Корни четвёртой степени', 1],
     ['nested-system', 'Circle and parabola', 'Окружность и парабола', 2],
     ['nested-system', 'Four intersections with a parabola', 'Четыре пересечения с параболой', 3],
+    ['radical-system', 'Systems with absolute values', 'Системы с модулем', 1],
+    ['radical-system', 'Circle and square root', 'Окружность и квадратный корень', 2],
+    ['radical-system', 'Two square roots', 'Два квадратных корня', 3],
 ];
 
 export const TOPICS = choices.map(([family, en, ru, level]) => ({ id: level ? family + '-' + level : family, family, en, ru, level }));
@@ -41,13 +44,26 @@ export function workedProblem(check, input) {
     return { mode: first.node.op === '=' ? 'equation' : 'inequality', fields: { q, v: check.v } };
 }
 
+// Only top-level punctuation separates equations. A semicolon may also
+// separate the arguments of a root or another function.
+export function systemLines(input) {
+    let depth = 0;
+    let start = 0;
+    const lines = [];
+    for (let i = 0; i < input.length; i++) {
+        if ('([{'.includes(input[i])) depth++;
+        if (')]}'.includes(input[i])) depth--;
+        if (!depth && ';\r\n'.includes(input[i])) {
+            lines.push(input.slice(start, i));
+            start = i + 1;
+        }
+    }
+    lines.push(input.slice(start));
+    return lines.map((line) => line.trim()).filter(Boolean);
+}
+
 export function practiceInput(mode, fields, lang) {
-    if (mode === 'system')
-        return fields.q
-            .split(/[;\n]/)
-            .map((s) => s.trim())
-            .filter(Boolean)
-            .join(lang === 'ru' ? ' и ' : ' and ');
+    if (mode === 'system') return systemLines(fields.q).join(lang === 'ru' ? ' и ' : ' and ');
     if ((mode === 'equation' || mode === 'inequality') && !fields.interval && !fields.complex && !/[;\n]/.test(fields.q)) {
         const q = fields.q.trim();
         // solveEquation accepts a bare expression as an equation with zero on the right.

@@ -318,3 +318,24 @@ test('nested radicals have bilingual branch explanations, sign feedback and a su
         assert.match(error.steps.at(-1).text, lang === 'ru' ? /поменять знак/ : /Reverse the sign/);
     }
 });
+
+test('sign conditions, candidate feedback and complete worked examples in both languages', () => {
+    const byTag = (tag) => EXAMPLES.check.find((e) => e.tag === tag).f;
+    for (const lang of ['en', 'ru']) {
+        for (const tag of ['Sum and difference', 'Keep the sign', 'Check after squaring', 'The negative branch', 'Two principal roots']) {
+            const r = run('check', byTag(tag), lang);
+            assert.equal(r.complete, true, tag);
+            assert.deepEqual(structuredClone(r), r);
+        }
+        const pending = run('check', byTag('Extra candidates'), lang);
+        assert.equal(pending.kind, 'conditional');
+        assert.equal(pending.firstIssueLine, 2);
+        assert.match(pending.hint, lang === 'ru' ? /оба исходных уравнения/ : /both original equations/);
+        assert.match(pending.steps[1].text, lang === 'ru' ? /квадрат/ : /Squaring/);
+        const solved = run(pending.worked.mode, pending.worked.fields, lang);
+        assert.equal(solved.steps.filter((s) => s.title.includes('y \\ge 0')).length, 2);
+        const root = run('system', { q: 'x=root(2;4); y=sqrt(2)' }, lang);
+        assert.equal(root.practice, lang === 'ru' ? 'x=root(2;4) и y=sqrt(2)' : 'x=root(2;4) and y=sqrt(2)');
+        assert.equal(run('check', { q: root.practice + '\n' + root.answerText }, lang).complete, true);
+    }
+});

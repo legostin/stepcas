@@ -8,7 +8,7 @@ import { toText } from '../core/print.js';
 import { matSolveCramer, Matrix, matSolve } from '../linalg/index.js';
 import { approxOf, close, exactZero, simpOr, tex, monoNode, sumNode } from './common.js';
 import { sideValue } from './domain.js';
-import { hasVariableDenominator, systemPairs } from './systemdomain.js';
+import { hasVariableDenominator, squareCondition, systemPairs } from './systemdomain.js';
 import { eliminationSteps } from './elimination.js';
 import { solveEquation } from './equation.js';
 import { solveLinearSchool } from './polynomial.js';
@@ -455,11 +455,14 @@ export function solveSystem2(input, vars = null, opts = {}) {
         return done({ kind: 'unsupported', reason: msg('solve.systems.infinitely_many_solutions_see_linear_system'), steps: r.steps.slice(0, -1) });
     }
     const li = rows.findIndex(Boolean);
-    if (li < 0 || rels.some(hasVariableDenominator)) {
+    const needsElimination = li < 0 || rels.some(hasVariableDenominator);
+    if (needsElimination || rels.some((n) => squareCondition(n, vars))) {
         const analysis = systemPairs(rels, vars);
-        if (!analysis) return done({ kind: 'unsupported', reason: msg('solve.systems.noExactElimination') });
-        const steps = withSteps ? eliminationSteps(analysis) : [];
-        return done(checkedPairs(rels, vars, sortPairs(analysis.pairs, vars), steps, true));
+        if (analysis) {
+            const steps = withSteps ? eliminationSteps(analysis) : [];
+            return done(checkedPairs(rels, vars, sortPairs(analysis.pairs, vars), steps, true));
+        }
+        if (needsElimination) return done({ kind: 'unsupported', reason: msg('solve.systems.noExactElimination') });
     }
     const other = rels[1 - li];
     const row = rows[li];

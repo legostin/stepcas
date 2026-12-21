@@ -139,17 +139,37 @@ function coordinate(nodes, x, y, nested) {
     return values && { ...info, x, y, values };
 }
 
+function linearParts(n, y) {
+    const terms = collectTerms(n, y);
+    if (!terms?.has(1) || [...terms.keys()].some((i) => i !== 0 && i !== 1)) return null;
+    const d = terms.get(1);
+    const c = terms.get(0) ?? num(0);
+    return { d, expression: div(neg(c), d) };
+}
+
+// Rational polynomial projection does not cover x + y = √10. A constant,
+// provably nonzero coefficient still lets us substitute in the other equation.
+function substituteConstant(nodes, x, y) {
+    for (const [index, n] of nodes.entries()) {
+        const form = linearParts(n, y);
+        if (!form || !radicalSign(form.d)) continue;
+        const expression = simpOr(form.expression);
+        const equation = substitute(nodes[1 - index], { [y]: expression });
+        const local = solveAt(equation, x);
+        if (local) return { x, y, values: local.values, local: { ...local, equation }, isolation: { expression, index } };
+    }
+    return null;
+}
+
 // If d(x)*y = -c(x) fixes y for every candidate x, pair the coordinates directly.
 // Never cancel a variable factor at a zero. In that case we need both projections.
-function backSubstitute(nodes, { x, y, values }) {
+function backSubstitute(nodes, { x, y, values, isolation }) {
     for (const [index, n] of nodes.entries()) {
-        const terms = collectTerms(n, y);
-        if (!terms?.has(1) || [...terms.keys()].some((i) => i !== 0 && i !== 1)) continue;
-        const d = terms.get(1);
-        const c = terms.get(0) ?? num(0);
-        const denominators = values.map((a) => numValue(simpOr(substitute(d, { [x]: a }))));
-        if (denominators.some((v) => !v?.sign())) continue;
-        const expression = div(neg(c), d);
+        if (isolation && index !== isolation.index) continue;
+        const form = linearParts(n, y);
+        if (!form) continue;
+        const { d, expression } = form;
+        if (!radicalSign(d) && values.some((a) => !numValue(simpOr(substitute(d, { [x]: a })))?.sign())) continue;
         const ys = values.map((a) => expd(substitute(expression, { [x]: a })));
         if (ys.every((v) => v && zero(v) !== null)) {
             const candidates = values.map((a, i) => ({ [x]: a, [y]: ys[i] }));
@@ -223,6 +243,10 @@ export function analyzePairs(nodes, [x, y]) {
     if (nodes.length !== 2) return null;
     let axes = [coordinate(nodes, x, y), coordinate(nodes, y, x)].filter(Boolean);
     if (!axes.length) axes = [coordinate(nodes, x, y, true), coordinate(nodes, y, x, true)].filter(Boolean);
+    if (!axes.length) {
+        const axis = substituteConstant(nodes, x, y) ?? substituteConstant(nodes, y, x);
+        if (axis) axes = [axis];
+    }
     const empty = axes.find((axis) => !axis.values.length);
     if (empty) return { pairs: [], axes: [empty], rejected: [] };
     let back;

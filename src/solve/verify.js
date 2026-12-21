@@ -8,7 +8,7 @@ import { intervalTex } from './intervals.js';
 import { ratParts } from './signs.js';
 import { comparable, solutions } from './student.js';
 import { readWork } from './blocks.js';
-import { compareSystems } from './systemcheck.js';
+import { compareSystems, systemTransition } from './systemcheck.js';
 import { completed, nextHint } from './coach.js';
 
 const diff = (a, b) => add(a, neg(b));
@@ -139,9 +139,10 @@ function compare(a, b, v, required) {
     if (a.system && b.system) {
         if (b.part && a.join === 'or') {
             const i = b.part - 1;
-            return compareSystems(a.branches[i].system, b.branches[i].system);
+            const local = compareSystems(a.branches[i].system, b.branches[i].system);
+            if (!required || local.kind !== 'correct') return local;
         }
-        return compareSystems(a.system, b.system);
+        return systemTransition(a, b, required);
     }
     if (!!a.set !== !!b.set) return { kind: 'unsupported', code: 'mixed', feedback: msg('solve.student.mixed') };
     try {
@@ -180,10 +181,9 @@ function compare(a, b, v, required) {
 function display(row, result) {
     const { line, node, set, domain, formula } = row;
     const kind = result?.kind ?? 'start';
+    const title = msg(`solve.student.title.${kind === 'conditional' && row.system && result.code === 'squared' ? 'pairs' : kind}`, { line });
     return step({
-        title: row.part
-            ? msg('solve.student.edited', { title: msg(`solve.student.title.${kind}`, { line }), part: row.part })
-            : msg(`solve.student.title.${kind}`, { line }),
+        title: row.part ? msg('solve.student.edited', { title, part: row.part }) : title,
         rule: 'student-' + kind,
         tex: formula,
         text: result?.feedback,
@@ -228,7 +228,7 @@ export function checkSolution(input, opts = {}) {
             if (row.part) check.part = row.part;
             if (caseLine) check.caseLine = caseLine;
             checks.push(check);
-            if (check.code === 'squared' && !outstanding.has(caseLine)) outstanding.set(caseLine, { required: previous.set, line });
+            if (check.code === 'squared' && !outstanding.has(caseLine)) outstanding.set(caseLine, { required: previous.system ?? previous.set, line });
             if (check.code === 'verified') outstanding.delete(caseLine);
         }
         if (result && result.kind !== 'correct' && result.kind !== 'conditional') {
@@ -251,7 +251,10 @@ export function checkSolution(input, opts = {}) {
         return { ...common, ok: false, kind: error.kind, valid: null, reason: error.feedback, code: error.code, pos: error.pos, len: error.len };
     }
     const kind = error ? 'incorrect' : pending || missing ? 'conditional' : 'correct';
-    const summary = kind === 'conditional' && !pending ? 'cases' : kind === 'correct' && complete != null ? (complete ? 'finished' : 'progress') : kind;
+    let summary = kind;
+    if (kind === 'conditional' && !pending) summary = 'cases';
+    else if (kind === 'conditional' && ctx.vars) summary = 'pairs';
+    else if (kind === 'correct' && complete != null) summary = complete ? 'finished' : 'progress';
     const text = msg(`solve.student.summary.${summary}`, { line });
     const answer = { text, tex: eachLanguage((l) => `\\text{${text.in(l)}}`) };
     return { ...common, ok: true, kind, valid: kind === 'conditional' ? null : !error, answer };

@@ -5,6 +5,7 @@ import { parse } from '../core/parse.js';
 import { MathError } from '../core/rational.js';
 import { eachLanguage, inLanguage, msg, notation, wordsPattern } from '../i18n/index.js';
 import { affineSystem, systemOf, unionSystems } from './systemcheck.js';
+import { polynomialEquation } from './systemdomain.js';
 import { tex } from './common.js';
 import { IntervalSet } from './intervals.js';
 import { studentLine } from './student.js';
@@ -77,9 +78,12 @@ function formulaOf(branches, join) {
     });
 }
 
-function systemRow(nodes, variables) {
-    const system = systemOf(nodes, variables);
-    if (!system) return unsupported();
+function systemRow(nodes, variables, selecting) {
+    // A heading such as x+y=√10 only filters already known pairs. Its
+    // entire solution curve need not be representable as a system.
+    const filter = selecting && nodes.length === 1 && polynomialEquation(nodes[0], variables);
+    const system = filter ? null : systemOf(nodes, variables);
+    if (!system && !filter) return unsupported();
     const branches = nodes.map((node) => {
         if (node.type !== 'list') return { node, formula: eachLanguage((l) => tex(node, l)) };
         const items = node.items.map((n) => ({ node: n, formula: eachLanguage((l) => tex(n, l)) }));
@@ -226,7 +230,7 @@ export function workLine(input, ctx, previous, scope = {}) {
             if (prefix) nodes[part - 1] = equation(full);
             const vars = ctx.vars ?? sortVars(new Set(nodes.flatMap(freeVars)));
             if (vars.length > 1) {
-                const row = systemRow(nodes, vars);
+                const row = systemRow(nodes, vars, scope.selecting);
                 if (!row.kind) ctx.vars = vars;
                 return { ...row, part };
             }
