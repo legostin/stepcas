@@ -382,3 +382,105 @@ test('generated nonlinear systems accept all pairs in any order and reject a mis
         assert.equal(E.checkStep(q, a).checks[0].code, 'lost-pairs', q);
     }
 });
+
+test('case headings retain a coordinate across indented steps, blank lines and either language', () => {
+    for (const [and, or] of [
+        ['и', 'или'],
+        ['and', 'or'],
+    ]) {
+        const rows = [
+            '',
+            '  x+y=5 ' + and + ' xy=6',
+            '   1) y=5-x',
+            '  2) x(5-x)=6',
+            '  2) x=2 ' + or + ' x=3',
+            '',
+            '  x=2:  ',
+            '    y=5-2',
+            '  \t',
+            '      y=3',
+            '',
+            '  x=3:',
+            '\ty=5-3',
+            '\ty=2',
+            '',
+            '  (2;3) ' + or + ' (3;2)',
+            '',
+        ];
+        for (const input of [rows, rows.join('\n'), rows.join('\r\n'), rows.join('\r')]) {
+            const r = E.checkSolution(input);
+            assert.equal(r.complete, true);
+            assert.equal(r.valid, true);
+            assert.deepEqual(
+                r.steps.map((s) => s.data.line),
+                [2, 3, 4, 5, 7, 8, 10, 12, 13, 14, 16],
+            );
+            assert.deepEqual(
+                r.checks.filter((c) => c.code === 'case-start').map((c) => c.fromLine),
+                [5, 5],
+            );
+            assert.equal(r.checks.find((c) => c.line === 10).caseLine, 7);
+            assert.equal(r.checks.find((c) => c.line === 13).caseLine, 12);
+            assert.equal(r.steps.find((s) => s.data.line === 12).data.header, true);
+            assert.equal(r.steps.find((s) => s.data.line === 14).data.depth, 1);
+            assert.match(E.localize(r, 'en').steps.find((s) => s.data.line === 8).tex, /x = 2.*y = 5 - 2/);
+        }
+        const withoutSummary = E.checkSolution(rows.slice(0, 15), { steps: false });
+        assert.equal(withoutSummary.complete, true);
+        assert.deepEqual(withoutSummary.steps, []);
+    }
+});
+
+test('missing, impossible or wrong cases cannot silently finish a solution', () => {
+    const q = 'x+y=5 and xy=6\n\nx=2:\n  y=5-2\n  y=3';
+    const partial = E.checkSolution(q);
+    assert.equal(partial.kind, 'conditional');
+    assert.equal(partial.valid, null);
+    assert.equal(partial.complete, false);
+    assert.equal(partial.firstIssueLine, 3);
+    assert.equal(partial.checks[0].code, 'missing-cases');
+    assert.match(partial.answer.text.in('en'), /cases/);
+    assert.match(partial.hint.in('ru'), /случай/);
+    assert.equal(E.checkSolution(q + '\nx=2:\n  y=3').complete, false);
+    assert.equal(E.checkSolution(q + '\nx=3:').complete, false);
+    assert.equal(E.checkSolution(q + '\nx=4:\n  y=1').checks[3].code, 'empty-case');
+    const wrong = E.checkSolution(q.replace('y=3', 'y=4') + '\n\nx=3:\n  y=2');
+    assert.equal(wrong.firstIssueLine, 5);
+    assert.equal(wrong.checks[2].code, 'pairs-changed');
+    assert.equal(wrong.checks[2].lostPairs[0].y.value.toString(), '3');
+    assert.equal(wrong.checks.at(-1).kind, 'correct');
+    assert.equal(E.checkSolution('x+y=5 and xy=6\nx=2:\ny=3').code, 'indent');
+    assert.equal(E.checkSolution('x^2=4\nx=2:\n  x=2').kind, 'conditional');
+    assert.equal(E.checkSolution('x^2=4\nx=2:\n  x=-2\nx=-2:\n  x=2').firstIssueLine, 3);
+    assert.equal(E.checkSolution('x^2=4\nx=2:\nx=3:').valid, false);
+});
+
+test('indented cases nest and can be followed by a whole answer', () => {
+    const nested = 'x^2+y^2=5 and xy=2\nx+y=3:\n  x=1:\n    y=2\n\n  x=2:\n    y=1\n\nx+y=-3:\n  x=-2:\n    y=-1\n  x=-1:\n    y=-2';
+    const r = E.checkSolution(nested);
+    assert.equal(r.complete, true);
+    assert.equal(r.steps.at(-1).data.depth, 2);
+    assert.equal(E.checkSolution(nested.replace('y=-1', 'y=1')).firstIssueLine, 11);
+    assert.equal(E.checkSolution(nested.replace('  x=-1:\n    y=-2', '')).kind, 'conditional');
+    assert.equal(E.checkSolution('(2x-4)(3x+9)=0\n2x-4=0:\n  2x=4\n  x=2\n\n3x+9=0:\n  3x=-9\n  x=-3\n\n{-3;2}').complete, true);
+    assert.equal(E.checkSolution('x(x-2)=0\nx=0:\n\nx-2=0:\n  x=2').complete, true);
+    assert.equal(E.checkSolution('x^2>4\n2x<-4:\n  x<-2\n\n2x>4:\n  x>2').complete, true);
+});
+
+test('numbered sections apply only to deeper lines and ordinary indentation is cosmetic', () => {
+    const q = 'x+y=5 и x-y=1\n\n1)\n  2x=6\n\n  x=3\n\n2):\n  3-y=1\n  y=2\n\nx=3 и y=2';
+    const r = E.checkSolution(q);
+    assert.equal(r.complete, true);
+    assert.deepEqual(
+        r.checks.map((c) => c.part),
+        [1, 1, 1, 2, 2, 2, undefined],
+    );
+    assert.equal(E.checkSolution(q.replace('3-y=1', '3-y+=1')).pos, 6);
+    assert.equal(E.checkSolution('x=1 or x-2=0\n2)\n  x=2').complete, true);
+    assert.equal(E.checkSolution('2x>0 и 3x<9\n1)\n  x>0\n2)\n  x<3\n(0;3)').complete, true);
+    assert.equal(E.checkSolution('x=1 or x=2\n3)\n  x=3').code, 'part');
+    assert.equal(E.checkSolution('x=1 or x=2\n1)\nx=1').code, 'indent');
+    assert.equal(E.checkSolution('\n   2x+1=5\n  \n\t2x=4\n x=2\n').complete, true);
+    assert.equal(E.checkSolution('  (x+1)^2\n\n  x^2+2x+1\n').valid, true);
+    assert.equal(E.checkSolution('   2x+1=5:\n       2x=4\n\n     x=2').complete, true);
+});

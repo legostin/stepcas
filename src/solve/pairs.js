@@ -34,6 +34,11 @@ function zero(expression) {
     return groups.every((g) => g.coefficient.isZero());
 }
 
+// Test a case against a previously certified pair without solving the remaining equation for the student.
+export function satisfiesPair(equation, pair) {
+    return zero(substitute(add(equation.lhs, neg(equation.rhs)), pair));
+}
+
 export function samePair(a, b) {
     return Object.keys(a).every((v) => {
         if (a[v].type === 'num' && b[v].type === 'num') return a[v].value.eq(b[v].value);
@@ -149,7 +154,7 @@ export function polynomialPairs(nodes, [x, y]) {
     for (const a of xs)
         for (const b of ys) {
             const pair = { [x]: a, [y]: b };
-            const tests = nodes.map((n) => zero(substitute(add(n.lhs, neg(n.rhs)), pair)));
+            const tests = nodes.map((n) => satisfiesPair(n, pair));
             if (tests.includes(false)) continue;
             if (tests.includes(null)) return null;
             pairs.push(pair);

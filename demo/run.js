@@ -225,7 +225,7 @@ const texOf = (x) => (typeof x === 'string' ? x : null);
 
 function cleanSteps(steps, checking = false) {
     return (steps ?? []).map((s) => ({
-        ...(checking ? { verdict: s.data.kind, line: s.data.line } : {}),
+        ...(checking ? { verdict: s.data.kind, line: s.data.line, depth: s.data.depth, header: s.data.header } : {}),
         title: texOf(s.title) ?? '',
         tex: texOf(s.tex),
         text: texOf(s.text),
@@ -279,8 +279,8 @@ export function run(modeId, fields, lang = 'en') {
         }
         // The parser's position is relative to the bad line, not to the whole textarea.
         if (view.pos != null && view.firstIssueLine) {
-            const rows = f.q.split('\n');
-            view.pos += rows.slice(0, view.firstIssueLine - 1).reduce((n, s) => n + s.length + 1, 0);
+            const before = [...f.q.matchAll(/\r\n?|\n/g)][view.firstIssueLine - 2];
+            if (before) view.pos += before.index + before[0].length;
         }
     }
     if (r.ok && r.inInterval?.length) {

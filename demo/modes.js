@@ -60,7 +60,7 @@ export const MODES = [
             'nonlinear-system',
         ],
         fields: [{ key: 'q', label: 'Problem first, then one step per line', placeholder: '2x + 3 = 7\n2x = 4\nx = 2', main: true, lines: 6, noPreview: true }],
-        note: 'Join equations with “and”. Start a line with 1) or 2) to change just that part. Separate cases with “or”, for example (2, 3) or (3, 2).',
+        note: 'Join equations with “and” and cases with “or”. Indent steps after x=2: or 1). Blank lines are welcome anywhere.',
     },
     {
         id: 'inequality',

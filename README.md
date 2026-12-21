@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 188 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 191 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -150,8 +150,27 @@ work.complete;  // true
 checkStep('x+y=5 and xy=6', '(2, 3)').checks[0].code;  // 'lost-pairs'
 ```
 
-Try the [English example](https://legostin.github.io/stepcas/#m=check&lang=en&q=x%2By%3D5%20and%20xy%3D6%0A1%29%20y%3D5-x%0A2%29%20x%285-x%29%3D6%0A2%29%20x%5E2-5x%2B6%3D0%0A2%29%20x%3D2%20or%20x%3D3%0A%282%2C%203%29%20or%20%283%2C%202%29)
-or the [Russian example](https://legostin.github.io/stepcas/#m=check&lang=ru&q=x%2By%3D5%20%D0%B8%20xy%3D6%0A1%29%20y%3D5-x%0A2%29%20x%285-x%29%3D6%0A2%29%20x%5E2-5x%2B6%3D0%0A2%29%20x%3D2%20%D0%B8%D0%BB%D0%B8%20x%3D3%0A%282%3B%203%29%20%D0%B8%D0%BB%D0%B8%20%283%3B%202%29).
+You can also give each case its own block. A heading such as `x=2:` keeps that value in effect for every
+indented line. A blank line leaves the block open. Return to the level of the heading to start the next case.
+
+```text
+x+y=5 and xy=6
+1) y=5-x
+2) x(5-x)=6
+2) x^2-5x+6=0
+2) x=2 or x=3
+
+x=2:
+  y=5-2
+  y=3
+
+x=3:
+  y=5-3
+  y=2
+```
+
+Try the [English example](https://legostin.github.io/stepcas/#m=check&lang=en&q=x%2By%3D5%20and%20xy%3D6%0A1%29%20y%3D5-x%0A2%29%20x%285-x%29%3D6%0A2%29%20x%5E2-5x%2B6%3D0%0A2%29%20x%3D2%20or%20x%3D3%0A%0Ax%3D2%3A%0A%20%20y%3D5-2%0A%20%20y%3D3%0A%0Ax%3D3%3A%0A%20%20y%3D5-3%0A%20%20y%3D2)
+or the [Russian example](https://legostin.github.io/stepcas/#m=check&lang=ru&q=x%2By%3D5%20%D0%B8%20xy%3D6%0A1%29%20y%3D5-x%0A2%29%20x%285-x%29%3D6%0A2%29%20x%5E2-5x%2B6%3D0%0A2%29%20x%3D2%20%D0%B8%D0%BB%D0%B8%20x%3D3%0A%0Ax%3D2%3A%0A%20%20y%3D5-2%0A%20%20y%3D3%0A%0Ax%3D3%3A%0A%20%20y%3D5-3%0A%20%20y%3D2).
 Both input languages work with either feedback language.
 
 The checker covers real expressions, equations and inequalities in one variable, linear systems over the

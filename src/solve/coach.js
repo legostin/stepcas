@@ -26,6 +26,7 @@ function explicit(row) {
 }
 
 export function completed(row, vars) {
+    if (row.condition) return false;
     if (row.system) {
         if (row.system.empty) return !row.branches;
         if (row.system.free) return null;
@@ -83,6 +84,7 @@ function nonlinearHint(branches) {
 
 export function nextHint(row, pending) {
     if (pending) return msg('solve.student.hint.verify');
+    if (row.condition || row.branches?.some((b) => b.condition)) return msg('solve.student.hint.indent');
     if (row.system) {
         if (row.system.empty) return msg('solve.student.hint.contradiction');
         if (row.join === 'or') return msg('solve.student.hint.pairs');

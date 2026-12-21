@@ -2,6 +2,7 @@
 import katex from 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.mjs';
 import { MODES, MODE } from './modes.js';
 import { EXAMPLES } from './examples.js';
+import { indentLines, lineBreak } from './indent.js';
 
 const $ = (sel) => document.querySelector(sel);
 const TIMEOUT_MS = 8000;
@@ -95,8 +96,10 @@ function fieldHtml(fd, v) {
         return `<label class="field select" data-key="${fd.key}"><span>${escape(fd.label)}</span><select id="${id}" name="${fd.key}">${opts}</select></label>`;
     }
     const placeholder = escape((fd.main && mode().hint?.(v)) || fd.placeholder || '');
+    // HTML consumes a newline immediately after the opening textarea tag.
+    const rows = checking() ? Math.min(14, Math.max(fd.lines, val.split('\n').length)) : fd.lines;
     const input = fd.lines
-        ? `<textarea id="${id}" name="${fd.key}" rows="${fd.lines}" placeholder="${placeholder}">${escape(val)}</textarea>`
+        ? `<textarea id="${id}" name="${fd.key}" rows="${rows}" placeholder="${placeholder}">\n${escape(val)}</textarea>`
         : `<input id="${id}" name="${fd.key}" value="${escape(val)}" placeholder="${placeholder}" autocapitalize="off" autocorrect="off">`;
     return `<label class="field ${fd.main ? 'main' : fd.size || ''}" data-key="${fd.key}"><span>${escape(fd.label)}</span>${input}</label>`;
 }
@@ -104,7 +107,10 @@ function fieldHtml(fd, v) {
 function renderForm() {
     const m = mode();
     const v = values();
-    $('#form').innerHTML = m.fields.map((fd) => fieldHtml(fd, v)).join('') + '<div class="field-error" id="field-error" hidden></div>';
+    const indent = checking()
+        ? '<div class="indent-tools"><button type="button" class="ghost" data-shift="left"></button><button type="button" class="ghost" data-shift="right"></button></div>'
+        : '';
+    $('#form').innerHTML = m.fields.map((fd) => fieldHtml(fd, v)).join('') + indent + '<div class="field-error" id="field-error" hidden></div>';
     syncVisibility();
     $('#note').hidden = !m.note;
     $('#note').textContent = m.note ?? '';
@@ -120,10 +126,19 @@ function updateLabels() {
     $('.out-head h2').textContent = checking() ? bilingual('Feedback', 'Проверка') : 'Solution';
     $('.examples h2').textContent = checking() ? bilingual('Examples', 'Примеры') : 'Examples';
     if (!checking()) return;
+    $('[data-shift="left"]').textContent = bilingual('← Outdent', '← Уменьшить отступ');
+    $('[data-shift="right"]').textContent = bilingual('Indent →', 'Увеличить отступ →');
+    $('#f-q').setAttribute(
+        'aria-description',
+        bilingual(
+            'Tab to indent, Shift+Tab to outdent, Escape then Tab to leave the editor.',
+            'Tab увеличивает отступ, Shift+Tab уменьшает. Чтобы выйти из редактора, нажмите Escape, затем Tab.',
+        ),
+    );
     $('.field.main span').textContent = bilingual(mode().fields[0].label, 'Сначала условие, затем каждый шаг с новой строки');
     $('#note').textContent = bilingual(
         mode().note,
-        'Соединяйте уравнения словом «и». Чтобы изменить одну часть, начните строку с 1) или 2). Случаи разделяйте словом «или», например (2; 3) или (3; 2).',
+        'Соединяйте уравнения словом «и», случаи — словом «или». После x=2: или 1) пишите шаги с отступом. Пустые строки можно оставлять везде.',
     );
 }
 
@@ -184,7 +199,8 @@ function renderExamples() {
     const list = EXAMPLES[m.id] ?? [];
     $('#examples').innerHTML = list
         .map((ex, i) => {
-            const q = String(exampleFields(ex.f).q).replace(/\n/g, checking() ? ' → ' : '; ');
+            const source = String(exampleFields(ex.f).q);
+            const q = checking() && ex.ru ? source.split('\n')[0] + ' · ' + bilingual(ex.tag, ex.ru) : source.replace(/\n/g, checking() ? ' → ' : '; ');
             const suffix = exampleSuffix(m, ex.f);
             const tag = checking() || suffix.toLowerCase().includes(ex.tag.toLowerCase()) ? '' : ex.tag;
             return `<button type="button" class="chip" data-example="${i}"><span class="chip-q">${escape(q)}</span>${suffix ? `<span class="chip-x">${escape(suffix)}</span>` : ''}${tag ? `<span class="chip-tag">${escape(tag)}</span>` : ''}</button>`;
@@ -231,7 +247,9 @@ function later() {
 function stepsHtml(steps) {
     return `<ol class="steps">${steps
         .map(
-            (s) => `<li class="${s.final ? 'final' : s.verdict || ''}"${s.line ? ` data-line="${s.line}"` : ''}>
+            (
+                s,
+            ) => `<li class="${s.final ? 'final' : s.verdict || ''}"${s.line ? ` data-line="${s.line}" style="--depth:${Math.min(s.depth ?? 0, 4)}"` : ''}${s.header ? ' data-header' : ''}>
                 <div class="step-title">${inline(s.title)}${!s.verdict && s.rule && s.rule !== 'answer' ? `<span class="rule">${escape(s.rule)}</span>` : ''}</div>
                 ${s.tex ? `<div class="step-tex">${tex(s.tex, true)}</div>` : ''}
                 ${s.text ? `<p class="step-text">${inline(s.text)}</p>` : ''}
@@ -269,7 +287,7 @@ function renderResult(res, fields) {
         out.innerHTML = `<div class="card ${tone} review" role="status"><strong>${escape(title ?? v.reason)}</strong>
             ${line ? `<button type="button" class="ghost" data-edit="${line}">${escape(edit)}</button>` : ''}
             ${v.hint ? `<details class="sub hint"><summary>${bilingual('Hint', 'Подсказка')}</summary><p>${inline(v.hint)}</p></details>` : ''}
-            ${v.kind === 'incorrect' ? `<p class="muted small">${bilingual('Each line is compared with the previous one.', 'Каждая строка сравнивается с предыдущей.')}</p>` : ''}
+            ${v.kind === 'incorrect' ? `<p class="muted small">${bilingual('Check the highlighted step in its case.', 'Проверьте выделенный шаг с учётом условий.')}</p>` : ''}
         </div>${v.steps.length ? stepsHtml(v.steps) : ''}`;
         return;
     }
@@ -365,6 +383,27 @@ async function copy(text, button) {
     } catch {}
 }
 
+function shiftLines(input, outdent) {
+    const edit = indentLines(input.value, input.selectionStart, input.selectionEnd, outdent);
+    input.setRangeText(edit.replacement, edit.a, edit.b, 'end');
+    input.focus({ preventScroll: true });
+    input.setSelectionRange(edit.left, edit.right);
+    later();
+}
+
+function autoIndent(event) {
+    const input = event.target;
+    const insert = lineBreak(input.value, input.selectionStart);
+    if (insert === '\n' || !event.cancelable) return;
+    event.preventDefault();
+    input.setRangeText(insert, input.selectionStart, input.selectionEnd, 'end');
+    input.scrollTop = Math.max(
+        input.scrollTop,
+        (input.value.slice(0, input.selectionStart).split('\n').length + 1) * parseFloat(getComputedStyle(input).lineHeight) - input.clientHeight,
+    );
+    later();
+}
+
 function wire() {
     $('#tabs').addEventListener('click', (e) => {
         const b = e.target.closest('[data-mode]');
@@ -384,10 +423,30 @@ function wire() {
         syncVisibility();
         solve();
     });
+    $('#form').addEventListener('click', (e) => {
+        const button = e.target.closest('[data-shift]');
+        if (button && checking()) shiftLines($('#f-q'), button.dataset.shift === 'left');
+    });
+    $('#form').addEventListener('beforeinput', (e) => {
+        if (checking() && e.target.id === 'f-q' && !e.isComposing && ['insertLineBreak', 'insertParagraph'].includes(e.inputType)) autoIndent(e);
+    });
     $('#form').addEventListener('keydown', (e) => {
+        if (e.isComposing) return;
         if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) {
             e.preventDefault();
             solve({ scroll: true });
+            return;
+        }
+        if (!checking() || e.target.id !== 'f-q' || e.altKey || e.metaKey || e.ctrlKey) return;
+        // Escape followed by Tab leaves the editor. A plain Shift+Tab at the left edge also leaves.
+        const leave = e.target.dataset.leave === 'true';
+        e.target.dataset.leave = String(e.key === 'Escape');
+        if (e.key === 'Tab' && !leave) {
+            const input = e.target;
+            const line = input.value.slice(0, input.selectionStart).split('\n').at(-1);
+            if (e.shiftKey && input.selectionStart === input.selectionEnd && !/^[ \t]/.test(line)) return;
+            e.preventDefault();
+            shiftLines(input, e.shiftKey);
         }
     });
     $('#result').addEventListener('click', (e) => {

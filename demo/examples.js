@@ -28,6 +28,13 @@ export const EXAMPLES = {
         { tag: 'complex roots', f: { q: 'x^3 = 1', complex: true } },
     ],
     check: [
+        {
+            tag: 'Separate cases',
+            ru: 'Разбор по случаям',
+            f: { q: 'x+y=5 and xy=6\n1) y=5-x\n2) x(5-x)=6\n2) x=2 or x=3\n\nx=2:\n  y=5-2\n  y=3\n\nx=3:\n  y=5-3\n  y=2' },
+        },
+        { tag: 'Numbered blocks', ru: 'Нумерованные блоки', f: { q: 'x+y=5 and x-y=1\n\n1)\n  2x=6\n  x=3\n\n2)\n  3-y=1\n  y=2' } },
+        { tag: 'One block per factor', ru: 'По блоку на множитель', f: { q: '(2x-4)(3x+9)=0\n\n2x-4=0:\n  2x=4\n  x=2\n\n3x+9=0:\n  3x=-9\n  x=-3' } },
         { tag: 'two cases', f: { q: 'x(x - 2) = 0\nx = 0 or x - 2 = 0\n2) x = 2' } },
         { tag: 'substitution', f: { q: 'x+y=5 and xy=6\n1) y=5-x\n2) x(5-x)=6\n2) x^2-5x+6=0\n2) x=2 or x=3\n(x=2 and y=3) or (x=3 and y=2)' } },
         { tag: 'two quadratics', f: { q: 'x^2+y^2=25 and x^2-y^2=7\n1) 2x^2=32\n1) x=±4\n2) 16-y^2=7\n2) y=±3' } },

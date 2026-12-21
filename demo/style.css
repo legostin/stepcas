@@ -783,3 +783,28 @@ h2 {
     white-space: pre-wrap;
     overflow-wrap: anywhere;
 }
+
+.indent-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.indent-tools .ghost {
+    font-size: 0.78rem;
+    padding: 6px 9px;
+}
+
+.field textarea,
+.field-error code {
+    tab-size: 4;
+}
+
+.steps > li[data-line] {
+    margin-inline-start: calc(var(--depth, 0) * 12px);
+}
+
+.steps > li[data-header] {
+    border-top: 2px solid var(--line);
+    background: var(--soft);
+}

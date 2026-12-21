@@ -122,12 +122,18 @@ function singleVariable(spec, ctx, start) {
     return row;
 }
 
-export function workLine(input, ctx, previous) {
-    const prefix = typeof input === 'string' && /^\s*(\d+)\)\s*/.exec(input);
-    const part = prefix ? Number(prefix[1]) : null;
+export function mergeCases(rows) {
+    if (rows.length === 1) return rows[0];
+    return rows[0].system ? systemCases(rows) : combine(rows, 'or');
+}
+
+export function workLine(input, ctx, previous, scope = {}) {
+    const marker = typeof input === 'string' && /^\s*(\d+)\)\s*/.exec(input);
+    const prefix = marker || scope.part;
+    const part = marker ? Number(marker[1]) : scope.part;
     if (prefix && (!part || !previous?.branches?.[part - 1])) return badPart();
-    const start = prefix ? prefix[0].length : 0;
-    const spec = split(prefix ? input.slice(start) : input);
+    const start = marker ? marker[0].length : 0;
+    const spec = split(marker ? input.slice(start) : input);
     const join = prefix ? previous.join : spec.join;
     const branches = prefix ? [...previous.branches] : [];
     let offset = start;
@@ -161,12 +167,17 @@ export function workLine(input, ctx, previous) {
         if (ctx.vars || (join === 'and' && !previous && !ctx.v)) {
             if (ctx.vars && !join && typeof input === 'string' && new RegExp(`^\\s*(?:∅|\\{\\s*\\}|${wordsPattern('none')})\\s*$`, 'i').test(input))
                 return { system: { empty: true, rows: [], pairs: [] }, formula: '\\varnothing' };
-            const full = { value: prefix ? input.slice(start) : input, offset: 0 };
+            const full = { value: marker ? input.slice(start) : input, offset: 0 };
             if (prefix && previous.join === 'or') {
                 const nodes = group(full);
                 if (!nodes) return unsupported();
                 branches[part - 1] = systemRow(nodes, ctx.vars);
                 return { ...systemCases(branches), part };
+            }
+            if (!prefix && scope.condition && spec.join !== 'and' && !group(full)) {
+                const row = systemRow([scope.condition, equation(full)], ctx.vars);
+                if (row.system?.pairs) row.system.nonlinear = true;
+                return row;
             }
             if (!prefix && spec.join === 'or') {
                 const node = equation(full);

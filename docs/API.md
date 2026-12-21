@@ -715,6 +715,20 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
   is compared to its own previous solution set, so a sibling case cannot hide an error. A case may
   split into multiple answers, as in `1) x=-2 or x=2`. Those answers stay together in part 1. When
   squaring inside a numbered case, include any necessary sign guard on that line, e.g. `1) x+6=x^2; x>=0`.
+- Leading spaces and tabs are optional for ordinary steps. Blank and whitespace-only lines can appear
+  anywhere, including inside a block. A tab counts as four spaces. An equation ending in a colon opens
+  a case. Indent its steps by any positive amount. A return to the same or a shallower level closes it.
+  Put sibling headings at the same level. Cases can nest.
+- In a system, `x=2:` selects the previous solution pairs with that coordinate. Under it, `y=5-2` and
+  `y=3` both keep `x=2` in effect. The next sibling `x=3:` starts from the common parent. In a
+  single-variable derivation, `2x-4=0:` can likewise introduce one branch of a factored equation.
+  Every case must be valid on its own, and together they must cover the parent solutions. An incomplete
+  group has `kind: 'conditional'` and a `missing-cases` check. An impossible coordinate gives `empty-case`.
+- A number on its own line, e.g. `1)`, selects that part for all indented steps. For example, after
+  `x+y=5 and x-y=1`, write `1)`, then indent `2x=6` and `x=3`. Start `2)` at the level of `1)`.
+  The same numbering works for simultaneous inequalities and alternatives. A missing body after a number
+  gives error code `indent`. The editor inserts two spaces after a heading. Use Tab or Shift+Tab to shift
+  selected lines. Escape followed by Tab moves focus out of the editor.
 - For several variables, start with simultaneous equations, e.g. `x+y=5 and x-y=1`.
   Leave `v` unset. `vars` gives the inferred variable names. A numbered edit may use the other equations
   as long as it preserves the common solution set. Thus `1) 2x=6` works here. Writing only `2x=6`
@@ -750,6 +764,9 @@ error, the next transition is uncheckable. Later pairs are still compared. Each 
 one written line, with its number and verdict in `data`, the AST in `data.node` when parsed as an expression
 or relation, and the applicable `data.domain` or `data.set` where available. Multi-part steps expose
 `data.join` and `data.branches`. A numbered edit has `part` in both the check and the step data.
+`data.header` and `data.depth` describe the block structure. `caseLine` identifies the enclosing case
+on a check and in the display data. Sibling headings have the same `fromLine`. Syntax offsets include
+the indentation on the original physical line.
 
 The first incorrect, unreadable or unsupported step determines the overall failure and `firstIssueLine`.
 Otherwise that field points to an outstanding conditional step or is `null`. A resolved squaring keeps its
@@ -759,7 +776,7 @@ local `conditional` record and the resolving transition has code `verified`.
 |---|---|---|---|
 | `correct` | true | true | All written transitions pass |
 | `incorrect` | true | false | A mathematical error was found |
-| `conditional` | true | null | Extra candidates still need checking |
+| `conditional` | true | null | Extra candidates need checking or cases remain uncovered |
 | `invalid` | false | null | Input is incomplete or cannot be parsed |
 | `unsupported` | false | null | The engine cannot verify the change |
 

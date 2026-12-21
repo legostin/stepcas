@@ -109,3 +109,41 @@ test('practice offers nonlinear systems and explains missing pairs in both langu
         assert.deepEqual(structuredClone(v), v);
     }
 });
+
+test('indented feedback keeps the original line numbers and absolute input offsets', () => {
+    for (const newline of ['\n', '\r\n', '\r']) {
+        const q = ['', 'x+y=5 и xy=6', '', 'x=2:', '  y=3', '', 'x=3:', '\ty+=2'].join(newline);
+        const v = run('check', { q }, 'ru');
+        assert.equal(v.firstIssueLine, 8);
+        assert.equal(v.pos, q.lastIndexOf('='));
+        assert.equal(v.steps.at(-1).depth, 1);
+        assert.equal(v.steps.at(-2).header, true);
+        assert.equal(v.steps.at(-1).line, 8);
+        assert.deepEqual(structuredClone(v), v);
+    }
+});
+
+test('indent and outdent preserve the selection, blank lines and untouched text', async () => {
+    const { lineBreak, indentLines } = await import('../demo/indent.js');
+    for (const [text, insert] of [
+        ['x=2:', '\n  '],
+        ['  x=2:  ', '\n    '],
+        ['  1)', '\n    '],
+        ['  y=3', '\n  '],
+        ['\t', '\n\t'],
+        ['x=3', '\n'],
+    ])
+        assert.equal(lineBreak(text, text.length), insert);
+    const edit = (value, start, end, outdent = false) => {
+        const { a, b, replacement, left, right } = indentLines(value, start, end, outdent);
+        return [value.slice(0, a) + replacement + value.slice(b), left, right];
+    };
+    const q = 'x=2:\ny=5-2\n\ny=3\nx=3:';
+    const range = [q, q.indexOf('y'), q.indexOf('x=3')];
+    const shifted = edit(...range);
+    assert.equal(shifted[0], 'x=2:\n  y=5-2\n  \n  y=3\nx=3:');
+    assert.deepEqual(edit(...shifted, true), range);
+    assert.deepEqual(edit('  y=3', 1, 1, true), ['y=3', 0, 0]);
+    assert.deepEqual(edit('\n', 0, 0), ['  \n', 2, 2]);
+    assert.deepEqual(edit('\ty=2', 4, 4, true), ['y=2', 3, 3]);
+});

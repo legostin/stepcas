@@ -12,6 +12,7 @@ export default {
             unsupported: 'Line %{line} · Unable to verify',
         },
         summary: {
+            cases: 'Some cases still need work',
             finished: 'Correct and complete',
             progress: 'Correct so far. The solution is incomplete',
             correct: 'All transitions are correct',
@@ -19,6 +20,8 @@ export default {
             conditional: 'Check the roots after line %{line}',
         },
         hint: {
+            cases: 'Add another case at the same indentation as the last heading. End the heading with a colon and indent its steps.',
+            indent: 'Indent the steps for this case. The condition in the heading stays in effect.',
             replace: 'In equation %{part}, replace $%{v}$ with $%{value}$. Start the next line with “%{part})”.',
             bothSigns: 'The square is positive. Consider both signs of the square root and separate the two cases with “or”.',
             pairs: 'Find the second coordinate for each root. Join the equations in each pair with “and” and separate the pairs with “or”.',
@@ -45,6 +48,11 @@ export default {
             verify: 'Substitute each candidate into the original equation and keep only those that work.',
             answer: 'Write the solution set or isolate the variable.',
         },
+        caseStart: 'Checking this case separately.',
+        sectionStart: 'This block changes only the selected part.',
+        emptyCase: 'No solution of the previous system satisfies this condition.',
+        missingCases: 'The cases do not yet cover all the previous solutions.',
+        indent: 'Add at least one indented line below this heading.',
         part: 'Separate the parts with “and” or “or”. Start the next line with the number of an existing part, for example 2).',
         system: 'I could not verify this system exactly. Use a linear system or two polynomial equations in two variables with exact solutions.',
         mixedLogic: 'Write each case in full, for example (x=2 and y=3) or (x=3 and y=2).',

@@ -7,7 +7,7 @@ import { exactZero, simp, tex } from './common.js';
 import { intervalTex } from './intervals.js';
 import { ratParts } from './signs.js';
 import { comparable, solutions } from './student.js';
-import { workLine } from './branches.js';
+import { readWork } from './blocks.js';
 import { compareSystems } from './systemcheck.js';
 import { completed, nextHint } from './coach.js';
 
@@ -169,7 +169,7 @@ function compare(a, b, v, required) {
  * @import { Msg, Text } from '../i18n/index.js'
  * @import { IntervalSet } from './intervals.js'
  * @typedef {'correct'|'incorrect'|'conditional'|'invalid'|'unsupported'} CheckKind
- * @typedef {{line: number, fromLine: number, part?: number, kind: CheckKind, code: string, feedback: Msg, lost?: IntervalSet, added?: IntervalSet, lostPairs?: Record<string, Node>[], addedPairs?: Record<string, Node>[], witness?: Node, pos?: number, len?: number}} StepCheck
+ * @typedef {{line: number, fromLine: number, part?: number, caseLine?: number, kind: CheckKind, code: string, feedback: Msg, lost?: IntervalSet, added?: IntervalSet, lostPairs?: Record<string, Node>[], addedPairs?: Record<string, Node>[], witness?: Node, pos?: number, len?: number}} StepCheck
  * @typedef {{v?: string, lang?: string, steps?: boolean}} CheckOptions
  * @typedef {{checks: StepCheck[], steps: Step[], firstIssueLine: number|null, complete: boolean|null, hint: Msg|null, v: string, vars?: string[]} & (
  *   {ok: true, kind: 'correct'|'incorrect'|'conditional', valid: boolean|null, answer: {text: Text, tex: Text}} |
@@ -195,6 +195,9 @@ function display(row, result) {
             set,
             domain,
             part: row.part,
+            depth: row.depth,
+            caseLine: row.caseLine,
+            header: row.header,
             join: row.join,
             branches: row.branches?.map((b) => b.node ?? b.set ?? b.branches?.map((item) => item.node)),
         },
@@ -208,47 +211,50 @@ function display(row, result) {
  * @returns {SolutionCheck}
  */
 export function checkSolution(input, opts = {}) {
-    const rows = (typeof input === 'string' ? input.split(/\r\n?|\n/) : Array.isArray(input) ? input : [])
-        .map((value, i) => ({ value, line: i + 1 }))
-        .filter((r) => typeof r.value !== 'string' || r.value.trim());
     const ctx = { v: opts.v, lang: opts.lang, afterRelation: false };
+    const { entries, last, missing } = readWork(input, ctx, compare);
     const checks = [];
     const steps = [];
-    let previous;
     let error;
-    let pending;
-    for (const { value, line } of rows) {
-        const row = { ...workLine(value, ctx, previous), line };
-        ctx.afterRelation = !!row.set;
-        const result = previous ? compare(previous, row, ctx.v ?? 'x', pending?.required) : row.kind ? row : null;
+    // A conditional step in one case cannot be cleared by a different case.
+    const outstanding = new Map();
+    for (const { row, from: previous, result: header } of entries) {
+        const { line, caseLine } = row;
+        const result = header ?? (previous ? compare(previous, row, ctx.v ?? 'x', outstanding.get(caseLine)?.required) : row.kind ? row : null);
         if (opts.steps !== false) steps.push(display(row, result));
         if (previous) {
             const { formula: _, ...detail } = result;
             const check = { ...detail, fromLine: previous.line, line };
             if (row.part) check.part = row.part;
+            if (caseLine) check.caseLine = caseLine;
             checks.push(check);
-            if (check.kind === 'conditional') pending ??= { required: previous.set, line };
-            if (check.code === 'verified') pending = null;
+            if (check.code === 'squared' && !outstanding.has(caseLine)) outstanding.set(caseLine, { required: previous.set, line });
+            if (check.code === 'verified') outstanding.delete(caseLine);
         }
         if (result && result.kind !== 'correct' && result.kind !== 'conditional') {
             error ??= { ...result, line };
-            pending = null;
+            outstanding.delete(caseLine);
         }
-        previous = row;
     }
-    if (!error && rows.length < 2) error = { kind: 'invalid', line: null, feedback: msg('solve.student.input'), code: 'input' };
-    const line = error?.line ?? pending?.line ?? null;
-    const complete = error ? (error.kind === 'incorrect' ? false : null) : pending ? false : completed(previous, ctx.vars);
-    const hint = previous && !complete && (!error || (error.code === 'input' && !previous.kind)) ? nextHint(previous, pending) : null;
+    const pending = outstanding.values().next().value;
+    if (!error && entries.length < 2) error = { kind: 'invalid', line: null, feedback: msg('solve.student.input'), code: 'input' };
+    const line = error?.line ?? pending?.line ?? missing ?? null;
+    const complete = error ? (error.kind === 'incorrect' ? false : null) : pending || missing ? false : completed(last, ctx.vars);
+    const hint =
+        !error && missing && !pending
+            ? msg('solve.student.hint.cases')
+            : last && !complete && (!error || (error.code === 'input' && !last.kind))
+              ? nextHint(last, pending)
+              : null;
     const common = { v: ctx.v ?? ctx.vars?.[0] ?? 'x', vars: ctx.vars, steps, checks, firstIssueLine: line, complete, hint };
     if (error && error.kind !== 'incorrect') {
         return { ...common, ok: false, kind: error.kind, valid: null, reason: error.feedback, code: error.code, pos: error.pos, len: error.len };
     }
-    const kind = error ? 'incorrect' : pending ? 'conditional' : 'correct';
-    const summary = kind === 'correct' && complete != null ? (complete ? 'finished' : 'progress') : kind;
+    const kind = error ? 'incorrect' : pending || missing ? 'conditional' : 'correct';
+    const summary = kind === 'conditional' && !pending ? 'cases' : kind === 'correct' && complete != null ? (complete ? 'finished' : 'progress') : kind;
     const text = msg(`solve.student.summary.${summary}`, { line });
     const answer = { text, tex: eachLanguage((l) => `\\text{${text.in(l)}}`) };
-    return { ...common, ok: true, kind, valid: pending && !error ? null : !error, answer };
+    return { ...common, ok: true, kind, valid: kind === 'conditional' ? null : !error, answer };
 }
 
 /**
