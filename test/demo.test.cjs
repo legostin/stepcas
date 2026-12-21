@@ -221,3 +221,79 @@ test('copied answers work verbatim for every solver example linked to practice, 
     }
     assert.ok(count >= 98);
 });
+
+function fakeWorkers() {
+    const workers = [];
+    function create() {
+        const w = {
+            sent: [],
+            postMessage(message) {
+                this.sent.push(message);
+            },
+            terminate() {
+                this.stopped = true;
+            },
+            receive(data) {
+                this.onmessage({ data });
+            },
+        };
+        workers.push(w);
+        return w;
+    }
+    return { workers, create };
+}
+
+test('a failed worker load retries once and retains the exact draft and queued requests', async () => {
+    const { engineClient } = await import('../demo/engine.js');
+    const { create, workers } = fakeWorkers();
+    const ask = engineClient({ create });
+    const draft = { type: 'solve', lang: 'ru', fields: { q: 'x+y=5 и xy=6\n\nx=2:\n  y=5-2' } };
+    const a = ask(draft);
+    const b = ask({ type: 'random' });
+    assert.equal(workers.length, 1);
+    workers[0].onerror();
+    assert.ok(workers[0].stopped);
+    workers[0].receive({ ready: true });
+    assert.equal(workers[1].sent.length, 0);
+    workers[1].receive({ ready: true });
+    workers[1].receive({ ready: true });
+    assert.deepEqual(workers[1].sent, [
+        { ...draft, id: 1 },
+        { type: 'random', id: 2 },
+    ]);
+    workers[1].receive({ id: 2, task: 'B' });
+    workers[1].receive({ id: 1, view: 'A' });
+    assert.equal((await a).view, 'A');
+    assert.equal((await b).task, 'B');
+});
+
+test('permanent worker errors settle the queue, and a manual retry starts cleanly', async () => {
+    const { engineClient } = await import('../demo/engine.js');
+    const { create, workers } = fakeWorkers();
+    const ask = engineClient({ create });
+    const pending = [ask({ type: 'solve' }), ask({ type: 'random' })];
+    workers[0].onerror();
+    workers[1].onerror();
+    assert.equal(workers.length, 2);
+    assert.deepEqual(await Promise.all(pending), [{ unavailable: true }, { unavailable: true }]);
+    const retry = ask({ type: 'solve' });
+    workers[2].receive({ ready: true });
+    workers[1].receive({ id: 3, view: 'stale' });
+    workers[2].receive({ id: 3, view: 'ok' });
+    assert.equal((await retry).view, 'ok');
+    const next = ask({});
+    workers[2].onerror();
+    assert.equal((await next).unavailable, true);
+});
+
+test('startup and computation timeouts both settle requests and terminate the failed worker', async () => {
+    const { engineClient } = await import('../demo/engine.js');
+    const { create, workers } = fakeWorkers();
+    const ask = engineClient({ create, startupMs: 5, taskMs: 5 });
+    assert.equal((await ask({})).unavailable, true);
+    assert.equal(workers.length, 2);
+    const job = ask({});
+    workers[2].receive({ ready: true });
+    assert.equal((await job).timeout, true);
+    assert.ok(workers.every((w) => w.stopped));
+});

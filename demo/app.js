@@ -4,6 +4,7 @@ import { MODES, MODE } from './modes.js';
 import { EXAMPLES } from './examples.js';
 import { indentLines, lineBreak } from './indent.js';
 import { TOPICS } from './practice.js';
+import { engineClient } from './engine.js';
 import { tabsRu, labelsRu } from './labels.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -29,48 +30,17 @@ const inline = (s) =>
 
 // ---------------------------------------------------------------- the worker
 
-let worker = null;
-let ready = null;
-let nextId = 1;
-const pending = new Map();
+const ask = engineClient({ taskMs: TIMEOUT_MS });
 
-function startWorker() {
-    worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
-    ready = new Promise((resolve) => {
-        worker.onmessage = ({ data }) => {
-            if (data.ready) return resolve();
-            const p = pending.get(data.id);
-            if (!p) return;
-            pending.delete(data.id);
-            clearTimeout(p.timer);
-            p.resolve(data);
-        };
-    });
-    worker.onerror = (e) => {
-        status(`The engine failed to load: ${e.message ?? 'unknown error'}`);
-    };
-}
-
-function ask(message) {
-    const id = nextId++;
-    return ready.then(
-        () =>
-            new Promise((resolve) => {
-                const timer = setTimeout(() => {
-                    // a task that runs away: stop the worker, answer for it, start a fresh one
-                    pending.delete(id);
-                    worker.terminate();
-                    for (const p of pending.values()) {
-                        clearTimeout(p.timer);
-                        p.resolve({ timeout: true });
-                    }
-                    pending.clear();
-                    startWorker();
-                    resolve({ timeout: true });
-                }, TIMEOUT_MS);
-                pending.set(id, { resolve, timer });
-                worker.postMessage({ id, ...message });
-            }),
+function failureMessage(res) {
+    if (res.unavailable)
+        return bilingual(
+            'The maths engine could not load. Your input is still here.',
+            'Не удалось загрузить вычислительный модуль. Ваша запись осталась в редакторе.',
+        );
+    return bilingual(
+        `The calculation took more than ${TIMEOUT_MS / 1000} seconds and was stopped.`,
+        `Вычисление заняло больше ${TIMEOUT_MS / 1000} секунд и было остановлено.`,
     );
 }
 
@@ -297,10 +267,14 @@ function workedExample(target) {
         details.dataset.requested = 'yes';
         const panel = details.querySelector('div');
         panel.textContent = bilingual('Solving…', 'Решаем…');
-        const { view } = await ask({ type: 'solve', ...target, lang: state.lang });
+        const res = await ask({ type: 'solve', ...target, lang: state.lang });
+        const { view } = res;
         if (!details.isConnected) return;
         if (view?.ok) panel.innerHTML = stepsHtml(view.steps);
-        else panel.textContent = view?.reason ?? bilingual('The solver timed out.', 'Время решения истекло.');
+        else {
+            panel.textContent = view?.reason ?? failureMessage(res);
+            delete details.dataset.requested;
+        }
     });
 }
 
@@ -314,9 +288,10 @@ function practiceLink(problem) {
 function renderResult(res, fields) {
     const out = $('#result');
     const read = $('#read');
-    if (res.timeout) {
+    if (res.timeout || res.unavailable) {
         read.hidden = true;
-        out.innerHTML = `<div class="card bad"><p>This task took longer than ${TIMEOUT_MS / 1000} seconds, so it was stopped.</p></div>`;
+        out.innerHTML = `<div class="card bad" role="alert"><p>${escape(failureMessage(res))}</p>
+            <button class="ghost" type="submit" form="form">${bilingual('Try again', 'Повторить')}</button></div>`;
         return;
     }
     const v = res.view;
@@ -542,7 +517,8 @@ function wire() {
         const topic = state.topic;
         const submitted = $('#f-q').value;
         const res = await ask({ type: 'random', mode, topic, lang: state.lang, seed: Math.floor(Math.random() * 1e9) });
-        if (!res.task || mode !== state.mode || topic !== state.topic || submitted !== $('#f-q').value) return;
+        if (mode !== state.mode || topic !== state.topic || submitted !== $('#f-q').value) return;
+        if (!res.task) return status(failureMessage(res));
         if (checking()) {
             fill(exampleFields({ q: res.task.fields.q + '\n' }));
             solve();
@@ -569,7 +545,6 @@ function wire() {
 function main() {
     if (!loadHash()) state.fields.equation = { ...EXAMPLES.equation[0].f };
     for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', String(b.dataset.lang === state.lang));
-    startWorker();
     renderTabs();
     renderForm();
     wire();
