@@ -233,6 +233,7 @@ function submissions(a, lang) {
     add('Two absolute values', 'incorrect', twoAbs, twoAngle, wrong('x=α+pi*k'));
     powerSubmissions(a, b, and, or, letWord, add);
     parameterSubmissions(a, lang, and, or, add);
+    graphSubmissions(a, or, add);
     add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=pi/4', kind: 'unsupported' });
     return tasks;
 }
@@ -325,6 +326,73 @@ function parameterSubmissions(k, lang, and, or, add) {
     const punctured = 'ax^2+' + 2 * k + 'x+1=0; N=2';
     add('Parameter restrictions', 'finished', punctured, pass('A!=0 ' + and + ' D>0'), pass('a!=0 ' + and + ' a<' + square));
     add('Parameter restrictions', 'incorrect', punctured, wrong('a<' + square));
+}
+
+function graphSubmissions(k, or, add) {
+    const s = k * k,
+        h = 2 * k * s;
+    const cubic = 'x^3-' + 3 * s + 'x=a; N=3';
+    const d = pass("f'(x)=3x^2-" + 3 * s);
+    const zero = pass("f'(x)=0");
+    const both = pass('x=-' + k + ' ' + or + ' x=' + k);
+    const up = pass('max(-' + k + ')=' + h),
+        down = pass('min(' + k + ')=-' + h);
+    const between = '-' + h + '<a<' + h;
+    const last = pass(between);
+    const cases = [pass('a=-' + h + ':'), pass('  N=2'), pass(between + ':'), pass('  N=3'), pass('a=' + h + ':'), pass('  N=2')];
+    add('Cubic graphs', 'finished', cubic, d, zero, both, up, down, ...cases, last);
+    add('Cubic graphs', 'progress', cubic, d, zero, both, up, down);
+    add('Cubic graphs', 'incorrect', cubic, wrong("f'(x)=3x^2+" + 3 * s), zero, both, up, down, last);
+    add('Cubic graphs', 'incorrect', cubic, d, zero, wrong('x=' + k), last);
+    add('Cubic graphs', 'incorrect', cubic, d, wrong('max(' + k + ')=-' + h), last);
+    add('Cubic graphs', 'incorrect', cubic, d, wrong('f(' + k + ')=' + h), last);
+    add('Cubic graphs', 'incorrect', cubic, ...cases.slice(0, -1), wrong('  N=3'), last);
+    add('Cubic graphs', 'incorrect', cubic, d, up, down, wrong('-' + h + '<=a<=' + h));
+    add('Cubic graphs', 'conditional', cubic.replace('N=3', 'N=2'), d, up, down, pending('a=' + h + ':'), pass('  N=2'));
+    const quad = '(x^2-' + s + ')^2=a; N=4';
+    const middle = s * s;
+    const chart = [
+        pass("f'(x)=4x(x^2-" + s + ')=0'),
+        pass('x=-' + k + ' ' + or + ' x=0 ' + or + ' x=' + k),
+        pass('min(-' + k + ')=0'),
+        pass('max(0)=' + middle),
+        pass('min(' + k + ')=0'),
+    ];
+    const four = pass('0<a<' + middle);
+    add(
+        'Repeated heights',
+        'finished',
+        quad,
+        ...chart,
+        pass('a=0:'),
+        pass('  N=2'),
+        pass('0<a<' + middle + ':'),
+        pass('  N=4'),
+        pass('a=' + middle + ':'),
+        pass('  N=3'),
+        four,
+    );
+    add('Repeated heights', 'incorrect', quad, chart[0], wrong('x=-' + k + ' ' + or + ' x=' + k), four);
+    add('Repeated heights', 'incorrect', quad, ...chart, pass('a=0:'), wrong('  N=1'), pass('0<a<' + middle + ':'), pass('  N=4'), four);
+    const pole = 'x+' + s + '/x=a; N=0';
+    const derivative = pass("f'(x)=1-" + s + '/x^2');
+    const none = pass('-' + 2 * k + '<a<' + 2 * k);
+    add('Graph domains', 'finished', pole, pass('x!=0'), derivative, zero, both, pass('f(-' + k + ')=-' + 2 * k), pass('f(' + k + ')=' + 2 * k), none);
+    add('Graph domains', 'incorrect', pole, derivative, wrong('f(0)=0'), none);
+    add('Graph domains', 'incorrect', pole, pass("f'(x)<0"), wrong('-' + k + '<x<' + k), none);
+    const corner = 'x^2-' + 2 * k + '|x|=a; N=4';
+    const arms = [
+        pass('x<0:'),
+        pass("  f'(x)=2x+" + 2 * k),
+        pass('  f(-' + k + ')=-' + s),
+        pass('x>0:'),
+        pass("  f'(x)=2x-" + 2 * k),
+        pass('  f(' + k + ')=-' + s),
+    ];
+    const range = pass('-' + s + '<a<0');
+    add('Graph corners', 'finished', corner, ...arms, pass('max(0)=0'), range);
+    add('Graph corners', 'incorrect', corner, ...arms, wrong("f'(0)=0"), range);
+    add('Graph corners', 'incorrect', corner, arms[0], wrong("  f'(x)=2x-" + 2 * k), ...arms.slice(2), range);
 }
 
 const outcomes = {

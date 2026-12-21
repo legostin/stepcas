@@ -366,6 +366,42 @@ function parameterTask(g, level, leading) {
     );
 }
 
+// Build the keys from the turning heights before writing the equation.
+// u = x-h. The shifts move the drawing, without changing the branch counts.
+function graphTask(g, level, kind) {
+    const h = level === 1 ? 0 : g.nz(-6, 6),
+        c = g.int(-9, 9),
+        k = g.int(1, level === 1 ? 3 : 5);
+    const u = h ? '(' + lin(h) + ')' : 'x';
+    const right = ' = ' + lin(c, 'a');
+    function task(lhs, want, set, key) {
+        return { op: 'param', task: lhs + right, param: 'a', want, answer: { set }, prompt: msg(key) };
+    }
+    if (kind === 'quartic') {
+        const lhs = '(' + u + '^2 - ' + k * k + ')^2';
+        const peak = c + k ** 4;
+        if (level === 1) return task(lhs, 4, iv(c, peak), 'generate.tasks.four_roots');
+        if (level === 2) return task(lhs, 3, '{' + peak + '}', 'generate.tasks.three_roots');
+        return task(lhs, 'two-roots', setText(['{' + c + '}', iv(peak, null)]), 'generate.tasks.for_which_are_there_two_roots');
+    }
+    const cubic = kind === 'cubic';
+    const lhs = cubic ? u + '^3 - ' + 3 * k * k + u : u + ' + ' + k * k + '/' + u;
+    const b = 2 * (cubic ? k ** 3 : k);
+    const lo = c - b,
+        hi = c + b;
+    const between = iv(lo, hi),
+        ends = setText(['{' + lo + '}', '{' + hi + '}']),
+        outside = setText([iv(null, lo), iv(hi, null)]);
+    if (cubic) {
+        if (level === 1) return task(lhs, 3, between, 'generate.tasks.three_roots');
+        if (level === 2) return task(lhs, 'two-roots', ends, 'generate.tasks.for_which_are_there_two_roots');
+        return task(lhs, 'one-root', outside, 'generate.tasks.one_root');
+    }
+    if (level === 1) return task(lhs, 'no-roots', between, 'generate.tasks.no_roots');
+    if (level === 2) return task(lhs, 'one-root', ends, 'generate.tasks.one_root');
+    return task(lhs, 'two-roots', outside, 'generate.tasks.for_which_are_there_two_roots');
+}
+
 const GEN = {
     'linear-eq'(g, level) {
         const r = level >= 3 ? q(g.nz(-9, 9)).div(q(g.pick([2, 3, 4, 5]))) : q(g.int(-9, 9));
@@ -1378,6 +1414,9 @@ const GEN = {
     'shifted-power-system': (g, level) => powerSystem(g, level, true),
     'param-leading': (g, level) => parameterTask(g, level, true),
     'param-threshold': (g, level) => parameterTask(g, level, false),
+    'param-cubic': (g, level) => graphTask(g, level, 'cubic'),
+    'param-quartic': (g, level) => graphTask(g, level, 'quartic'),
+    'param-pole': (g, level) => graphTask(g, level, 'pole'),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

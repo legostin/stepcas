@@ -159,7 +159,7 @@ test('a selected practice topic produces a fresh problem, bilingual guidance and
                 const task = randomTask('check', seed, t.id, lang);
                 const level = t.level ?? 1 + (Math.floor(seed / MODES.find((m) => m.id === 'check').families.length) % 3);
                 const expected = E.generateTask(t.family, { seed, level });
-                const count = { 'no-roots': '=0', 'one-root': '=1', 'two-roots': '=2', 'infinite-roots': '=∞', 'has-roots': '>=1' };
+                const count = { 3: '=3', 4: '=4', 'no-roots': '=0', 'one-root': '=1', 'two-roots': '=2', 'infinite-roots': '=∞', 'has-roots': '>=1' };
                 const input =
                     expected.op === 'param'
                         ? expected.task + '; N' + count[expected.want]

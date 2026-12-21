@@ -463,15 +463,20 @@ def numeric_ineq_check(rel, var, want_set):
 
 
 def exact_parameter_check(eq, kind, expected):
-    """Certify whole parameter cells for the generated polynomial families."""
-    f = eq.lhs - eq.rhs
+    """Certify whole cells, including poles, tangent levels and degree drops."""
+    f, denominator = sp.together(eq.lhs - eq.rhs).as_numer_denom()
+    if denominator.has(a):
+        return 'unverified', 'parameter-dependent denominator'
+    collision = sp.resultant(f, denominator, x)
+    if collision == 0:
+        return 'unverified', 'shared factor with denominator'
     # Between successive zeros the degree stays constant and simple real
-    # roots cannot coalesce. Include all coefficients for exceptional rows.
+    # roots cannot coalesce or cross a pole. Include every degree drop.
     resultant = sp.resultant(f, diff(f, x), x)
     if resultant == 0:
         return 'unverified', 'identically repeated factor'
     critical = set()
-    for expr in [*sp.Poly(f, x).all_coeffs(), resultant]:
+    for expr in [sp.Poly(f, x).LC(), resultant, collision]:
         if expr.has(a):
             critical.update(sp.Poly(expr, a, domain=sp.QQ).real_roots())
     bounds = [-oo, *sorted(critical), oo]
@@ -485,15 +490,16 @@ def exact_parameter_check(eq, kind, expected):
 
     actual = EmptySet
     for value, cell in cells:
-        roots = solveset(f.subs(a, value), x, S.Reals)
-        if roots == S.Reals:
+        poly = sp.Poly(f.subs(a, value), x, domain=sp.QQ)
+        if poly.is_zero:
             count = oo
-        elif roots == EmptySet or isinstance(roots, FiniteSet):
-            count = len(roots)
         else:
-            return 'unverified', f'unresolved roots at {value}'
-        if {'no-roots': count == 0, 'one-root': count == 1, 'two-roots': count == 2,
-                'has-roots': count >= 1, 'infinite-roots': count == oo}[kind]:
+            # Sturm counts on the square-free numerator, excluding all poles.
+            reduced = poly.sqf_part()
+            poles = sp.gcd(reduced, sp.Poly(denominator, x, domain=sp.QQ))
+            count = reduced.exquo(poles).count_roots(-oo, oo)
+        wanted = {'no-roots': 0, 'one-root': 1, 'two-roots': 2, 'infinite-roots': oo}.get(kind, kind)
+        if (count >= 1 if kind == 'has-roots' else count == wanted):
             actual = Union(actual, cell)
     # Read rational endpoints exactly, without Python floating-point division.
     key = parse_set(re.sub(r'(-?\d+)/(\d+)', r'Rational(\1,\2)', expected))

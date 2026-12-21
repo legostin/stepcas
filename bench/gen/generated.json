@@ -28490,5 +28490,1517 @@
   "answer": {
    "set": "(-inf; 1] U [9; +inf)"
   }
+ },
+ {
+  "id": "gen-param-cubic-1-01",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 1,
+  "seed": 49100,
+  "op": "param",
+  "task": "x^3 - 27x = a - 6",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "(-48; 60)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-1-02",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 1,
+  "seed": 49101,
+  "op": "param",
+  "task": "x^3 - 12x = a - 1",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "(-15; 17)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-1-03",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 1,
+  "seed": 49102,
+  "op": "param",
+  "task": "x^3 - 12x = a + 1",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "(-17; 15)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-1-04",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 1,
+  "seed": 49103,
+  "op": "param",
+  "task": "x^3 - 27x = a - 7",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "(-47; 61)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-1-05",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 1,
+  "seed": 49104,
+  "op": "param",
+  "task": "x^3 - 3x = a - 1",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "(-1; 3)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-1-06",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 1,
+  "seed": 49106,
+  "op": "param",
+  "task": "x^3 - 12x = a + 3",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "(-19; 13)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-1-07",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 1,
+  "seed": 49107,
+  "op": "param",
+  "task": "x^3 - 12x = a - 3",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "(-13; 19)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-1-08",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 1,
+  "seed": 49108,
+  "op": "param",
+  "task": "x^3 - 12x = a + 8",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "(-24; 8)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-1-09",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 1,
+  "seed": 49109,
+  "op": "param",
+  "task": "x^3 - 12x = a + 5",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "(-21; 11)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-1-10",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 1,
+  "seed": 49112,
+  "op": "param",
+  "task": "x^3 - 12x = a - 6",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "(-10; 22)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-1-11",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 1,
+  "seed": 49113,
+  "op": "param",
+  "task": "x^3 - 27x = a - 8",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "(-46; 62)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-1-12",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 1,
+  "seed": 49114,
+  "op": "param",
+  "task": "x^3 - 3x = a + 6",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "(-8; -4)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-2-01",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 2,
+  "seed": 49200,
+  "op": "param",
+  "task": "(x - 4)^3 - 12(x - 4) = a - 8",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-8} U {24}"
+  }
+ },
+ {
+  "id": "gen-param-cubic-2-02",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 2,
+  "seed": 49201,
+  "op": "param",
+  "task": "(x - 3)^3 - 3(x - 3) = a + 9",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-11} U {-7}"
+  }
+ },
+ {
+  "id": "gen-param-cubic-2-03",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 2,
+  "seed": 49202,
+  "op": "param",
+  "task": "(x + 1)^3 - 27(x + 1) = a - 2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-52} U {56}"
+  }
+ },
+ {
+  "id": "gen-param-cubic-2-04",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 2,
+  "seed": 49203,
+  "op": "param",
+  "task": "(x - 1)^3 - 27(x - 1) = a - 1",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-53} U {55}"
+  }
+ },
+ {
+  "id": "gen-param-cubic-2-05",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 2,
+  "seed": 49204,
+  "op": "param",
+  "task": "(x - 2)^3 - 48(x - 2) = a + 4",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-132} U {124}"
+  }
+ },
+ {
+  "id": "gen-param-cubic-2-06",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 2,
+  "seed": 49205,
+  "op": "param",
+  "task": "(x + 6)^3 - 12(x + 6) = a + 1",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-17} U {15}"
+  }
+ },
+ {
+  "id": "gen-param-cubic-2-07",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 2,
+  "seed": 49206,
+  "op": "param",
+  "task": "(x - 3)^3 - 75(x - 3) = a",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-250} U {250}"
+  }
+ },
+ {
+  "id": "gen-param-cubic-2-08",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 2,
+  "seed": 49207,
+  "op": "param",
+  "task": "(x + 2)^3 - 27(x + 2) = a + 5",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-59} U {49}"
+  }
+ },
+ {
+  "id": "gen-param-cubic-2-09",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 2,
+  "seed": 49208,
+  "op": "param",
+  "task": "(x - 1)^3 - 48(x - 1) = a + 6",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-134} U {122}"
+  }
+ },
+ {
+  "id": "gen-param-cubic-2-10",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 2,
+  "seed": 49209,
+  "op": "param",
+  "task": "(x - 3)^3 - 27(x - 3) = a + 9",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-63} U {45}"
+  }
+ },
+ {
+  "id": "gen-param-cubic-2-11",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 2,
+  "seed": 49210,
+  "op": "param",
+  "task": "(x + 2)^3 - 3(x + 2) = a - 8",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{6} U {10}"
+  }
+ },
+ {
+  "id": "gen-param-cubic-2-12",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 2,
+  "seed": 49211,
+  "op": "param",
+  "task": "(x - 3)^3 - 48(x - 3) = a - 6",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-122} U {134}"
+  }
+ },
+ {
+  "id": "gen-param-cubic-3-01",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 3,
+  "seed": 49300,
+  "op": "param",
+  "task": "(x - 2)^3 - 75(x - 2) = a + 5",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; -255) U (245; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-3-02",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 3,
+  "seed": 49301,
+  "op": "param",
+  "task": "(x + 6)^3 - 27(x + 6) = a + 1",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; -55) U (53; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-3-03",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 3,
+  "seed": 49302,
+  "op": "param",
+  "task": "(x - 3)^3 - 75(x - 3) = a - 5",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; -245) U (255; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-3-04",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 3,
+  "seed": 49303,
+  "op": "param",
+  "task": "(x + 5)^3 - 27(x + 5) = a + 1",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; -55) U (53; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-3-05",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 3,
+  "seed": 49304,
+  "op": "param",
+  "task": "(x + 3)^3 - 75(x + 3) = a - 5",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; -245) U (255; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-3-06",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 3,
+  "seed": 49305,
+  "op": "param",
+  "task": "(x - 3)^3 - 3(x - 3) = a - 4",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; 2) U (6; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-3-07",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 3,
+  "seed": 49306,
+  "op": "param",
+  "task": "(x + 1)^3 - 75(x + 1) = a",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; -250) U (250; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-3-08",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 3,
+  "seed": 49307,
+  "op": "param",
+  "task": "(x + 3)^3 - 3(x + 3) = a - 3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; 1) U (5; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-3-09",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 3,
+  "seed": 49308,
+  "op": "param",
+  "task": "(x - 4)^3 - 3(x - 4) = a - 8",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; 6) U (10; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-3-10",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 3,
+  "seed": 49309,
+  "op": "param",
+  "task": "(x - 2)^3 - 27(x - 2) = a - 6",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; -48) U (60; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-3-11",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 3,
+  "seed": 49310,
+  "op": "param",
+  "task": "(x - 6)^3 - 48(x - 6) = a + 1",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; -129) U (127; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-cubic-3-12",
+  "source": "generated",
+  "topic": "param-cubic",
+  "level": 3,
+  "seed": 49311,
+  "op": "param",
+  "task": "(x - 3)^3 - 3(x - 3) = a - 2",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-inf; 0) U (4; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-1-01",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 1,
+  "seed": 50100,
+  "op": "param",
+  "task": "(x^2 - 4)^2 = a + 9",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(-9; 7)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-1-02",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 1,
+  "seed": 50101,
+  "op": "param",
+  "task": "(x^2 - 9)^2 = a - 8",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(8; 89)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-1-03",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 1,
+  "seed": 50102,
+  "op": "param",
+  "task": "(x^2 - 1)^2 = a - 5",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(5; 6)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-1-04",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 1,
+  "seed": 50103,
+  "op": "param",
+  "task": "(x^2 - 9)^2 = a + 5",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(-5; 76)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-1-05",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 1,
+  "seed": 50104,
+  "op": "param",
+  "task": "(x^2 - 9)^2 = a - 2",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(2; 83)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-1-06",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 1,
+  "seed": 50105,
+  "op": "param",
+  "task": "(x^2 - 1)^2 = a - 7",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(7; 8)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-1-07",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 1,
+  "seed": 50106,
+  "op": "param",
+  "task": "(x^2 - 4)^2 = a - 5",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(5; 21)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-1-08",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 1,
+  "seed": 50108,
+  "op": "param",
+  "task": "(x^2 - 9)^2 = a - 7",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(7; 88)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-1-09",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 1,
+  "seed": 50110,
+  "op": "param",
+  "task": "(x^2 - 9)^2 = a + 7",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(-7; 74)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-1-10",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 1,
+  "seed": 50111,
+  "op": "param",
+  "task": "(x^2 - 4)^2 = a - 7",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(7; 23)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-1-11",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 1,
+  "seed": 50112,
+  "op": "param",
+  "task": "(x^2 - 9)^2 = a - 5",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(5; 86)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-1-12",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 1,
+  "seed": 50113,
+  "op": "param",
+  "task": "(x^2 - 9)^2 = a - 3",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(3; 84)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-2-01",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 2,
+  "seed": 50200,
+  "op": "param",
+  "task": "((x + 3)^2 - 9)^2 = a + 3",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "{78}"
+  }
+ },
+ {
+  "id": "gen-param-quartic-2-02",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 2,
+  "seed": 50201,
+  "op": "param",
+  "task": "((x + 2)^2 - 9)^2 = a + 9",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "{72}"
+  }
+ },
+ {
+  "id": "gen-param-quartic-2-03",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 2,
+  "seed": 50202,
+  "op": "param",
+  "task": "((x - 5)^2 - 1)^2 = a - 2",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "{3}"
+  }
+ },
+ {
+  "id": "gen-param-quartic-2-04",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 2,
+  "seed": 50203,
+  "op": "param",
+  "task": "((x + 5)^2 - 16)^2 = a + 6",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "{250}"
+  }
+ },
+ {
+  "id": "gen-param-quartic-2-05",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 2,
+  "seed": 50204,
+  "op": "param",
+  "task": "((x + 5)^2 - 9)^2 = a - 3",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "{84}"
+  }
+ },
+ {
+  "id": "gen-param-quartic-2-06",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 2,
+  "seed": 50205,
+  "op": "param",
+  "task": "((x + 5)^2 - 4)^2 = a",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "{16}"
+  }
+ },
+ {
+  "id": "gen-param-quartic-2-07",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 2,
+  "seed": 50206,
+  "op": "param",
+  "task": "((x + 1)^2 - 1)^2 = a - 1",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "{2}"
+  }
+ },
+ {
+  "id": "gen-param-quartic-2-08",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 2,
+  "seed": 50207,
+  "op": "param",
+  "task": "((x + 3)^2 - 25)^2 = a + 1",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "{624}"
+  }
+ },
+ {
+  "id": "gen-param-quartic-2-09",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 2,
+  "seed": 50208,
+  "op": "param",
+  "task": "((x + 1)^2 - 4)^2 = a - 2",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "{18}"
+  }
+ },
+ {
+  "id": "gen-param-quartic-2-10",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 2,
+  "seed": 50209,
+  "op": "param",
+  "task": "((x + 1)^2 - 1)^2 = a + 2",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "{-1}"
+  }
+ },
+ {
+  "id": "gen-param-quartic-2-11",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 2,
+  "seed": 50210,
+  "op": "param",
+  "task": "((x - 6)^2 - 1)^2 = a - 3",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "{4}"
+  }
+ },
+ {
+  "id": "gen-param-quartic-2-12",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 2,
+  "seed": 50211,
+  "op": "param",
+  "task": "((x + 4)^2 - 4)^2 = a + 1",
+  "param": "a",
+  "want": 3,
+  "answer": {
+   "set": "{15}"
+  }
+ },
+ {
+  "id": "gen-param-quartic-3-01",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 3,
+  "seed": 50300,
+  "op": "param",
+  "task": "((x - 4)^2 - 9)^2 = a",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{0} U (81; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-3-02",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 3,
+  "seed": 50301,
+  "op": "param",
+  "task": "((x + 2)^2 - 4)^2 = a - 3",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{3} U (19; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-3-03",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 3,
+  "seed": 50302,
+  "op": "param",
+  "task": "((x + 3)^2 - 9)^2 = a - 9",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{9} U (90; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-3-04",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 3,
+  "seed": 50303,
+  "op": "param",
+  "task": "((x + 4)^2 - 1)^2 = a + 2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-2} U (-1; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-3-05",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 3,
+  "seed": 50304,
+  "op": "param",
+  "task": "((x + 5)^2 - 4)^2 = a - 5",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{5} U (21; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-3-06",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 3,
+  "seed": 50305,
+  "op": "param",
+  "task": "((x - 4)^2 - 16)^2 = a + 2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-2} U (254; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-3-07",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 3,
+  "seed": 50306,
+  "op": "param",
+  "task": "((x - 4)^2 - 4)^2 = a - 1",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{1} U (17; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-3-08",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 3,
+  "seed": 50307,
+  "op": "param",
+  "task": "((x - 5)^2 - 16)^2 = a - 3",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{3} U (259; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-3-09",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 3,
+  "seed": 50308,
+  "op": "param",
+  "task": "((x + 4)^2 - 9)^2 = a + 2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-2} U (79; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-3-10",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 3,
+  "seed": 50309,
+  "op": "param",
+  "task": "((x + 3)^2 - 16)^2 = a + 7",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-7} U (249; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-3-11",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 3,
+  "seed": 50311,
+  "op": "param",
+  "task": "((x - 5)^2 - 25)^2 = a + 3",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-3} U (622; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-quartic-3-12",
+  "source": "generated",
+  "topic": "param-quartic",
+  "level": 3,
+  "seed": 50312,
+  "op": "param",
+  "task": "((x + 5)^2 - 1)^2 = a",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{0} U (1; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pole-1-01",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 1,
+  "seed": 51100,
+  "op": "param",
+  "task": "x + 9/x = a - 6",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(0; 12)"
+  }
+ },
+ {
+  "id": "gen-param-pole-1-02",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 1,
+  "seed": 51101,
+  "op": "param",
+  "task": "x + 9/x = a - 2",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-4; 8)"
+  }
+ },
+ {
+  "id": "gen-param-pole-1-03",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 1,
+  "seed": 51102,
+  "op": "param",
+  "task": "x + 4/x = a + 6",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-10; -2)"
+  }
+ },
+ {
+  "id": "gen-param-pole-1-04",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 1,
+  "seed": 51103,
+  "op": "param",
+  "task": "x + 4/x = a - 8",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(4; 12)"
+  }
+ },
+ {
+  "id": "gen-param-pole-1-05",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 1,
+  "seed": 51104,
+  "op": "param",
+  "task": "x + 9/x = a + 3",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-9; 3)"
+  }
+ },
+ {
+  "id": "gen-param-pole-1-06",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 1,
+  "seed": 51105,
+  "op": "param",
+  "task": "x + 1/x = a - 7",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(5; 9)"
+  }
+ },
+ {
+  "id": "gen-param-pole-1-07",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 1,
+  "seed": 51106,
+  "op": "param",
+  "task": "x + 4/x = a + 8",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-12; -4)"
+  }
+ },
+ {
+  "id": "gen-param-pole-1-08",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 1,
+  "seed": 51107,
+  "op": "param",
+  "task": "x + 9/x = a - 9",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(3; 15)"
+  }
+ },
+ {
+  "id": "gen-param-pole-1-09",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 1,
+  "seed": 51108,
+  "op": "param",
+  "task": "x + 1/x = a - 2",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(0; 4)"
+  }
+ },
+ {
+  "id": "gen-param-pole-1-10",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 1,
+  "seed": 51109,
+  "op": "param",
+  "task": "x + 4/x = a + 7",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-11; -3)"
+  }
+ },
+ {
+  "id": "gen-param-pole-1-11",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 1,
+  "seed": 51110,
+  "op": "param",
+  "task": "x + 9/x = a + 1",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-7; 5)"
+  }
+ },
+ {
+  "id": "gen-param-pole-1-12",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 1,
+  "seed": 51111,
+  "op": "param",
+  "task": "x + 4/x = a - 4",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(0; 8)"
+  }
+ },
+ {
+  "id": "gen-param-pole-2-01",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 2,
+  "seed": 51200,
+  "op": "param",
+  "task": "(x - 4) + 25/(x - 4) = a - 2",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{-8} U {12}"
+  }
+ },
+ {
+  "id": "gen-param-pole-2-02",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 2,
+  "seed": 51201,
+  "op": "param",
+  "task": "(x + 3) + 1/(x + 3) = a - 4",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{2} U {6}"
+  }
+ },
+ {
+  "id": "gen-param-pole-2-03",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 2,
+  "seed": 51202,
+  "op": "param",
+  "task": "(x + 3) + 16/(x + 3) = a - 3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{-5} U {11}"
+  }
+ },
+ {
+  "id": "gen-param-pole-2-04",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 2,
+  "seed": 51203,
+  "op": "param",
+  "task": "(x + 3) + 1/(x + 3) = a + 1",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{-3} U {1}"
+  }
+ },
+ {
+  "id": "gen-param-pole-2-05",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 2,
+  "seed": 51204,
+  "op": "param",
+  "task": "(x - 5) + 9/(x - 5) = a + 6",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{-12} U {0}"
+  }
+ },
+ {
+  "id": "gen-param-pole-2-06",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 2,
+  "seed": 51205,
+  "op": "param",
+  "task": "(x - 2) + 16/(x - 2) = a + 3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{-11} U {5}"
+  }
+ },
+ {
+  "id": "gen-param-pole-2-07",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 2,
+  "seed": 51206,
+  "op": "param",
+  "task": "(x - 2) + 1/(x - 2) = a - 6",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{4} U {8}"
+  }
+ },
+ {
+  "id": "gen-param-pole-2-08",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 2,
+  "seed": 51207,
+  "op": "param",
+  "task": "(x + 4) + 4/(x + 4) = a - 9",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{5} U {13}"
+  }
+ },
+ {
+  "id": "gen-param-pole-2-09",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 2,
+  "seed": 51208,
+  "op": "param",
+  "task": "(x + 3) + 1/(x + 3) = a + 4",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{-6} U {-2}"
+  }
+ },
+ {
+  "id": "gen-param-pole-2-10",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 2,
+  "seed": 51209,
+  "op": "param",
+  "task": "(x - 3) + 9/(x - 3) = a - 2",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{-4} U {8}"
+  }
+ },
+ {
+  "id": "gen-param-pole-2-11",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 2,
+  "seed": 51210,
+  "op": "param",
+  "task": "(x + 6) + 9/(x + 6) = a + 5",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{-11} U {1}"
+  }
+ },
+ {
+  "id": "gen-param-pole-2-12",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 2,
+  "seed": 51211,
+  "op": "param",
+  "task": "(x - 1) + 9/(x - 1) = a - 9",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{3} U {15}"
+  }
+ },
+ {
+  "id": "gen-param-pole-3-01",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 3,
+  "seed": 51300,
+  "op": "param",
+  "task": "(x - 3) + 16/(x - 3) = a + 8",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; -16) U (0; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pole-3-02",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 3,
+  "seed": 51301,
+  "op": "param",
+  "task": "(x + 4) + 9/(x + 4) = a - 5",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; -1) U (11; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pole-3-03",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 3,
+  "seed": 51302,
+  "op": "param",
+  "task": "(x - 4) + 25/(x - 4) = a + 2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; -12) U (8; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pole-3-04",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 3,
+  "seed": 51303,
+  "op": "param",
+  "task": "(x - 6) + 16/(x - 6) = a - 5",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; -3) U (13; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pole-3-05",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 3,
+  "seed": 51304,
+  "op": "param",
+  "task": "(x + 5) + 9/(x + 5) = a + 5",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; -11) U (1; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pole-3-06",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 3,
+  "seed": 51305,
+  "op": "param",
+  "task": "(x + 2) + 4/(x + 2) = a + 8",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; -12) U (-4; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pole-3-07",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 3,
+  "seed": 51306,
+  "op": "param",
+  "task": "(x - 2) + 16/(x - 2) = a - 6",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; -2) U (14; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pole-3-08",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 3,
+  "seed": 51307,
+  "op": "param",
+  "task": "(x + 3) + 16/(x + 3) = a - 3",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; -5) U (11; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pole-3-09",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 3,
+  "seed": 51308,
+  "op": "param",
+  "task": "(x + 1) + 25/(x + 1) = a + 9",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; -19) U (1; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pole-3-10",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 3,
+  "seed": 51309,
+  "op": "param",
+  "task": "(x - 2) + 16/(x - 2) = a + 7",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; -15) U (1; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pole-3-11",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 3,
+  "seed": 51310,
+  "op": "param",
+  "task": "(x + 3) + 1/(x + 3) = a + 7",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; -9) U (-5; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pole-3-12",
+  "source": "generated",
+  "topic": "param-pole",
+  "level": 3,
+  "seed": 51311,
+  "op": "param",
+  "task": "(x - 5) + 1/(x - 5) = a - 1",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-inf; -1) U (3; +inf)"
+  }
  }
 ]

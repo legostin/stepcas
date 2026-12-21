@@ -1,6 +1,8 @@
 // Russian messages of generate/ (keys generate.<module>.<message>).
 export default {
     tasks: {
+        three_roots: 'При каких a есть три различных действительных корня?',
+        four_roots: 'При каких a есть четыре различных действительных корня?',
         solve_equation: 'Решите уравнение',
         solve_on_interval: 'Решите неравенство на отрезке [%{lo}; %{hi}]',
         solve_inequality: 'Решите неравенство',

@@ -779,7 +779,7 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
 `steps: false` to omit the display steps. Use `localize(result, lang)` to render messages.
 
 For a **parameter problem** use a first line such as `ax^2+2x+1=0; N=1`.
-The suffix counts distinct real roots in `x`. It also accepts `N=0`, `N=2`, `N>=1`, `N=∞`,
+The suffix counts distinct real roots in `x`. It also accepts `N=0`, `N=2`, `N=3`, `N=4`, `N>=1`, `N=∞`,
 `one root`, `2 roots`, `один корень` and `2 корня`. Use `N(y)=1` for another unknown.
 Alternatively pass the same `want` as `solveWithParameter`, e.g.
 `checkStep('ty^2+4y+1=0', 't=0 or t=4', {v:'y', param:'t', want:1})`.
@@ -796,9 +796,27 @@ The resulting `v` is the parameter being solved for. The first step's
 - Finish with a single unindented parameter answer, for example `a=0 or a=1` or `a∈{0;1}`.
   The checks report `parameter-exception` when a change of degree affects the answer
   and `parameter-domain` for forbidden values. A final answer cannot clear an earlier error.
-- The step checker supports one lowercase letter for the unknown and another for the parameter,
-  equations of degree at most two in the unknown and cases with supported exact boundaries.
-  The graphical method for higher degrees remains available in the solver only.
+- Use one lowercase letter for the unknown and another for the parameter. For equations
+  of degree at most two in the unknown, coefficient steps are available where the relevant
+  parameter sets can be computed exactly.
+- For **graph steps** isolate the parameter, as in `a=x^3-3x`, or define `f(x)=x^3-3x`.
+  Use `f'(x)=3x^2-3` to give the derivative, then `f'(x)=0` to start finding its zeros.
+  You can combine them as `f'(x)=3x^2-3=0`. A line of the form `f'(x)>0` asks where the
+  derivative is positive. Each following condition in `x` must give the full set in that
+  case, e.g. `x<-1 or x>1`. Weak inequalities are supported. A wrong sign set gives
+  `wrong-derivative-set` with `lost` and `added` in the unknown.
+- Write `f(-1)=(-1)^3-3(-1)=2`, `f'(1)=0`, `max(-1)=2` or `min(1)=-2`. The last two
+  specify strict local extrema. A stationary point need not be an extremum. A corner
+  can be one even though the derivative there is undefined. For absolute values use
+  headings like `x<0:` and `x>0:` with indented formulas for the corresponding pieces.
+  Parameter headings like `a=2:` still refer to the original equation. Use `N=2`
+  inside such a case to check the number of intersections, including any fixed roots.
+- Graph grading requires an equation affine in the parameter after expansion, with
+  compatible domain restrictions. It handles rational functions and polynomial pieces
+  from absolute values when all required cuts can be obtained exactly. In particular,
+  sign analysis is limited to degree 16 and factors the engine can reduce to degree
+  one or two. Unsupported graph methods, including transcendental functions, may still
+  have a worked solution in `solveWithParameter`.
 
 - Equations and inequalities are compared by their real solution sets. You can finish with `x=±2`,
   `x=-2; x=2`, `{-2; 2}`, `∅`, `R`, an interval or a union. After a relation a bare constant or list
@@ -1210,7 +1228,12 @@ a number. Pass a string or `{task, param, want}`. Successful results have
 An identity has `count === Infinity`. Undefined parameter values are outside all classes
 in the linear and quadratic methods. The discriminant applies only where the leading
 coefficient is nonzero. For other supported equations linear in the parameter,
-the graphical method counts intersections with the graph of `a = g(x)`.
+the graphical method counts intersections with the graph of `a = f(x)`.
+The exact method supplies `parameter-function`, `parameter-derivative` and `parameter-images`
+steps. `parameter-heights` lists the dividing points, when present. Each image substep has
+`data.region`, `data.image`, `data.slope` (−1, 0 or 1) and `data.flat`. Roots shared by all
+levels are counted separately. Other graphs can use a fallback that samples monotonicity
+and computes limits. The step checker never grades work using this fallback.
 
 ### calculus/ode.js — `solveOde("y' + y = x; y(0) = 1")`
 
@@ -1281,7 +1304,9 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `param-leading` uses a linear exception, a punctured interval and an identity at levels 1–3.
   `param-threshold` covers no roots, linear equations and the endpoints where two roots coincide.
   Both supply `param`, `want` and `answer.set`.
-- `TASK_KINDS` includes 48 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `param-cubic`, `param-quartic` and `param-pole` use shifted graphs. Their answer keys
+  come from the known turning heights. `want` can be the number `3` or `4`.
+- `TASK_KINDS` includes 51 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.

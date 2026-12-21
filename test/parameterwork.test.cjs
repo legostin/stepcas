@@ -228,7 +228,8 @@ t!=0:
 t=0 or t=4`).complete,
     );
     assert.ok(E.checkSolution(['ty^2+4y+1=0', 't=0 or t=4'], { param: 't', v: 'y', want: 1, steps: false }).complete);
-    assert.equal(E.checkSolution(['x^3+x=a; N=1', 'a∈R']).kind, 'unsupported');
+    assert.ok(E.checkSolution(['x^3+x=a; N=1', 'a∈R']).complete);
+    assert.equal(E.checkSolution(['x^3+a*x=a^2; N=1', 'a∈R']).kind, 'unsupported');
     assert.equal(E.checkSolution(['x^2+a+b=0; N=2', 'a<0']).kind, 'unsupported');
     assert.equal(E.checkSolution([task + '; N=1', 'a=0:', 'a=1']).kind, 'invalid');
     assert.equal(E.checkStep(task + '; N=1', 'a=1', { want: 2 }).kind, 'invalid');

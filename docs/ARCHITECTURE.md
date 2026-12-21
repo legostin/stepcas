@@ -254,8 +254,16 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   require explicit sets from the one-variable solvers. `problems/parameter.js` explains the
   resulting root counts. `solve/parameterwork.js` checks the same counts within indented cases.
   Comparing equations also requires matching the roots via their sum and product or their
-  single value. The independent generated-task verifier in `bench/verify.py` partitions
-  the parameter axis using coefficients and a resultant with the derivative.
+  single value. For a parameter entering linearly, `solve/graphprofile.js` records holes
+  before reduction and counts roots shared by all levels separately. It splits absolute
+  values into polynomial pieces, compares one-sided slopes at joins and finds the open
+  images of strictly monotone intervals. Each image raises the count by one on just that
+  set. Each included dividing point adds a singleton, even if other points have the same
+  height. Flat intervals contribute infinitely many roots at one level.
+  `solve/graphwork.js` verifies formulas, derivatives, their signs and strict extrema
+  against this partition. The independent verifier in `bench/verify.py` instead partitions
+  the parameter axis at degree drops and zeros of resultants with the derivative and
+  denominator, then counts distinct real roots using Sturm sequences.
   `solve/trigexact.js` converts related angles to a rational polynomial using the tangent of
   half the angle. It removes repeated and forbidden factors, counts real roots with a Sturm sequence,
   and matches factors against sine grids. Floating point only proposes rational cuts for those grids.

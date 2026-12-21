@@ -23,6 +23,7 @@ export { checkRoot } from './domain.js';
 export { solveEquation, solveTrig } from './equation.js';
 export { domainSet, solveInequality } from './inequality.js';
 export { solveLinearSystem, solveSystem2 } from './systems.js';
+export { graphProfile } from './graphprofile.js';
 export { parameterProfile } from './paramroots.js';
 
 export * from './verify.js';

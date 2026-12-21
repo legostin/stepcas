@@ -1,6 +1,8 @@
 // English messages of generate/ (keys generate.<module>.<message>).
 export default {
     tasks: {
+        three_roots: 'For which a are there three distinct real roots?',
+        four_roots: 'For which a are there four distinct real roots?',
         solve_equation: 'Solve the equation',
         solve_on_interval: 'Solve the inequality on [%{lo}, %{hi}]',
         solve_inequality: 'Solve the inequality',

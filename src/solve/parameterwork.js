@@ -8,6 +8,8 @@ import { workLine } from './branches.js';
 import { completed } from './coach.js';
 import { exactZero, tex, texB } from './common.js';
 import { IntervalSet, intervalTex } from './intervals.js';
+import { graphProfile } from './graphprofile.js';
+import { graphStep } from './graphwork.js';
 import { parameterProfile } from './paramroots.js';
 import { comparable, solutions } from './student.js';
 
@@ -61,8 +63,9 @@ function sameSet(a, b) {
 function localEquation(value, p, at, x, a, lang) {
     const row = workLine(value, { v: x, lang, afterRelation: true, names: { [a]: at } });
     if (row.kind) return { row, result: row };
-    const equation = rel('=', add(mul(p.A, sym(x), sym(x)), mul(p.B, sym(x)), p.C), num(0));
-    const roots = solutions(substitute(equation, { [a]: at }), x);
+    const equation = p.node ?? rel('=', add(mul(p.A, sym(x), sym(x)), mul(p.B, sym(x)), p.C), num(0));
+    let roots = solutions(substitute(equation, { [a]: at }), x);
+    if (roots && p.graph) roots = roots.intersect(p.graph.domain.union(p.graph.fixed));
     if (!row.set || !roots || !comparable(row.set, roots)) return { row, result: unsupported() };
     const lost = roots.minus(row.set),
         added = row.set.minus(roots);
@@ -151,15 +154,17 @@ function checkWork(items, node, query, profile, lang) {
     let complete = false,
         missing;
     let hint = msg(
-        profile.method === 'linear'
-            ? 'solve.parameter.linearHint'
-            : !profile.special.isEmpty()
-              ? 'solve.parameter.specialHint'
-              : 'solve.parameter.discriminantHint',
+        profile.graph
+            ? 'solve.parameter.graphHint'
+            : profile.method === 'linear'
+              ? 'solve.parameter.linearHint'
+              : !profile.special.isEmpty()
+                ? 'solve.parameter.specialHint'
+                : 'solve.parameter.discriminantHint',
         { x, a },
     );
     const finishHint = msg('solve.parameter.finishHint', { a });
-    function visit(group, scope, parent, depth, p) {
+    function visit(group, scope, parent, depth, p, state = { scope: IntervalSet.all() }) {
         let previous = parent,
             covered = IntervalSet.empty(),
             lastHeader;
@@ -168,13 +173,14 @@ function checkWork(items, node, query, profile, lang) {
             const raw = typeof value === 'string' ? value.trim() : '';
             let row = {},
                 result,
-                inner;
-            const names = { A: p.A, B: p.B, C: p.C, D: p.D };
+                inner,
+                branch;
+            const names = p.graph ? {} : { A: p.A, B: p.B, C: p.C, D: p.D };
             const singleton = scope.isFinite() && scope.parts.length === 1;
             const count = request(raw);
             complete = false;
             try {
-                if (item.section !== null) result = invalid();
+                if (item.section !== null || (count && state.branch)) result = invalid();
                 else if (count) {
                     row.formula = countTex(count.want, x);
                     const wrong = scope.minus(selected(profile, count.want));
@@ -182,7 +188,7 @@ function checkWork(items, node, query, profile, lang) {
                     else if (wrong.isEmpty()) result = ok('parameter-count', 'count');
                     else {
                         const actual = [...profile.count.values()].find(({ set }) => !set.intersect(wrong).isEmpty());
-                        result = fail('wrong-root-count', 'wrongCount', {
+                        result = fail('wrong-root-count', profile.graph ? 'wrongIntersections' : 'wrongCount', {
                             where: show(a, actual.set.intersect(wrong)),
                             actual: countTex(normalize(actual.n), x),
                         });
@@ -194,8 +200,19 @@ function checkWork(items, node, query, profile, lang) {
                             ? raw.replace(/\\?(?:infty|infinity|inf|in|cup|emptyset|varnothing|mathbb|sqrt|root|and|or|abs)/g, '').includes(x)
                             : containsVar(value, x);
                     const constantEq = singleton && /^[\s\d+*/().,^-]+=[\s\d+*/().,^-]+$/.test(raw);
-                    const assignment = !header && /^[ABCD]/.test(raw) && coefficients(raw, scope, names, a, lang);
-                    if (assignment) {
+                    const graph = p.graph && graphStep(item, p, query, lang, state, hasX, singleton);
+                    const assignment = !p.graph && !header && /^[ABCD]/.test(raw) && coefficients(raw, scope, names, a, lang);
+                    if (graph) {
+                        ({ row, result, branch } = graph);
+                        hint = msg(
+                            result.code === 'graph-function'
+                                ? 'solve.parameter.deriveHint'
+                                : result.code === 'graph-query'
+                                  ? 'solve.parameter.slopeHint'
+                                  : 'solve.parameter.levelHint',
+                            { x, a },
+                        );
+                    } else if (assignment) {
                         ({ row, result } = assignment);
                         hint = assignment.discriminant
                             ? msg('solve.parameter.signHint', { goal: countTex(want, x) })
@@ -203,7 +220,7 @@ function checkWork(items, node, query, profile, lang) {
                     } else if (!header && singleton && (hasX || constantEq)) {
                         ({ row, result } = localEquation(value, p, scope.pointList[0].node, x, a, lang));
                         hint = msg('solve.parameter.countHint', { x });
-                    } else if (!header && hasX) {
+                    } else if (!header && hasX && !p.graph) {
                         const rewritten = typeof value === 'string' ? parse(value, { lang }) : value;
                         row = { node: rewritten, formula: texB(rewritten) };
                         const q = rewrite(rewritten, p, x, a, scope);
@@ -265,8 +282,8 @@ function checkWork(items, node, query, profile, lang) {
             entries.push(entry);
             previous = current;
             if (header) {
-                if (result.kind === 'correct') lastHeader = entry;
-                if (item.children.length) previous = visit(item.children, inner ?? scope, current, depth + 1, p);
+                if (!branch && result.kind === 'correct') lastHeader = entry;
+                if (item.children.length) previous = visit(item.children, inner ?? scope, current, depth + 1, p, branch ?? { scope: IntervalSet.all() });
                 hint = finishHint;
             }
         }
@@ -304,7 +321,8 @@ export function parameterWork(items, opts) {
         const node = typeof task === 'string' ? parse(task, { lang: opts.lang }) : task;
         const a = opts.param ?? freeVars(node).find((v) => v !== x);
         if (!/^[a-z]$/.test(x) || !a || !/^[a-z]$/.test(a)) return problemError(start, unsupported());
-        const profile = parameterProfile(node, x, a);
+        const useGraph = items.some((item) => typeof item.value === 'string' && /^\s*(?:[fg]\s*['′’]?|max|min)\s*\(/.test(item.value));
+        const profile = useGraph ? (graphProfile(node, x, a) ?? parameterProfile(node, x, a)) : (parameterProfile(node, x, a) ?? graphProfile(node, x, a));
         if (!profile) return problemError(start, unsupported());
         return checkWork(items, node, { task, v: x, param: a, want }, profile, opts.lang);
     } catch (e) {

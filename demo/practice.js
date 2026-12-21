@@ -77,6 +77,15 @@ const choices = [
     ['param-threshold', 'Parameter for no real roots', 'Параметр и отсутствие корней', 1],
     ['param-threshold', 'A linear equation with a parameter', 'Линейное уравнение с параметром', 2],
     ['param-threshold', 'Include the double roots', 'Учитываем кратные корни', 3],
+    ['param-cubic', 'Three intersections of a cubic', 'Три пересечения с кубической кривой', 1],
+    ['param-cubic', 'Tangency at either turning point', 'Касание в одном из экстремумов', 2],
+    ['param-cubic', 'One intersection outside both levels', 'Одно пересечение за пределами двух уровней', 3],
+    ['param-quartic', 'Four roots between two heights', 'Четыре корня между двумя уровнями', 1],
+    ['param-quartic', 'Three roots at the central peak', 'Три корня на уровне среднего максимума', 2],
+    ['param-quartic', 'Two roots at a point or on a ray', 'Два корня в отдельной точке и на луче', 3],
+    ['param-pole', 'A gap in the range of a fraction', 'Разрыв в множестве значений дроби', 1],
+    ['param-pole', 'One intersection on either branch', 'Касание одной из двух ветвей', 2],
+    ['param-pole', 'Two intersections beyond the gap', 'Два пересечения за пределами разрыва', 3],
 ];
 
 export const TOPICS = choices.map(([family, en, ru, level]) => ({ id: level ? family + '-' + level : family, family, en, ru, level }));
@@ -125,7 +134,9 @@ export function systemLines(input) {
 
 export function practiceInput(mode, fields, lang) {
     if (mode === 'parameter') {
-        const marker = { 'no-roots': '=0', 'one-root': '=1', 'two-roots': '=2', 'has-roots': '>=1', 'infinite-roots': '=∞' }[fields.want || 'two-roots'];
+        const marker = /^\d+$/.test(fields.want)
+            ? '=' + fields.want
+            : { 'no-roots': '=0', 'one-root': '=1', 'two-roots': '=2', 'has-roots': '>=1', 'infinite-roots': '=∞' }[fields.want || 'two-roots'];
         const variable = fields.v?.trim() || 'x';
         if (!marker || !/^[a-z]$/.test(variable)) return null;
         return fields.q.trim() + '; N' + (variable === 'x' ? '' : '(' + variable + ')') + marker;

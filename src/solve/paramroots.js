@@ -14,7 +14,7 @@ const empty = IntervalSet.empty;
 
 // Starting at +infinity, the sign changes at exactly the roots of odd multiplicity.
 // Toggle an entire half-line at once. No sampling between nearby roots.
-function polynomialSigns(p) {
+export function polynomialSigns(p) {
     if (p.degree > 16) return null;
     if (p.isZero()) return { zero: all(), positive: empty() };
     let positive = p.lead.isPos() ? all() : empty();

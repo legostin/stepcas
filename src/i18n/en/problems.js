@@ -1,6 +1,26 @@
 // English messages of problems/ (keys problems.<module>.<message>).
 export default {
     parameter: {
+        horizontal:
+            'Count intersections with the horizontal line $y=%{a}$ on the stated domain of $f(%{x})$. Keep any roots that work for every level separately.',
+        fixed: 'Keep the roots that work for every $%{a}$',
+        always: 'At these values of $%{x}$ the coefficient of $%{a}$ and the remaining term both vanish. Add each such root once at every level.',
+        derivative: 'Differentiate and determine the sign on each interval',
+        positive: 'Positive derivative',
+        negative: 'Negative derivative',
+        zero: 'Zero derivative',
+        heights: 'Evaluate the function at the dividing points',
+        tangency: 'Count each point once at its own height, including a tangency. Different points at the same height give different roots.',
+        maximum: 'Local maximum',
+        minimum: 'Local minimum',
+        join: 'Point between two intervals',
+        corner: 'The one-sided derivatives differ here.',
+        images: 'Find the range on each open interval',
+        intersections:
+            'Each strictly monotone interval contributes one root for every $%{a}$ in its range. A horizontal segment contributes infinitely many at its level.',
+        flat: 'Constant function',
+        increasing: 'Increasing function',
+        decreasing: 'Decreasing function',
         want: {
             infinite_roots: 'infinitely many roots',
             two_roots: 'exactly two roots',

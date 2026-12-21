@@ -13,7 +13,7 @@ import { parse } from '../core/parse.js';
 import { toTex } from '../core/print.js';
 import { step } from '../core/steps.js';
 import { limit } from '../calculus/limit/index.js';
-import { solveEquation, solveInequality, IntervalSet, intervalTex, domainSet, parameterProfile } from '../solve/index.js';
+import { solveEquation, solveInequality, IntervalSet, intervalTex, domainSet, parameterProfile, graphProfile } from '../solve/index.js';
 import { trySimplify, approx } from '../core/safe.js';
 import { derivativeOf } from '../calculus/derivative/index.js';
 import { msg, eachLanguage, DEFAULT_LANGUAGE, MACHINE } from '../i18n/index.js';
@@ -143,12 +143,94 @@ function polynomial(node, x, a) {
 
 /* ------------------------------------------------------------------ the graphical way */
 
-function graphical(E, x, a, want) {
+function exactGraph(node, x, a) {
+    const result = graphProfile(node, x, a);
+    if (!result) return null;
+    const { expr, domain, fixed, patches, signs, points, pieces, corners } = result.graph;
+    const where = (set, l) => x + ' \\in ' + intervalTex(set, l);
+    const steps = [
+        step({
+            rule: 'parameter-function',
+            title: msg('problems.parameter.express_parameter'),
+            tex: eachLanguage((l) => a + ' = f(' + x + ') = ' + tex(expr, l) + (domain.isAll() ? '' : ',\\quad ' + where(domain, l))),
+            text: msg('problems.parameter.horizontal', { x, a }),
+            data: { domain, expr },
+        }),
+    ];
+    if (!fixed.isEmpty())
+        steps.push(
+            step({
+                rule: 'parameter-fixed',
+                title: msg('problems.parameter.fixed', { a }),
+                tex: eachLanguage((l) => where(fixed, l)),
+                text: msg('problems.parameter.always', { x, a }),
+                data: { fixed },
+            }),
+        );
+    steps.push(
+        step({
+            rule: 'parameter-derivative',
+            title: msg('problems.parameter.derivative'),
+            tex: eachLanguage((l) =>
+                patches.map((p) => "f'(" + x + ') = ' + tex(p.derivative, l) + (patches.length === 1 ? '' : ',\\quad ' + where(p.domain, l))).join('\\qquad '),
+            ),
+            sub: [
+                ['positive', '>'],
+                ['negative', '<'],
+                ['zero', '='],
+            ]
+                .filter(([key]) => !signs[key].isEmpty())
+                .map(([key, op]) => ({
+                    rule: 'parameter-slope',
+                    title: msg(`problems.parameter.${key}`),
+                    tex: eachLanguage((l) => "f'(" + x + ') ' + op + ' 0 \\quad\\Longleftrightarrow\\quad ' + where(signs[key], l)),
+                })),
+            data: { ...signs, corners },
+        }),
+    );
+    if (points.length)
+        steps.push(
+            step({
+                rule: 'parameter-heights',
+                title: msg('problems.parameter.heights'),
+                tex: eachLanguage((l) => points.map((p) => 'f(' + tex(p.at, l) + ') = ' + tex(p.value, l)).join(',\\quad ')),
+                text: msg('problems.parameter.tangency'),
+                sub: points.map((p) => ({
+                    rule: 'parameter-point',
+                    title: msg(
+                        p.extremum === 'max' ? 'problems.parameter.maximum' : p.extremum === 'min' ? 'problems.parameter.minimum' : 'problems.parameter.join',
+                    ),
+                    tex: eachLanguage((l) => 'f(' + tex(p.at, l) + ') = ' + tex(p.value, l)),
+                    text: corners.contains(p.at) ? msg('problems.parameter.corner') : undefined,
+                })),
+                data: { points },
+            }),
+        );
+    steps.push(
+        step({
+            rule: 'parameter-images',
+            title: msg('problems.parameter.images'),
+            text: msg('problems.parameter.intersections', { a }),
+            sub: pieces.map((p) => ({
+                rule: 'parameter-image',
+                title: msg(p.flat ? 'problems.parameter.flat' : p.slope > 0 ? 'problems.parameter.increasing' : 'problems.parameter.decreasing'),
+                tex: eachLanguage((l) => where(p.region, l) + '\\quad\\Longrightarrow\\quad f(' + x + ') \\in ' + intervalTex(p.image, l)),
+                data: p,
+            })),
+        }),
+    );
+    return { ...result, steps };
+}
+
+function graphical(node, x, a) {
+    // A cancellation can remove a restriction on the original parameter or variable.
+    if (!domainSet(node, a)?.isAll()) return null;
+    const E = trySimplify(add(node.lhs, neg(node.rhs)));
     const Qn = derivativeOf(E, a);
     if (containsVar(Qn, a)) return null; // not linear in a
     const P = trySimplify(substitute(E, { [a]: N0 }));
     const g = trySimplify(neg(div(P, Qn)));
-    const Dom = domainSet(E, x);
+    const Dom = domainSet(node, x);
     if (!Dom) return null;
     // points where Q = 0: roots for every a when P = 0 there too, otherwise never
     const qz = containsVar(Qn, x) ? solveEquation(rel('=', Qn, N0), x, { steps: false }) : { kind: 'none', roots: [] };
@@ -340,10 +422,9 @@ export function solveWithParameter(input, opts = {}) {
     if (node.type !== 'rel' || node.op !== '=') return { kind: 'unsupported', reason: msg('problems.parameter.equation_is_needed'), steps: [] };
     const others = freeVars(node).filter((v) => v !== a && v !== x);
     if (others.length) return { kind: 'unsupported', reason: msg('problems.parameter.extra_letters', { p: others.join(', ') }), steps: [] };
-    const E = trySimplify(add(node.lhs, neg(node.rhs)));
     let r;
     try {
-        r = polynomial(node, x, a) ?? graphical(E, x, a, want);
+        r = polynomial(node, x, a) ?? exactGraph(node, x, a) ?? graphical(node, x, a);
     } catch (e) {
         if (!(e instanceof MathError)) throw e;
         r = null;

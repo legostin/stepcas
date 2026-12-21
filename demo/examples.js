@@ -63,6 +63,102 @@ export const EXAMPLES = {
     ],
     check: [
         {
+            tag: 'Three intersections of a cubic',
+            ru: 'Три пересечения с кубической кривой',
+            f: {
+                q: "x^3-3x=a; N=3\nf(x)=x^3-3x\nf'(x)=3x^2-3\nf'(x)=0\n3(x-1)(x+1)=0\nx=-1 or x=1\n\nf'(x)>0\nx<-1 or x>1\nf'(x)<0\n-1<x<1\nmax(-1)=2\nmin(1)=-2\n\na=-2:\n  (x-1)^2(x+2)=0\n  x=-2 or x=1\n  N=2\n\n-2<a<2:\n  N=3\n\na=2:\n  N=2\n\n-2<a<2",
+            },
+        },
+        {
+            tag: 'Count a tangency once',
+            ru: 'Касание считаем один раз',
+            f: { q: "x^3-3x=a; N=2\nf'(x)=3x^2-3=0\nx=-1 or x=1\nf(-1)=(-1)^3-3(-1)=2\nf(1)=-2\n\na=-2 or a=2:\n  N=2\n\na=-2 or a=2" },
+        },
+        {
+            tag: 'Two minima at one height',
+            ru: 'Два минимума на одной высоте',
+            f: {
+                q: "x^4-2x^2=a; N=4\nf'(x)=4x(x-1)(x+1)\nf'(x)=0\nx=-1 or x=0 or x=1\nmin(-1)=-1\nmax(0)=0\nmin(1)=-1\n\na=-1:\n  N=2\n-1<a<0:\n  N=4\na=0:\n  N=3\n\n-1<a<0",
+            },
+        },
+        {
+            tag: 'One formula on each side of zero',
+            ru: 'По одной формуле с каждой стороны нуля',
+            f: {
+                q: "x^2-4|x|=a; N=4\nf(x)=x^2-4|x|\n\nx<0:\n  f(x)=x^2+4x\n  f'(x)=2x+4\n  f'(x)=0\n  x=-2\n  f(-2)=-4\n\nx>0:\n  f(x)=x^2-4x\n  f'(x)=2x-4\n  f'(x)=0\n  x=2\n  f(2)=-4\n\nmax(0)=0\na=-4:\n  N=2\n-4<a<0:\n  N=4\na=0:\n  N=3\n\n-4<a<0",
+            },
+        },
+        {
+            tag: 'Two branches and a pole',
+            ru: 'Две ветви и полюс',
+            f: {
+                q: "(x^2+1)/x=a; N=2\nx!=0\nf(x)=x+1/x\nf'(x)=1-1/x^2\nf'(x)=0\nx^2-1=0\nx=-1 or x=1\nf(-1)=-2\nf(1)=2\n\na=-2 or a=2:\n  N=1\na<-2 or a>2:\n  N=2\n\na<-2 or a>2",
+            },
+        },
+        {
+            tag: 'A hole left by cancellation',
+            ru: 'Выколотая точка после сокращения',
+            f: { q: "(x^2-1)/(x-1)=a; N=0\nx!=1\nf(x)=x+1\nf'(x)=1\n\na=2:\n  N=0\n\na=2" },
+        },
+        {
+            tag: 'A stationary point without an extremum',
+            ru: 'Стационарная точка без экстремума',
+            f: { q: "x^3+1=a; N=1\nf'(x)=3x^2\nf'(x)=0\nx=0\nf(0)=1\nf'(x)>0\nx!=0\na∈R" },
+        },
+        { tag: 'A horizontal segment', ru: 'Горизонтальный участок', f: { q: "|x-1|+|x+1|=a; N=∞\nf(-1)=2\nf(1)=2\nf'(x)=0\n-1<x<1\n\na=2:\n  N=∞\n\na=2" } },
+        {
+            tag: 'Keep a fixed root',
+            ru: 'Сохраняем общий корень',
+            f: { q: 'x^4=ax; N=2\nx!=0\nf(x)=x^3\n\na=0:\n  x^4=0\n  x=0\n  N=1\n\na!=0:\n  N=2\n\na!=0' },
+        },
+        {
+            tag: 'Irrational heights',
+            ru: 'Иррациональные уровни',
+            f: { q: "x^3-6x=a; N=3\nf'(x)=3x^2-6\nf'(x)=0\nx=-sqrt(2) or x=sqrt(2)\nf(-sqrt(2))=4sqrt(2)\nf(sqrt(2))=-4sqrt(2)\n-4sqrt(2)<a<4sqrt(2)" },
+        },
+        {
+            tag: 'Wrong sign in the derivative',
+            ru: 'Ошибка знака в производной',
+            f: { q: "x^3-3x=a; N=3\nf(x)=x^3-3x\n\nf'(x)=3x^2+3\n-2<a<2" },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A lost critical point',
+            ru: 'Потеряна критическая точка',
+            f: { q: "x^4-2x^2=a; N=4\nf'(x)=4x(x^2-1)=0\nx=-1 or x=1\n-1<a<0" },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Counting a double root twice',
+            ru: 'Дважды посчитан кратный корень',
+            f: { q: 'x^3-3x=a; N=2\nmax(-1)=2\nmin(1)=-2\n\na=2:\n  N=3\na=-2:\n  N=2\n\na=-2 or a=2' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'At a corner the derivative fails to exist',
+            ru: 'В угловой точке нет производной',
+            f: { q: "x^2-4|x|=a; N=4\nf(0)=0\nf'(0)=0\n-4<a<0" },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A local minimum mistaken for a maximum',
+            ru: 'Минимум перепутан с максимумом',
+            f: { q: "x^3-3x=a; N=3\nf'(x)=3x^2-3\nmax(1)=-2\n-2<a<2" },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A point outside the domain',
+            ru: 'Точка за пределами области определения',
+            f: { q: '(x^2+1)/x=a; N=0\nx!=0\nf(0)=0\n-2<a<2' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'One tangency still to check',
+            ru: 'Осталось проверить второе касание',
+            f: { q: 'x^3-3x=a; N=2\nmax(-1)=2\nmin(1)=-2\n\na=2:\n  N=2' },
+            review: 'conditional',
+        },
+        {
             tag: 'One root in two cases',
             ru: 'Один корень в двух случаях',
             f: { q: 'ax^2+2x+1=0; N=1\n\na=0:\n  2x+1=0\n  x=-1/2\n  N=1\n\na!=0:\n  D=2^2-4a=4-4a\n  D=0\n  4-4a=0\n  a=1\n\na=0 or a=1' },
@@ -898,6 +994,16 @@ export const EXAMPLES = {
         { tag: 'nonlinear', f: { q: 'x - y = 1\nx^2 + y^2 = 13' } },
     ],
     parameter: [
+        { tag: 'Quartic with two equal minima', ru: 'Четвёртая степень и два равных минимума', f: { q: 'x^4-2x^2=a', param: 'a', want: '4' } },
+        { tag: 'A missing point on a line', ru: 'Выколотая точка на прямой', f: { q: '(x^2-1)/(x-1)=a', param: 'a', want: 'no-roots' } },
+        { tag: 'A pole between branches', ru: 'Полюс между ветвями', f: { q: '(x^2+1)/x=a', param: 'a', want: 'two-roots' } },
+        { tag: 'Different roots at a tangent level', ru: 'Различные корни на уровне касания', f: { q: 'x^3-3x=a', param: 'a', want: 'two-roots' } },
+        { tag: 'Horizontal segment', ru: 'Горизонтальный отрезок', f: { q: '|x-1|+|x+1|=a', param: 'a', want: 'infinite-roots' } },
+        { tag: 'Shared root at every level', ru: 'Общий корень на любом уровне', f: { q: 'x^4=ax', param: 'a', want: 'two-roots' } },
+        { tag: 'Irrational critical values', ru: 'Иррациональные критические значения', f: { q: 'x^3-6x=a', param: 'a', want: '3' } },
+        { tag: 'A horizontal asymptote', ru: 'Горизонтальная асимптота', f: { q: '1/(x^2+1)=a', param: 'a', want: 'two-roots' } },
+        { tag: 'Two close tangencies', ru: 'Два близких уровня касания', f: { q: 'x^3-3x/1000000000000=a', param: 'a', want: '3' } },
+        { tag: 'Three intersections at a corner', ru: 'Три пересечения на уровне угловой точки', f: { q: '|x^2-4|=a', param: 'a', want: '3' } },
         { tag: 'Two exceptional values', ru: 'Два особых значения', f: { q: '(a^2-1)x^2+(a-1)x=0', param: 'a', want: 'one-root' } },
         { tag: 'Every real number works', ru: 'Подходит любое действительное число', f: { q: '(a-1)x^2=0', param: 'a', want: 'infinite-roots' } },
         { tag: 'A repeated root for every parameter', ru: 'Кратный корень при любом параметре', f: { q: '(x-a)^2=0', param: 'a', want: 'one-root' } },
