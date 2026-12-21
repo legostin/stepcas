@@ -743,8 +743,16 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
   `x+y=5 and (x=2 or x=3)`. Finish with `(x=2 and y=3) or (x=3 and y=2)`. In a line of complete cases
   `1)` now replaces the entire first case. Each case must preserve its own solutions.
 - After the variables have been established, `(2, 3) or (3, 2)` and `(2; 3) или (3; 2)` are equivalent
-  shorthand. Coordinates follow the sorted order in `vars`. Use a semicolon between coordinates with
-  decimal commas. `x=±4 and y=±3` gives all four sign combinations. List pairs separately to link signs.
+  shorthand. Copied answers such as `(2, 3), (3, 2)`, `(2; 3); (3; 2)` and `{(2, 3), (3, 2)}` also work.
+  Use semicolons between coordinates with decimal commas. `x=±4 and y=±3` gives all four sign combinations.
+  List pairs separately to link signs. A linear system also accepts a single tuple of any matching length.
+  Coordinate order follows `vars`, shared with the system solver by default. The names `x, y, z, t, u, v, w`
+  come first in that order, then the remaining names in natural sort order.
+- A linear family can end with an affine tuple over the rationals and distinct single-letter parameters
+  ranging over the reals, e.g. `(1-t-s, t, s), t, s ∈ R`. You can type `in R` for `∈ R`.
+  The checker eliminates the parameters by exact
+  row reduction and compares the entire solution space. A smaller dimension gives `missing-parameters`.
+  Nonlinear maps and restricted parameter domains are outside this check.
 - Linear and quadratic equations, pairs of quadratics, and some higher-degree substitution steps work
   when elimination yields polynomials of degree at most four that split into linear or quadratic factors
   over the rationals. Each candidate is substituted into both equations. An unsupported elimination,
@@ -762,7 +770,7 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
 `complete` is true for a correct derivation ending in an explicit answer such as a set, isolated variable,
 or values for all variables in every case of a system. It is false for unfinished, incorrect or conditional work.
 It is `null` when completion is undetermined, including standalone expressions, underdetermined linear
-systems and invalid or unsupported input. `hint` is a localisable suggestion or `null`. A lone problem still
+systems without an explicit parametric answer and invalid or unsupported input. `hint` is a localisable suggestion or `null`. A lone problem still
 has code `input` because there is no transition to check, but it can already have a hint.
 
 Each entry of `checks` describes one transition with `fromLine`, `line`, `kind`, a stable `code` and a

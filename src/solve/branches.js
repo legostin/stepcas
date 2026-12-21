@@ -3,12 +3,12 @@
 import { freeVars, list, rel, sym } from '../core/ast.js';
 import { parse } from '../core/parse.js';
 import { MathError } from '../core/rational.js';
-import { eachLanguage, inLanguage, msg, wordsPattern } from '../i18n/index.js';
-import { systemOf, unionSystems } from './systemcheck.js';
+import { eachLanguage, inLanguage, msg, notation, wordsPattern } from '../i18n/index.js';
+import { affineSystem, systemOf, unionSystems } from './systemcheck.js';
 import { tex } from './common.js';
 import { IntervalSet } from './intervals.js';
 import { studentLine } from './student.js';
-import { casesTex } from './systems.js';
+import { casesTex, sortVars } from './systems.js';
 
 const badPart = () => ({ kind: 'invalid', code: 'part', feedback: msg('solve.student.part') });
 const unsupported = () => ({ kind: 'unsupported', code: 'system', feedback: msg('solve.student.system') });
@@ -18,6 +18,10 @@ const mixed = () => ({ kind: 'unsupported', code: 'mixed-logic', feedback: msg('
 function separate(input, op) {
     if (typeof input !== 'string') return [{ value: input, offset: 0 }];
     const separator = new RegExp(`\\s+(?:${wordsPattern(op)})\\s+|${op === 'and' ? '∧' : '∨'}`, 'gi');
+    return partition(input, separator);
+}
+
+function partition(input, separator) {
     const parts = [];
     let offset = 0;
     let depth = 0;
@@ -35,7 +39,17 @@ function separate(input, op) {
     return parts;
 }
 
-function split(input) {
+function split(input, allowPairs) {
+    // Solver text uses "(a, b), (c, d)" or "(a; b); (c; d)". Only interpret
+    // punctuation at depth zero, after the system has established both axes.
+    if (allowPairs && typeof input === 'string' && !/[=<>]/.test(input)) {
+        const set = /^(\s*\{)(.*)\}\s*$/.exec(input);
+        const tuples = partition(set ? set[2] : input, /[,;]/g);
+        if ((set || tuples.length > 1) && tuples.every((p) => unwrap(p) !== p)) {
+            const offset = set?.[1].length ?? 0;
+            return { parts: tuples.map((p) => ({ ...p, offset: p.offset + offset })), join: 'or' };
+        }
+    }
     const cases = separate(input, 'or');
     if (cases.length > 1) return { parts: cases, join: 'or' };
     const parts = separate(input, 'and');
@@ -79,18 +93,36 @@ function systemCases(branches) {
     return system ? { system, branches, join: 'or', formula: formulaOf(branches, 'or') } : unsupported();
 }
 
-// A coordinate pair is meaningful only after the variables have been established.
-// A semicolon leaves a decimal comma inside either coordinate unambiguous.
-function coordinates(p, vars, read) {
-    if (vars?.length !== 2 || typeof p.value !== 'string') return null;
+// A semicolon leaves a decimal comma inside a coordinate unambiguous.
+function tupleValues(p, vars, read) {
+    if (!vars || typeof p.value !== 'string') return null;
     const inner = unwrap(p);
     if (inner === p || /[=<>]/.test(inner.value)) return null;
-    const separator = inner.value.includes(';') ? ';' : ',';
-    const values = inner.value.split(separator);
-    if (values.length !== 2) return null;
-    const nodes = values.map((value, i) => read({ value, offset: inner.offset + (i ? values[0].length + 1 : 0) }));
-    if (nodes.some((n) => freeVars(n).length)) return null;
+    const parts = partition(inner.value, inner.value.includes(';') ? /;/g : /,/g);
+    if (parts.length !== vars.length) return null;
+    return parts.map(({ value, offset }) => read({ value, offset: inner.offset + offset }));
+}
+
+function coordinates(p, vars, read) {
+    const nodes = tupleValues(p, vars, read);
+    if (!nodes || nodes.some((n) => freeVars(n).length)) return null;
     return nodes.map((n, i) => rel('=', sym(vars[i]), n));
+}
+
+function parametric(input, vars, read) {
+    const m = /^(\s*\(.*\))\s*[,;]\s*([\p{L}](?:\s*[,;]\s*[\p{L}])*)(?:\s*∈\s*|\s+in\s+)[Rℝ]\s*$/u.exec(input);
+    if (!m) return null;
+    const nodes = tupleValues({ value: m[1], offset: 0 }, vars, read);
+    const parameters = m[2].split(/\s*[,;]\s*/);
+    if (!nodes || parameters.some((t) => !freeVars(sym(t)).length)) return unsupported();
+    const system = affineSystem(nodes, parameters, vars);
+    if (!system) return unsupported();
+    const formula = eachLanguage((l) => {
+        const items = nodes.map((n) => tex(n, l)).join(notation(l).listTex);
+        const names = parameters.map((t) => tex(sym(t), l)).join(',\\ ');
+        return '\\left(' + items + '\\right),\\quad ' + names + '\\in\\mathbb{R}';
+    });
+    return { system, formula };
 }
 
 function combine(branches, join) {
@@ -133,7 +165,7 @@ export function workLine(input, ctx, previous, scope = {}) {
     const part = marker ? Number(marker[1]) : scope.part;
     if (prefix && (!part || !previous?.branches?.[part - 1])) return badPart();
     const start = marker ? marker[0].length : 0;
-    const spec = split(marker ? input.slice(start) : input);
+    const spec = split(marker ? input.slice(start) : input, !prefix && ctx.vars?.length === 2);
     const join = prefix ? previous.join : spec.join;
     const branches = prefix ? [...previous.branches] : [];
     let offset = start;
@@ -153,11 +185,15 @@ export function workLine(input, ctx, previous, scope = {}) {
         return rows.map((q) => equation({ value: q.value, offset: inner.offset + q.offset }));
     }
     try {
+        if (!prefix && ctx.vars && typeof input === 'string' && /∈|\sin\s/.test(input)) {
+            const row = parametric(input, ctx.vars, read);
+            if (row) return row;
+        }
         if (spec.join === 'or' && !prefix) {
             const groups = spec.parts.map(group);
             if (groups.some(Boolean)) {
                 if (groups.some((g) => !g)) return mixed();
-                const vars = ctx.vars ?? [...new Set(groups.flat(1).flatMap(freeVars))].sort();
+                const vars = ctx.vars ?? sortVars(new Set(groups.flat(1).flatMap(freeVars)));
                 if (vars.length !== 2 || ctx.v) return mixed();
                 const row = systemCases(groups.map((g) => systemRow(g, vars)));
                 if (!row.kind) ctx.vars = vars;
@@ -165,7 +201,7 @@ export function workLine(input, ctx, previous, scope = {}) {
             }
         }
         if (ctx.vars || (join === 'and' && !previous && !ctx.v)) {
-            if (ctx.vars && !join && typeof input === 'string' && new RegExp(`^\\s*(?:∅|\\{\\s*\\}|${wordsPattern('none')})\\s*$`, 'i').test(input))
+            if (ctx.vars && !join && typeof input === 'string' && new RegExp(`^\\s*(?:∅|\\{\\s*\\}|(?:${wordsPattern('none')})\\.?)\\s*$`, 'i').test(input))
                 return { system: { empty: true, rows: [], pairs: [] }, formula: '\\varnothing' };
             const full = { value: marker ? input.slice(start) : input, offset: 0 };
             if (prefix && previous.join === 'or') {
@@ -186,7 +222,7 @@ export function workLine(input, ctx, previous, scope = {}) {
             if (prefix && spec.join === 'and') return badPart();
             const nodes = prefix ? branches.map((b) => b.node) : spec.join ? spec.parts.map(equation) : (group(full) ?? [read(full)]);
             if (prefix) nodes[part - 1] = equation(full);
-            const vars = ctx.vars ?? [...new Set(nodes.flatMap(freeVars))].sort();
+            const vars = ctx.vars ?? sortVars(new Set(nodes.flatMap(freeVars)));
             if (vars.length > 1) {
                 const row = systemRow(nodes, vars);
                 if (!row.kind) ctx.vars = vars;

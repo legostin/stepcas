@@ -20,7 +20,7 @@ import { step } from '../core/steps.js';
 
 const VAR_ORDER = ['x', 'y', 'z', 't', 'u', 'v', 'w'];
 
-function sortVars(vs) {
+export function sortVars(vs) {
     return [...vs].sort((a, b) => {
         const ia = VAR_ORDER.indexOf(a);
         const ib = VAR_ORDER.indexOf(b);

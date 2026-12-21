@@ -206,3 +206,18 @@ test('the three quadratic practice topics suggest different first moves without 
     }
     assert.match(run('check', { q: 'x^2+y^2=9 and xy=0' }).hint, /product is zero/);
 });
+
+test('copied answers work verbatim for every solver example linked to practice, in both languages', () => {
+    let count = 0;
+    for (const mode of ['system', 'equation', 'inequality']) {
+        for (const { f } of EXAMPLES[mode])
+            for (const lang of ['en', 'ru']) {
+                const r = run(mode, f, lang);
+                if (!r.practice) continue;
+                count++;
+                const result = run('check', { q: r.practice + '\n' + r.answerText }, lang);
+                assert.equal(result.complete, true, r.practice + ' → ' + r.answerText);
+            }
+    }
+    assert.ok(count >= 98);
+});

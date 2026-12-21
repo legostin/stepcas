@@ -29,6 +29,7 @@ function explicit(row) {
 export function completed(row, vars) {
     if (row.condition) return false;
     if (row.system) {
+        if (row.system.parametric) return true;
         if (row.system.empty) return !row.branches;
         if (row.system.free) return null;
         if (row.join === 'or') return row.branches.every((b) => completed(b, vars));
@@ -125,6 +126,7 @@ export function nextHint(row, pending) {
     if (row.system) {
         if (row.system.empty) return msg('solve.student.hint.contradiction');
         if (row.join === 'or') return msg('solve.student.hint.pairs');
+        if (row.system.rows && row.system.rows.length < row.system.variableCount) return msg('solve.student.hint.parameters');
         if (row.branches.some((b) => hasVariableDenominator(b.node))) return msg('solve.student.hint.denominator');
         const i = row.branches.findIndex((b) => b.node.op !== '!=' && b.node.type !== 'list' && !isolated(b.node) && freeVars(b.node).length === 1);
         if (i >= 0) return msg('solve.student.hint.part', { part: i + 1, move: suggest(row.branches[i].node) });

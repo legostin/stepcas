@@ -1,6 +1,6 @@
 // solve/systemcheck — preserve simultaneous constraints, including finite sets of ordered pairs.
 
-import { freeVars, num, sym } from '../core/ast.js';
+import { freeVars, num, rel, sym } from '../core/ast.js';
 import { linearForm } from '../core/poly.js';
 import { msg, notation } from '../i18n/index.js';
 import { matRref } from '../linalg/index.js';
@@ -8,6 +8,21 @@ import { tex } from './common.js';
 import { solutions } from './student.js';
 import { distinctPairs, samePair } from './pairs.js';
 import { excludedBy, polynomialEquation, systemPairs } from './systemdomain.js';
+
+// The real image of v = D*t + c has one constraint for each row left after
+// eliminating all parameter columns of [-D | I | c]. The remaining rows are
+// already in RREF, in exactly the same variable order as the original system.
+export function affineSystem(values, parameters, variables) {
+    if (new Set(parameters).size !== parameters.length || values.length !== variables.length) return null;
+    const forms = values.map((n) => polynomialEquation(rel('=', n, num(0)), parameters) && linearForm(n, parameters));
+    if (forms.some((f) => !f)) return null;
+    const matrix = forms.map((f, i) => [...parameters.map((t) => f.coeffs[t].neg()), ...variables.map((_, j) => Number(i === j)), f.constant]);
+    const reduced = matRref(matrix);
+    const dimension = reduced.pivots.filter((i) => i < parameters.length).length;
+    if (!dimension) return null;
+    const rows = reduced.matrix.a.slice(dimension).map((row) => row.slice(parameters.length));
+    return { rows, empty: false, parametric: true };
+}
 
 // RREF also handles redundant rows and underdetermined linear systems of arbitrary size.
 function simultaneous(nodes, variables) {
@@ -20,7 +35,7 @@ function simultaneous(nodes, variables) {
     const reduced = matRref(matrix);
     const empty = reduced.pivots.includes(variables.length);
     const rows = reduced.matrix.a.slice(0, reduced.rank);
-    const result = { rows, empty };
+    const result = { rows, empty, variableCount: variables.length };
     if (empty) result.pairs = [];
     else if (variables.length === 2 && rows.length === 2) result.pairs = [Object.fromEntries(variables.map((v, i) => [v, num(rows[i][2])]))];
     return result;
@@ -90,6 +105,8 @@ export function compareSystems(a, b) {
     if (!a.empty && !b.empty) {
         if (a.pairs && !b.pairs) return lostCondition;
         if (a.rows && b.rows) {
+            if (b.parametric && b.rows.length > a.rows.length)
+                return { kind: 'incorrect', code: 'missing-parameters', feedback: msg('solve.student.missingParameters') };
             if (b.rows.length < a.rows.length) return lostCondition;
             if (a.rows.length === b.rows.length && a.rows.every((row, i) => row.every((q, j) => q.eq(b.rows[i][j])))) return same;
         }

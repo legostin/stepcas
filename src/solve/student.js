@@ -81,6 +81,13 @@ function setNotation(s, afterRelation) {
 export function studentLine(input, ctx) {
     let formula;
     try {
+        // Localised solver answers such as "No roots." can be pasted verbatim.
+        if (
+            typeof input === 'string' &&
+            input.trimEnd().endsWith('.') &&
+            new RegExp(`^\\s*(?:${wordsPattern('none')}|${wordsPattern('all')})\\.\\s*$`, 'i').test(input)
+        )
+            input = input.trimEnd().slice(0, -1);
         if (typeof input === 'string' && setNotation(input, ctx.afterRelation)) {
             const v = ctx.v ?? 'x';
             const set = parseIntervalSet(input, ctx.lang, v);

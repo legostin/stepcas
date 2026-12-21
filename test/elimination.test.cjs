@@ -157,3 +157,30 @@ test('every cancelled linear factor excludes just the pole among two constructed
             assert.equal(E.toText(step.addedPairs[0].x), String(a));
         }
 });
+
+test('1,200 circle intersections agree with the independent distance criterion and both answer formats', () => {
+    // Squaring |r1-r2| ≤ d ≤ r1+r2 yields (d²-A-B)² ≤ 4AB, with A=r1², B=r2².
+    const squares = [1, 2, 4, 5, 9];
+    let total = 0;
+    for (let h = -3; h <= 3; h++)
+        for (let k = -3; k <= 3; k++) {
+            if (!h && !k) continue;
+            for (const a of squares)
+                for (const b of squares) {
+                    const delta = 4 * a * b - (h * h + k * k - a - b) ** 2;
+                    const n = delta < 0 ? 0 : delta === 0 ? 1 : 2;
+                    const q = 'x^2+y^2=' + a + ';(x-(' + h + '))^2+(y-(' + k + '))^2=' + b;
+                    const result = E.solveSystem2(q, null, { steps: false });
+                    assert.equal(result.kind, n ? 'solutions' : 'none', q);
+                    assert.equal(result.solutions.length, n, q);
+                    assert.ok(
+                        result.check.every((item) => item.ok),
+                        q,
+                    );
+                    const lang = total++ % 2 === 0 ? 'en' : 'ru';
+                    const answer = result.answer.text[lang];
+                    assert.equal(E.checkStep(q.replace(';', ' and '), answer, { lang, steps: false }).complete, true, q + ' → ' + answer);
+                }
+        }
+    assert.equal(total, 1200);
+});

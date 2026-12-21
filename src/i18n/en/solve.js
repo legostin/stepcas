@@ -24,6 +24,8 @@ export default {
             indent: 'Indent the steps for this case. The condition in the heading stays in effect.',
             replace: 'In equation %{part}, replace $%{v}$ with $%{value}$. Start the next line with “%{part})”.',
             bothSigns: 'The square is positive. Consider both signs of the square root and separate the two cases with “or”.',
+            parameters:
+                'Choose a parameter for each free variable and express the remaining coordinates in terms of them. List the coordinates in order and declare the parameters, for example $t, s \\in \\mathbb{R}$.',
             pairs: 'Find the second coordinate for each root. Join the equations in each pair with “and” and separate the pairs with “or”.',
             isolate: 'Isolate a variable in the linear equation and substitute into the other one. Keep the linear equation for back substitution.',
             completeSquare:
@@ -67,6 +69,7 @@ export default {
         pairsChanged: 'Missing solutions $%{lost}$. Extra solutions $%{added}$. Check how you paired the values.',
         systemSame: 'The system has the same solutions.',
         lostCondition: 'A constraint is missing. To change just one equation, start the line with its number, for example 1).',
+        missingParameters: 'The proposed family has too few independent parameters to cover all the solutions.',
         systemChanged: 'The common solutions have changed. Check the coefficients and the right sides of the equations.',
         guard: 'Keep the sign restriction in this part when squaring.',
         edited: '%{title} · part %{part}',

@@ -485,3 +485,47 @@ test('numbered sections apply only to deeper lines and ordinary indentation is c
     assert.equal(E.checkSolution('  (x+1)^2\n\n  x^2+2x+1\n').valid, true);
     assert.equal(E.checkSolution('   2x+1=5:\n       2x=4\n\n     x=2').complete, true);
 });
+
+test('tuple lists, decimal commas and punctuation from copied answers preserve the intended sets', () => {
+    const q = 'x+y=5 and xy=6';
+    for (const a of ['(2, 3), (3, 2)', '(2; 3); (3; 2)', '{(2,3), (3,2)}', '{(2;3); (3;2)}']) assert.equal(E.checkStep(q, a).complete, true, a);
+    assert.equal(E.checkStep(q, '{(2,3)}').checks[0].code, 'lost-pairs');
+    assert.equal(E.checkStep(q, '(2,2), (3,3)').checks[0].code, 'pairs-changed');
+    assert.equal(E.checkStep('x^2=1/4 и y=x', '(0,5;0,5); (-0,5;-0,5)').complete, true);
+    const bad = '  {(2,3), (3,2+)}';
+    const r = E.checkStep(q, bad);
+    assert.equal(r.kind, 'invalid');
+    assert.equal(r.pos, bad.lastIndexOf('+'));
+    assert.equal(E.checkStep('x^2<4', '(-2,2)').complete, true);
+    for (const lang of ['en', 'ru'])
+        for (const problem of ['x^2+4=0', '2x=2x']) {
+            const text = E.localize(E.solveEquation(problem), lang).answer.text;
+            assert.equal(E.checkStep(problem, text, { lang }).complete, true, text);
+        }
+});
+
+test('the solver and checker agree on coordinate order and affine families of every dimension tested', () => {
+    for (const s of ['x+a=5;x-a=1', 'x+y+z=6;x-y=0;z=2', 'a+b=4;2a+2b=8', 'x+y+z=6;x-y=0', 'x+y+z=1;2x+2y+2z=2', 'x+y+z+t=5;2x+2y+2z+2t=10']) {
+        const r = E.solveLinearSystem(s);
+        for (const lang of ['ru', 'en']) {
+            const v = E.checkStep(s.replaceAll(';', ' and '), r.answer.text[lang], { lang });
+            assert.equal(v.complete, true, s + ' → ' + r.answer.text[lang]);
+            assert.deepEqual(v.vars, r.vars);
+        }
+    }
+    const plane = 'x+y+z=1 and 2x+2y+2z=2';
+    for (const answer of ['(1-s-t, t, s), t,s ∈ R', '(1-t-s,t,s), t, s in R', '(1-2u; u+v; u-v), u,v ∈ ℝ', '(s+1, -s-t, t), t,s ∈ R']) {
+        assert.equal(E.checkStep(plane, answer).complete, true, answer);
+    }
+    const missing = E.checkStep(plane, '(1-2t, t, t), t ∈ R').checks[0];
+    assert.equal(missing.code, 'missing-parameters');
+    assert.match(missing.feedback.en, /independent/);
+    assert.match(missing.feedback.ru, /независимых/);
+    assert.equal(E.checkStep(plane, '(1-2t-2s, t+s, t+s), t,s ∈ R').checks[0].code, 'missing-parameters');
+    assert.equal(E.checkStep(plane, '(2-t-s,t,s), t,s ∈ R').valid, false);
+    assert.equal(E.checkStep(plane, '(s,t,u), s,t,u ∈ R').valid, false);
+    assert.match(E.checkSolution(plane).hint.en, /parameter/);
+    for (const bad of ['(1-t^2-s,t^2,s), t,s ∈ R', '(1-t-s,t,s), t ∈ R', '(1-t,t,0), t,t ∈ R', '(1-t-s,t^2/t,s), t,s ∈ R']) {
+        assert.equal(E.checkStep(plane, bad).valid, null, bad);
+    }
+});

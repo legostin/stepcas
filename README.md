@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 213 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 218 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -153,6 +153,11 @@ const work = checkSolution([
 work.complete;  // true
 checkStep('x+y=5 and xy=6', '(2, 3)').checks[0].code;  // 'lost-pairs'
 ```
+
+You can paste a list of pairs such as `(2, 3), (3, 2)` or `(2; 3); (3; 2)` directly from the solver.
+For a linear system with infinitely many solutions, give all coordinates and declare the free parameters.
+For example, `x+2y=3 and 2x+4y=6` accepts `(3-2t, t), t ∈ R`. The checker verifies that the family covers
+the whole solution set.
 
 You can also give each case its own block. A heading such as `x=2:` keeps that value in effect for every
 indented line. A blank line leaves the block open. Return to the level of the heading to start the next case.
