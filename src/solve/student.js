@@ -10,7 +10,9 @@ import { solveEquation } from './equation.js';
 import { domainSet, solveInequality } from './inequality.js';
 import { IntervalSet, intervalTex, parseIntervalSet } from './intervals.js';
 import { piCoefficient } from './periods.js';
-import { indexedLine, integerSuffix, trigLine } from './trigwork.js';
+import { expressionDomain, indexedIntervals, integerSuffix, trigPreimage } from './arcwork.js';
+import { trigAtom } from './trigexact.js';
+import { indexedLine, trigLine } from './trigwork.js';
 import { ratParts } from './signs.js';
 
 const relation = (n) => n.type === 'rel' || n.type === 'chain';
@@ -118,6 +120,26 @@ function preimage(value, set, v) {
     return result;
 }
 
+// An intermediate line can state a range of function values directly,
+// without introducing a temporary variable. Its inverse image is a set of angles.
+function functionRange(input, ctx) {
+    if (typeof input !== 'string') return null;
+    const match = /^\s*(\\?[a-zA-Z]+\s*\(.*?\))\s*(?:∈|\\in\b|\bin\b)\s*(.+)$/.exec(input);
+    if (!match) return null;
+    const value = parse(match[1], { lang: ctx.lang });
+    if (!trigAtom(value)) return null;
+    const vars = freeVars(value);
+    if (vars.length !== 1 || (ctx.v && ctx.v !== vars[0])) {
+        return { kind: 'unsupported', code: 'variable', feedback: msg('solve.student.variable') };
+    }
+    if (/[∈<>=≤≥≠]|\\in\b|\bin\b/.test(match[2])) return unknown();
+    ctx.v ??= vars[0];
+    const set = parseIntervalSet(match[2], ctx.lang, ctx.v);
+    const formula = eachLanguage((l) => tex(value, l) + ' \\in ' + intervalTex(set, l));
+    const arcs = usable(set) && trigPreimage(value, set, ctx.v);
+    return arcs ? { arcs, formula } : { formula, ...unknown() };
+}
+
 // The variable belongs to the whole derivation, including each alternative.
 export function studentLine(input, ctx) {
     let formula;
@@ -129,6 +151,10 @@ export function studentLine(input, ctx) {
             new RegExp(`^\\s*(?:${wordsPattern('none')}|${wordsPattern('all')})\\.\\s*$`, 'i').test(input)
         )
             input = input.trimEnd().slice(0, -1);
+        const range = functionRange(input, ctx);
+        if (range) return range;
+        const indexedSet = indexedIntervals(input, ctx);
+        if (indexedSet) return indexedSet;
         const setInput = typeof input === 'string' && setNotation(input, ctx.afterRelation);
         if (!setInput || integerSuffix.test(input)) {
             const indexed = indexedLine(input, ctx);
@@ -136,12 +162,16 @@ export function studentLine(input, ctx) {
         }
         if (setInput) {
             const v = ctx.v ?? 'x';
-            const letter = /^\s*([a-zA-Z])\s*(?:∈|\\in\b|in\b)/.exec(input)?.[1];
+            const letter = /^\s*([a-zA-Z])\s*(?:∈|\\in\b|\bin\b)/.exec(input)?.[1];
             const name = letter && ctx.names?.[letter] ? letter : v;
             const set = parseIntervalSet(input, ctx.lang, name);
             formula = eachLanguage((l) => `${tex(sym(name), l)} \\in ${intervalTex(set, l)}`);
             if (name === v) return { set, formula };
             const value = ctx.names[name];
+            if (trigAtom(value)) {
+                const arcs = trigPreimage(value, set, v);
+                return arcs ? { arcs, formula, using: [rel('=', sym(name), value)] } : { formula, ...unknown() };
+            }
             const original = preimage(value, set, v);
             return original ? { set: original, formula, using: [rel('=', sym(name), value)] } : { formula, ...unknown() };
         }
@@ -169,6 +199,11 @@ export function studentLine(input, ctx) {
         const main = rows[0];
         const trig = trigLine(node, v, formula);
         if (trig) return trig;
+        if (!relation(main) && rows.slice(1).every((n) => relation(n) && !equation(n)) && nodeSome(node, (n) => trigAtom(n) && freeVars(n).includes(v))) {
+            if (!freeVars(main).length && nodeSome(main, unsafe)) return { formula, ...unknown() };
+            const trigDomain = expressionDomain(main, rows.slice(1), v);
+            if (trigDomain) return { node, main, formula, trigDomain };
+        }
         if (nodeSome(node, unsafe)) return { formula, ...unknown() };
         // Accept a bare list of roots after an equation, including the shorthand x=2, -2.
         const values = equation(main) && main.lhs.name === v && rows.length > 1 ? [main.rhs, ...rows.slice(1)] : rows;

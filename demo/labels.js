@@ -22,6 +22,7 @@ export const labelsRu = {
     Equation: 'Уравнение',
     Inequality: 'Неравенство',
     Variable: 'Переменная',
+    'Restrict to': 'Ограничить промежутком',
     'Roots on': 'Корни на промежутке',
     'Complex roots': 'Комплексные корни',
     'Equations, one per line': 'По одному уравнению на строку',

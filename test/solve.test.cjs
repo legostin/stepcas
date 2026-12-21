@@ -854,9 +854,9 @@ test('inequality: steps — flipping the sign, parabola, bases below one, ОДЗ
     assert.ok(l.steps.some((s) => /ОДЗ/.test(s.title.ru)));
     assert.equal(E.pickLang(l.answer.tex, 'ru'), 'x \\in (0;\\,4]');
     assert.equal(E.pickLang(l.answer.tex, 'en'), 'x \\in (0,\\ 4]');
-    const u = E.solveInequality('sin x > 1/2');
+    const u = E.solveInequality('sin x > 1/3');
     assert.equal(u.set, null);
-    assert.match(u.reason.ru, /пока не решает/);
+    assert.match(u.reason.ru, /смены знака/);
 });
 
 // ---------------------------------------------------------------- IntervalSet and reading answers

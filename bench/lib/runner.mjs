@@ -74,7 +74,12 @@ export function runTask(t) {
             return { status: rootsCheck(r, t), got: r.answer?.text?.en ?? r.answer?.text, steps: stepsOf(r), exact: !r.numeric };
         }
         case 'ineq': {
-            const r = E.solveInequality(t.task, v, { steps: true });
+            const r = E.solveInequality(t.task, v, { steps: true, interval: t.interval });
+            if (t.answer.period) {
+                if (!r.periodic) return { status: 'refused', note: r.reason?.en };
+                const match = E.nodeEquals(E.simplify(P(t.answer.period)), r.periodic.period) && sameInterval(r.periodic.base, t.answer.base);
+                return { status: match ? 'correct' : 'wrong', got: r.answer?.text?.en ?? r.answer.text, steps: stepsOf(r), exact: true };
+            }
             if (!r.set) return { status: 'refused', note: r.reason?.en };
             return { status: sameInterval(r.set, t.answer.set) ? 'correct' : 'wrong', got: r.answer?.text?.ru, steps: stepsOf(r), exact: !r.approx };
         }

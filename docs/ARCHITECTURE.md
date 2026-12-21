@@ -246,6 +246,15 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   separate check. `solve/periods.js` compares rational offsets modulo a common period and selects
   interval roots by exact integer bounds. `solve/trigwork.js` reads integer indices, splits alternating
   signs by parity and produces witnesses for incorrect families.
+  For inequalities, `solve/trigineq.js` uses a unit circle or the sign of the half-angle fraction.
+  Odd multiplicities reverse the sign. Every original denominator contributes exclusions, including
+  nested reciprocals. `solve/arcs.js` stores intervals on one half-open turn in rational units of π.
+  It compares sets over a common period and clips them to a requested interval by integer bounds.
+  `solve/arcwork.js` reads indexed intervals and checks the domains of trigonometric identities
+  before comparing values. A wrong identity can have a witness inside an arc of disagreement.
+  The generator constructs keys on an angular grid independently of the solver. The SymPy check in
+  `bench/verify.py` finds the domain and roots, then checks the endpoints and one point per open
+  interval where the sign is constant.
   `solve/verify.js` compares adjacent states. `solve/coach.js` reads the submitted form to recognise explicit
   answers and suggest the next move. Parsed nodes live in `step.data`, independently of the solver’s TeX.
   Matching a student's method to a specific solver trace would require richer data in those traces.

@@ -253,6 +253,40 @@ def numeric_solve_check(eq, var, t, ans):
     return ('ok', 'numeric') if same_numbers(got, want) else ('MISMATCH', f'numeric roots {got[:8]}')
 
 
+def trig_inequality_check(t, rel, var, ans):
+    """Recompute sign cells with SymPy, checking the bracket at each boundary exactly."""
+    from sympy.calculus.util import continuous_domain
+    expr = rel.lhs - rel.rhs
+    if 'period' in ans:
+        period = ev(ans['period'])
+        if sp.trigsimp(expr.subs(var, var + period) - expr) != 0:
+            return 'MISMATCH', 'the proposed period does not repeat the expression'
+        window = Interval.Ropen(0, period)
+        want = parse_set(ans['base'])
+    else:
+        window = Interval(*map(ev, t['interval']))
+        want = parse_set(ans['set'])
+    if want - window != EmptySet:
+        return 'MISMATCH', 'outside the requested interval'
+    # The generated families are continuous except for tangent/cotangent poles.
+    domain = continuous_domain(expr, var, window)
+    roots = solveset(expr, var, domain=window)
+    if roots.is_finite_set is not True:
+        return 'unverified', str(roots)[:120]
+    cuts = set(roots) | set(domain.boundary) | set(window.boundary) | set(want.boundary)
+    # All cuts in these constructions are rational multiples of pi.
+    if any(not (q / pi).is_rational for q in cuts):
+        return 'unverified', 'non-rational angle'
+    cuts = sorted(cuts, key=lambda q: q / pi)
+    for q in cuts + [(a + b) / 2 for a, b in zip(cuts, cuts[1:])]:
+        actual = simplify(rel.subs(var, q)) if q in domain else S.false
+        if actual not in (S.true, S.false):
+            return 'unverified', str(actual)
+        if actual != want.contains(q):
+            return 'MISMATCH', f'differs at {q}'
+    return 'ok', None
+
+
 def numeric_ineq_check(rel, var, want_set):
     f_l, f_r = num_fn(rel.lhs, var), num_fn(rel.rhs, var)
     op = type(rel).__name__
@@ -394,6 +428,8 @@ def check(t):
         return roots_verdict(eq, v, got, [fnum(q) for q in nodes], nodes)
     if op == 'ineq':
         rel = ev(t['task'])
+        if 'period' in ans or 'interval' in t:
+            return trig_inequality_check(t, rel, v, ans)
         want = parse_set(ans['set'])
         try:
             sol = solve_univariate_inequality(rel, v, relational=False)

@@ -2,8 +2,10 @@
 import { freeVars, isConst, nodeSize, nodeSome, numValue, fn, num, rel, substitute, sym } from '../core/ast.js';
 import { parse } from '../core/parse.js';
 import { MathError } from '../core/rational.js';
-import { msg, wordsPattern } from '../i18n/index.js';
+import { inLanguage, msg, wordsPattern } from '../i18n/index.js';
 import { tex, texB } from './common.js';
+import { arcAnswer, arcDifference, combineArcs, selectArcs } from './arcs.js';
+import { periodicInequality } from './trigineq.js';
 import { intervalTex } from './intervals.js';
 import { comparable, expandNames, studentLine } from './student.js';
 import { exactTrig, tableValue, trigAtom } from './trigexact.js';
@@ -54,6 +56,29 @@ function checkRange(previous, value, arg, name, guards, ctx, failure) {
 
 function checkDomain(previous, value, guards, ctx, name) {
     const failure = (excluded) => ({ kind: 'incorrect', code: 'substitution-domain', feedback: msg('solve.student.substitutionDomain', { excluded }) });
+    if (previous.arcs || previous.restrictedArcs) {
+        if (!trigAtom(value) || !angle(value.args[0], ctx.v)) return unknown();
+        const conditions = guards.map((g) => expandNames(g, ctx.names).node);
+        if (value.name === 'tan' || value.name === 'cot') {
+            const denominator = fn(value.name === 'tan' ? 'cos' : 'sin', value.args[0]);
+            conditions.push(rel('!=', denominator, num(0)));
+        }
+        if (!conditions.length) return null;
+        const domain = combineArcs(
+            conditions.map((g) => periodicInequality(g, ctx.v)?.cycle),
+            'and',
+        );
+        if (!domain) return unknown();
+        if (previous.arcs) {
+            const lost = arcDifference(previous.arcs, domain)?.lost;
+            if (!lost) return unknown();
+            return lost.set.isEmpty() ? null : failure((l) => inLanguage(arcAnswer(lost, ctx.v).tex, l));
+        }
+        const selected = selectArcs(domain, ctx.range);
+        if (!selected) return unknown();
+        const lost = previous.set.minus(selected);
+        return lost.isEmpty() ? null : failure((l) => intervalTex(lost, l));
+    }
     if (previous.periodic || previous.series) {
         const arg = trigAtom(value) && angle(value.args[0], ctx.v);
         if (!arg) return unknown();
@@ -100,7 +125,7 @@ function feedback(definition) {
 // A plain "t = ..." only introduces a fresh name. Once bound, t=1 is
 // a mathematical claim to check, even if it appears in a case heading.
 export function definitionOf(input, previous, ctx, names) {
-    if (previous?.kind || !(previous?.set || previous?.periodic || previous?.system) || !(ctx.v || ctx.vars)) return null;
+    if (previous?.kind || !(previous?.set || previous?.periodic || previous?.arcs || previous?.system) || !(ctx.v || ctx.vars)) return null;
     const variables = ctx.vars ?? [ctx.v];
     let written = input;
     let explicit = false;

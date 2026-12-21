@@ -20174,5 +20174,509 @@
     ]
    ]
   }
+ },
+ {
+  "id": "gen-trig-ineq-1-01",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 1,
+  "seed": 37100,
+  "op": "ineq",
+  "task": "2cos(2x) > -1",
+  "answer": {
+   "base": "[0; pi/3) U (2pi/3; pi)",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-1-02",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 1,
+  "seed": 37101,
+  "op": "ineq",
+  "task": "2cos(4x) <= -1",
+  "answer": {
+   "base": "[pi/6; pi/3]",
+   "period": "pi/2"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-1-03",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 1,
+  "seed": 37102,
+  "op": "ineq",
+  "task": "2sin(2x) <= -1",
+  "answer": {
+   "base": "[7pi/12; 11pi/12]",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-1-04",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 1,
+  "seed": 37103,
+  "op": "ineq",
+  "task": "2sin(3x) < -1",
+  "answer": {
+   "base": "(7pi/18; 11pi/18)",
+   "period": "2pi/3"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-1-05",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 1,
+  "seed": 37104,
+  "op": "ineq",
+  "task": "2cos(x) <= -1",
+  "answer": {
+   "base": "[2pi/3; 4pi/3]",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-1-06",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 1,
+  "seed": 37105,
+  "op": "ineq",
+  "task": "2cos(2x) < -1",
+  "answer": {
+   "base": "(pi/3; 2pi/3)",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-1-07",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 1,
+  "seed": 37106,
+  "op": "ineq",
+  "task": "2sin(2x) < -1",
+  "answer": {
+   "base": "(7pi/12; 11pi/12)",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-1-08",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 1,
+  "seed": 37107,
+  "op": "ineq",
+  "task": "2sin(4x) >= 1",
+  "answer": {
+   "base": "[pi/24; 5pi/24]",
+   "period": "pi/2"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-1-09",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 1,
+  "seed": 37108,
+  "op": "ineq",
+  "task": "2sin(3x) < 1",
+  "answer": {
+   "base": "[0; pi/18) U (5pi/18; 2pi/3)",
+   "period": "2pi/3"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-1-10",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 1,
+  "seed": 37109,
+  "op": "ineq",
+  "task": "2cos(x) >= -1",
+  "answer": {
+   "base": "[0; 2pi/3] U [4pi/3; 2pi)",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-1-11",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 1,
+  "seed": 37111,
+  "op": "ineq",
+  "task": "2sin(x) < 1",
+  "answer": {
+   "base": "[0; pi/6) U (5pi/6; 2pi)",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-1-12",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 1,
+  "seed": 37112,
+  "op": "ineq",
+  "task": "2cos(3x) <= 1",
+  "answer": {
+   "base": "[pi/9; 5pi/9]",
+   "period": "2pi/3"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-2-01",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 2,
+  "seed": 37200,
+  "op": "ineq",
+  "task": "cot(3x) < -1",
+  "answer": {
+   "base": "(pi/4; pi/3)",
+   "period": "pi/3"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-2-02",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 2,
+  "seed": 37201,
+  "op": "ineq",
+  "task": "cot(x) >= 1",
+  "answer": {
+   "base": "(0; pi/4]",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-2-03",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 2,
+  "seed": 37202,
+  "op": "ineq",
+  "task": "cot(4x) >= 1",
+  "answer": {
+   "base": "(0; pi/16]",
+   "period": "pi/4"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-2-04",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 2,
+  "seed": 37203,
+  "op": "ineq",
+  "task": "tan(4x) <= 1",
+  "answer": {
+   "base": "[0; pi/16] U (pi/8; pi/4)",
+   "period": "pi/4"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-2-05",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 2,
+  "seed": 37204,
+  "op": "ineq",
+  "task": "cot(x) < -1",
+  "answer": {
+   "base": "(3pi/4; pi)",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-2-06",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 2,
+  "seed": 37205,
+  "op": "ineq",
+  "task": "tan(4x) < 1",
+  "answer": {
+   "base": "[0; pi/16) U (pi/8; pi/4)",
+   "period": "pi/4"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-2-07",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 2,
+  "seed": 37206,
+  "op": "ineq",
+  "task": "tan(3x) >= -1",
+  "answer": {
+   "base": "[0; pi/6) U [pi/4; pi/3)",
+   "period": "pi/3"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-2-08",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 2,
+  "seed": 37207,
+  "op": "ineq",
+  "task": "cot(2x) < -1",
+  "answer": {
+   "base": "(3pi/8; pi/2)",
+   "period": "pi/2"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-2-09",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 2,
+  "seed": 37208,
+  "op": "ineq",
+  "task": "tan(x) < -1",
+  "answer": {
+   "base": "(pi/2; 3pi/4)",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-2-10",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 2,
+  "seed": 37209,
+  "op": "ineq",
+  "task": "tan(3x) < 1",
+  "answer": {
+   "base": "[0; pi/12) U (pi/6; pi/3)",
+   "period": "pi/3"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-2-11",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 2,
+  "seed": 37210,
+  "op": "ineq",
+  "task": "cot(x) <= 1",
+  "answer": {
+   "base": "[pi/4; pi)",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-2-12",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 2,
+  "seed": 37211,
+  "op": "ineq",
+  "task": "cot(3x) >= -1",
+  "answer": {
+   "base": "(0; pi/4]",
+   "period": "pi/3"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-3-01",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 3,
+  "seed": 37300,
+  "op": "ineq",
+  "task": "4sin(3x)^2 <= 2",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[0; pi/12] U [pi/4; 5pi/12] U [7pi/12; 3pi/4] U [11pi/12; 13pi/12] U [5pi/4; 17pi/12] U [19pi/12; 7pi/4] U [23pi/12; 2pi]"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-3-02",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 3,
+  "seed": 37301,
+  "op": "ineq",
+  "task": "4sin(x)^2 < 3",
+  "interval": [
+   "-pi",
+   "pi"
+  ],
+  "answer": {
+   "set": "[-pi; -2pi/3) U (-pi/3; pi/3) U (2pi/3; pi]"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-3-03",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 3,
+  "seed": 37302,
+  "op": "ineq",
+  "task": "4sin(x)^2 >= 2",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[pi/4; 3pi/4] U [5pi/4; 7pi/4]"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-3-04",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 3,
+  "seed": 37303,
+  "op": "ineq",
+  "task": "4cos(3x)^2 <= 1",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[pi/9; 2pi/9] U [4pi/9; 5pi/9] U [7pi/9; 8pi/9] U [10pi/9; 11pi/9] U [13pi/9; 14pi/9] U [16pi/9; 17pi/9]"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-3-05",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 3,
+  "seed": 37304,
+  "op": "ineq",
+  "task": "4sin(x)^2 < 1",
+  "interval": [
+   "-pi",
+   "pi"
+  ],
+  "answer": {
+   "set": "[-pi; -5pi/6) U (-pi/6; pi/6) U (5pi/6; pi]"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-3-06",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 3,
+  "seed": 37305,
+  "op": "ineq",
+  "task": "4sin(2x)^2 >= 1",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[pi/12; 5pi/12] U [7pi/12; 11pi/12] U [13pi/12; 17pi/12] U [19pi/12; 23pi/12]"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-3-07",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 3,
+  "seed": 37306,
+  "op": "ineq",
+  "task": "4cos(x)^2 < 1",
+  "interval": [
+   "-pi",
+   "pi"
+  ],
+  "answer": {
+   "set": "(-2pi/3; -pi/3) U (pi/3; 2pi/3)"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-3-08",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 3,
+  "seed": 37307,
+  "op": "ineq",
+  "task": "4cos(4x)^2 > 3",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[0; pi/24) U (5pi/24; 7pi/24) U (11pi/24; 13pi/24) U (17pi/24; 19pi/24) U (23pi/24; 25pi/24) U (29pi/24; 31pi/24) U (35pi/24; 37pi/24) U (41pi/24; 43pi/24) U (47pi/24; 2pi]"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-3-09",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 3,
+  "seed": 37308,
+  "op": "ineq",
+  "task": "4sin(4x)^2 > 1",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "(pi/24; 5pi/24) U (7pi/24; 11pi/24) U (13pi/24; 17pi/24) U (19pi/24; 23pi/24) U (25pi/24; 29pi/24) U (31pi/24; 35pi/24) U (37pi/24; 41pi/24) U (43pi/24; 47pi/24)"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-3-10",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 3,
+  "seed": 37309,
+  "op": "ineq",
+  "task": "4cos(x)^2 < 2",
+  "interval": [
+   "-pi",
+   "pi"
+  ],
+  "answer": {
+   "set": "(-3pi/4; -pi/4) U (pi/4; 3pi/4)"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-3-11",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 3,
+  "seed": 37310,
+  "op": "ineq",
+  "task": "4sin(4x)^2 > 2",
+  "interval": [
+   "-pi",
+   "pi"
+  ],
+  "answer": {
+   "set": "(-15pi/16; -13pi/16) U (-11pi/16; -9pi/16) U (-7pi/16; -5pi/16) U (-3pi/16; -pi/16) U (pi/16; 3pi/16) U (5pi/16; 7pi/16) U (9pi/16; 11pi/16) U (13pi/16; 15pi/16)"
+  }
+ },
+ {
+  "id": "gen-trig-ineq-3-12",
+  "source": "generated",
+  "topic": "trig-ineq",
+  "level": 3,
+  "seed": 37311,
+  "op": "ineq",
+  "task": "4sin(x)^2 <= 3",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[0; pi/3] U [2pi/3; 4pi/3] U [5pi/3; 2pi]"
+  }
  }
 ]

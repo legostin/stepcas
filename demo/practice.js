@@ -18,6 +18,9 @@ const choices = [
     ['trig-series-eq', 'Double angles and zero products', 'Двойной угол и разложение на множители', 2],
     ['trig-series-eq', 'Three equally spaced angles', 'Три угла с равным шагом', 3],
     ['trig-eq-interval', 'Roots in an interval', 'Отбор корней на промежутке'],
+    ['trig-ineq', 'Sine and cosine inequalities', 'Неравенства с синусом и косинусом', 1],
+    ['trig-ineq', 'Tangent and cotangent inequalities', 'Неравенства с тангенсом и котангенсом', 2],
+    ['trig-ineq', 'Squared sine and cosine on an interval', 'Квадраты синуса и косинуса на отрезке', 3],
     ['linear-ineq', 'Linear inequalities', 'Линейные неравенства'],
     ['quad-ineq', 'Quadratic inequalities', 'Квадратные неравенства'],
     ['rat-ineq', 'Rational inequalities', 'Дробные неравенства'],
@@ -54,13 +57,13 @@ export function workedProblem(check, input) {
     if (!q) return null;
     if (first.interval) {
         const equation = q.replace(/;\s*[a-zA-Z]\s*(?:∈|in\b|\\in\b).*$/, '').trim();
-        return { mode: 'equation', fields: { q: equation, v: check.v, interval: first.interval } };
+        return { mode: first.node.op === '=' ? 'equation' : 'inequality', fields: { q: equation, v: check.v, interval: first.interval } };
     }
     if (first.join === 'and' && check.vars && first.branches.every((n) => n?.type === 'rel' && n.op === '=')) {
         const equations = q.split(/\s+(?:and|и)\s+|\s*∧\s*/i);
         return equations.length === first.branches.length ? { mode: 'system', fields: { q: equations.join('\n') } } : null;
     }
-    if (first.join || !['rel', 'chain'].includes(first.node?.type) || first.node.op === '!=') return null;
+    if (first.join || !['rel', 'chain'].includes(first.node?.type) || (first.node.op === '!=' && !first.arcs)) return null;
     return { mode: first.node.op === '=' ? 'equation' : 'inequality', fields: { q, v: check.v } };
 }
 

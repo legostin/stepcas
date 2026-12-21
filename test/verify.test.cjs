@@ -151,7 +151,7 @@ test('unsupported lines, non-table angles and numeric answers receive no grade',
     for (const [a, b] of [
         ['cos(x)=x', 'x=0.7391'],
         ['sin x=1/3', 'x=0'],
-        ['tan x', 'sin x/cos x'],
+        ['tan(x^2)', 'sin(x^2)/cos(x^2)'],
         ['1/(x-x)', '1'],
         ['1/0', '0'],
         ['x+y=2', 'x=2'],

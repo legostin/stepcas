@@ -2,6 +2,7 @@
 export default {
     tasks: {
         solve_equation: 'Solve the equation',
+        solve_on_interval: 'Solve the inequality on [%{lo}, %{hi}]',
         solve_inequality: 'Solve the inequality',
         find_value: 'Find the value',
         find_greatest_value_on: 'Find the greatest value on [%{lo}; %{hi}]',

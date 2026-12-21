@@ -25,6 +25,8 @@ function isolated(n) {
 function explicit(row) {
     if (row.definition || row.using) return false;
     if (row.branches) return row.branches.every(explicit);
+    if (row.arcs) return !!row.explicitArcs;
+    if (row.restrictedArcs) return false;
     if (row.periodic) return !!row.explicitSeries;
     const n = row.node;
     if (!n) return !!row.set;
@@ -45,7 +47,7 @@ export function completed(row, vars) {
         );
         return !assigned.has(null) && vars.every((v) => assigned.has(v));
     }
-    if (row.periodic) return explicit(row);
+    if (row.periodic || row.arcs) return explicit(row);
     if (!row.set) return null;
     if (row.join === 'and' && row.set.isEmpty()) return false;
     return explicit(row);
@@ -236,6 +238,14 @@ export function nextHint(row, pending) {
         if (i >= 0) return msg('solve.student.hint.part', { part: i + 1, move: suggest(row.branches[i].node) });
         if (row.system.nonlinear && row.branches.length === 2) return nonlinearHint(row.branches);
         return row.branches.some((b) => isolated(b.node)) ? msg('solve.student.hint.substitute') : msg('solve.student.hint.eliminate');
+    }
+    if (row.arcs || row.restrictedArcs || row.branches?.some((b) => b.restrictedArcs)) {
+        if (row.restrictedArcs && row.index) return msg('solve.trigIneq.hintSelect');
+        if (row.node?.type === 'rel') {
+            const sub = quadraticSubstitution(row.node);
+            if (sub) return sub;
+        }
+        return msg('solve.trigIneq.hint');
     }
     if (row.series || row.periodic) return trigHint(row);
     if (row.branches?.some((b) => b.series))

@@ -7,6 +7,7 @@ import { exactZero, simp, tex, texB } from './common.js';
 import { IntervalSet, intervalTex } from './intervals.js';
 import { ratParts } from './signs.js';
 import { comparable, solutions } from './student.js';
+import { compareArcs, compareTrigExpressions } from './arcwork.js';
 import { comparePeriodic } from './trigwork.js';
 import { readWork } from './blocks.js';
 import { compareSystems, systemTransition } from './systemcheck.js';
@@ -27,6 +28,7 @@ function show(set, v) {
 
 // Only exact differences can confirm an identity. Substitution can supply a counterexample, never a proof.
 function expressions(a, b, v) {
+    if (a.trigDomain || b.trigDomain) return compareTrigExpressions(a, b, v) ?? unknown();
     if (!comparable(a.domain, b.domain)) return unknown();
     const lost = a.domain.minus(b.domain);
     const added = b.domain.minus(a.domain);
@@ -137,7 +139,10 @@ function relations(a, b, v, required) {
 // Explain what changed in the student's notation only after proving
 // equivalence in the original coordinates. Keep pending checks visible.
 function explainSubstitution(a, b, verdict) {
-    if (verdict.kind !== 'correct' || !['unchanged', 'simplified', 'balanced', 'same-solutions', 'same-series', 'same-system'].includes(verdict.code))
+    if (
+        verdict.kind !== 'correct' ||
+        !['unchanged', 'simplified', 'balanced', 'same-solutions', 'same-series', 'same-arcs', 'same-system'].includes(verdict.code)
+    )
         return verdict;
     const branches = b.branches ?? [b];
     const impossible = branches.find((r) => r.using && (r.set?.isEmpty() || r.periodic?.length === 0) && equation(r.written));
@@ -158,6 +163,14 @@ function compare(a, b, v, required) {
             if (!required || local.kind !== 'correct') return local;
         }
         return systemTransition(a, b, required);
+    }
+    if (a.arcs || b.arcs) {
+        if (required) return unknown();
+        if (b.part && a.join === 'or') {
+            const i = b.part - 1;
+            return compare(a.branches[i], b.branches[i], v);
+        }
+        return compareArcs(a, b, v);
     }
     if (a.periodic || b.periodic) {
         if (required) return unknown();
@@ -221,6 +234,7 @@ function display(row, result) {
             code: result?.code,
             node: row.written ?? node,
             periodic: row.periodic ?? row.series,
+            arcs: row.arcs ?? row.restrictedArcs,
             interval: row.interval,
             index: row.index,
             set,

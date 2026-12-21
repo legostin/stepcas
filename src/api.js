@@ -130,9 +130,9 @@ export const solveEquation = solver(solveEquation0, { opts: 2, ok: notUnsupporte
 export const solveTrig = solver(solveTrig0, { opts: 2, ok: notUnsupported });
 /**
  * An inequality (also a double one): the answer is a set.
- * @type {(input: Input, v?: string | null, opts?: Options) => Result<'set', {set: IntervalSet}>}
+ * @type {(input: Input, v?: string | null, opts?: Options & {interval?: unknown}) => Result<'set', {set: IntervalSet}> | Solved<'periodic', {set: null, periodic: {base: IntervalSet, period: Node}}>}
  */
-export const solveInequality = solver(solveInequality0, { opts: 2, ok: (r) => !!r.set, kind: () => 'set' });
+export const solveInequality = solver(solveInequality0, { opts: 2, ok: (r) => !!(r.set || r.periodic), kind: (r) => (r.periodic ? 'periodic' : 'set') });
 /**
  * A linear system: unique, none or infinite (parametric) solutions.
  * @type {(rels: Input | Input[], vars?: string[] | null, opts?: Options & {method?: 'substitution' | 'addition' | 'cramer' | 'gauss'}) => Result<'unique' | 'none' | 'infinite', {solution?: Record<string, Node>, general?: Record<string, Node>, params?: string[]}>}

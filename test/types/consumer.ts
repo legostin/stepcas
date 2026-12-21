@@ -1,5 +1,20 @@
 // A consumer of the package in TypeScript: compiles against the generated declarations (npm run types:check).
-import { solveEquation, integrate, limit, checkRoot, step, msg, localize, parse, toTex, Q, type Step, type Node, type Result } from '../../types/index.js';
+import {
+    solveEquation,
+    solveInequality,
+    integrate,
+    limit,
+    checkRoot,
+    step,
+    msg,
+    localize,
+    parse,
+    toTex,
+    Q,
+    type Step,
+    type Node,
+    type Result,
+} from '../../types/index.js';
 
 const r = solveEquation('x^2 = 4');
 if (r.ok) {
@@ -39,3 +54,10 @@ void [diagnosis.part, work.complete, work.hint?.in('ru'), work.vars?.length];
 void [diagnosis.lostPairs?.[0].x, diagnosis.addedPairs?.[0].y];
 
 void diagnosis.caseLine;
+
+const periodic = solveInequality('sin(x)>0');
+if (periodic.ok && periodic.kind === 'periodic') {
+    const period: Node = periodic.periodic.period;
+    const noFiniteSet: null = periodic.set;
+    void [period, noFiniteSet, periodic.periodic.base.contains(0)];
+}

@@ -34,7 +34,8 @@ import { analyzeLog } from './logarithmic.js';
 import { polyTex, quadSolve, solveAnyPoly } from './polynomial.js';
 import { hasRadical, splitRadicalTerm } from './radical.js';
 import { factoredNode } from './rational.js';
-import { mergeRoots, rootsTex } from './roots.js';
+import { solvePeriodicInequality, trigRelation } from './trigineq.js';
+import { mergeRoots, rootsTex, toIntervalOpt } from './roots.js';
 import { chartOf, chartOut, ratParts, realRootsMult, setFromChart, signSet } from './signs.js';
 import { casesTex } from './systems.js';
 import { msg, notation, eachLanguage } from '../i18n/index.js';
@@ -999,10 +1000,12 @@ export function solveInequality(input, v = 'x', opts = {}) {
     const withSteps = opts.steps !== false;
     const out = (r) => {
         const res = { set: null, steps: [], signChart: null, ...r, v };
-        res.answer = res.set
-            ? { tex: eachLanguage((l) => `${v} \\in ${intervalTex(res.set, l)}`), text: eachLanguage((l) => intervalText(res.set, l)) }
-            : { tex: '', text: res.reason ?? msg('solve.inequality.could_not_solve') };
-        if (res.set)
+        res.answer = res.periodic
+            ? res.answer
+            : res.set
+              ? { tex: eachLanguage((l) => `${v} \\in ${intervalTex(res.set, l)}`), text: eachLanguage((l) => intervalText(res.set, l)) }
+              : { tex: '', text: res.reason ?? msg('solve.inequality.could_not_solve') };
+        if (res.set || res.periodic)
             res.steps.push(
                 step({
                     title: msg('solve.inequality.answer'),
@@ -1015,8 +1018,21 @@ export function solveInequality(input, v = 'x', opts = {}) {
         if (!withSteps) res.steps = [];
         return res;
     };
+    v = pickVar(node, v);
+    const range = toIntervalOpt(opts.interval, opts.lang);
+    if (opts.interval && !range) return out({ reason: msg('solve.trigIneq.rangeLimit') });
+    if ((node.type === 'chain' || (node.type === 'rel' && node.op !== '=')) && trigRelation(node, v)) {
+        if (freeVars(node).some((name) => name !== v)) return out({ reason: msg('solve.trigIneq.unsupported') });
+        return out(solvePeriodicInequality(node, v, range, withSteps));
+    }
+    if (range) {
+        const r = solveInequality(node, v, { ...opts, interval: undefined });
+        if (!r.set) return r;
+        const steps = r.steps.slice(0, -1);
+        steps.push(step({ title: msg('solve.trigIneq.restrict'), tex: eachLanguage((l) => tex(sym(v), l) + ' \\in ' + intervalTex(range, l)) }));
+        return out({ ...r, set: r.set.intersect(range), steps });
+    }
     if (node.type === 'chain') {
-        v = pickVar(node, v);
         let set = IntervalSet.all();
         const steps = [step({ title: msg('solve.inequality.double_inequality_is_system_of_two') })];
         for (let k = 0; k < node.ops.length; k++) {
@@ -1036,7 +1052,6 @@ export function solveInequality(input, v = 'x', opts = {}) {
         return out({ set, steps, type: 'double' });
     }
     if (node.type !== 'rel' || node.op === '=') return out({ reason: msg('solve.inequality.inequality_is_needed') });
-    v = pickVar(node, v);
     const others = freeVars(node).filter((x) => x !== v);
     if (others.length) return out({ reason: msg('solve.inequality.besides_there_are_other_letters_inequalities', { v, p: others.join(', ') }) });
     const ctx = { v, domain: 'real', depth: 0 };

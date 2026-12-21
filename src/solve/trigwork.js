@@ -5,13 +5,13 @@ import { eachLanguage, msg } from '../i18n/index.js';
 import { IntervalSet, intervalTex, parseIntervalSet } from './intervals.js';
 import { tex } from './common.js';
 import { angle, comparePeriods, linearPi, progression, selectPeriods, seriesTex } from './periods.js';
+import { indexedChain, integerSuffix, restrictArcs } from './arcwork.js';
+import { trigRelation, periodicInequality } from './trigineq.js';
 import { exactTrig, trigAtom } from './trigexact.js';
 
 const unknown = () => ({ kind: 'unsupported', code: 'periodic', feedback: msg('solve.student.periodicUnknown') });
 const fail = (code, feedback) => ({ kind: 'incorrect', code, feedback });
 const pass = (code, feedback) => ({ kind: 'correct', code, feedback });
-export const integerSuffix = /\s*[,;]?\s*\b([a-zA-Z])\s*(?:∈|\\in\b|in\b)\s*(?:ℤ|Z|\\mathbb\s*\{Z\})\s*$/u;
-
 // On even and odd indices, (-1)^(ak+b) is a constant. Require integer
 // coefficients and a genuine linear progression in each parity class.
 function family(n, v, index) {
@@ -50,10 +50,11 @@ export function indexedLine(input, ctx) {
     const index = suffix?.[1] ?? ctx.index ?? names[0];
     if (!suffix && !ctx.index && (!['n', 'k', 'm'].includes(index) || ctx.names?.[index])) return null;
     if (names.length !== 1 || index !== names[0] || ctx.names?.[index]) return suffix ? unknown() : null;
+    const formula = eachLanguage((l) => tex(node, l) + ',\\quad ' + index + '\\in\\mathbb{Z}');
+    if (node.type === 'chain') return indexedChain(node, ctx.v, index, formula);
     const rows = node.type === 'list' ? node.items : [node];
     const parts = rows.map((n) => family(n, ctx.v, index));
     if (parts.some((p) => !p)) return unknown();
-    const formula = eachLanguage((l) => tex(node, l) + ',\\quad ' + index + '\\in\\mathbb{Z}');
     return { node, formula, periodic: parts.flat(), index, explicitSeries: rows.every((n) => n.lhs.type === 'sym' && n.lhs.name === ctx.v) };
 }
 
@@ -62,8 +63,19 @@ export function trigLine(node, v, formula) {
         const parts = node.items.map((n) => trigLine(n, v));
         if (parts.every((p) => p?.periodic)) return { node, formula, periodic: parts.flatMap((p) => p.periodic) };
     }
+    if (node.op !== '=' && trigRelation(node, v)) {
+        const cycle = periodicInequality(node, v)?.cycle;
+        return cycle
+            ? { node, main: node, arcs: cycle, formula }
+            : { formula, kind: 'unsupported', code: 'trig-inequality', feedback: msg('solve.trigIneq.unsupported') };
+    }
     if (node.type !== 'rel' || node.op !== '=' || !nodeSome(node, (n) => trigAtom(n) && freeVars(n).includes(v))) return null;
     const periodic = exactTrig(node, v);
+    if (!periodic) {
+        // An identity may hold everywhere except at the original poles.
+        const cycle = periodicInequality(node, v)?.cycle;
+        if (cycle && !cycle.set.isFinite()) return { node, main: node, arcs: cycle, formula };
+    }
     return periodic ? { node, main: node, periodic, formula } : { formula, ...unknown() };
 }
 
@@ -96,7 +108,7 @@ export function comparePeriodic(a, b, v) {
 // periodic steps, but never silently discard an outside value in a final list.
 export function boundedStart(input, ctx) {
     if (typeof input !== 'string') return null;
-    const m = /^(.+?);\s*([a-zA-Z])\s*(?:∈|in\b|\\in\b)\s*([[(].*[\])])\s*$/.exec(input);
+    const m = /^(.+?);\s*([a-zA-Z])\s*(?:∈|\bin\b|\\in\b)\s*([[(].*[\])])\s*$/.exec(input);
     if (!m) return null;
     const [, source, v, interval] = m;
     const node = parse(source, { lang: ctx.lang });
@@ -112,6 +124,7 @@ export function boundedStart(input, ctx) {
 }
 
 export function restrictSeries(row, ctx) {
+    if (ctx.range && row.arcs) return restrictArcs(row, ctx);
     if (!ctx.range || !row.periodic) return row;
     const selected = selectPeriods(row.periodic, ctx.range.parts[0]);
     if (!selected) return unknown();

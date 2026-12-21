@@ -497,3 +497,16 @@ test('interval practice keeps the original endpoints and returns the selected ro
             assert.match(run('check', { q }, lang).hint, lang === 'en' ? en : ru);
     }
 });
+
+test('interval inequality practice keeps the variable and endpoints when opening a worked solution', () => {
+    const first = 'sin(u)>=0; u∈[0;2pi]';
+    for (const lang of ['en', 'ru']) {
+        const start = run('check', { q: '  ' + first + '\n\n  u∈[2pi*k;pi+2pi*k]' }, lang);
+        assert.equal(start.complete, false);
+        assert.match(start.hint, lang === 'en' ? /brackets/ : /скобки/);
+        assert.deepEqual(start.worked, { mode: 'inequality', fields: { q: 'sin(u)>=0', v: 'u', interval: '[0;2pi]' } });
+        const answer = run(start.worked.mode, start.worked.fields, lang);
+        assert.equal(answer.practice, first);
+        assert.equal(run('check', { q: first + '\n' + answer.answerText }, lang).complete, true);
+    }
+});

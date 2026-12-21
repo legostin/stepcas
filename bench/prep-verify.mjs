@@ -62,6 +62,10 @@ for (const t of tasks) {
             o.answer.value = typeof a.value === 'number' ? String(a.value) : /^(inf|-inf|dne)$/.test(String(a.value)) ? String(a.value) : sp(a.value).src;
         if (a.expr) o.answer.expr = sp(a.expr).src;
         if (a.families) o.answer.families = a.families.map(([b, p]) => [sp(b).src, sp(p).src]);
+        if (a.period) {
+            o.answer.period = sp(a.period).src;
+            o.answer.base = a.base;
+        }
         if (a.set) o.answer.set = a.set;
         if (a.none) o.answer.none = true;
         if (a.solutions) o.answer.solutions = a.solutions.map((s) => s.map((x) => sp(x).src));

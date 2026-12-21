@@ -1,0 +1,187 @@
+// solve/arcwork — read indexed intervals and compare their full periodic solution sets.
+import { add, freeVars, rel, sym } from '../core/ast.js';
+import { parse } from '../core/parse.js';
+import { eachLanguage, inLanguage, msg, notation } from '../i18n/index.js';
+import { arcs, arcAnswer, arcDifference, asArcs, combineArcs, constantArcs, selectArcs } from './arcs.js';
+import { tex } from './common.js';
+import { angle, linearPi, piNode } from './periods.js';
+import { periodicInequality } from './trigineq.js';
+
+export const integerSuffix = /\s*[,;]?\s*\b([a-zA-Z])\s*(?:∈|\\in\b|\bin\b)\s*(?:ℤ|Z|\\mathbb\s*\{Z\})\s*$/u;
+const unknown = () => ({ kind: 'unsupported', code: 'periodic-interval', feedback: msg('solve.trigIneq.notation') });
+
+function indexedBand(left, right, loC, hiC, index, variable) {
+    const l = linearPi(left, index),
+        h = linearPi(right, index);
+    if (!l || !h || !l[0].isZero() || !l[2].isZero() || !h[0].isZero() || !h[2].isZero() || l[3].isZero() || !l[3].eq(h[3]) || l[1].gt(h[1])) return null;
+    const a = l[1].sub(variable.s).div(variable.k),
+        b = h[1].sub(variable.s).div(variable.k);
+    const band = variable.k.isPos() ? { lo: a, hi: b, loC, hiC } : { lo: b, hi: a, loC: hiC, hiC: loC };
+    return arcs(l[3].div(variable.k).abs(), [band]);
+}
+
+export function indexedChain(node, v, index, formula) {
+    if (node.items.length !== 3) return unknown();
+    const [l, m, h] = node.items;
+    const variable = angle(m, v);
+    if (!variable) return unknown();
+    const [a, b] = node.ops;
+    const cycle =
+        a.startsWith('<') && b.startsWith('<')
+            ? indexedBand(l, h, a === '<=', b === '<=', index, variable)
+            : a.startsWith('>') && b.startsWith('>')
+              ? indexedBand(h, l, b === '>=', a === '>=', index, variable)
+              : null;
+    if (!cycle) return unknown();
+    return { node, arcs: cycle, index, formula, explicitArcs: m.type === 'sym' && m.name === v };
+}
+
+// Keep the submitted endpoints for display. A shift outside the brackets
+// acts on both endpoints. Parentheses inside a fraction do not close a band.
+function readBand(s, ctx) {
+    const open = s[0];
+    if (!'([{'.includes(open)) return null;
+    let depth = 0,
+        end = -1;
+    for (let i = 0; i < s.length; i++) {
+        if ('([{'.includes(s[i])) depth++;
+        if (')]}'.includes(s[i]) && --depth === 0) {
+            end = i;
+            break;
+        }
+    }
+    if (end < 0) return null;
+    const close = s[end],
+        point = open === '{';
+    if (point !== (close === '}')) return null;
+    const tail = s.slice(end + 1).trim();
+    if (tail && !/^[+\-−]/.test(tail)) return null;
+    const read = (t) => parse(t, { lang: ctx.lang });
+    const offset = tail ? read(tail) : null;
+    const inner = s.slice(1, end);
+    const items = point ? [inner] : inner.split(inner.includes(';') ? ';' : ',');
+    if (items.length !== (point ? 1 : 2)) return null;
+    const ends = items.map((t) => (offset ? add(read(t), offset) : read(t)));
+    const formula = (l) => (point ? '\\{' + tex(ends[0], l) + '\\}' : open + ends.map((x) => tex(x, l)).join(notation(l).intervalTex) + close);
+    return { ends, formula, loC: point || open === '[', hiC: point || close === ']' };
+}
+
+export function indexedIntervals(input, ctx) {
+    if (typeof input !== 'string' || !ctx.periodic || !ctx.v || !/π|pi/i.test(input)) return null;
+    const suffix = integerSuffix.exec(input);
+    let source = (suffix ? input.slice(0, suffix.index) : input)
+        .trim()
+        .replace(/\\left|\\right|\\!/g, '')
+        .replace(/\\[,;: ]/g, ' ');
+    const prefix = /^([a-zA-Z])\s*(?:∈|\bin\b|\\in\b)\s*/.exec(source);
+    if (prefix) {
+        if (prefix[1] !== ctx.v) return null;
+        source = source.slice(prefix[0].length);
+    }
+    if (!/^[([{]/.test(source) || (!suffix && !ctx.index && !/[nkm]/.test(source))) return null;
+    if (!prefix && /[<>=]/.test(source)) return null;
+    const parts = source.split(/\s*(?:∪|\\cup|\bU\b)\s*/).map((s) => readBand(s, ctx));
+    if (parts.some((p) => !p)) return suffix ? unknown() : null;
+    const names = [...new Set(parts.flatMap((p) => p.ends.flatMap(freeVars)))];
+    if (!names.length && !suffix) return null;
+    const index = suffix?.[1] ?? ctx.index ?? names[0];
+    if (names.length !== 1 || index !== names[0] || index === ctx.v || ctx.names?.[index] || (!suffix && !ctx.index && !['n', 'k', 'm'].includes(index)))
+        return unknown();
+    const variable = angle(sym(ctx.v), ctx.v);
+    const sets = parts.map(({ ends, loC, hiC }) => indexedBand(ends[0], ends.at(-1), loC, hiC, index, variable));
+    if (sets.some((s) => !s)) return unknown();
+    const cycle = combineArcs(sets, 'or');
+    if (!cycle) return unknown();
+    const formula = eachLanguage(
+        (l) => tex(sym(ctx.v), l) + ' \\in ' + parts.map((p) => p.formula(l)).join(' \\cup ') + ',\\quad ' + index + '\\in\\mathbb{Z}',
+    );
+    return { formula, arcs: cycle, index, explicitArcs: true };
+}
+
+export function restrictArcs(row, ctx) {
+    const selected = selectArcs(row.arcs, ctx.range);
+    if (!selected) return unknown();
+    const { arcs, ...rest } = row;
+    return { ...rest, restrictedArcs: arcs, domain: ctx.range, set: selected };
+}
+
+export function compareArcs(a, b, v) {
+    const left = asArcs(a),
+        right = asArcs(b);
+    if (!left || !right) {
+        const other = left ? b : a;
+        if ((left || right) && other.set) return { kind: 'incorrect', code: 'period-required', feedback: msg('solve.trigIneq.periodRequired') };
+        return unknown();
+    }
+    const difference = arcDifference(left, right);
+    if (!difference) return unknown();
+    const { lost, added } = difference;
+    const less = !lost.set.isEmpty(),
+        more = !added.set.isEmpty();
+    if (!less && !more) return { kind: 'correct', code: 'same-arcs', feedback: msg('solve.trigIneq.same') };
+    const points = lost.set.isFinite() && added.set.isFinite();
+    const [code, key] =
+        less && more
+            ? ['changed-arcs', 'solve.trigIneq.changed']
+            : less
+              ? points
+                  ? ['missing-boundary', 'solve.trigIneq.missingBoundary']
+                  : ['lost-arcs', 'solve.trigIneq.lost']
+              : points
+                ? ['extra-boundary', 'solve.trigIneq.extraBoundary']
+                : ['extra-arcs', 'solve.trigIneq.added'];
+    const render = (a) => (l) => inLanguage(arcAnswer(a, v).tex, l);
+    return { kind: 'incorrect', code, feedback: msg(key, { lost: render(lost), added: render(added) }) };
+}
+
+// The letter in a substitution ranges over the original function values.
+// Convert each bound back before comparing alternatives.
+export function trigPreimage(value, set, v) {
+    if (set.parts.length > 32) return null;
+    const rows = [];
+    for (const p of set.parts) {
+        const bounds = [];
+        if (p.lo) bounds.push(rel(p.loC ? '>=' : '>', value, p.lo.node));
+        if (p.hi) bounds.push(rel(p.hiC ? '<=' : '<', value, p.hi.node));
+        if (!bounds.length) bounds.push(rel('>=', value, value));
+        const piece = combineArcs(
+            bounds.map((n) => periodicInequality(n, v)?.cycle),
+            'and',
+        );
+        if (!piece) return null;
+        rows.push(piece);
+    }
+    return rows.length ? combineArcs(rows, 'or') : constantArcs(false);
+}
+
+// An expression and its declared guards define a partial function. The
+// self-equality recovers the domain before any cancellation. A statement
+// such as sin(x)/sin(x) = 1 still has to preserve every excluded point.
+export function expressionDomain(main, guards, v) {
+    const rows = guards.map((n) => periodicInequality(n, v)?.cycle);
+    if (freeVars(main).length) rows.push(periodicInequality(rel('=', main, main), v)?.cycle);
+    const domain = combineArcs(rows, 'and');
+    return domain && !domain.set.isEmpty() ? domain : null;
+}
+
+export function compareTrigExpressions(a, b, v) {
+    const domain = (row) => row.trigDomain ?? (row.domain?.isAll() ? constantArcs(true) : null);
+    const before = domain(a),
+        after = domain(b);
+    const change = arcDifference(before, after);
+    if (!change) return null;
+    const { lost, added } = change;
+    if (!lost.set.isEmpty() || !added.set.isEmpty()) {
+        const render = (c) => (l) => inLanguage(arcAnswer(c, v).tex, l);
+        const key = lost.set.isEmpty() ? 'solve.student.wider' : added.set.isEmpty() ? 'solve.student.narrower' : 'solve.student.domains';
+        return { kind: 'incorrect', code: 'domain-changed', feedback: msg(key, { lost: render(lost), added: render(added) }) };
+    }
+    const equality = periodicInequality(rel('=', a.main, b.main), v)?.cycle;
+    const unequal = arcDifference(before, equality)?.lost;
+    if (!unequal) return null;
+    if (unequal.set.isEmpty()) return { kind: 'correct', code: 'identity', feedback: msg('solve.trigIneq.identity') };
+    const { lo, hi } = unequal.set.parts[0];
+    const witness = piNode(lo.q.add(hi.q).div(2));
+    const at = (l) => tex(sym(v), l) + ' = ' + tex(witness, l);
+    return { kind: 'incorrect', code: 'value-changed', witness, feedback: msg('solve.trigIneq.counterexample', { at }) };
+}

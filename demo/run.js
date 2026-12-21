@@ -10,7 +10,7 @@ const opt = (s) => (s == null || String(s).trim() === '' ? undefined : String(s)
 const SOLVE = {
     check: (f, lang) => E.checkSolution(f.q, { lang }),
     equation: (f, lang) => E.solveEquation(f.q, opt(f.v) ?? null, { lang, domain: f.complex ? 'complex' : 'real', interval: opt(f.interval) }),
-    inequality: (f) => E.solveInequality(f.q, opt(f.v) ?? null),
+    inequality: (f, lang) => E.solveInequality(f.q, opt(f.v) ?? null, { lang, interval: opt(f.interval) }),
     system: (f) => {
         const rels = systemLines(f.q);
         const method = opt(f.method);
@@ -293,7 +293,7 @@ export function run(modeId, fields, lang = 'en') {
         read: null,
     };
     if (view.ok) {
-        const input = practiceInput(modeId, modeId === 'equation' ? { ...f, v: r.v } : f, lang);
+        const input = practiceInput(modeId, modeId === 'equation' || modeId === 'inequality' ? { ...f, v: r.v } : f, lang);
         if (input) {
             const start = E.checkSolution(input, { lang });
             if (start.code === 'input' && workedProblem(start, input)?.mode === modeId) view.practice = input;

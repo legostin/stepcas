@@ -2,6 +2,7 @@
 export default {
     tasks: {
         solve_equation: 'Решите уравнение',
+        solve_on_interval: 'Решите неравенство на отрезке [%{lo}; %{hi}]',
         solve_inequality: 'Решите неравенство',
         find_value: 'Найдите значение выражения',
         find_greatest_value_on: 'Найдите наибольшее значение функции на отрезке [%{lo}; %{hi}]',

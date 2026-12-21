@@ -652,8 +652,9 @@ Classes and methods (steps say what we do and why):
   π/2 + πn → πn/2), checked for n = −2…2 and filtered by the ОДЗ (split into sub-series when needed).
   `interval: '[0; 2pi]' | [a, b] | IntervalSet` → `inInterval` (exact roots in it, ЕГЭ part 2 style).
 
-**`solveInequality(input, v = 'x', {steps})`** → `{ok, kind: 'set', set: IntervalSet, steps, signChart,
-answer, type, odz?, approx?}`; a chain `a < f ≤ b` is split and intersected, `f ≠ g` is the
+**`solveInequality(input, v = 'x', {steps, interval})`** returns
+`{ok, kind: 'set', set: IntervalSet, steps, signChart, answer, type, odz?, approx?}` for ordinary sets,
+including the empty set and the whole real line. A chain `a < f ≤ b` is split and intersected, `f ≠ g` is the
 complement of the roots. Linear (sign flip when dividing by a negative), quadratic (parabola
 reasoning), polynomial and rational by the method of intervals (factored; multiplicities — the sign
 does not change at even ones; poles always excluded; isolated points: `(x−1)²(x+2) ≤ 0` →
@@ -662,6 +663,24 @@ flips), log_a f ≶ c and log_a f ≶ log_a g with the ОДЗ, √f ≶ c. Denom
 exclude their zeros. Irrational numeric bounds are decimals with `approx: true`.
 `signChart = {points: [{x, tex, kind: 'zero' | 'pole', included, mult, approx}], signs: ['+', '-', …]}`
 (signs.length = points.length + 1) — what the «метод интервалов» widget draws.
+
+For a repeating answer the result has `kind: 'periodic'`, `set: null` and
+`periodic: {period: Node, base: IntervalSet}`. The period T and the endpoints are in radians.
+Translate every piece of the base set on [0, T) by kT for all integers k. A connected interval
+across zero can appear as two pieces in `base`. The displayed answer joins them.
+The optional `interval` accepts one bounded interval as text, a closed pair or an `IntervalSet`.
+The result on that interval has `kind: 'set'`. Periodic selection needs rational multiples of π
+at both ends and allows at most 400 candidate pieces.
+
+```js
+const r = solveInequality('sin(x)>=1/2');
+if (r.ok && r.kind === 'periodic') {
+    toText(r.periodic.period); // 2pi
+    r.periodic.base.equals('[pi/6;5pi/6]'); // true
+}
+const s = solveInequality('sin(x)>=0', 'x', { interval: '[0;2pi]' });
+if (s.ok && s.kind === 'set') s.set.equals('[0;pi] U {2pi}'); // true
+```
 
 **Sets.** `class IntervalSet` — a union of intervals with open/closed ends, ±∞ and isolated points;
 parts `{lo, hi, loC, hiC}` with ends `{node, x, q}` (exact node, double, Q or null) or null for ∞.
@@ -710,7 +729,8 @@ For example, `x^2/x=y; x+y=0` has no solution because the only candidate makes t
 inequalities passed to `solveEquation` and vice versa, systems passed to `solveEquation`,
 trigonometric equations with unrelated arguments or other structures (cubic in sin with mixed terms,
 sin 3x + sin x + cos x = 0) and mixed algebraic–transcendental equations (they go to the
-numeric fallback), trigonometric/radical inequalities other than √f ≶ c, nonlinear systems with no supported exact elimination or substitution.
+numeric fallback), trigonometric inequalities without a certified sign chart (such as `sin(x)>1/3`),
+radical inequalities beyond √f ≶ c and nonlinear systems with no supported exact elimination or substitution.
 
 ### Checking student work
 
@@ -743,6 +763,20 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
   for on certified angle grids. Identities, unrecognised angles such as `arcsin(1/3)` and problems
   beyond the limits can return `unsupported`. Limits include degree 48, 4096 terms expanded per
   common-period comparison and 400 candidates per interval selection. Sampled agreement cannot pass a step.
+- For trigonometric inequalities, `pi/6+2pi*k<=x<=5pi/6+2pi*k`,
+  `x∈[pi/6+2pi*k;5pi/6+2pi*k]` and `x∈[pi/6;5pi/6]+2pi*k` describe the same set.
+  The index must be an integer and both endpoints must move by the same amount. Append
+  `, j∈ℤ` for an index other than k, n or m. Use `∪` for several pieces.
+  A substitution such as `t=sin(x)` can lead to `t∈[-1;-1/2]∪[1/2;1]`. The checker takes the
+  inverse image of each piece. You can also write the function directly, for example
+  `sin(x)∈[-1;-1/2]∪[1/2;1]`. This step still needs a final set of angles.
+  A common period can contain up to 1024 pieces per operand
+  and at most 65536 pairs of pieces. A bounded problem such as `sin(x)>=0; x∈[0;2pi]` still
+  requires the final selection `[0;pi]∪{2pi}` after a valid periodic intermediate result.
+- For an identity the checker compares the original domains before testing equality.
+  For example, `tan(x)cos(x)` and `sin(x); cos(x)!=0` agree. A missing restriction gives
+  `domain-changed`. A wrong identity can return a counterexample in `check.witness`.
+  Correct expression-only work has `complete: null` since there is no solution set to find.
 - Expressions must agree in both value and domain. Append inequality restrictions after a semicolon, e.g.
   `x+1; x!=1`. Restrictions only apply to that line. Repeat them wherever still needed. On a relation
   restrictions narrow its solution set, e.g. `x+6=x^2; x>=0`.
@@ -1079,7 +1113,10 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
   a double-angle equation at level 2 and three equally spaced angles at level 3.
   Each `answer.families` entry contains two strings for the offset and period in radians.
   The construction allows overlapping families. Use `trig-eq-interval` for a finite selection.
-- `TASK_KINDS` includes 36 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `generateTask('trig-ineq', {level, seed})` gives sine or cosine at level 1, tangent or cotangent at
+  level 2 and squared sine or cosine on a closed interval at level 3. The first two levels return
+  `answer.base` and `answer.period` as strings. The third gives `interval: [lo, hi]` and `answer.set`.
+- `TASK_KINDS` includes 37 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.
@@ -1093,7 +1130,7 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 | Solver | `kind` when ok | `answer` |
 |---|---|---|
 | `solveEquation`, `solveTrig` | `roots`, `none`, `all`, `set` | the roots (families for trigonometry) |
-| `solveInequality` | `set` | the set as intervals |
+| `solveInequality` | `set`, `periodic` | an interval set or a base set with its period |
 | `solveLinearSystem` | `unique`, `none`, `infinite` | `(x; y) = (…)` or the general solution |
 | `solveSystem2` | `solutions`, `none` | the pairs |
 | `checkStep`, `checkSolution` | `correct`, `incorrect`, `conditional` | verdict, `valid`, `complete`, `hint`, `checks`, `firstIssueLine` |

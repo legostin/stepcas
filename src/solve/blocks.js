@@ -46,6 +46,8 @@ function selectCase(base, row) {
         return { ...row, condition: row.branches[0], system: { pairs, empty: false, nonlinear: true } };
     }
     if (base.system?.pairs && row.system?.pairs) return row;
+    if (base.periodic && row.arcs) return row;
+    if (base.arcs && (row.arcs || row.periodic || row.set?.isEmpty() || row.set?.isAll())) return row;
     if (base.periodic && (row.periodic || row.set?.isEmpty())) return row;
     if (base.set && row.set && comparable(base.set, row.set)) return row;
     return unknown();
@@ -59,8 +61,8 @@ export function readWork(input, ctx, compare) {
     const entries = [];
     let missing;
     function read(item, previous, scope) {
-        ctx.afterRelation = !!(previous?.set || previous?.periodic);
-        ctx.periodic = !!(previous?.periodic || ctx.range);
+        ctx.afterRelation = !!(previous?.set || previous?.arcs || previous?.periodic);
+        ctx.periodic = !!(previous?.arcs || previous?.periodic || ctx.range);
         return workLine(item.value, scope.names ? { ...ctx, names: scope.names } : ctx, previous, scope);
     }
     function emit(item, row, from, scope, result) {
@@ -95,7 +97,11 @@ export function readWork(input, ctx, compare) {
         if (issue || ends.some((r) => r.kind)) return last;
         const coverage = compare(base, mergeCases(headers), ctx.v ?? 'x');
         if (coverage.kind !== 'correct') {
-            if (coverage.code === 'lost-pairs' || coverage.code === 'lost-series' || (coverage.lost && !coverage.lost.isEmpty() && coverage.added?.isEmpty())) {
+            if (
+                coverage.code === 'lost-pairs' ||
+                ['lost-series', 'lost-arcs', 'missing-boundary'].includes(coverage.code) ||
+                (coverage.lost && !coverage.lost.isEmpty() && coverage.added?.isEmpty())
+            ) {
                 missing ??= lastHeader.row.line;
                 lastHeader.result = { kind: 'conditional', code: 'missing-cases', feedback: msg('solve.student.missingCases') };
             } else lastHeader.result = coverage;
@@ -117,7 +123,7 @@ export function readWork(input, ctx, compare) {
                 } else if (names) scope = { ...scope, names };
                 continue;
             }
-            if (isCase(item) && !previous?.kind && (previous?.set || previous?.periodic || previous?.system?.pairs)) {
+            if (isCase(item) && !previous?.kind && (previous?.set || previous?.arcs || previous?.periodic || previous?.system?.pairs)) {
                 const start = i;
                 while (items[i + 1]?.indent === item.indent && isCase(items[i + 1]) && !definitionOf(items[i + 1].value, previous, ctx, scope.names)) i++;
                 previous = cases(items.slice(start, i + 1), previous, scope, items[i + 1]);

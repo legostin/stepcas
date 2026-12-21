@@ -114,7 +114,7 @@ function coordinates(atoms, v) {
     return { k, s, map };
 }
 
-function rationalAngles(expression, coords, proof) {
+function halfAngleFraction(expression, coords) {
     const restrictions = [];
     let excludedPi = false;
     function fraction(n, d, atPi) {
@@ -164,7 +164,11 @@ function rationalAngles(expression, coords, proof) {
         }
         throw limit;
     }
-    const r = read(expression);
+    return { r: read(expression), restrictions, excludedPi };
+}
+
+function rationalAngles(expression, coords, proof) {
+    const { r, restrictions, excludedPi } = halfAngleFraction(expression, coords);
     const roots = exactAngles(r.n, [r.d, ...restrictions], proof);
     if (!roots) return null;
     const includePi = !excludedPi && r.atPi.isZero();
@@ -175,17 +179,28 @@ function rationalAngles(expression, coords, proof) {
 
 // Isolate a single trigonometric term through constant shifts and
 // nonzero scale factors, including coefficients with square roots.
-function isolate(n, atom, value) {
+function isolate(n, atom, value, direction) {
     if (n === atom) return value;
-    if (n.type === 'neg') return isolate(n.arg, atom, neg(value));
-    if (n.type === 'div' && radicalSign(n.den)) return isolate(n.num, atom, mul(value, n.den));
+    if (n.type === 'neg') {
+        if (direction) direction.sign *= -1;
+        return isolate(n.arg, atom, neg(value), direction);
+    }
+    if (n.type === 'div') {
+        const sign = radicalSign(n.den);
+        if (!sign) return null;
+        if (direction) direction.sign *= sign;
+        return isolate(n.num, atom, mul(value, n.den), direction);
+    }
     if (n.type !== 'add' && n.type !== 'mul') return null;
     const variable = n.args.filter((x) => freeVars(x).length);
     if (variable.length !== 1) return null;
     const constants = n.args.filter((x) => x !== variable[0]);
-    if (n.type === 'add') return isolate(variable[0], atom, add(value, neg(add(constants))));
+    if (n.type === 'add') return isolate(variable[0], atom, add(value, neg(add(constants))), direction);
     const c = mul(constants);
-    return radicalSign(c) ? isolate(variable[0], atom, div(value, c)) : null;
+    const sign = radicalSign(c);
+    if (!sign) return null;
+    if (direction) direction.sign *= sign;
+    return isolate(variable[0], atom, div(value, c), direction);
 }
 
 const root = (n) => fn('sqrt', num(n));
@@ -275,14 +290,31 @@ function fromAngle(atom, q, v) {
     return angleSolutions(atom.name, q)?.map((f) => progression(f.base.sub(a.s).div(a.k), f.period.div(a.k))) ?? null;
 }
 
-function tableAngles(atom, value, v) {
-    const name = atom.name;
+function tableAngle(name, value) {
     const x = approxOf(value);
     const clamped = Math.max(-1, Math.min(1, x));
-    if ((name === 'sin' || name === 'cos') && radicalSign(add(mul(value, value), num(-1))) === 1) return [];
     const angle = name === 'sin' ? Math.asin(clamped) : name === 'cos' ? Math.acos(clamped) : name === 'tan' ? Math.atan(x) : Math.atan2(1, x);
-    const q = recognizeAngle(name, angle / Math.PI, value);
+    return recognizeAngle(name, angle / Math.PI, value);
+}
+
+function tableAngles(atom, value, v) {
+    if ((atom.name === 'sin' || atom.name === 'cos') && radicalSign(add(mul(value, value), num(-1))) === 1) return [];
+    const q = tableAngle(atom.name, value);
     return q ? fromAngle(atom, q, v) : null;
+}
+
+function normalizeAngles(n, v) {
+    n = mapNode(n, (x) => {
+        if (!trigAtom(x) || freeVars(x).length) return;
+        const q = piCoefficient(x.args[0]);
+        if (q) return tableValue(x.name, q) ?? undefined;
+    });
+    const atoms = [];
+    nodeSome(n, (x) => {
+        if (trigAtom(x) && freeVars(x).includes(v)) atoms.push(x);
+        return false;
+    });
+    return { node: n, atoms };
 }
 
 export function exactTrig(n, v, proof) {
@@ -295,16 +327,8 @@ export function exactTrig(n, v, proof) {
         const q = givenAngle(atom.name, value);
         if (q) return fromAngle(atom, q, v);
     }
-    n = mapNode(n, (x) => {
-        if (!trigAtom(x) || freeVars(x).length) return;
-        const q = piCoefficient(x.args[0]);
-        if (q) return tableValue(x.name, q) ?? undefined;
-    });
-    const atoms = [];
-    nodeSome(n, (x) => {
-        if (trigAtom(x) && freeVars(x).includes(v)) atoms.push(x);
-        return false;
-    });
+    const { node, atoms } = normalizeAngles(n, v);
+    n = node;
     if (!atoms.length || atoms.length > 24) return null;
     try {
         const expression = add(n.lhs, neg(n.rhs));
@@ -320,6 +344,100 @@ export function exactTrig(n, v, proof) {
         if (!coords) return null;
         const roots = rationalAngles(expression, coords, proof);
         return roots?.map((q) => progression(q.sub(coords.s).div(coords.k), Q.TWO.div(coords.k))) ?? null;
+    } catch {
+        return null;
+    }
+}
+
+// On each open arc we know a sign. At each boundary the value can
+// instead vanish, be undefined (null), or be regular at the chart seam.
+function unitChart(expr, atom, v, known) {
+    const arg = angle(atom.args[0], v);
+    if (!arg) return null;
+    const direction = { sign: 1 },
+        name = atom.name;
+    const value = isolate(expr, atom, num(0), direction);
+    if (!value) return null;
+    const sign = direction.sign;
+    const basic = { arg, atom, name, value, sign };
+    const bounded = name === 'sin' || name === 'cos';
+    if (bounded && !known && radicalSign(add(mul(value, value), num(-1))) === 1) {
+        const s = -radicalSign(value) * sign;
+        if (!s) return null;
+        return { ...basic, period: Q.TWO, cuts: [{ q: Q.ZERO, at: s, after: s }] };
+    }
+    const q = known ?? tableAngle(name, value);
+    if (!q) return null;
+    if (!bounded) {
+        const start = name === 'tan' ? Q.HALF.neg() : Q.ZERO;
+        const root = start.add(progression(q.sub(start), Q.ONE).base);
+        const above = name === 'tan' ? sign : -sign;
+        if (root.eq(start)) return null;
+        return {
+            ...basic,
+            period: Q.ONE,
+            cuts: [
+                { q: start, at: null, after: -above },
+                { q: root, at: 0, after: above },
+            ],
+        };
+    }
+    const center = name === 'sin' ? Q.HALF : Q.ZERO;
+    const r = progression(q.sub(center), Q.TWO).base;
+    const distance = Q.min(r, Q.TWO.sub(r));
+    const cuts = [{ q: center.sub(distance), at: 0, after: distance.isZero() ? -sign : sign }];
+    if (!distance.isZero() && !distance.isOne()) cuts.push({ q: center.add(distance), at: 0, after: -sign });
+    return { ...basic, period: Q.TWO, cuts };
+}
+
+function polynomialChart(expr, coords) {
+    const { r, restrictions, excludedPi } = halfAngleFraction(expr, coords);
+    if (r.d.isZero() || restrictions.some((p) => p.isZero())) return null;
+    const byAngle = new Map();
+    function record(p, excluded, affectsSign) {
+        for (const { poly, mult } of p.squareFree()) {
+            const roots = exactAngles(poly, []);
+            if (!roots) throw limit;
+            for (const q of roots) {
+                const key = q.toString();
+                const cut = byAngle.get(key) ?? { q, at: 0, mult: 0 };
+                if (excluded) cut.at = null;
+                if (affectsSign) cut.mult += mult;
+                byAngle.set(key, cut);
+            }
+        }
+    }
+    record(r.n, false, true);
+    record(r.d, true, true);
+    // A division nested in another denominator can disappear from the
+    // resulting fraction. It still excludes its original zeros.
+    for (const p of restrictions) record(p, true, false);
+    const leftSign = (p) => (p.isZero() ? 0 : p.lead.sign() * (p.degree % 2 ? -1 : 1));
+    let sign = leftSign(r.n) * leftSign(r.d);
+    const cuts = [{ q: Q.ONE.neg(), at: excludedPi ? null : r.atPi.sign(), after: sign }];
+    for (const c of [...byAngle.values()].sort((a, b) => a.q.cmp(b.q))) {
+        if (c.mult % 2) sign = -sign;
+        cuts.push({ ...c, after: sign });
+    }
+    return { arg: { k: coords.k, s: coords.s }, period: Q.TWO, cuts, fraction: r };
+}
+
+// Exact sign chart for lhs-rhs. Keep the original syntax so that a
+// pole survives cancellation. Unsupported algebra never falls back to sampling.
+export function trigSignChart(n, v) {
+    if (n.type !== 'rel' || nodeSize(n) > 200) return null;
+    try {
+        const { node, atoms } = normalizeAngles(n, v);
+        if (!atoms.length || atoms.length > 24) return null;
+        const expression = add(node.lhs, neg(node.rhs));
+        if (atoms.length === 1) {
+            const atom = atoms[0];
+            const known = n.lhs === atom ? givenAngle(atom.name, n.rhs) : n.rhs === atom ? givenAngle(atom.name, n.lhs) : null;
+            const basic = unitChart(expression, atom, v, known);
+            if (basic) return basic;
+        }
+        const coords = coordinates(atoms, v);
+        return coords ? polynomialChart(expression, coords) : null;
     } catch {
         return null;
     }

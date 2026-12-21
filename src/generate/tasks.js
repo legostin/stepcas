@@ -979,6 +979,85 @@ const GEN = {
         const b = sign === 1 ? '2pi/3' : 'pi/3';
         return equation(task, [f === 'sin' ? ['0', 'pi/' + a] : cosineZeros, [b, '2pi'], ['-' + b, '2pi']]);
     },
+    'trig-ineq'(g, level) {
+        // Build an arc on the unit circle in twelfths of pi, then project
+        // it to x. No equation solver or interval library is involved.
+        const a = g.int(1, 4),
+            u = kx(a);
+        const closed = g.pick([true, false]),
+            above = g.pick([true, false]);
+        const op = (above ? '>' : '<') + (closed ? '=' : '');
+        const pi = (t) => {
+            const r = q(t).div(12 * a);
+            if (r.isZero()) return '0';
+            return (r.n === 1n ? '' : r.n === -1n ? '-' : String(r.n)) + 'pi' + (r.d === 1n ? '' : '/' + r.d);
+        };
+        let task,
+            left,
+            right,
+            lc = closed,
+            hc = closed;
+        const period = level === 1 ? 24 : 12;
+        if (level === 1) {
+            const sine = g.pick([true, false]),
+                positive = g.pick([true, false]);
+            const radius = positive ? 4 : 8,
+                center = sine ? 6 : 0;
+            task = '2' + (sine ? 'sin' : 'cos') + '(' + u + ') ' + op + ' ' + (positive ? '1' : '-1');
+            left = center - radius;
+            right = center + radius;
+            if (!above) [left, right] = [right, left + period];
+        } else if (level === 2) {
+            const tangent = g.pick([true, false]),
+                positive = g.pick([true, false]);
+            task = (tangent ? 'tan' : 'cot') + '(' + u + ') ' + op + ' ' + (positive ? '1' : '-1');
+            const start = tangent ? -6 : 0,
+                root = positive ? 3 : tangent ? -3 : 9;
+            if (tangent === above) {
+                left = root;
+                right = start + period;
+                hc = false;
+            } else {
+                left = start;
+                right = root;
+                lc = false;
+            }
+        } else {
+            const sine = g.pick([true, false]),
+                c = g.pick([1, 2, 3]);
+            task = '4' + (sine ? 'sin' : 'cos') + '(' + u + ')^2 ' + op + ' ' + c;
+            // arcsin(sqrt(c)/2) equals (c+1)pi/12 for c = 1, 2, 3.
+            const center = sine ? 0 : 6,
+                radius = c + 1;
+            left = center - radius;
+            right = center + radius;
+            if (above) [left, right] = [right, left + period];
+        }
+        // The general solution is stored on [0,T). Level 3 asks for
+        // a closed segment, so its right endpoint may also be included.
+        const bounded = level === 3;
+        const lo = bounded ? g.pick([-12 * a, 0]) : 0;
+        const hi = bounded ? lo + 24 * a : period;
+        const pieces = [];
+        for (let t = period * Math.ceil((lo - right) / period); t + left <= hi; t += period) {
+            const l = Math.max(lo, t + left),
+                h = Math.min(hi, t + right);
+            const lClosed = l > t + left || lc;
+            const hClosed = (h < t + right || hc) && (h < hi || bounded);
+            if (l < h) pieces.push((lClosed ? '[' : '(') + pi(l) + '; ' + pi(h) + (hClosed ? ']' : ')'));
+            else if (l === h && lClosed && hClosed) pieces.push('{' + pi(l) + '}');
+        }
+        const set = setText(pieces);
+        if (bounded)
+            return {
+                op: 'ineq',
+                task,
+                interval: [pi(lo), pi(hi)],
+                answer: { set },
+                prompt: msg('generate.tasks.solve_on_interval', { lo: pi(lo), hi: pi(hi) }),
+            };
+        return { op: 'ineq', task, answer: { base: set, period: pi(period) }, prompt: msg('generate.tasks.solve_inequality') };
+    },
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

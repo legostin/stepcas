@@ -7,7 +7,9 @@ import { eachLanguage, inLanguage, msg, notation, wordsPattern } from '../i18n/i
 import { affineSystem, systemOf, unionSystems } from './systemcheck.js';
 import { polynomialEquation } from './systemdomain.js';
 import { tex } from './common.js';
-import { boundedStart, integerSuffix, restrictSeries } from './trigwork.js';
+import { integerSuffix } from './arcwork.js';
+import { combineArcs, asArcs } from './arcs.js';
+import { boundedStart, restrictSeries } from './trigwork.js';
 import { combinePeriods } from './periods.js';
 import { IntervalSet } from './intervals.js';
 import { expandNames, studentLine } from './student.js';
@@ -140,6 +142,10 @@ function parametric(input, vars, read) {
 }
 
 function combine(branches, join) {
+    if (branches.some((b) => b.arcs)) {
+        const arcs = combineArcs(branches.map(asArcs), join);
+        return arcs ? { arcs, formula: formulaOf(branches, join), branches, join } : unsupported();
+    }
     if (branches.some((b) => b.periodic)) {
         if (branches.some((b) => !b.periodic && !b.set?.isEmpty())) return unsupported();
         const periodic = combinePeriods(
@@ -166,7 +172,7 @@ function singleVariable(spec, ctx, start) {
     // Infer the unknown only from an isolated left-hand side.
     const first = spec.parts[0].value;
     if (!ctx.periodic && !ctx.afterRelation && typeof first === 'string' && /π|pi/i.test(first)) {
-        const name = /^\s*([a-zA-Z])\s*=/.exec(first)?.[1];
+        const name = /^\s*([a-zA-Z])\s*(?:=|∈|\bin\b|\\in\b)/.exec(first)?.[1];
         if (name && (!ctx.v || ctx.v === name)) {
             ctx.v = name;
             ctx.periodic = true;

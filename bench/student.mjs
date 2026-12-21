@@ -95,6 +95,34 @@ function submissions(a, lang) {
     add('Interval endpoints', 'finished', arc, general, pass(points.join('; ')));
     add('Interval endpoints', 'incorrect', arc, general, wrong('0; ' + points.join('; ')));
     add('Interval endpoints', 'incorrect', arc, general, wrong(points.slice(0, -1).join('; ')));
+    // The height on the unit circle is at least 1/2 on [pi/6,5pi/6].
+    const high = '2sin(' + a + 'x)>=1';
+    const reduced = pass('sin(' + a + 'x)>=1/2');
+    const left = 'pi/' + 6 * a + '+2pi*k/' + a,
+        right = '5pi/' + 6 * a + '+2pi*k/' + a;
+    const arcLine = 'x∈[' + left + '; ' + right + ']';
+    add('Repeating intervals', 'finished', high, reduced, pass(left + '<=x<=' + right), pass(arcLine));
+    add('Repeating intervals', 'incorrect', high, reduced, wrong('x∈(' + left + '; ' + right + ']'));
+    add('Repeating intervals', 'incorrect', high, wrong('x∈[pi/' + 6 * a + '; 5pi/' + 6 * a + ']'));
+    add('Repeating intervals', 'incorrect', '-2sin(' + a + 'x)<=-1', wrong('sin(' + a + 'x)<=1/2'), wrong(arcLine));
+    const tangent = 'tan(' + a + 'x)>=1';
+    const rising = 'x∈[pi/' + 4 * a + '+pi*m/' + a + '; pi/' + 2 * a + '+pi*m/' + a;
+    add('Poles and brackets', 'finished', tangent, pass(rising + ')'));
+    add('Poles and brackets', 'incorrect', tangent, wrong(rising + ']'));
+    const fractionTrig = 'sin(' + a + 'x)/sin(' + a + 'x)>0';
+    add('Poles and brackets', 'finished', fractionTrig, pass('sin(' + a + 'x)!=0'), pass('x∈(pi*n/' + a + '; pi*(n+1)/' + a + ')'));
+    add('Poles and brackets', 'incorrect', fractionTrig, wrong('ℝ'));
+    const onSegment = 'sin(' + a + 'x)>=0; x∈[0;2pi/' + a + ']';
+    const firstPiece = '[0; pi/' + a + ']';
+    add('Isolated endpoints', 'finished', onSegment, pass(firstPiece + ' ∪ {2pi/' + a + '}'));
+    add('Isolated endpoints', 'incorrect', onSegment, wrong(firstPiece));
+    const double = 'sin(' + 2 * a + 'x)';
+    const productTrig = 'sin(' + a + 'x)cos(' + a + 'x)';
+    add('Trig identities', 'identity', double, pass('2' + productTrig));
+    add('Trig identities', 'incorrect', double, wrong(productTrig));
+    const cancelled = 'tan(' + a + 'x)cos(' + a + 'x)';
+    add('Trig identities', 'identity', cancelled, pass('sin(' + a + 'x); cos(' + a + 'x)!=0'));
+    add('Trig identities', 'incorrect', cancelled, wrong('sin(' + a + 'x)'));
     // Non-table angles still need a different proof.
     add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=1/3', kind: 'unsupported' });
     return tasks;
@@ -102,6 +130,7 @@ function submissions(a, lang) {
 
 const outcomes = {
     finished: ['correct', true, true],
+    identity: ['correct', true, null],
     progress: ['correct', true, false],
     incorrect: ['incorrect', false, false],
     conditional: ['conditional', null, false],
@@ -196,6 +225,7 @@ const report = [
     '',
     '- A full match requires every step, the final verdict and the first issue line to agree with the labels.',
     '- The final verdict includes validity and whether the solution is complete. A valid intermediate result can still need work.',
+    '- A standalone identity has no final solution set. Its expected completion flag is null.',
     '- Each transition must have the expected verdict and physical line number. The inputs include blank lines, indentation and both LF and CRLF.',
     '- First errors count only submissions with mathematical errors. Pending checks, invalid input and unsupported problems are scored separately from mistakes.',
     '- Labels come from the constructions in [student.mjs](student.mjs). The suite omits feedback wording and does not use the solver to generate labels.',

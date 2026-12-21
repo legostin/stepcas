@@ -65,8 +65,12 @@ export const MODES = [
     {
         id: 'inequality',
         label: 'Inequalities',
-        fields: [{ key: 'q', label: 'Inequality', placeholder: '(x - 1)(x + 3)/(x - 5) >= 0', main: true }, V],
-        families: ['linear-ineq', 'quad-ineq', 'rat-ineq', 'log-ineq', 'exp-ineq'],
+        fields: [
+            { key: 'q', label: 'Inequality', placeholder: '(x - 1)(x + 3)/(x - 5) >= 0', main: true },
+            V,
+            { key: 'interval', label: 'Restrict to', placeholder: '[0; 2pi]', size: 'sm' },
+        ],
+        families: ['linear-ineq', 'quad-ineq', 'rat-ineq', 'log-ineq', 'exp-ineq', 'trig-ineq'],
     },
     {
         id: 'system',
