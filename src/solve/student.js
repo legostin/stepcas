@@ -9,6 +9,8 @@ import { approxOf, exactZero, simp, tex } from './common.js';
 import { solveEquation } from './equation.js';
 import { domainSet, solveInequality } from './inequality.js';
 import { IntervalSet, intervalTex, parseIntervalSet } from './intervals.js';
+import { piCoefficient } from './periods.js';
+import { indexedLine, integerSuffix, trigLine } from './trigwork.js';
 import { ratParts } from './signs.js';
 
 const relation = (n) => n.type === 'rel' || n.type === 'chain';
@@ -127,7 +129,12 @@ export function studentLine(input, ctx) {
             new RegExp(`^\\s*(?:${wordsPattern('none')}|${wordsPattern('all')})\\.\\s*$`, 'i').test(input)
         )
             input = input.trimEnd().slice(0, -1);
-        if (typeof input === 'string' && setNotation(input, ctx.afterRelation)) {
+        const setInput = typeof input === 'string' && setNotation(input, ctx.afterRelation);
+        if (!setInput || integerSuffix.test(input)) {
+            const indexed = indexedLine(input, ctx);
+            if (indexed) return indexed;
+        }
+        if (setInput) {
             const v = ctx.v ?? 'x';
             const letter = /^\s*([a-zA-Z])\s*(?:∈|\\in\b|in\b)/.exec(input)?.[1];
             const name = letter && ctx.names?.[letter] ? letter : v;
@@ -160,6 +167,8 @@ export function studentLine(input, ctx) {
         const v = ctx.v ?? 'x';
         const rows = node.type === 'list' ? node.items : [node];
         const main = rows[0];
+        const trig = trigLine(node, v, formula);
+        if (trig) return trig;
         if (nodeSome(node, unsafe)) return { formula, ...unknown() };
         // Accept a bare list of roots after an equation, including the shorthand x=2, -2.
         const values = equation(main) && main.lhs.name === v && rows.length > 1 ? [main.rhs, ...rows.slice(1)] : rows;
@@ -202,6 +211,7 @@ export function comparable(a, b) {
     for (const x of ends(a)) {
         for (const y of right) {
             if ((x.q && y.q) || Math.abs(x.x - y.x) > 1e-10 * Math.max(1, Math.abs(x.x), Math.abs(y.x))) continue;
+            if (piCoefficient(x.node) && piCoefficient(y.node)) continue;
             const difference = add(x.node, neg(y.node));
             if (radicalSign(difference) === null && exactZero(difference) !== true) return false;
         }

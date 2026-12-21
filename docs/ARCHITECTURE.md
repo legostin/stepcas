@@ -239,6 +239,13 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   square roots and compares opposite signs by reducing to earlier radicals. Over-budget comparisons
   give no verdict. `solve/elimination.js` explains each branch of the substitution and
   displays the rejected candidates. The system solver and checker share this exact analysis.
+  `solve/trigexact.js` converts related angles to a rational polynomial using the tangent of
+  half the angle. It removes repeated and forbidden factors, counts real roots with a Sturm sequence,
+  and matches factors against sine grids. Floating point only proposes rational cuts for those grids.
+  Exact signs between every pair of cuts certify the order of the roots. The omitted angle π gets a
+  separate check. `solve/periods.js` compares rational offsets modulo a common period and selects
+  interval roots by exact integer bounds. `solve/trigwork.js` reads integer indices, splits alternating
+  signs by parity and produces witnesses for incorrect families.
   `solve/verify.js` compares adjacent states. `solve/coach.js` reads the submitted form to recognise explicit
   answers and suggest the next move. Parsed nodes live in `step.data`, independently of the solver’s TeX.
   Matching a student's method to a specific solver trace would require richer data in those traces.

@@ -159,7 +159,8 @@ test('a selected practice topic produces a fresh problem, bilingual guidance and
                 const task = randomTask('check', seed, t.id, lang);
                 const level = t.level ?? 1 + (Math.floor(seed / MODES.find((m) => m.id === 'check').families.length) % 3);
                 const expected = E.generateTask(t.family, { seed, level });
-                assert.equal(task.fields.q, expected.task.replace(/;\s*/g, ' and '));
+                const input = expected.interval ? expected.task + '; x∈[' + expected.interval.join('; ') + ']' : expected.task.replace(/;\s*/g, ' and ');
+                assert.equal(task.fields.q, input);
                 assert.equal(task.prompt, expected.prompt.in(lang));
                 const view = run('check', task.fields, lang);
                 assert.equal(view.kind, 'start', t.id);
@@ -191,7 +192,8 @@ test('a worked example only receives the first nonblank problem and preserves de
     for (const q of ['x=1 or x=2', '2x>0 and x<1', 'x+y=5 and xy=6 and x!=0', 'x+ = 2', '(x+1)^2']) assert.equal(run('check', { q }).worked, null, q);
     assert.equal(run('equation', { q: 'x^2-1' }).practice, 'x^2-1 = 0');
     assert.equal(run('equation', { q: 'x^2+1=0', complex: true }).practice, undefined);
-    assert.equal(run('equation', { q: 'sin(x)=0', interval: '[0;pi]' }).practice, undefined);
+    assert.equal(run('equation', { q: 'sin(x)=0', interval: '[0;pi]' }).practice, 'sin(x)=0; x∈[0;pi]');
+    assert.equal(run('equation', { q: 'sin(x)=0', interval: '[0;1]' }).practice, undefined);
 });
 
 test('the three quadratic practice topics suggest different first moves without revealing the solutions', () => {
@@ -467,5 +469,31 @@ test('the practice editor preserves temporary letters, gives a return hint and p
         const wrong = run('check', { q: q.replace('x=±1', 'x=1') }, lang);
         assert.equal(wrong.firstIssueLine, 9);
         assert.equal(run('check', { q }, lang).complete, true);
+    }
+});
+
+test('interval practice keeps the original endpoints and returns the selected roots for copying', () => {
+    for (const lang of ['en', 'ru']) {
+        for (const [q, iv, expected] of [
+            ['sin(u)=0', '[0;2pi)', '0; pi'],
+            ['cos(u)=0', '(-pi/2;pi/2)', '∅'],
+        ]) {
+            const source = q + '; u∈' + iv;
+            const start = run('check', { q: '\n  ' + source + '\n u=0' }, lang);
+            assert.deepEqual(start.worked.fields, { q, v: 'u', interval: iv });
+            const answer = run('equation', start.worked.fields, lang);
+            assert.equal(answer.practice, source);
+            assert.equal(answer.answerText, expected);
+            assert.match(answer.extras[0].tex, /mathbb/);
+            assert.equal(answer.steps.at(-1).tex, answer.answerTex);
+            assert.equal(run('check', { q: source + '\n' + answer.answerText }, lang).complete, true);
+        }
+        for (const [q, en, ru] of [
+            ['sin(2x)=cos(x)', /double angle/, /двойного угла/],
+            ['sin(3x)+sin(2x)+sin(x)=0', /outer angles/, /крайними углами/],
+            ['sin(x)^2-sin(x)=0; x∈[0;2pi]', /quadratic/, /замену/],
+            ['sin(x)=0; x∈[0;2pi)\nx=pi*k', /endpoints/, /конца/],
+        ])
+            assert.match(run('check', { q }, lang).hint, lang === 'en' ? en : ru);
     }
 });

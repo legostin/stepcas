@@ -9,7 +9,7 @@ const opt = (s) => (s == null || String(s).trim() === '' ? undefined : String(s)
 // mode → its call of the engine, on the fields of modes.js
 const SOLVE = {
     check: (f, lang) => E.checkSolution(f.q, { lang }),
-    equation: (f) => E.solveEquation(f.q, opt(f.v) ?? null, { domain: f.complex ? 'complex' : 'real', interval: opt(f.interval) }),
+    equation: (f, lang) => E.solveEquation(f.q, opt(f.v) ?? null, { lang, domain: f.complex ? 'complex' : 'real', interval: opt(f.interval) }),
     inequality: (f) => E.solveInequality(f.q, opt(f.v) ?? null),
     system: (f) => {
         const rels = systemLines(f.q);
@@ -293,7 +293,7 @@ export function run(modeId, fields, lang = 'en') {
         read: null,
     };
     if (view.ok) {
-        const input = practiceInput(modeId, f, lang);
+        const input = practiceInput(modeId, modeId === 'equation' ? { ...f, v: r.v } : f, lang);
         if (input) {
             const start = E.checkSolution(input, { lang });
             if (start.code === 'input' && workedProblem(start, input)?.mode === modeId) view.practice = input;
@@ -314,12 +314,12 @@ export function run(modeId, fields, lang = 'en') {
             if (before) view.pos += before.index + before[0].length;
         }
     }
-    if (r.ok && r.inInterval?.length) {
-        const sep = lang === 'ru' ? ';\\ ' : ',\\ ';
-        view.extras.push({
-            label: lang === 'ru' ? 'Корни на промежутке' : 'Roots in the interval',
-            tex: r.inInterval.map((x) => E.toTex(x.node, { lang })).join(sep),
-        });
+    if (r.ok && Array.isArray(r.inInterval)) {
+        const roots = r.inInterval;
+        view.extras.push({ label: lang === 'ru' ? 'Общее решение' : 'General solution', tex: view.answerTex });
+        view.answerTex = roots.length ? roots.map((x) => E.toTex(x.node, { lang })).join(lang === 'ru' ? ';\\ ' : ',\\ ') : '\\varnothing';
+        view.answerText = roots.length ? roots.map((x) => E.toText(x.node, { lang })).join('; ') : '∅';
+        if (view.steps.at(-1)?.final) view.steps.at(-1).tex = view.answerTex;
     }
     try {
         if (mode) view.read = preview(mode, f, lang);
@@ -339,7 +339,11 @@ export function randomTask(modeId, seed, topicId, lang = 'en') {
     const s = (x) => (x == null ? '' : typeof x === 'string' ? x : E.toText(E.asNode(x), { lang: 'en' }));
     const f = { q: t.task };
     if (modeId === 'check' && t.op === 'system') f.q = t.task.replace(/;\s*/g, ' and ');
-    if (t.interval) f.interval = `[${s(t.interval[0])}; ${s(t.interval[1])}]`;
+    if (t.interval) {
+        const interval = `[${s(t.interval[0])}; ${s(t.interval[1])}]`;
+        if (modeId === 'check') f.q += '; ' + (t.v || 'x') + '∈' + interval;
+        else f.interval = interval;
+    }
     if (t.segment) [f.a, f.b, f.kind] = [s(t.segment[0]), s(t.segment[1]), t.kind];
     if (t.bounds) [f.a, f.b] = [s(t.bounds[0]), s(t.bounds[1])];
     if (t.at != null) f.at = s(t.at);

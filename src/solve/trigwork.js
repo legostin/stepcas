@@ -1,0 +1,120 @@
+// solve/trigwork — read integer-indexed answers and check exact periodic steps.
+import { freeVars, mapNode, num, numValue, nodeSome } from '../core/ast.js';
+import { parse } from '../core/parse.js';
+import { eachLanguage, msg } from '../i18n/index.js';
+import { IntervalSet, intervalTex, parseIntervalSet } from './intervals.js';
+import { tex } from './common.js';
+import { angle, comparePeriods, linearPi, progression, selectPeriods, seriesTex } from './periods.js';
+import { exactTrig, trigAtom } from './trigexact.js';
+
+const unknown = () => ({ kind: 'unsupported', code: 'periodic', feedback: msg('solve.student.periodicUnknown') });
+const fail = (code, feedback) => ({ kind: 'incorrect', code, feedback });
+const pass = (code, feedback) => ({ kind: 'correct', code, feedback });
+export const integerSuffix = /\s*[,;]?\s*\b([a-zA-Z])\s*(?:∈|\\in\b|in\b)\s*(?:ℤ|Z|\\mathbb\s*\{Z\})\s*$/u;
+
+// On even and odd indices, (-1)^(ak+b) is a constant. Require integer
+// coefficients and a genuine linear progression in each parity class.
+function family(n, v, index) {
+    if (n.type !== 'rel' || n.op !== '=') return null;
+    const lhs = angle(n.lhs, v);
+    if (!lhs) return null;
+    const alternating = nodeSome(n.rhs, (x) => x.type === 'pow' && numValue(x.base)?.eq(-1) && freeVars(x.exp).includes(index));
+    const series = [];
+    for (const parity of alternating ? [0, 1] : [0]) {
+        const rhs = alternating
+            ? mapNode(n.rhs, (x) => {
+                  if (x.type !== 'pow' || !numValue(x.base)?.eq(-1)) return;
+                  const parts = linearPi(x.exp, index);
+                  if (!parts || !parts[0].isInt() || !parts[1].isZero() || !parts[2].isInt() || !parts[3].isZero()) return;
+                  return num(parts[0].add(parts[2].mul(parity)).n % 2n ? -1 : 1);
+              })
+            : n.rhs;
+        const terms = linearPi(rhs, index);
+        if (!terms || !terms[0].isZero() || !terms[2].isZero() || terms[3].isZero()) return null;
+        const base = terms[1].sub(lhs.s).add(terms[3].mul(parity)).div(lhs.k);
+        const step = terms[3].mul(alternating ? 2 : 1).div(lhs.k);
+        series.push(progression(base, step));
+    }
+    return series;
+}
+
+export function indexedLine(input, ctx) {
+    if (!ctx.periodic || !ctx.v) return null;
+    const suffix = typeof input === 'string' && integerSuffix.exec(input);
+    if (!suffix && !ctx.index && typeof input === 'string' && !/[nkm]/.test(input)) return null;
+    if (!suffix && typeof input === 'string' && /[∈∪∅ℝ]|\\in\b/.test(input)) return null;
+    const source = suffix ? input.slice(0, suffix.index) : input;
+    const node = typeof source === 'string' ? parse(source, { lang: ctx.lang, vars: [ctx.v] }) : source;
+    const names = freeVars(node).filter((v) => v !== ctx.v);
+    if (!names.length && !suffix) return null;
+    const index = suffix?.[1] ?? ctx.index ?? names[0];
+    if (!suffix && !ctx.index && (!['n', 'k', 'm'].includes(index) || ctx.names?.[index])) return null;
+    if (names.length !== 1 || index !== names[0] || ctx.names?.[index]) return suffix ? unknown() : null;
+    const rows = node.type === 'list' ? node.items : [node];
+    const parts = rows.map((n) => family(n, ctx.v, index));
+    if (parts.some((p) => !p)) return unknown();
+    const formula = eachLanguage((l) => tex(node, l) + ',\\quad ' + index + '\\in\\mathbb{Z}');
+    return { node, formula, periodic: parts.flat(), index, explicitSeries: rows.every((n) => n.lhs.type === 'sym' && n.lhs.name === ctx.v) };
+}
+
+export function trigLine(node, v, formula) {
+    if (node.type === 'list' && node.items.every((n) => n.type === 'rel' && n.op === '=')) {
+        const parts = node.items.map((n) => trigLine(n, v));
+        if (parts.every((p) => p?.periodic)) return { node, formula, periodic: parts.flatMap((p) => p.periodic) };
+    }
+    if (node.type !== 'rel' || node.op !== '=' || !nodeSome(node, (n) => trigAtom(n) && freeVars(n).includes(v))) return null;
+    const periodic = exactTrig(node, v);
+    return periodic ? { node, main: node, periodic, formula } : { formula, ...unknown() };
+}
+
+export function comparePeriodic(a, b, v) {
+    if (!a.periodic && !a.set?.isEmpty()) {
+        if (!a.set?.isFinite() || !b.periodic?.length) return unknown();
+        return fail('infinite-answer', msg('solve.student.infiniteAnswer'));
+    }
+    if (!b.periodic && !b.set?.isEmpty()) {
+        if (!b.set?.isFinite() || !a.periodic?.length) return unknown();
+        return fail('finite-answer', msg('solve.student.finiteAnswer'));
+    }
+    const changes = comparePeriods(a.periodic ?? [], b.periodic ?? []);
+    if (!changes) return unknown();
+    const { lost, added } = changes;
+    const p = { lost: (l) => (lost.length ? seriesTex(lost[0], v, l) : ''), added: (l) => (added.length ? seriesTex(added[0], v, l) : '') };
+    if (lost.length || added.length) {
+        const [code, key] =
+            lost.length && added.length
+                ? ['changed-series', 'solve.student.changedSeries']
+                : lost.length
+                  ? ['lost-series', 'solve.student.lostSeries']
+                  : ['extra-series', 'solve.student.extraSeries'];
+        return { ...fail(code, msg(key, p)), lostSeries: lost, addedSeries: added };
+    }
+    return pass('same-series', msg('solve.student.sameSeries'));
+}
+
+// A bounded task fixes the interval for the entire derivation. Restrict
+// periodic steps, but never silently discard an outside value in a final list.
+export function boundedStart(input, ctx) {
+    if (typeof input !== 'string') return null;
+    const m = /^(.+?);\s*([a-zA-Z])\s*(?:∈|in\b|\\in\b)\s*([[(].*[\])])\s*$/.exec(input);
+    if (!m) return null;
+    const [, source, v, interval] = m;
+    const node = parse(source, { lang: ctx.lang });
+    if ((ctx.v && ctx.v !== v) || freeVars(node).length !== 1 || freeVars(node)[0] !== v) return null;
+    const row = trigLine(node, v);
+    if (!row || row.kind) return row;
+    const set = parseIntervalSet(interval, ctx.lang, v);
+    if (set.parts.length !== 1) return unknown();
+    ctx.v = v;
+    ctx.range = set;
+    const formula = eachLanguage((l) => tex(node, l) + ',\\quad ' + v + '\\in ' + intervalTex(set, l));
+    return restrictSeries({ ...row, formula, interval }, ctx);
+}
+
+export function restrictSeries(row, ctx) {
+    if (!ctx.range || !row.periodic) return row;
+    const selected = selectPeriods(row.periodic, ctx.range.parts[0]);
+    if (!selected) return unknown();
+    const { periodic, ...rest } = row;
+    return { ...rest, series: periodic, domain: ctx.range, set: IntervalSet.points(selected) };
+}

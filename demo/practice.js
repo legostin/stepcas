@@ -14,6 +14,10 @@ const choices = [
     ['radical-eq', 'Radical equations', 'Иррациональные уравнения'],
     ['rational-eq', 'Rational equations', 'Дробные уравнения'],
     ['abs-eq', 'Absolute value equations', 'Уравнения с модулем'],
+    ['trig-series-eq', 'Sine and cosine series of solutions', 'Серии корней синуса и косинуса', 1],
+    ['trig-series-eq', 'Double angles and zero products', 'Двойной угол и разложение на множители', 2],
+    ['trig-series-eq', 'Three equally spaced angles', 'Три угла с равным шагом', 3],
+    ['trig-eq-interval', 'Roots in an interval', 'Отбор корней на промежутке'],
     ['linear-ineq', 'Linear inequalities', 'Линейные неравенства'],
     ['quad-ineq', 'Quadratic inequalities', 'Квадратные неравенства'],
     ['rat-ineq', 'Rational inequalities', 'Дробные неравенства'],
@@ -45,9 +49,13 @@ export const PRACTICE_FAMILIES = [...new Set(TOPICS.map((t) => t.family))];
 // never a student's attempt, even when the latter is invalid.
 export function workedProblem(check, input) {
     const first = check.steps[0]?.data;
-    if (first?.kind !== 'start' || first.header) return null;
+    if (first?.kind !== 'start' || first.header || first.index) return null;
     const q = input.split(/\r\n?|\n/)[first.line - 1]?.trim();
     if (!q) return null;
+    if (first.interval) {
+        const equation = q.replace(/;\s*[a-zA-Z]\s*(?:∈|in\b|\\in\b).*$/, '').trim();
+        return { mode: 'equation', fields: { q: equation, v: check.v, interval: first.interval } };
+    }
     if (first.join === 'and' && check.vars && first.branches.every((n) => n?.type === 'rel' && n.op === '=')) {
         const equations = q.split(/\s+(?:and|и)\s+|\s*∧\s*/i);
         return equations.length === first.branches.length ? { mode: 'system', fields: { q: equations.join('\n') } } : null;
@@ -76,10 +84,11 @@ export function systemLines(input) {
 
 export function practiceInput(mode, fields, lang) {
     if (mode === 'system') return systemLines(fields.q).join(lang === 'ru' ? ' и ' : ' and ');
-    if ((mode === 'equation' || mode === 'inequality') && !fields.interval && !fields.complex && !/[;\n]/.test(fields.q)) {
+    if ((mode === 'equation' || mode === 'inequality') && !fields.complex && !/[;\n]/.test(fields.q)) {
         const q = fields.q.trim();
         // solveEquation accepts a bare expression as an equation with zero on the right.
-        return mode === 'equation' && !q.includes('=') ? q + ' = 0' : q;
+        const problem = mode === 'equation' && !q.includes('=') ? q + ' = 0' : q;
+        return fields.interval ? problem + '; ' + (fields.v || 'x') + '∈' + fields.interval : problem;
     }
     return null;
 }

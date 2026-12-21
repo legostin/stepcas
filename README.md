@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 218 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 307 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -115,7 +115,7 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 35 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 39 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
 From a supported equation, inequality or system, **Try this problem in Check steps** opens a fresh attempt
@@ -126,6 +126,37 @@ Open **Examples** to search the library in English or Russian. Try `Eight inters
 In **Check steps**, select **Correct**, **Mistakes** or **Check candidates** to search just that
 type of student work. Searching and filtering leave the draft untouched. Selecting an example loads it
 into the corresponding editor.
+
+Try [three sines in English](https://legostin.github.io/stepcas/#m=check&lang=en&topic=trig-series-eq-3&q=sin%283x%29%2Bsin%282x%29%2Bsin%28x%29%3D0%0Asin%282x%29%282cos%28x%29%2B1%29%3D0%0Asin%282x%29%3D0%20or%20cos%28x%29%3D-1%2F2%0A%0A1%29%20x%3Dpi%2Ak%2F2%0A2%29%20x%3D%C2%B12pi%2F3%2B2pi%2Ak)
+or [двойной угол с разбором по случаям](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=trig-series-eq-2&q=sin%282x%29%3Dcos%28x%29%0A2sin%28x%29cos%28x%29%3Dcos%28x%29%0Acos%28x%29%282sin%28x%29-1%29%3D0%0A%0Acos%28x%29%3D0%3A%0A%20%20x%3Dpi%2F2%2Bpi%2An%0A%0Asin%28x%29%3D1%2F2%3A%0A%20%20x%3D%28-1%29%5En%2Api%2F6%2Bpi%2An).
+Separate the cases with `or` or put each case under its own heading. A single integer index
+can represent two alternating families.
+
+```text
+sin(2x)=cos(x)
+2sin(x)cos(x)=cos(x)
+cos(x)(2sin(x)-1)=0
+
+cos(x)=0:
+  x=pi/2+pi*n
+
+sin(x)=1/2:
+  x=(-1)^n*pi/6+pi*n
+```
+
+For a [bounded problem](https://legostin.github.io/stepcas/#m=check&lang=en&topic=trig-eq-interval&q=sin%28x%29%3D1%2F2%3B%20x%E2%88%88%5B0%3B2pi%5D%0Ax%3D%28-1%29%5En%2Api%2F6%2Bpi%2An%0A%7Bpi%2F6%3B5pi%2F6%7D),
+write the interval on the first line. An integer-indexed answer is an intermediate step.
+Finish with the roots inside the interval. Try [including an excluded endpoint](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=trig-eq-interval&q=sin%28x%29%3D0%3B%20x%E2%88%88%5B0%3B2pi%29%0Ax%3Dpi%2Ak%0A0%3Bpi%3B2pi) to see which step fails.
+
+```text
+sin(x)=0; x∈[0;2pi)
+x=pi*k
+0; pi
+```
+
+The checker compares whole families over a common period using exact rational multiples of π.
+It can name a missing family even if the proposed answer contains infinitely many valid roots.
+A non-table angle such as `arcsin(1/3)` is outside these checks. See the [limits](docs/API.md#checking-student-work).
 
 Try [substitution in English](https://legostin.github.io/stepcas/#m=check&lang=en&topic=shifted-power-eq-1&q=x%5E4-5x%5E2%2B4%3D0%0Alet%20t%3Dx%5E2%0At%5E2-5t%2B4%3D0%0A%28t-1%29%28t-4%29%3D0%0At%3D1%20or%20t%3D4%0A%0At%3D1%3A%0A%20%20x%5E2%3D1%0A%20%20x%3D%C2%B11%0A%0At%3D4%3A%0A%20%20x%5E2%3D4%0A%20%20x%3D%C2%B12)
 or [замена переменной на русском](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=shifted-power-eq-1&q=x%5E4-5x%5E2%2B4%3D0%0A%D0%BF%D1%83%D1%81%D1%82%D1%8C%20t%3Dx%5E2%0At%5E2-5t%2B4%3D0%0A%28t-1%29%28t-4%29%3D0%0At%3D1%20%D0%B8%D0%BB%D0%B8%20t%3D4%0A%0At%3D1%3A%0A%20%20x%5E2%3D1%0A%20%20x%3D%C2%B11%0A%0At%3D4%3A%0A%20%20x%5E2%3D4%0A%20%20x%3D%C2%B12).
@@ -476,7 +507,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-There are 35 families of exam-style tasks. The generators construct the expected answers independently
+There are 36 families of exam-style tasks. The generators construct the expected answers independently
 of the solver. The same seed gives the same task with a given generator version.
 
 ```js
@@ -516,7 +547,7 @@ with SymPy and flags cases it cannot verify. The benchmark uses numeric toleranc
 including system answers. Separate tests check exact signs, equivalence and case coverage.
 The [report](bench/REPORT.md) measures this corpus only.
 
-The 1272 generated cases include 1260 reproducible tasks and 12 earlier power exercises preserved
+The 1308 generated cases include 1296 reproducible tasks and 12 earlier power exercises preserved
 in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
 writing files. This check is part of `npm run check`.
 
@@ -532,7 +563,7 @@ resulting points in the original equations. The JavaScript solver uses squaring 
 | ОГЭ | 54 | 100% | 0 | 100% |
 | ЕНТ | 67 | 100% | 0 | 100% |
 | First-year course | 190 | 100% | 0 | 100% |
-| Generated | 1272 | 100% | 0 | 100% |
+| Generated | 1308 | 100% | 0 | 100% |
 
 A wrong answer counts against the engine. A refusal only counts as unsolved. New methods check their answers by
 substituting them back.
@@ -544,10 +575,11 @@ The suite checks each transition, the first issue line and whether a derivation 
 It includes a wrong intermediate step followed by the right answer, a missing case and a squaring
 step that needs a later check. The expected verdicts are specified independently of the solver.
 
-On this suite, [the earlier version](https://github.com/legostin/stepcas/commit/8c0f92e132fa4ef85bc020891702ac715848ab9c)
-matched 288 of 448 submissions. [The version with substitutions](https://github.com/legostin/stepcas/commit/81a2a6d83f4d259652c9beae8b55027361150202)
-matched all 448. The difference comes from the templates that use substitutions. These are 28 synthetic
-templates with eight choices of constants in two languages. The figures describe those templates only.
+Running the same 40 synthetic templates with eight choices of constants in two languages gave
+448 full matches out of 640 for [the previous version](https://github.com/legostin/stepcas/commit/e9ec1e73fbcb89d00070687544fd4ed466b21f06)
+and 640 for the version with periodic checks. The comparison uses the same labels for both versions.
+The transition from `x^2=4` to `sin(x)=0` now counts as a mathematical error because the sets have
+different cardinalities. These numbers describe regression coverage on these templates only.
 
 ## How it compares
 
@@ -560,7 +592,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 1815 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 1851 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 

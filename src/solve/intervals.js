@@ -1,5 +1,6 @@
 // solve/intervals — IntervalSet (unions of intervals with exact ends), printing and reading sets typed by people.
 
+import { piCoefficient } from './periods.js';
 import { radicalSign } from './surd.js';
 import { Q, MathError } from '../core/rational.js';
 import { num, numValue, add, neg, nodeSome } from '../core/ast.js';
@@ -32,6 +33,9 @@ export function cmpEnd(a, b) {
     const d = a.x - b.x;
     if (Math.abs(d) <= 1e-10 * Math.max(1, Math.abs(a.x), Math.abs(b.x))) {
         if (a.node && b.node && !a.approx && !b.approx) {
+            const left = piCoefficient(a.node),
+                right = piCoefficient(b.node);
+            if (left && right) return left.cmp(right);
             const sign = radicalSign(add(a.node, neg(b.node)));
             if (sign !== null) return sign;
         }

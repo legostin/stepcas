@@ -7,6 +7,8 @@ import { eachLanguage, inLanguage, msg, notation, wordsPattern } from '../i18n/i
 import { affineSystem, systemOf, unionSystems } from './systemcheck.js';
 import { polynomialEquation } from './systemdomain.js';
 import { tex } from './common.js';
+import { boundedStart, integerSuffix, restrictSeries } from './trigwork.js';
+import { combinePeriods } from './periods.js';
 import { IntervalSet } from './intervals.js';
 import { expandNames, studentLine } from './student.js';
 import { casesTex, sortVars } from './systems.js';
@@ -138,6 +140,14 @@ function parametric(input, vars, read) {
 }
 
 function combine(branches, join) {
+    if (branches.some((b) => b.periodic)) {
+        if (branches.some((b) => !b.periodic && !b.set?.isEmpty())) return unsupported();
+        const periodic = combinePeriods(
+            branches.map((b) => b.periodic ?? []),
+            join,
+        );
+        return periodic ? { periodic, formula: formulaOf(branches, join), branches, join } : unsupported();
+    }
     let set = join === 'or' ? IntervalSet.empty() : IntervalSet.all();
     for (const b of branches) {
         if (!b.set) return unsupported();
@@ -151,9 +161,22 @@ function movedError(part, offset) {
 }
 
 function singleVariable(spec, ctx, start) {
+    const last = spec.parts.at(-1).value;
+    // checkStep may start with a family, without the original trig equation.
+    // Infer the unknown only from an isolated left-hand side.
+    const first = spec.parts[0].value;
+    if (!ctx.periodic && !ctx.afterRelation && typeof first === 'string' && /π|pi/i.test(first)) {
+        const name = /^\s*([a-zA-Z])\s*=/.exec(first)?.[1];
+        if (name && (!ctx.v || ctx.v === name)) {
+            ctx.v = name;
+            ctx.periodic = true;
+        }
+    }
+    const index = ctx.periodic && typeof last === 'string' && integerSuffix.exec(last)?.[1];
+    if (index) ctx = { ...ctx, index };
     const parts = [];
     for (const p of spec.parts) {
-        const row = studentLine(p.value, ctx);
+        const row = restrictSeries(studentLine(p.value, ctx), ctx);
         if (row.kind) return movedError(row, start + p.offset);
         parts.push(row);
     }
@@ -161,7 +184,13 @@ function singleVariable(spec, ctx, start) {
     const row = parts[0];
     // A semicolon list of equations has always meant alternatives in student work.
     if (row.node?.type === 'list' && row.node.items.every((n) => n.type === 'rel' && n.op === '=')) {
-        return { ...row, branches: (row.written ?? row.node).items.map((n) => studentLine(n, ctx)), join: 'or' };
+        return {
+            ...row,
+            branches: (row.written ?? row.node).items.map((n) =>
+                restrictSeries(studentLine(n, row.index ? { ...ctx, periodic: true, index: row.index } : ctx), ctx),
+            ),
+            join: 'or',
+        };
     }
     return row;
 }
@@ -197,6 +226,10 @@ export function workLine(input, ctx, previous, scope = {}) {
         return rows.map((q) => equation({ value: q.value, offset: inner.offset + q.offset }));
     }
     try {
+        if (!previous && !prefix) {
+            const bounded = boundedStart(input, ctx);
+            if (bounded) return bounded;
+        }
         if (!prefix && ctx.vars && typeof input === 'string' && /∈|\sin\s/.test(input)) {
             const row = parametric(input, ctx.vars, read);
             if (row) return row;

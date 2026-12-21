@@ -1,11 +1,13 @@
 // solve/bindings — introduce a local name without changing the current solution set.
-import { freeVars, isConst, nodeSize, nodeSome, numValue, rel, substitute, sym } from '../core/ast.js';
+import { freeVars, isConst, nodeSize, nodeSome, numValue, fn, num, rel, substitute, sym } from '../core/ast.js';
 import { parse } from '../core/parse.js';
 import { MathError } from '../core/rational.js';
 import { msg, wordsPattern } from '../i18n/index.js';
 import { tex, texB } from './common.js';
 import { intervalTex } from './intervals.js';
 import { comparable, expandNames, studentLine } from './student.js';
+import { exactTrig, tableValue, trigAtom } from './trigexact.js';
+import { angle, combinePeriods, piCoefficient, piNode, seriesTex } from './periods.js';
 import { radicalSign } from './surd.js';
 import { allowedAt } from './systemdomain.js';
 import { showPairs } from './systemcheck.js';
@@ -21,8 +23,48 @@ function excludesPair(value, pair) {
     });
 }
 
-function checkDomain(previous, value, guards, ctx) {
+// A restriction on a sine or cosine substitution must keep the entire
+// original answer. Each progression visits a finite set of phases modulo 2pi.
+function checkRange(previous, value, arg, name, guards, ctx, failure) {
+    if (!guards.length) return null;
+    if (guards.some((g) => freeVars(g).some((v) => v !== name))) return unknown();
+    let budget = 400;
+    const families = previous.periodic ?? previous.set.pointList.map((x) => ({ base: piCoefficient(x.node) }));
+    for (const { base, period } of families) {
+        if (!base) return unknown();
+        const count = period ? period.mul(arg.k).div(2).d : 1n;
+        if (count > BigInt(budget)) return unknown();
+        budget -= Number(count);
+        for (let i = 0; i < Number(count); i++) {
+            const x = period ? base.add(period.mul(i)) : base;
+            const t = tableValue(value.name, arg.k.mul(x).add(arg.s));
+            if (!t) return unknown();
+            for (const guard of guards) {
+                const allowed = allowedAt(guard, { [name]: t });
+                if (allowed == null) return unknown();
+                if (!allowed)
+                    return failure((l) =>
+                        period ? seriesTex({ base: x, period: period.mul(Number(count)) }, ctx.v, l) : tex(sym(ctx.v), l) + ' = ' + tex(piNode(x), l),
+                    );
+            }
+        }
+    }
+    return null;
+}
+
+function checkDomain(previous, value, guards, ctx, name) {
     const failure = (excluded) => ({ kind: 'incorrect', code: 'substitution-domain', feedback: msg('solve.student.substitutionDomain', { excluded }) });
+    if (previous.periodic || previous.series) {
+        const arg = trigAtom(value) && angle(value.args[0], ctx.v);
+        if (!arg) return unknown();
+        if (value.name === 'sin' || value.name === 'cos') return checkRange(previous, value, arg, name, guards, ctx, failure);
+        if (guards.length || !previous.periodic) return unknown();
+        const denominator = fn(value.name === 'tan' ? 'cos' : 'sin', value.args[0]);
+        const poles = exactTrig(rel('=', denominator, num(0)), ctx.v);
+        const lost = poles && combinePeriods([previous.periodic, poles], 'and');
+        if (!lost) return unknown();
+        return lost.length ? failure((l) => seriesTex(lost[0], ctx.v, l)) : null;
+    }
     if (previous.system) {
         const pairs = previous.system.pairs;
         if (!pairs?.length) return unknown();
@@ -48,6 +90,7 @@ function checkDomain(previous, value, guards, ctx) {
 function feedback(definition) {
     const { lhs, rhs } = definition;
     const name = texB(lhs);
+    if (rhs.type === 'fn' && ['sin', 'cos'].includes(rhs.name)) return msg('solve.student.trigName', { name });
     if ((rhs.type === 'pow' && numValue(rhs.exp)?.eq(2)) || (rhs.type === 'fn' && ['sqrt', 'abs'].includes(rhs.name)))
         return msg('solve.student.nonnegativeName', { name });
     if (rhs.type === 'pow' && numValue(rhs.base)?.isPos()) return msg('solve.student.positiveName', { name });
@@ -57,7 +100,7 @@ function feedback(definition) {
 // A plain "t = ..." only introduces a fresh name. Once bound, t=1 is
 // a mathematical claim to check, even if it appears in a case heading.
 export function definitionOf(input, previous, ctx, names) {
-    if (previous?.kind || !(previous?.set || previous?.system) || !(ctx.v || ctx.vars)) return null;
+    if (previous?.kind || !(previous?.set || previous?.periodic || previous?.system) || !(ctx.v || ctx.vars)) return null;
     const variables = ctx.vars ?? [ctx.v];
     let written = input;
     let explicit = false;
@@ -72,7 +115,8 @@ export function definitionOf(input, previous, ctx, names) {
             if (!name || variables.includes(name) || names?.[name] || isConst(sym(name))) return explicit ? { result: invalid() } : null;
             written = parse(source, { lang: ctx.lang, vars: variables });
         }
-        const [first, ...guards] = written?.type === 'list' ? written.items : [written];
+        const [first, ...restrictions] = written?.type === 'list' ? written.items : [written];
+        const guards = restrictions.flatMap((g) => (g.type === 'chain' ? g.ops.map((op, i) => rel(op, g.items[i], g.items[i + 1])) : [g]));
         const name = first?.lhs?.name;
         if (
             first?.type !== 'rel' ||
@@ -92,7 +136,7 @@ export function definitionOf(input, previous, ctx, names) {
             return explicit ? { formula, result: invalid() } : null;
         if (nodeSize(value) > 256 || Object.keys(names ?? {}).length >= 8) return { formula, result: unknown() };
         const next = { ...names, [name]: value };
-        const error = checkDomain(previous, value, guards, { ...ctx, names: next });
+        const error = checkDomain(previous, value, guards, { ...ctx, names: next }, name);
         if (error) return { formula, result: error };
         const definition = rel('=', first.lhs, value);
         return { formula, written, definition, names: next, result: { kind: 'correct', code: 'substitution', feedback: feedback(definition) } };

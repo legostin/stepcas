@@ -6,6 +6,7 @@ import { Poly } from '../core/poly.js';
 import { toText } from '../core/print.js';
 import { approxC, approxOf, approxTex, close, exactZero, simpOr, tex } from './common.js';
 import { IntervalSet, intervalTex, intervalText, parseIntervalSet } from './intervals.js';
+import { piCoefficient, selectPeriods } from './periods.js';
 import { N_SYM, familiesTex } from './families.js';
 import { msg, notation, eachLanguage, decimalIn, DEFAULT_LANGUAGE } from '../i18n/index.js';
 
@@ -151,6 +152,11 @@ export function toIntervalOpt(iv, lang = DEFAULT_LANGUAGE) {
 /** Roots of the families that lie in a bounded interval (exact nodes, ascending). */
 export function rootsOnInterval(fams, set) {
     const p = set.parts[0];
+    const series = fams.map((f) => ({ base: piCoefficient(f.base), period: piCoefficient(f.period) }));
+    if (series.every((f) => f.base && f.period) && piCoefficient(p.lo.node) && piCoefficient(p.hi.node)) {
+        const exact = selectPeriods(series, p);
+        return exact?.map((n) => mkRoot(n)) ?? null;
+    }
     const lo = p.lo.x;
     const hi = p.hi.x;
     const out = [];
@@ -158,7 +164,7 @@ export function rootsOnInterval(fams, set) {
         if (!(f.p > 0)) continue;
         const n0 = Math.ceil((lo - f.b) / f.p - 1e-9);
         const n1 = Math.floor((hi - f.b) / f.p + 1e-9);
-        if (n1 - n0 > 400) return null;
+        if (!Number.isSafeInteger(n0) || !Number.isSafeInteger(n1) || n1 - n0 > 400) return null;
         for (let n = n0; n <= n1; n++) {
             const node = simpOr(add(f.base, mul(num(n), f.period)));
             const x = approxOf(node);

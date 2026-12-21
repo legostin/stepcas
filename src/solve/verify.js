@@ -4,9 +4,10 @@ import { add, neg, mul, pow, sym, num, nodeEquals, freeVars, substitute, rel } f
 import { step } from '../core/steps.js';
 import { eachLanguage, msg } from '../i18n/index.js';
 import { exactZero, simp, tex, texB } from './common.js';
-import { intervalTex } from './intervals.js';
+import { IntervalSet, intervalTex } from './intervals.js';
 import { ratParts } from './signs.js';
 import { comparable, solutions } from './student.js';
+import { comparePeriodic } from './trigwork.js';
 import { readWork } from './blocks.js';
 import { compareSystems, systemTransition } from './systemcheck.js';
 import { completed, nextHint } from './coach.js';
@@ -136,9 +137,10 @@ function relations(a, b, v, required) {
 // Explain what changed in the student's notation only after proving
 // equivalence in the original coordinates. Keep pending checks visible.
 function explainSubstitution(a, b, verdict) {
-    if (verdict.kind !== 'correct' || !['unchanged', 'simplified', 'balanced', 'same-solutions', 'same-system'].includes(verdict.code)) return verdict;
+    if (verdict.kind !== 'correct' || !['unchanged', 'simplified', 'balanced', 'same-solutions', 'same-series', 'same-system'].includes(verdict.code))
+        return verdict;
     const branches = b.branches ?? [b];
-    const impossible = branches.find((r) => r.using && r.set?.isEmpty() && equation(r.written));
+    const impossible = branches.find((r) => r.using && (r.set?.isEmpty() || r.periodic?.length === 0) && equation(r.written));
     if (impossible) return pass('unreachable', msg('solve.student.unreachable', { case: texB(impossible.written), definition: texB(impossible.using[0]) }));
     const active = (r) => r.using || r.branches?.some((p) => p.using);
     if (active(a) && !active(b)) return pass('back-substitution', msg('solve.student.restored'));
@@ -156,6 +158,17 @@ function compare(a, b, v, required) {
             if (!required || local.kind !== 'correct') return local;
         }
         return systemTransition(a, b, required);
+    }
+    if (a.periodic || b.periodic) {
+        if (required) return unknown();
+        if (b.part && a.join === 'or') {
+            const i = b.part - 1;
+            return comparePeriodic(a.branches[i], b.branches[i], v);
+        }
+        if ((a.periodic?.length === 0 && b.set) || (b.periodic?.length === 0 && a.set)) {
+            return relations({ ...a, set: a.set ?? IntervalSet.empty() }, { ...b, set: b.set ?? IntervalSet.empty() }, v);
+        }
+        return comparePeriodic(a, b, v);
     }
     if (!!a.set !== !!b.set) return { kind: 'unsupported', code: 'mixed', feedback: msg('solve.student.mixed') };
     try {
@@ -181,9 +194,11 @@ function compare(a, b, v, required) {
  * @import { Node } from '../core/ast.js'
  * @import { Step } from '../core/steps.js'
  * @import { Msg, Text } from '../i18n/index.js'
+ * @import { Q } from '../core/rational.js'
+ * @typedef {{base: Q, period: Q}} SolutionSeries Offsets and periods in units of pi.
  * @import { IntervalSet } from './intervals.js'
  * @typedef {'correct'|'incorrect'|'conditional'|'invalid'|'unsupported'} CheckKind
- * @typedef {{line: number, fromLine: number, part?: number, caseLine?: number, kind: CheckKind, code: string, feedback: Msg, lost?: IntervalSet, added?: IntervalSet, lostPairs?: Record<string, Node>[], addedPairs?: Record<string, Node>[], witness?: Node, pos?: number, len?: number}} StepCheck
+ * @typedef {{line: number, fromLine: number, part?: number, caseLine?: number, kind: CheckKind, code: string, feedback: Msg, lost?: IntervalSet, added?: IntervalSet, lostSeries?: SolutionSeries[], addedSeries?: SolutionSeries[], lostPairs?: Record<string, Node>[], addedPairs?: Record<string, Node>[], witness?: Node, pos?: number, len?: number}} StepCheck
  * @typedef {{v?: string, lang?: string, steps?: boolean}} CheckOptions
  * @typedef {{checks: StepCheck[], steps: Step[], firstIssueLine: number|null, complete: boolean|null, hint: Msg|null, v: string, vars?: string[]} & (
  *   {ok: true, kind: 'correct'|'incorrect'|'conditional', valid: boolean|null, answer: {text: Text, tex: Text}} |
@@ -205,6 +220,9 @@ function display(row, result) {
             kind,
             code: result?.code,
             node: row.written ?? node,
+            periodic: row.periodic ?? row.series,
+            interval: row.interval,
+            index: row.index,
             set,
             domain,
             part: row.part,

@@ -5,6 +5,8 @@ import { linearForm, Poly } from '../core/poly.js';
 import { msg } from '../i18n/index.js';
 import { exactZero, texB } from './common.js';
 import { coupledRadicals } from './radicalsystem.js';
+import { angle } from './periods.js';
+import { trigAtom } from './trigexact.js';
 import { radicalSign } from './surd.js';
 import { hasVariableDenominator, isGuard, squareCondition } from './systemdomain.js';
 
@@ -23,6 +25,7 @@ function isolated(n) {
 function explicit(row) {
     if (row.definition || row.using) return false;
     if (row.branches) return row.branches.every(explicit);
+    if (row.periodic) return !!row.explicitSeries;
     const n = row.node;
     if (!n) return !!row.set;
     if (n.type === 'chain') return n.items.length === 3 && constant(n.items[0]) && variable(n.items[1]) && constant(n.items[2]);
@@ -42,6 +45,7 @@ export function completed(row, vars) {
         );
         return !assigned.has(null) && vars.every((v) => assigned.has(v));
     }
+    if (row.periodic) return explicit(row);
     if (!row.set) return null;
     if (row.join === 'and' && row.set.isEmpty()) return false;
     return explicit(row);
@@ -57,7 +61,7 @@ function quadraticSubstitution(n) {
     nodeSome(n, (x) => {
         if (x.type === 'pow' && numValue(x.exp)?.eq(4)) choices.push(pow(x.base, 2));
         if (x.type === 'pow' && numValue(x.base)?.isPos() && variable(x.exp)) choices.push(x);
-        if (x.type === 'fn' && ['sqrt', 'log', 'lg', 'ln'].includes(x.name) && variable(x.args.at(-1))) choices.push(x);
+        if (x.type === 'fn' && ['sqrt', 'log', 'lg', 'ln', 'sin', 'cos', 'tan', 'cot'].includes(x.name) && variable(x.args.at(-1))) choices.push(x);
         return choices.length >= 6;
     });
     for (const value of choices) {
@@ -170,6 +174,37 @@ function nonlinearHint(branches) {
     return quadraticHint(branches.map((b) => b.node)) ?? msg('solve.student.hint.quadratics');
 }
 
+function trigHint(row) {
+    const series = row.periodic ?? row.series;
+    if (!series.length) return msg('solve.student.hint.noAngles');
+    if (row.index) return msg(row.series && row.explicitSeries ? 'solve.student.hint.selectIntegers' : 'solve.student.hint.dividePeriod');
+    if (row.join === 'or') return msg('solve.student.hint.seriesCases');
+    const n = row.node;
+    if (n?.type === 'rel') {
+        if ((product(n.lhs) && numValue(n.rhs)?.isZero()) || (product(n.rhs) && numValue(n.lhs)?.isZero())) return msg('solve.student.hint.product');
+        const [v] = freeVars(n);
+        const atoms = [];
+        nodeSome(n, (t) => {
+            if (trigAtom(t) && !constant(t)) atoms.push(t);
+            return false;
+        });
+        if (atoms.length === 2 && atoms[0].name === 'sin' && atoms[1].name === 'cos') {
+            const [a, b] = atoms.map((t) => angle(t.args[0], v));
+            if (a && b && a.k.eq(b.k.mul(2)) && a.s.eq(b.s.mul(2))) return msg('solve.student.hint.doubleAngle');
+        }
+        if (atoms.length === 3 && n.lhs.type === 'add' && atoms.every((t) => t.name === atoms[0].name && ['sin', 'cos'].includes(t.name))) {
+            const args = atoms.map((t) => angle(t.args[0], v));
+            if (args.every(Boolean)) {
+                const [a, b, c] = args.sort((a, b) => a.k.cmp(b.k));
+                if (!a.k.eq(b.k) && a.k.add(c.k).eq(b.k.mul(2)) && a.s.add(c.s).eq(b.s.mul(2))) return msg('solve.student.hint.pairAngles');
+            }
+        }
+        const substitution = quadraticSubstitution(n);
+        if (substitution) return substitution;
+    }
+    return msg('solve.student.hint.period');
+}
+
 export function nextHint(row, pending) {
     if (pending) return msg(row.system ? 'solve.student.hint.verifyPairs' : 'solve.student.hint.verify');
     if (row.definition) return msg('solve.student.hint.rewrite', { name: texB(row.definition.lhs) });
@@ -202,6 +237,9 @@ export function nextHint(row, pending) {
         if (row.system.nonlinear && row.branches.length === 2) return nonlinearHint(row.branches);
         return row.branches.some((b) => isolated(b.node)) ? msg('solve.student.hint.substitute') : msg('solve.student.hint.eliminate');
     }
+    if (row.series || row.periodic) return trigHint(row);
+    if (row.branches?.some((b) => b.series))
+        return msg(row.branches.every((b) => b.explicitSeries) ? 'solve.student.hint.selectIntegers' : 'solve.student.hint.seriesCases');
     if (!row.set) return null;
     const i = row.branches?.findIndex((b) => !explicit(b)) ?? -1;
     if (i >= 0) return msg('solve.student.hint.part', { part: i + 1, move: suggest(row.branches[i].node) });

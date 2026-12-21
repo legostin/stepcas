@@ -147,10 +147,10 @@ test('syntax positions are local to a line, and checking resumes after an unread
     assert.equal(short.checks.length, 1);
 });
 
-test('unsupported lines, periodic families and numeric answers receive no grade', () => {
+test('unsupported lines, non-table angles and numeric answers receive no grade', () => {
     for (const [a, b] of [
         ['cos(x)=x', 'x=0.7391'],
-        ['sin x=0', 'x=0'],
+        ['sin x=1/3', 'x=0'],
         ['tan x', 'sin x/cos x'],
         ['1/(x-x)', '1'],
         ['1/0', '0'],

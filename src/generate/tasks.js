@@ -952,6 +952,33 @@ const GEN = {
             [qs(q(base).pow(u)), base ** v],
         );
     },
+    'trig-series-eq'(g, level) {
+        // Offsets and periods follow directly from the unit circle and
+        // the factorizations below, independently of the trig solver.
+        const equation = (task, families) => ({ op: 'solve', task, prompt: SOLVE, answer: { families } });
+        const a = level === 3 ? g.int(2, 6) : g.int(1, 7);
+        const arg = (n) => (n === 1 ? '' : n) + 'x';
+        const sign = g.pick([1, -1]);
+        const period = '2pi/' + a;
+        const sine = [sign + 'pi/' + 6 * a, 5 * sign + 'pi/' + 6 * a].map((b) => [b, period]);
+        if (level === 1) {
+            if (g.pick([true, false])) return equation('sin(' + arg(a) + ') = ' + sign + '/2', sine);
+            const b = (sign === 1 ? 'pi' : '2pi') + '/' + 3 * a;
+            return equation('cos(' + arg(a) + ') = ' + sign + '/2', [
+                [b, period],
+                ['-' + b, period],
+            ]);
+        }
+        // cos(ax) (2 sin(ax) - sign) = 0
+        const cosineZeros = ['pi/' + 2 * a, 'pi/' + a];
+        if (level === 2) return equation('sin(' + arg(2 * a) + ') = ' + (sign === 1 ? '' : '-') + 'cos(' + arg(a) + ')', [cosineZeros, ...sine]);
+        // F(ax) (2 cos(x) + sign) = 0
+        const f = g.pick(['sin', 'cos']);
+        const term = (n) => f + '(' + arg(n) + ')';
+        const task = term(a + 1) + (sign === 1 ? ' + ' : ' - ') + term(a) + ' + ' + term(a - 1) + ' = 0';
+        const b = sign === 1 ? '2pi/3' : 'pi/3';
+        return equation(task, [f === 'sin' ? ['0', 'pi/' + a] : cosineZeros, [b, '2pi'], ['-' + b, '2pi']]);
+    },
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

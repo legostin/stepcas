@@ -10,7 +10,10 @@ import { N0, N1, PI, approxOf, exactZero, expd, isConstNode, orTex, outermost, r
 import { nodeQuadRoots, solveAnyPoly } from './polynomial.js';
 import { mkRoot, rootsTex } from './roots.js';
 import { msg, notation, eachLanguage } from '../i18n/index.js';
-import { ZZ, familyTex, mkFamily, periodN, plusTex, signedTex } from './families.js';
+import { radicalSign } from './surd.js';
+import { piNode } from './periods.js';
+import { exactTrig, recognizeAngle } from './trigexact.js';
+import { ZZ, familyTex, familiesTex, mergeFamilies, mkFamily, periodN, plusTex, signedTex } from './families.js';
 import { step } from '../core/steps.js';
 
 // ---------------------------------------------------------------- trigonometric equations
@@ -45,13 +48,15 @@ export function basicTrig(F, u, a, ctx) {
     if (!Number.isFinite(av)) return null;
     const eqT = (l) => `${tex(fn(F, u), l)} = ${tex(aS, l)}`;
     const title = msg('solve.trig.solve', { l: (l) => eqT(l) });
-    if ((F === 'sin' || F === 'cos') && Math.abs(av) > 1 + 1e-12) {
+    const bounded = F === 'sin' || F === 'cos';
+    const outside = bounded && radicalSign(add(mul(aS, aS), num(-1)));
+    if (outside === 1 || (outside === null && Math.abs(av) > 1 + 1e-12)) {
         return {
             families: [],
             steps: [step({ title: title, text: msg('solve.trig.only_takes_values_from_to_and', { f: TRIG_NAME[F], aS: (lng) => tex(aS, lng) }) })],
         };
     }
-    const is = (x) => Math.abs(av - x) < 1e-12 && exactZero(add(aS, num(-x))) !== false;
+    const is = (x) => Math.abs(av - x) < 1e-12 && exactZero(add(aS, num(-x))) === true;
     const twoPi = mul(num(2), PI);
     const halfPi = mul(num(Q.HALF), PI);
     let uf;
@@ -93,21 +98,16 @@ export function basicTrig(F, u, a, ctx) {
         uf = [[A, PI]];
         rule = msg('solve.trig.root_formula_2');
     }
-    // arctg(2 − √3) = π/12 and the like: a rational multiple of π with a small denominator
+    // Floating point proposes a table angle. Accept it only after
+    // verifying the original value exactly, including at a tangent pole.
     let recognized = null;
-    if (A && A.type !== 'num' && !(A.type === 'mul' && A.args.some((f) => f.type === 'sym' && f.name === 'pi')) && !(A.type === 'sym' && A.name === 'pi')) {
-        const r = approxOf(A) / Math.PI;
-        for (let d = 1; d <= 24 && Number.isFinite(r); d++) {
-            const n = Math.round(r * d);
-            // …and F of that angle really is a (arctg 10¹⁰ is within 1e-10 of π/2, but tg(π/2) is not 10¹⁰)
-            const Fv = approxOf(fn(F, mul(num(new Q(BigInt(n), BigInt(d))), PI)));
-            if (Math.abs(r * d - n) < 1e-10 && Number.isFinite(Fv) && Math.abs(Fv - av) <= 1e-9 * Math.max(1, Math.abs(av))) {
-                const B = simpOr(mul(num(new Q(BigInt(n), BigInt(d))), PI));
-                recognized = { from: A, to: B };
-                uf = uf.map(([b, P]) => [replaceNode(b, A, B), P]);
-                A = B;
-                break;
-            }
+    if (A && A.type === 'fn') {
+        const candidate = recognizeAngle(F, approxOf(A) / Math.PI, aS);
+        if (candidate) {
+            const B = piNode(candidate);
+            recognized = { from: A, to: B };
+            uf = uf.map(([b, P]) => [replaceNode(b, A, B), P]);
+            A = B;
         }
     }
     if (recognized) {
@@ -712,11 +712,84 @@ function equalTrig(E, ctx) {
     return { families, steps };
 }
 
+// Pair the outside terms of F(u-v) + b F(u) + F(u+v).
+function threeAngles(E, ctx) {
+    if (E.type !== 'add' || E.args.length !== 3) return null;
+    const terms = E.args.map((n) => trigTerm(n, ctx.v));
+    if (terms.some((t) => !t || !['sin', 'cos'].includes(t.F) || t.F !== terms[0].F)) return null;
+    for (const t of terms) {
+        t.linear = linArg(t.u, ctx.v);
+        if (!t.linear) return null;
+    }
+    const [a, mid, b] = terms.sort((a, b) => a.linear.k.cmp(b.linear.k));
+    if (!a.c.eq(b.c) || !a.linear.k.add(b.linear.k).eq(mid.linear.k.mul(2))) return null;
+    if (exactZero(add(a.linear.s, b.linear.s, mul(num(-2), mid.linear.s))) !== true) return null;
+    const gap = simpOr(add(b.u, neg(mid.u)));
+    const center = fn(mid.F, mid.u);
+    const outside = add(fn(a.F, a.u), fn(b.F, b.u));
+    const product = mul(num(2), center, fn('cos', gap));
+    const factor = simpOr(add(mul(num(a.c.mul(2)), fn('cos', gap)), num(mid.c)));
+    const first = basicTrig(mid.F, mid.u, N0, ctx);
+    const second = basicTrig('cos', gap, num(mid.c.neg().div(a.c.mul(2))), ctx);
+    if (!first || !second) return null;
+    return {
+        families: [...first.families, ...second.families],
+        steps: [
+            step({ title: msg('solve.trig.pairOutside'), rule: 'pair-outer-angles', tex: rel('=', outside, product) }),
+            step({ title: msg('solve.trig.factorCenter'), text: msg('solve.trig.product_is_zero_when_one_of'), tex: rel('=', mul(center, factor), N0) }),
+            ...first.steps,
+            ...second.steps,
+        ],
+    };
+}
+
+// A certified fallback after the shorter textbook transformations. Display
+// the polynomial, the exact root count and the separate missing angle.
+function halfAngle(E, ctx) {
+    const proof = {};
+    const roots = exactTrig(rel('=', E, N0), ctx.v, proof);
+    if (!roots || !proof.polynomial) return null;
+    const { k, s, polynomial, count, factors, angles, includePi, excludedPi } = proof;
+    const t = ctx.v === 't' ? 'u' : 't';
+    const theta = simpOr(add(mul(num(k), sym(ctx.v)), piNode(s)));
+    const families = mergeFamilies(roots.map((f) => mkFamily(piNode(f.base), piNode(f.period))));
+    const steps = [
+        step({
+            title: msg('solve.trig.halfAngle'),
+            rule: 'tangent-half-angle',
+            tex: eachLanguage((l) => '\\theta = ' + tex(theta, l) + ',\\quad ' + t + '=\\tan\\frac{\\theta}{2}'),
+            text: msg('solve.trig.halfAngleIdentity', { t }),
+        }),
+        step({ title: msg('solve.trig.reducePolynomial'), tex: rel('=', polynomial.toNode(t), N0), text: msg('solve.trig.removePoles') }),
+        step({
+            title: msg('solve.trig.countAngles', { count }),
+            rule: 'count-real-angles',
+            tex: angles.length
+                ? eachLanguage(
+                      (l) =>
+                          '\\theta\\in\\left\\{' +
+                          angles
+                              .slice()
+                              .sort((a, b) => a.cmp(b))
+                              .map((q) => tex(piNode(q), l))
+                              .join(notation(l).listTex) +
+                          '\\right\\}',
+                  )
+                : '\\varnothing',
+            text: msg('solve.trig.countExplanation'),
+            sub: factors.map(({ m, factor }) => step({ title: msg('solve.trig.angleFactor', { m }), tex: rel('=', factor.toNode(t), N0) })),
+        }),
+        step({ title: msg('solve.trig.checkPi'), text: msg(excludedPi ? 'solve.trig.piPole' : includePi ? 'solve.trig.piIncluded' : 'solve.trig.piExcluded') }),
+    ];
+    if (families.length) steps.push(step({ title: msg('solve.trig.repeatAngles'), tex: eachLanguage((l) => familiesTex(families, ctx.v, l)) }));
+    return { steps, families };
+}
+
 function trigMultiArg(E, tn, args, ctx) {
     const sp = sumToProduct(E, ctx);
     if (sp) return sp;
     // the textbook double-angle route first (sin 2x = cos x), then comparing the arguments (sin 3x = cos x)
-    return doubleAngle(E, tn, args, ctx) ?? equalTrig(E, ctx);
+    return doubleAngle(E, tn, args, ctx) ?? equalTrig(E, ctx) ?? threeAngles(E, ctx) ?? halfAngle(E, ctx);
 }
 
 function doubleAngle(E, tn, args, ctx) {

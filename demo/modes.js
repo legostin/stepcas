@@ -50,6 +50,7 @@ export const MODES = [
             'rational-eq',
             'abs-eq',
             'trig-eq-interval',
+            'trig-series-eq',
             'shifted-power-eq',
             'function-substitution-eq',
         ],
@@ -59,7 +60,7 @@ export const MODES = [
         label: 'Check steps',
         families: PRACTICE_FAMILIES,
         fields: [{ key: 'q', label: 'Problem first, then one step per line', placeholder: '2x + 3 = 7\n2x = 4\nx = 2', main: true, lines: 6, noPreview: true }],
-        note: 'Join equations with “and” and cases with “or”. Write a substitution on its own line, e.g. t=x². Indent steps after x=2: or 1). Blank lines are welcome anywhere.',
+        note: 'Join equations with “and” and cases with “or”. Write t=x² on its own line. Indent steps after x=2: or 1). Leave blank lines anywhere. Use x=πk for a family of roots. For a bounded task, start with sin(x)=0; x∈[0;2π).',
     },
     {
         id: 'inequality',

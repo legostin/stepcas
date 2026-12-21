@@ -1,7 +1,7 @@
 // solve/families — periodic families of roots x = base + period·n, n ∈ ℤ: making, merging (a family inside another,
 // two halves of one), printing in the school form, listing as roots.
 
-import { sym, add, mul, div, num } from '../core/ast.js';
+import { sym, add, mul, div, num, neg, numValue } from '../core/ast.js';
 import { msg, notation, inLanguage } from '../i18n/index.js';
 import { simpOr, approxOf, isZeroNode, tex } from './common.js';
 
@@ -56,10 +56,9 @@ export function familiesToRoots(fams) {
 
 /** Is family a (base a, period p) contained in family b? */
 function famSubset(a, b) {
-    const r = a.p / b.p;
-    if (Math.abs(r - Math.round(r)) > 1e-9 || Math.round(r) < 1) return false;
-    const d = (a.b - b.b) / b.p;
-    return Math.abs(d - Math.round(d)) <= 1e-9;
+    const ratio = numValue(simpOr(div(a.period, b.period)));
+    if (!ratio?.isInt() || !ratio.isPos()) return false;
+    return !!numValue(simpOr(div(add(a.base, neg(b.base)), b.period)))?.isInt();
 }
 
 /** Drop families contained in others; join m families with a common period into one with period/m. */
@@ -79,9 +78,9 @@ export function mergeFamilies(fams) {
                 const f = out[i];
                 const g = out[j];
                 if (Math.abs(f.p - g.p) > 1e-12 * Math.max(1, f.p)) continue;
-                const d = (g.b - f.b) / (f.p / 2);
-                const r = Math.round(d);
-                if (Math.abs(d - r) > 1e-9 || r % 2 === 0) continue;
+                if (!numValue(simpOr(div(f.period, g.period)))?.isOne()) continue;
+                const offset = numValue(simpOr(div(mul(num(2), add(g.base, neg(f.base))), f.period)));
+                if (!offset?.isInt() || offset.n % 2n === 0n) continue;
                 const first = Math.abs(g.b) < Math.abs(f.b) - 1e-12 ? g : f;
                 const nf = mkFamily(first.base, div(first.period, num(2)));
                 out = out.filter((x) => x !== f && x !== g);

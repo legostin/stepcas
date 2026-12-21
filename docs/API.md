@@ -640,7 +640,12 @@ Classes and methods (steps say what we do and why):
   arguments (tg A = ±tg B ⇒ A = ±B + πn; sin A = ±cos B ⇒ A = π/2 ∓ B + 2πn or …; tg A = ctg B ⇒
   A = π/2 − B + πn: tg 3x = tg x → πn after the ОДЗ, sin 3x = cos x → π/8 + πn/2, π/4 + πn), fractions with
   trig in the denominator (sin x/(1 − cos x) = 0: numerator = 0, the ОДЗ drops the rest → π + 2πn); a
-  table-angle guess for arctg a etc. is kept only if F of it really is a (arctg 10¹⁰ is not π/2). Roots are families
+  table-angle guess for arctg a etc. is kept only if F of it really is a (arctg 10¹⁰ is not π/2).
+  Three equally spaced sine or cosine terms with equal outer coefficients can be factored by pairing
+  the outside terms (`pair-outer-angles`). For some remaining equations with related frequencies,
+  `tangent-half-angle` reduces the problem to a rational polynomial in tan(θ/2), counts its distinct
+  real roots and checks θ = π separately. For example, try `solveTrig('sin(3x)=2sin(x)')`.
+  Roots are families
   `{base, period, param: 'n'}` in `families`, `roots[k].family`; `answer.tex` RU:
   `x = (-1)^{n}\frac{\pi}{6} + \pi n,\ n \in \mathbb{Z}`, `x = \pm\frac{3\pi}{4} + 2\pi n`;
   EN: `x = \frac{\pi}{6} + 2\pi n,\quad x = \frac{5\pi}{6} + 2\pi n`. Families are merged (πn and
@@ -717,6 +722,27 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
 - Equations and inequalities are compared by their real solution sets. You can finish with `x=±2`,
   `x=-2; x=2`, `{-2; 2}`, `∅`, `R`, an interval or a union. After a relation a bare constant or list
   of constants is a set of candidate values. Separate equations on one line denote alternatives.
+- For a trigonometric equation, give all the families of roots. For instance,
+  `checkStep('sin(x)=1/2', 'x=(-1)^k*pi/6+pi*k, k∈ℤ')` accepts the same set as
+  `x=pi/6+2pi*n or x=5pi/6+2pi*n`. The letters `k`, `n` and `m` can stand for an integer without
+  a suffix. Declare other index letters explicitly, e.g. `j in Z`. A change of index, a reversed
+  progression and splitting into even and odd terms are allowed. Use one integer index per family.
+  Each side of an indexed equation must be affine in its own variable once the parity is fixed.
+  An intermediate form like `2x=pi/3+pi*n` still needs to be solved for x. For a comparison
+  between two families, start with an isolated variable, e.g. `checkStep('x=pi*k', 'x=-pi*n')`.
+  A substitution can include a range such as `t=sin(x); -1<=t<=1`. The checker tests the range on
+  the original roots and can report which family an incorrect restriction would remove.
+- To select roots, put a single bounded interval on the **problem line**, for example
+  `sin(x)=0; x∈[0;2pi)`. This interval applies to every periodic step. Finish with `0; pi` or
+  `{0; pi}`. Writing `x=pi*k` is valid progress. Including `2pi` in the final list is an error.
+  Both endpoints must be rational multiples of π, including zero.
+- The periodic checker supports isolated sin, cos, tan and cot with exact table values including multiples
+  of π/12, π/8 and π/10, known angles such as `cos(x)=cos(pi/7)` and some rational expressions in these functions. The polynomial route requires arguments
+  of the form mθ + jπ/2 with integers m and j, |m| ≤ 16 and θ = ax + bπ for rational a and b.
+  It removes poles, including those of cancelled factors. It requires all real roots to be accounted
+  for on certified angle grids. Identities, unrecognised angles such as `arcsin(1/3)` and problems
+  beyond the limits can return `unsupported`. Limits include degree 48, 4096 terms expanded per
+  common-period comparison and 400 candidates per interval selection. Sampled agreement cannot pass a step.
 - Expressions must agree in both value and domain. Append inequality restrictions after a semicolon, e.g.
   `x+1; x!=1`. Restrictions only apply to that line. Repeat them wherever still needed. On a relation
   restrictions narrow its solution set, e.g. `x+6=x^2; x>=0`.
@@ -817,8 +843,7 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
   `x+y=1 and y=0/x`, the edit `2) xy=0` adds the forbidden pair `(0, 1)`. Keep the restriction by writing
   `x+y=1 and xy=0 and x!=0`. The extra conditions in a full line of student work may be polynomial
   disequalities such as `x!=1` or inequalities with `<`, `<=`, `>` or `>=`. The solver itself takes exactly two equalities.
-- The checker cannot assess an assigned method or a justification in prose. Periodic
-  solution families and numeric root searches fall outside the supported checks. Expression sampling only
+- The checker cannot assess an assigned method, a justification in prose or a numeric root search. Expression sampling only
   provides counterexamples. Agreement at a few sample points cannot earn a positive verdict.
 
 `complete` is true for a correct derivation ending in an explicit answer such as a set, isolated variable,
@@ -831,7 +856,9 @@ Each entry of `checks` describes one transition with `fromLine`, `line`, `kind`,
 `feedback` message. Depending on the diagnosis it can include `lost` and `added` as IntervalSets, a
 counterexample `witness` as a node, or zero-based `pos` and `len` within the affected line. The codes
 `lost-pairs`, `extra-pairs` and `pairs-changed` carry `lostPairs` and `addedPairs`, arrays of objects
-mapping variable names to exact AST nodes. An empty array indicates no change in that direction. After a syntax
+mapping variable names to exact AST nodes. The codes `lost-series`, `extra-series` and `changed-series`
+carry `lostSeries` and `addedSeries`. Each entry is `{base, period}` with two rational `Q` values
+in units of π, so an entry represents (base + period · n)π for integer n. An empty array indicates no change in that direction. After a syntax
 error, the next transition is uncheckable. Later pairs are still compared. Each display step represents
 one written line, with its number and verdict in `data`, the AST in `data.node` when parsed as an expression
 or relation, and the applicable `data.domain` or `data.set` where available. Multi-part steps expose
@@ -1048,8 +1075,12 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `generateTask('shifted-power-eq', {level, seed})` covers biquadratics, shifted squares with one
   inadmissible value and four roots with nested radicals. `generateTask('function-substitution-eq', {level, seed})`
   covers quadratics in a square root, an exponential and a logarithm.
-- `TASK_KINDS` includes 35 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
-  trigonometric equations with roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
+- `generateTask('trig-series-eq', {level, seed})` gives a sine or cosine equation at level 1,
+  a double-angle equation at level 2 and three equally spaced angles at level 3.
+  Each `answer.families` entry contains two strings for the offset and period in radians.
+  The construction allows overlapping families. Use `trig-eq-interval` for a finite selection.
+- `TASK_KINDS` includes 36 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+  trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.
 - `generateTask(kind, {seed, level})` → `{family, level, seed, op, task, prompt (a message), answer, …}` — built

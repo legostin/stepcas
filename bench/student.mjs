@@ -74,8 +74,29 @@ function submissions(a, lang) {
     add('Two substitutions', 'progress', radicals, ...letters);
     add('Two substitutions', 'finished', radicals, ...letters, pass('1) x=' + A), pass('2) y=' + B));
     add('Two substitutions', 'incorrect', radicals, ...letters, wrong('1) x=' + a));
-    // A periodic restriction on an infinite domain cannot be graded as a finite list.
-    add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=0', kind: 'unsupported' });
+    // The old unsupported transition is now an exact mismatch.
+    add('Periodic answers', 'incorrect', 'x^2=' + A, wrong('sin(x)=0'));
+    const zero = 'sin(' + a + 'x)=0';
+    const angle = pass(a + 'x=pi*k');
+    add('Periodic answers', 'progress', zero, angle);
+    add('Periodic answers', 'finished', zero, angle, pass('x=pi*(n+1)/' + a + ', n∈ℤ'));
+    add('Periodic answers', 'incorrect', zero, angle, wrong('x=2pi*k/' + a));
+    add('Periodic answers', 'incorrect', zero, wrong('x=0'));
+    add('Periodic answers', 'incorrect', zero, wrong('x=pi*k/' + 2 * a));
+    const half = 'sin(' + a + 'x)=1/2';
+    const firstArc = 'x=pi/' + 6 * a + '+2pi*k/' + a;
+    const bothArcs = pass(firstArc + ' ' + or + ' x=5pi/' + 6 * a + '+2pi*k/' + a);
+    add('Alternating indices', 'finished', half, bothArcs, pass('x=(-1)^k*pi/' + 6 * a + '+pi*k/' + a));
+    add('Alternating indices', 'incorrect', half, wrong(firstArc));
+    add('Alternating indices', 'incorrect', half, bothArcs, wrong('x=(-1)^(k+1)*pi/' + 6 * a + '+pi*k/' + a));
+    const arc = 'sin(x)=0; x∈(0;' + a + 'pi]';
+    const general = pass('x=pi*k');
+    const points = Array.from({ length: a }, (_, i) => i + 1 + 'pi');
+    add('Interval endpoints', 'finished', arc, general, pass(points.join('; ')));
+    add('Interval endpoints', 'incorrect', arc, general, wrong('0; ' + points.join('; ')));
+    add('Interval endpoints', 'incorrect', arc, general, wrong(points.slice(0, -1).join('; ')));
+    // Non-table angles still need a different proof.
+    add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=1/3', kind: 'unsupported' });
     return tasks;
 }
 

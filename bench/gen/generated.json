@@ -19322,5 +19322,857 @@
     "27"
    ]
   }
+ },
+ {
+  "id": "gen-trig-series-eq-1-01",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 1,
+  "seed": 36100,
+  "op": "solve",
+  "task": "cos(4x) = -1/2",
+  "answer": {
+   "families": [
+    [
+     "2pi/12",
+     "2pi/4"
+    ],
+    [
+     "-2pi/12",
+     "2pi/4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-1-02",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 1,
+  "seed": 36101,
+  "op": "solve",
+  "task": "sin(4x) = 1/2",
+  "answer": {
+   "families": [
+    [
+     "1pi/24",
+     "2pi/4"
+    ],
+    [
+     "5pi/24",
+     "2pi/4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-1-03",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 1,
+  "seed": 36102,
+  "op": "solve",
+  "task": "sin(7x) = -1/2",
+  "answer": {
+   "families": [
+    [
+     "-1pi/42",
+     "2pi/7"
+    ],
+    [
+     "-5pi/42",
+     "2pi/7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-1-04",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 1,
+  "seed": 36103,
+  "op": "solve",
+  "task": "cos(7x) = -1/2",
+  "answer": {
+   "families": [
+    [
+     "2pi/21",
+     "2pi/7"
+    ],
+    [
+     "-2pi/21",
+     "2pi/7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-1-05",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 1,
+  "seed": 36104,
+  "op": "solve",
+  "task": "sin(3x) = -1/2",
+  "answer": {
+   "families": [
+    [
+     "-1pi/18",
+     "2pi/3"
+    ],
+    [
+     "-5pi/18",
+     "2pi/3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-1-06",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 1,
+  "seed": 36106,
+  "op": "solve",
+  "task": "sin(3x) = 1/2",
+  "answer": {
+   "families": [
+    [
+     "1pi/18",
+     "2pi/3"
+    ],
+    [
+     "5pi/18",
+     "2pi/3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-1-07",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 1,
+  "seed": 36107,
+  "op": "solve",
+  "task": "sin(5x) = -1/2",
+  "answer": {
+   "families": [
+    [
+     "-1pi/30",
+     "2pi/5"
+    ],
+    [
+     "-5pi/30",
+     "2pi/5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-1-08",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 1,
+  "seed": 36108,
+  "op": "solve",
+  "task": "cos(x) = -1/2",
+  "answer": {
+   "families": [
+    [
+     "2pi/3",
+     "2pi/1"
+    ],
+    [
+     "-2pi/3",
+     "2pi/1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-1-09",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 1,
+  "seed": 36109,
+  "op": "solve",
+  "task": "sin(6x) = 1/2",
+  "answer": {
+   "families": [
+    [
+     "1pi/36",
+     "2pi/6"
+    ],
+    [
+     "5pi/36",
+     "2pi/6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-1-10",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 1,
+  "seed": 36111,
+  "op": "solve",
+  "task": "sin(x) = 1/2",
+  "answer": {
+   "families": [
+    [
+     "1pi/6",
+     "2pi/1"
+    ],
+    [
+     "5pi/6",
+     "2pi/1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-1-11",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 1,
+  "seed": 36115,
+  "op": "solve",
+  "task": "cos(6x) = 1/2",
+  "answer": {
+   "families": [
+    [
+     "pi/18",
+     "2pi/6"
+    ],
+    [
+     "-pi/18",
+     "2pi/6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-1-12",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 1,
+  "seed": 36116,
+  "op": "solve",
+  "task": "cos(6x) = -1/2",
+  "answer": {
+   "families": [
+    [
+     "2pi/18",
+     "2pi/6"
+    ],
+    [
+     "-2pi/18",
+     "2pi/6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-2-01",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 2,
+  "seed": 36200,
+  "op": "solve",
+  "task": "sin(14x) = cos(7x)",
+  "answer": {
+   "families": [
+    [
+     "pi/14",
+     "pi/7"
+    ],
+    [
+     "1pi/42",
+     "2pi/7"
+    ],
+    [
+     "5pi/42",
+     "2pi/7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-2-02",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 2,
+  "seed": 36202,
+  "op": "solve",
+  "task": "sin(6x) = -cos(3x)",
+  "answer": {
+   "families": [
+    [
+     "pi/6",
+     "pi/3"
+    ],
+    [
+     "-1pi/18",
+     "2pi/3"
+    ],
+    [
+     "-5pi/18",
+     "2pi/3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-2-03",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 2,
+  "seed": 36203,
+  "op": "solve",
+  "task": "sin(10x) = -cos(5x)",
+  "answer": {
+   "families": [
+    [
+     "pi/10",
+     "pi/5"
+    ],
+    [
+     "-1pi/30",
+     "2pi/5"
+    ],
+    [
+     "-5pi/30",
+     "2pi/5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-2-04",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 2,
+  "seed": 36204,
+  "op": "solve",
+  "task": "sin(2x) = -cos(x)",
+  "answer": {
+   "families": [
+    [
+     "pi/2",
+     "pi/1"
+    ],
+    [
+     "-1pi/6",
+     "2pi/1"
+    ],
+    [
+     "-5pi/6",
+     "2pi/1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-2-05",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 2,
+  "seed": 36205,
+  "op": "solve",
+  "task": "sin(8x) = cos(4x)",
+  "answer": {
+   "families": [
+    [
+     "pi/8",
+     "pi/4"
+    ],
+    [
+     "1pi/24",
+     "2pi/4"
+    ],
+    [
+     "5pi/24",
+     "2pi/4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-2-06",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 2,
+  "seed": 36206,
+  "op": "solve",
+  "task": "sin(2x) = cos(x)",
+  "answer": {
+   "families": [
+    [
+     "pi/2",
+     "pi/1"
+    ],
+    [
+     "1pi/6",
+     "2pi/1"
+    ],
+    [
+     "5pi/6",
+     "2pi/1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-2-07",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 2,
+  "seed": 36209,
+  "op": "solve",
+  "task": "sin(4x) = -cos(2x)",
+  "answer": {
+   "families": [
+    [
+     "pi/4",
+     "pi/2"
+    ],
+    [
+     "-1pi/12",
+     "2pi/2"
+    ],
+    [
+     "-5pi/12",
+     "2pi/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-2-08",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 2,
+  "seed": 36213,
+  "op": "solve",
+  "task": "sin(4x) = cos(2x)",
+  "answer": {
+   "families": [
+    [
+     "pi/4",
+     "pi/2"
+    ],
+    [
+     "1pi/12",
+     "2pi/2"
+    ],
+    [
+     "5pi/12",
+     "2pi/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-2-09",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 2,
+  "seed": 36215,
+  "op": "solve",
+  "task": "sin(12x) = -cos(6x)",
+  "answer": {
+   "families": [
+    [
+     "pi/12",
+     "pi/6"
+    ],
+    [
+     "-1pi/36",
+     "2pi/6"
+    ],
+    [
+     "-5pi/36",
+     "2pi/6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-2-10",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 2,
+  "seed": 36216,
+  "op": "solve",
+  "task": "sin(8x) = -cos(4x)",
+  "answer": {
+   "families": [
+    [
+     "pi/8",
+     "pi/4"
+    ],
+    [
+     "-1pi/24",
+     "2pi/4"
+    ],
+    [
+     "-5pi/24",
+     "2pi/4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-2-11",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 2,
+  "seed": 36218,
+  "op": "solve",
+  "task": "sin(12x) = cos(6x)",
+  "answer": {
+   "families": [
+    [
+     "pi/12",
+     "pi/6"
+    ],
+    [
+     "1pi/36",
+     "2pi/6"
+    ],
+    [
+     "5pi/36",
+     "2pi/6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-2-12",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 2,
+  "seed": 36219,
+  "op": "solve",
+  "task": "sin(6x) = cos(3x)",
+  "answer": {
+   "families": [
+    [
+     "pi/6",
+     "pi/3"
+    ],
+    [
+     "1pi/18",
+     "2pi/3"
+    ],
+    [
+     "5pi/18",
+     "2pi/3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-3-01",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 3,
+  "seed": 36300,
+  "op": "solve",
+  "task": "cos(4x) + cos(3x) + cos(2x) = 0",
+  "answer": {
+   "families": [
+    [
+     "pi/6",
+     "pi/3"
+    ],
+    [
+     "2pi/3",
+     "2pi"
+    ],
+    [
+     "-2pi/3",
+     "2pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-3-02",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 3,
+  "seed": 36301,
+  "op": "solve",
+  "task": "sin(4x) + sin(3x) + sin(2x) = 0",
+  "answer": {
+   "families": [
+    [
+     "0",
+     "pi/3"
+    ],
+    [
+     "2pi/3",
+     "2pi"
+    ],
+    [
+     "-2pi/3",
+     "2pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-3-03",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 3,
+  "seed": 36302,
+  "op": "solve",
+  "task": "cos(3x) - cos(2x) + cos(x) = 0",
+  "answer": {
+   "families": [
+    [
+     "pi/4",
+     "pi/2"
+    ],
+    [
+     "pi/3",
+     "2pi"
+    ],
+    [
+     "-pi/3",
+     "2pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-3-04",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 3,
+  "seed": 36303,
+  "op": "solve",
+  "task": "sin(7x) - sin(6x) + sin(5x) = 0",
+  "answer": {
+   "families": [
+    [
+     "0",
+     "pi/6"
+    ],
+    [
+     "pi/3",
+     "2pi"
+    ],
+    [
+     "-pi/3",
+     "2pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-3-05",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 3,
+  "seed": 36304,
+  "op": "solve",
+  "task": "sin(6x) + sin(5x) + sin(4x) = 0",
+  "answer": {
+   "families": [
+    [
+     "0",
+     "pi/5"
+    ],
+    [
+     "2pi/3",
+     "2pi"
+    ],
+    [
+     "-2pi/3",
+     "2pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-3-06",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 3,
+  "seed": 36305,
+  "op": "solve",
+  "task": "cos(7x) - cos(6x) + cos(5x) = 0",
+  "answer": {
+   "families": [
+    [
+     "pi/12",
+     "pi/6"
+    ],
+    [
+     "pi/3",
+     "2pi"
+    ],
+    [
+     "-pi/3",
+     "2pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-3-07",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 3,
+  "seed": 36308,
+  "op": "solve",
+  "task": "sin(6x) - sin(5x) + sin(4x) = 0",
+  "answer": {
+   "families": [
+    [
+     "0",
+     "pi/5"
+    ],
+    [
+     "pi/3",
+     "2pi"
+    ],
+    [
+     "-pi/3",
+     "2pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-3-08",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 3,
+  "seed": 36309,
+  "op": "solve",
+  "task": "sin(7x) + sin(6x) + sin(5x) = 0",
+  "answer": {
+   "families": [
+    [
+     "0",
+     "pi/6"
+    ],
+    [
+     "2pi/3",
+     "2pi"
+    ],
+    [
+     "-2pi/3",
+     "2pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-3-09",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 3,
+  "seed": 36312,
+  "op": "solve",
+  "task": "sin(3x) + sin(2x) + sin(x) = 0",
+  "answer": {
+   "families": [
+    [
+     "0",
+     "pi/2"
+    ],
+    [
+     "2pi/3",
+     "2pi"
+    ],
+    [
+     "-2pi/3",
+     "2pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-3-10",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 3,
+  "seed": 36313,
+  "op": "solve",
+  "task": "sin(5x) - sin(4x) + sin(3x) = 0",
+  "answer": {
+   "families": [
+    [
+     "0",
+     "pi/4"
+    ],
+    [
+     "pi/3",
+     "2pi"
+    ],
+    [
+     "-pi/3",
+     "2pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-3-11",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 3,
+  "seed": 36315,
+  "op": "solve",
+  "task": "cos(5x) - cos(4x) + cos(3x) = 0",
+  "answer": {
+   "families": [
+    [
+     "pi/8",
+     "pi/4"
+    ],
+    [
+     "pi/3",
+     "2pi"
+    ],
+    [
+     "-pi/3",
+     "2pi"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-trig-series-eq-3-12",
+  "source": "generated",
+  "topic": "trig-series-eq",
+  "level": 3,
+  "seed": 36316,
+  "op": "solve",
+  "task": "cos(4x) - cos(3x) + cos(2x) = 0",
+  "answer": {
+   "families": [
+    [
+     "pi/6",
+     "pi/3"
+    ],
+    [
+     "pi/3",
+     "2pi"
+    ],
+    [
+     "-pi/3",
+     "2pi"
+    ]
+   ]
+  }
  }
 ]
