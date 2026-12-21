@@ -7,7 +7,8 @@ import { exactZero, simp, tex } from './common.js';
 import { intervalTex } from './intervals.js';
 import { ratParts } from './signs.js';
 import { comparable, solutions } from './student.js';
-import { sameSystem, workLine } from './branches.js';
+import { workLine } from './branches.js';
+import { compareSystems } from './systemcheck.js';
 import { completed, nextHint } from './coach.js';
 
 const diff = (a, b) => add(a, neg(b));
@@ -136,10 +137,11 @@ function compare(a, b, v, required) {
     if (b.kind) return b;
     if (a.kind) return { kind: 'unsupported', code: 'previous', feedback: msg('solve.student.previous') };
     if (a.system && b.system) {
-        if (sameSystem(a.system, b.system)) return pass('same-system', msg('solve.student.systemSame'));
-        if (!a.system.empty && !b.system.empty && b.system.rows.length < a.system.rows.length)
-            return fail('lost-condition', msg('solve.student.lostCondition'));
-        return fail('system-changed', msg('solve.student.systemChanged'));
+        if (b.part && a.join === 'or') {
+            const i = b.part - 1;
+            return compareSystems(a.branches[i].system, b.branches[i].system);
+        }
+        return compareSystems(a.system, b.system);
     }
     if (!!a.set !== !!b.set) return { kind: 'unsupported', code: 'mixed', feedback: msg('solve.student.mixed') };
     try {
@@ -167,7 +169,7 @@ function compare(a, b, v, required) {
  * @import { Msg, Text } from '../i18n/index.js'
  * @import { IntervalSet } from './intervals.js'
  * @typedef {'correct'|'incorrect'|'conditional'|'invalid'|'unsupported'} CheckKind
- * @typedef {{line: number, fromLine: number, part?: number, kind: CheckKind, code: string, feedback: Msg, lost?: IntervalSet, added?: IntervalSet, witness?: Node, pos?: number, len?: number}} StepCheck
+ * @typedef {{line: number, fromLine: number, part?: number, kind: CheckKind, code: string, feedback: Msg, lost?: IntervalSet, added?: IntervalSet, lostPairs?: Record<string, Node>[], addedPairs?: Record<string, Node>[], witness?: Node, pos?: number, len?: number}} StepCheck
  * @typedef {{v?: string, lang?: string, steps?: boolean}} CheckOptions
  * @typedef {{checks: StepCheck[], steps: Step[], firstIssueLine: number|null, complete: boolean|null, hint: Msg|null, v: string, vars?: string[]} & (
  *   {ok: true, kind: 'correct'|'incorrect'|'conditional', valid: boolean|null, answer: {text: Text, tex: Text}} |
@@ -185,7 +187,17 @@ function display(row, result) {
         rule: 'student-' + kind,
         tex: formula,
         text: result?.feedback,
-        data: { line, kind, code: result?.code, node, set, domain, part: row.part, join: row.join, branches: row.branches?.map((b) => b.node ?? b.set) },
+        data: {
+            line,
+            kind,
+            code: result?.code,
+            node,
+            set,
+            domain,
+            part: row.part,
+            join: row.join,
+            branches: row.branches?.map((b) => b.node ?? b.set ?? b.branches?.map((item) => item.node)),
+        },
     });
 }
 

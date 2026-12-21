@@ -123,7 +123,7 @@ function updateLabels() {
     $('.field.main span').textContent = bilingual(mode().fields[0].label, 'Сначала условие, затем каждый шаг с новой строки');
     $('#note').textContent = bilingual(
         mode().note,
-        'Случаи разделяйте словом «или», уравнения системы — словом «и». Чтобы изменить только одну часть, начните новую строку с 1) или 2).',
+        'Соединяйте уравнения словом «и». Чтобы изменить одну часть, начните строку с 1) или 2). Случаи разделяйте словом «или», например (2; 3) или (3; 2).',
     );
 }
 
@@ -413,7 +413,7 @@ function wire() {
         const res = await ask({ type: 'random', mode, seed: Math.floor(Math.random() * 1e9) });
         if (!res.task || mode !== state.mode) return;
         if (checking()) {
-            fill({ q: res.task.fields.q + '\n' });
+            fill(exampleFields({ q: res.task.fields.q + '\n' }));
             solve();
             const input = $('#f-q');
             input.focus();

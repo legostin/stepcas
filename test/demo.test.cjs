@@ -92,3 +92,20 @@ test('practice mode keeps the full system visible after a numbered edit', () => 
     const q = 'x+y=5 и x-y=1\n1) 2x=6\n2) 3-y+=1';
     assert.equal(run('check', { q }, 'ru').pos, q.lastIndexOf('='));
 });
+
+test('practice offers nonlinear systems and explains missing pairs in both languages', () => {
+    const seed = MODES.find((m) => m.id === 'check').families.indexOf('nonlinear-system');
+    assert.ok(seed >= 0);
+    const { fields } = randomTask('check', seed);
+    assert.match(fields.q, / and /);
+    for (const lang of ['en', 'ru']) {
+        const problem = run('check', fields, lang);
+        assert.equal(problem.kind, 'start');
+        assert.equal(problem.answerText, null);
+        assert.match(problem.hint, lang === 'en' ? /linear equation/ : /линейного уравнения/);
+        const v = run('check', { q: 'x+y=5 and xy=6\n2) x=2' }, lang);
+        assert.equal(v.firstIssueLine, 2);
+        assert.match(v.steps[1].text, lang === 'en' ? /Missing solutions/ : /Потеряны решения/);
+        assert.deepEqual(structuredClone(v), v);
+    }
+});

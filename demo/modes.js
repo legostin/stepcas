@@ -57,9 +57,10 @@ export const MODES = [
             'rat-ineq',
             'log-ineq',
             'exp-ineq',
+            'nonlinear-system',
         ],
         fields: [{ key: 'q', label: 'Problem first, then one step per line', placeholder: '2x + 3 = 7\n2x = 4\nx = 2', main: true, lines: 6, noPreview: true }],
-        note: 'Separate cases with “or” and equations in a system with “and”. Start a new line with 1) or 2) to change just that part.',
+        note: 'Join equations with “and”. Start a line with 1) or 2) to change just that part. Separate cases with “or”, for example (2, 3) or (3, 2).',
     },
     {
         id: 'inequality',

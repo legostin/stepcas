@@ -306,6 +306,7 @@ export function randomTask(modeId, seed) {
     const t = E.generateTask(family, { seed, level });
     const s = (x) => (x == null ? '' : typeof x === 'string' ? x : E.toText(E.asNode(x), { lang: 'en' }));
     const f = { q: t.task };
+    if (modeId === 'check' && t.op === 'system') f.q = t.task.replace(/;\s*/g, ' and ');
     if (t.interval) f.interval = `[${s(t.interval[0])}; ${s(t.interval[1])}]`;
     if (t.segment) [f.a, f.b, f.kind] = [s(t.segment[0]), s(t.segment[1]), t.kind];
     if (t.bounds) [f.a, f.b] = [s(t.bounds[0]), s(t.bounds[1])];

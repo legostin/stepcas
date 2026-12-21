@@ -35,3 +35,5 @@ if (pair.ok) void pair.answer.text;
 else void pair.reason;
 
 void [diagnosis.part, work.complete, work.hint?.in('ru'), work.vars?.length];
+
+void [diagnosis.lostPairs?.[0].x, diagnosis.addedPairs?.[0].y];

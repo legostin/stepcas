@@ -3,6 +3,7 @@
 import { freeVars, isConst, nodeSome, numValue } from '../core/ast.js';
 import { linearForm } from '../core/poly.js';
 import { msg } from '../i18n/index.js';
+import { texB } from './common.js';
 
 const variable = (n) => n.type === 'sym' && !isConst(n);
 const constant = (n) => !freeVars(n).length;
@@ -27,8 +28,10 @@ function explicit(row) {
 export function completed(row, vars) {
     if (row.system) {
         if (row.system.empty) return !row.branches;
-        if (row.system.rows.length < vars.length) return null;
-        const assigned = new Set(row.branches.map((b) => isolated(b.node)));
+        if (row.system.free) return null;
+        if (row.join === 'or') return row.branches.every((b) => completed(b, vars));
+        if (row.system.rows && row.system.rows.length < vars.length) return null;
+        const assigned = new Set(row.branches.flatMap(({ node }) => (node.type === 'list' ? node.items.map(isolated) : [isolated(node)])));
         return !assigned.has(null) && vars.every((v) => assigned.has(v));
     }
     if (!row.set) return null;
@@ -59,12 +62,33 @@ function suggest(n) {
     return msg('solve.student.hint.answer');
 }
 
+function nonlinearHint(branches) {
+    if (branches.some((b) => b.node.type === 'list')) return msg('solve.student.hint.pairs');
+    for (const [i, { node }] of branches.entries()) {
+        const { lhs, rhs } = node;
+        for (const [side, other] of [
+            [lhs, rhs],
+            [rhs, lhs],
+        ]) {
+            if (side.type === 'pow' && numValue(side.exp)?.eq(2) && numValue(other)?.isPos()) {
+                return msg('solve.student.hint.part', { part: i + 1, move: msg('solve.student.hint.bothSigns') });
+            }
+            if (variable(side) && !freeVars(other).includes(side.name) && freeVars(branches[1 - i].node).includes(side.name)) {
+                return msg('solve.student.hint.replace', { part: 2 - i, v: texB(side), value: texB(other) });
+            }
+        }
+    }
+    return branches.some((b) => linearForm(b.node, freeVars(b.node))) ? msg('solve.student.hint.isolate') : msg('solve.student.hint.quadratics');
+}
+
 export function nextHint(row, pending) {
     if (pending) return msg('solve.student.hint.verify');
     if (row.system) {
         if (row.system.empty) return msg('solve.student.hint.contradiction');
-        const i = row.branches.findIndex((b) => !isolated(b.node) && freeVars(b.node).length === 1);
+        if (row.join === 'or') return msg('solve.student.hint.pairs');
+        const i = row.branches.findIndex((b) => b.node.type !== 'list' && !isolated(b.node) && freeVars(b.node).length === 1);
         if (i >= 0) return msg('solve.student.hint.part', { part: i + 1, move: suggest(row.branches[i].node) });
+        if (row.system.nonlinear && row.branches.length === 2) return nonlinearHint(row.branches);
         return row.branches.some((b) => isolated(b.node)) ? msg('solve.student.hint.substitute') : msg('solve.student.hint.eliminate');
     }
     if (!row.set) return null;

@@ -228,7 +228,8 @@ test('simultaneous conditions use intersection or exact row equivalence', () => 
     assert.equal(E.checkStep(system, '1) x=3.0000000000000001').valid, false);
     assert.equal(E.checkStep(system, '1) x-y=1').valid, false);
     assert.equal(E.checkStep(system, 'x=3 or y=2').kind, 'unsupported');
-    for (const s of ['1) x^2=9', '1) x^2/x=3', '1) 1/0=x', '2) z=2']) assert.equal(E.checkStep(system, s).kind, 'unsupported', s);
+    assert.equal(E.checkStep(system, '1) x^2=9').checks[0].code, 'extra-pairs');
+    for (const s of ['1) x^2/x=3', '1) 1/0=x', '2) z=2']) assert.equal(E.checkStep(system, s).kind, 'unsupported', s);
     assert.equal(E.checkSolution('x+y+z=6 and x-y=0 and z=2\n1) 2x=4\n1) x=2\n2) y=2').complete, true);
     const dependent = E.checkStep('x+y=2 and 2x+2y=4', 'x+y=2');
     assert.equal(dependent.valid, true);
@@ -273,5 +274,111 @@ test('a valid derivation can still need work and a hint is available without a f
         const done = E.checkStep('x^2=4', s, { steps: false });
         assert.equal(done.complete, true, s);
         assert.equal(done.hint, null);
+    }
+});
+
+test('checkSolution checks each substitution, split and pair in either input language', () => {
+    for (const [lang, and, or, pairs] of [
+        ['en', 'and', 'or', '(2, 3) or (3, 2)'],
+        ['ru', 'и', 'или', '(2; 3) или (3; 2)'],
+    ]) {
+        const q = ['x+y=5 ' + and + ' xy=6', '1) y=5-x', '2) x(5-x)=6', '2) x^2-5x+6=0', '2) x=2 ' + or + ' x=3'];
+        const next = E.checkSolution(q.slice(0, 2), { lang }).hint;
+        assert.match(next.in('en'), /equation 2.*y.*5 - x.*2\)/);
+        assert.match(next.in('ru'), /уравнении 2.*5 - x.*y.*2\)/);
+        const middle = E.checkSolution(q, { lang });
+        assert.equal(middle.valid, true);
+        assert.equal(middle.complete, false);
+        assert.match(middle.hint.in('en'), /second coordinate/);
+        assert.match(middle.hint.in('ru'), /вторую координату/);
+        assert.match(E.localize(middle, lang).steps.at(-1).tex, new RegExp(or));
+        for (const end of [pairs, `(x=3 ${and} y=2) ${or} (y=3 ${and} x=2)`]) {
+            const r = E.checkSolution([...q, end], { lang });
+            assert.equal(r.complete, true, end);
+            assert.deepEqual(r.vars, ['x', 'y']);
+            assert.deepEqual(
+                r.checks.map((c) => c.part),
+                [1, 2, 2, 2, undefined],
+            );
+            assert.equal(r.steps.at(-1).data.join, 'or');
+            assert.equal(r.hint, null);
+            assert.ok(r.checks.every((c) => c.kind === 'correct'));
+        }
+    }
+    const start = 'x+y=5 and xy=6';
+    assert.equal(E.checkStep(start, 'y=5-x and (x=2 or x=3)').valid, true);
+    assert.equal(E.checkStep(start, 'x^2-5x+6=0').checks[0].code, 'lost-condition');
+    assert.equal(E.checkStep(start, 'x=2 or x=3').checks[0].code, 'lost-condition');
+    const branched = '(x=2 and y=5-x) or (x=3 and y=5-x)';
+    assert.equal(E.checkSolution([start, branched, '1) x=2 and y=3', '2) x=3 and y=2']).complete, true);
+    assert.equal(E.checkSolution([start, branched, '1) (3,2)']).valid, false);
+    assert.equal(E.checkStep('u+v=7 and uv=10', '(5,2) or (2,5)').complete, true);
+    assert.equal(E.checkStep('x^2=1/4 и y=x', '(0,5;0,5) или (-0,5;-0,5)').complete, true);
+});
+
+test('pair diagnostics preserve the correspondence between coordinates and the first mistake', () => {
+    const start = 'x+y=5 and xy=6';
+    const missing = E.checkStep(start, 'x=3 and y=2').checks[0];
+    assert.equal(missing.code, 'lost-pairs');
+    assert.equal(E.toText(missing.lostPairs[0].x), '2');
+    assert.equal(E.toText(missing.lostPairs[0].y), '3');
+    assert.match(missing.feedback.in('ru'), /Потеряны/);
+    assert.match(missing.feedback.in('en'), /Missing solutions/);
+    const wrong = E.checkStep(start, '(2,2) or (3,3)').checks[0];
+    assert.equal(wrong.code, 'pairs-changed');
+    assert.equal(wrong.lostPairs.length, 2);
+    assert.equal(wrong.addedPairs.length, 2);
+    const extra = E.checkSolution([start, '2) x=2 or x=3', '1) y=2 or y=3']);
+    assert.equal(extra.checks[1].code, 'extra-pairs');
+    assert.equal(extra.checks[1].addedPairs.length, 2);
+    assert.equal(extra.checks[1].part, 1);
+    const split = E.checkStep('x^2+y^2=5 and xy=2', '1) (x+y)^2=9');
+    assert.match(split.hint.in('en'), /both signs/);
+    assert.match(split.hint.in('ru'), /оба знака/);
+    const skipped = E.checkSolution('x^2+y^2=5 and xy=2\n1) (x+y)^2=9\n1) x+y=3\n(1, 2) or (2, 1)');
+    assert.equal(skipped.firstIssueLine, 3);
+    assert.equal(skipped.checks[1].lostPairs.length, 2);
+    assert.equal(skipped.checks[2].kind, 'correct');
+    for (const line of ['2) x=2 or x+=3', '(x=2 and y=3) or (x=3 and y+=2)']) {
+        const r = E.checkStep(start, line);
+        assert.equal(r.kind, 'invalid');
+        assert.equal(r.pos, line.lastIndexOf('='));
+    }
+});
+
+test('quadratic systems use exact real roots, including tangencies, radicals and empty sets', () => {
+    for (const s of [
+        'x^2+y^2=25 and x^2-y^2=7\n1) 2x^2=32\n1) x=±4\n2) 16-y^2=7\n2) y=±3',
+        'x^2+y^2=5 и xy=2\n1) (x+y)^2=9\n1) x+y=3 или x+y=-3\n(2;1) или (1;2) или (-2;-1) или (-1;-2)',
+        'x^2+y^2=4 and y=x\n1) 2x^2=4\n1) x=±sqrt(2)\n(sqrt(8)/2,sqrt(2)) or (-sqrt(2),-sqrt(2))',
+        'x^2=2 and y^2=3\n1) x=±sqrt(2)\n2) y=±sqrt(3)',
+        'y=x^2 and x^2+y^2=2\n2) x^4+x^2=2\n2) (x^2+2)(x^2-1)=0\n2) x=±1\n1) y=1',
+        'y=x^2 and y=2x+1\n(1+sqrt(2),3+2sqrt(2)) or (1-sqrt(2),3-2sqrt(2))',
+        'x^2+y^2=2 and xy=1\n(1,1) or (-1,-1)',
+        'x^2+y^2=2 and x+y=2\nx=1 and y=1',
+        'x^2+y^2=1 and x^2+y^2=2\n∅',
+        'xy=1 and x^2=0\nno solutions',
+    ])
+        assert.equal(E.checkSolution(s, { steps: false }).complete, true, s);
+    const approx = '(1.4142135623730951,1.4142135623730951) or (-1.4142135623730951,-1.4142135623730951)';
+    assert.equal(E.checkStep('x^2+y^2=4 and y=x', approx).valid, false);
+    assert.equal(E.checkStep('x^2+y^2=2 and x+y=2', 'x=1 and y=1.0000000000000001').valid, false);
+});
+
+test('unsupported nonlinear work never receives a positive or negative grade', () => {
+    for (const q of ['sin(x)=y and x+y=1', 'xy=0 and x=0', 'x+y=1 and x^2/x=y', 'x^2+y^2=1 and x^2-y=0', 'x^2+y^2=1 and x^2+y^2=1', 'x+y+z=2 and x^2=y']) {
+        const r = E.checkStep(q, 'x=0 and y=1');
+        assert.equal(r.kind, 'unsupported', q);
+        assert.equal(r.valid, null);
+    }
+});
+
+test('generated nonlinear systems accept all pairs in any order and reject a missing pair', () => {
+    for (let seed = 0; seed < 60; seed++) {
+        const t = E.generateTask('nonlinear-system', { seed, level: 1 + (seed % 3) });
+        const q = t.task.replace(';', ' and');
+        const [a, b] = t.answer.solutions.map((p) => '(' + p.join(', ') + ')');
+        assert.equal(E.checkStep(q, b + ' or ' + a).complete, true, q);
+        assert.equal(E.checkStep(q, a).checks[0].code, 'lost-pairs', q);
     }
 });
