@@ -5,6 +5,7 @@ import { exampleName, REVIEWS, searchExamples } from './catalog.js';
 import { EXAMPLES } from './examples.js';
 import { indentLines, lineBreak } from './indent.js';
 import { TOPICS } from './practice.js';
+import { showLevels } from './graph.js';
 import { engineClient } from './engine.js';
 import { tabsRu, labelsRu, methodsRu } from './labels.js';
 
@@ -314,8 +315,10 @@ function workedExample(target) {
         const res = await ask({ type: 'solve', ...target, lang: state.lang });
         const { view } = res;
         if (!details.isConnected) return;
-        if (view?.ok) panel.innerHTML = stepsHtml(view.steps);
-        else {
+        if (view?.ok) {
+            panel.innerHTML = stepsHtml(view.steps);
+            showLevels(panel, view.plot, bilingual, tex);
+        } else {
             panel.textContent = view?.reason ?? failureMessage(res);
             delete details.dataset.requested;
         }
@@ -389,6 +392,7 @@ function renderResult(res, fields) {
             ${practiceLink(v.practice)}
         </div>
         ${stepsHtml(v.steps)}`;
+    showLevels(out, v.plot, bilingual, tex);
 }
 
 // underline where the engine stopped reading

@@ -516,3 +516,72 @@ test('interval inequality practice keeps the variable and endpoints when opening
         assert.equal(run('check', { q: first + '\n' + answer.answerText }, lang).complete, true);
     }
 });
+
+test('level controls use the exact count at every height without exposing answers in the draft', () => {
+    const cases = [
+        ['x^3-3x=a', '3', [1, 2, 3, 2, 1]],
+        ['x^4-2x^2=a', '4', [0, 2, 4, 3, 2]],
+        ['x^2-4|x|=a', '4', [0, 2, 4, 3, 2]],
+        ['x^3-6x=a', '3', [1, 2, 3, 2, 1]],
+        ['x^3-3x/1000000000000=a', '3', [1, 2, 3, 2, 1]],
+        ['(x^2+1)/x=a', 'two-roots', [2, 1, 0, 1, 2]],
+        ['1/(x^2+1)=a', 'one-root', [0, 0, 2, 1, 0]],
+        ['(x^2-1)/(x-1)=a', 'no-roots', [1, 0, 1]],
+        ['x^4=ax', 'two-roots', [2, 1, 2]],
+        ['|x+1|+|x-1|=a', 'infinite-roots', [0, Infinity, 2]],
+    ];
+    for (const [q, want, counts] of cases)
+        for (const lang of ['ru', 'en']) {
+            const view = run('parameter', { q, want }, lang);
+            const p = structuredClone(view.plot);
+            assert.ok(p, q);
+            assert.deepEqual(
+                p.states.map((s) => s.count),
+                counts,
+                q,
+            );
+            assert.ok(p.states[p.start].answer);
+            assert.equal(run('check', { q: view.practice }, lang).plot, undefined);
+            for (const state of p.states) {
+                assert.equal(state.segments.length ? Infinity : state.dots.length, state.count);
+                assert.ok(state.dots.every((d) => d.x > p.xmin && d.x < p.xmax));
+                assert.ok(state.value > p.ymin && state.value < p.ymax);
+                assert.equal(state.answer, counts[p.start] === state.count);
+            }
+        }
+});
+
+test('a pole breaks the curve, a hole removes a dot, and a fixed root is shown separately', () => {
+    const graph = (q) => run('parameter', { q, want: 'one-root' }, 'en').plot;
+    const pole = graph('x+1/x=a');
+    assert.equal(pole.holes.length, 0);
+    assert.ok(pole.curves.every((curve) => curve.every(([u]) => u > 0) || curve.every(([u]) => u < 0)));
+    const line = graph('(x^2-1)/(x-1)=a');
+    assert.deepEqual(line.holes, [{ x: 1, y: 2, label: '1' }]);
+    assert.equal(line.states.find((s) => s.value === 2).dots.length, 0);
+    assert.ok(graph('x^4=ax').states.every((s) => s.dots.some((d) => d.fixed && d.x === 0)));
+    const cubic = graph('x^3-3x=a');
+    const tangent = cubic.states.find((s) => s.value === 2);
+    assert.equal(tangent.dots.filter((d) => d.extremum === 'max' && d.x === -1).length, 1);
+    assert.ok(tangent.dots.some((d) => Math.abs(d.x - 2) < 1e-9));
+    assert.equal(graph('x^2=a'), null);
+    assert.equal(graph('x*e^(-x)=a'), null);
+});
+
+test('every generated graph has a drawable view and preserves the requested answer', async () => {
+    const { generateTask } = await import('../src/index.js');
+    for (const family of ['param-cubic', 'param-quartic', 'param-pole'])
+        for (const level of [1, 2, 3])
+            for (let seed = 1; seed <= 12; seed++) {
+                const { task: q, want, param } = generateTask(family, { level, seed });
+                const view = run('parameter', { q, want, param }, 'en');
+                const p = view.plot;
+                assert.ok(p, q);
+                assert.equal(p.states.length, 5, q);
+                assert.ok(p.states[p.start].answer, q);
+                assert.ok(
+                    p.curves.every((c) => c.every(([x, y]) => Number.isFinite(x) && Number.isFinite(y))),
+                    q,
+                );
+            }
+});

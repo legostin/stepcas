@@ -1,6 +1,7 @@
 // The demo's engine side: how each mode calls stepcas. No DOM, so the worker and the tests share it.
 // run(mode, fields, lang) always returns a plain view (strings, numbers, arrays) that crosses postMessage.
 import * as E from '../src/index.js';
+import { levelPlot } from './levels.js';
 import { MODE } from './modes.js';
 import { TOPICS, practiceInput, systemLines, workedProblem } from './practice.js';
 
@@ -292,6 +293,7 @@ export function run(modeId, fields, lang = 'en') {
         ms,
         read: null,
     };
+    if (view.ok && modeId === 'parameter') view.plot = levelPlot(r, f, lang);
     if (view.ok) {
         const input = practiceInput(modeId, modeId === 'equation' || modeId === 'inequality' ? { ...f, v: r.v } : f, lang);
         if (input) {

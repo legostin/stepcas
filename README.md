@@ -495,6 +495,13 @@ a=-2 or a=2:
 
 At either turning height the line touches one branch and crosses another. The repeated root
 counts once, so there are only two distinct roots. Between the heights there are three.
+In [the interactive graph](https://legostin.github.io/stepcas/#m=parameter&lang=en&param=a&want=3&q=x%5E3-3x%3Da), move the slider
+or select a height. Try `a=0`, then `a=2` and `a=3` to see the count drop from three to two to one.
+The slider stops at the boundary heights and one sample in each intervening or outer interval.
+The solver supplies the exact counts. The drawing places the points numerically. Graphs that cannot
+be drawn clearly keep the symbolic explanation. In **Check steps**, open **Show worked solution**
+to see the same graph without changing the submitted work.
+
 To check where the graph rises, add `f'(x)>0` and then `x<-1 or x>1`. To check a strict
 local maximum, write `max(-1)=2`. The checker tests the change of direction as well as the height.
 
