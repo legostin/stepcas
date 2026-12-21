@@ -109,6 +109,18 @@ export const EXAMPLES = {
         { tag: 'A negative coefficient', ru: 'Отрицательный коэффициент', f: { q: '-2cos(x)<-1\ncos(x)>1/2\nx∈(-pi/3;pi/3)+2pi*k' } },
         { tag: 'Product of sine and cosine', ru: 'Произведение синуса и косинуса', f: { q: 'sin(x)cos(x)<=0\nsin(2x)<=0\nx∈[pi/2+pi*k;pi+pi*k]' } },
         { tag: 'The maximum of sine', ru: 'Максимум синуса', f: { q: 'sin(x)>=1\nsin(x)=1\nx=pi/2+2pi*k' } },
+        {
+            tag: 'A full sine substitution',
+            ru: 'Замена и два промежутка',
+            f: { q: 'sin(x)^2>=1/4\n\nt=sin(x); -1<=t<=1\n  t^2>=1/4\n  t∈(-∞;-1/2]∪[1/2;+∞)\n\nsin(x)∈[-1;-1/2]∪[1/2;1]\nx∈[pi/6;5pi/6]+pi*k' },
+        },
+        {
+            tag: 'Cosine on a closed interval',
+            ru: 'Косинус на отрезке',
+            f: {
+                q: '4cos(2x)^2<3; x∈[0;pi]\n\nt=cos(2x); -1<=t<=1\n  4t^2<3\n  t∈(-sqrt(3)/2;sqrt(3)/2)\n\ncos(2x)∈(-sqrt(3)/2;sqrt(3)/2)\nx∈(pi/12;5pi/12)+pi*k/2\n\n(pi/12;5pi/12)∪(7pi/12;11pi/12)',
+            },
+        },
         { tag: 'Two intervals of sine values', ru: 'Два промежутка значений синуса', f: { q: 'sin(x)^2>=1/4\nsin(x)∈[-1;-1/2]∪[1/2;1]\nx∈[pi/6;5pi/6]+pi*k' } },
         { tag: 'Missing negative sine values', ru: 'Потеряли отрицательные значения синуса', f: { q: 'sin(x)^2>=1/4\nsin(x)∈[1/2;1]' }, review: 'incorrect' },
         { tag: 'Cosine values and angles', ru: 'Значения косинуса и углы', f: { q: 'cos(2x)>1/2\ncos(2x)∈(1/2;1]\nx∈(-pi/6;pi/6)+pi*k' } },

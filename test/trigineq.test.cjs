@@ -145,3 +145,32 @@ test('a set of function values is an intermediate step, including both signs aft
     assert.equal(E.checkSolution('tan(x)∈ℝ\ncos(x)!=0').kind, 'correct');
     for (const line of ['sin(z)∈[0;1]', 'sin(x)∈x≥0', 'sin(x)∈[0;1]∪x=0']) assert.notEqual(E.checkSolution('sin(x)>=0\n' + line).kind, 'correct');
 });
+
+test('a quadratic in sine or cosine explains both signs, the allowed values and the corresponding angles', () => {
+    for (const [q, n] of [
+        ['sin(x)^2>=1/4', 2],
+        ['-2sin(x)^2>=-1', 1],
+        ['sin(x)^2-sin(x)<=0', 1],
+        ['sin(x)^2>=1', 2],
+        ['sin(x)^2>1', 0],
+        ['cos(t)^2<1/2', 1],
+    ]) {
+        const r = E.solveInequality(q, null);
+        const quick = E.solveInequality(q, null, { steps: false });
+        for (const lang of ['en', 'ru']) {
+            const view = E.localize(r, lang);
+            assert.equal(view.answer.text, E.localize(quick, lang).answer.text);
+            const byRule = (rule) => view.steps.find((s) => s.rule === rule);
+            assert.ok(byRule('trig-values').tex.startsWith(q.includes('(t)') ? 'u =' : 't ='), q);
+            assert.ok(byRule('trig-quadratic').sub[0].sub.length);
+            assert.match(byRule('trig-quadratic').text, lang === 'en' ? /parabola/ : /параболы/);
+            assert.equal(byRule('trig-back').sub?.length ?? 0, n, q);
+            assert.ok(!byRule('trig-rational-sign'));
+        }
+    }
+    const product = E.solveInequality('sin(x)cos(x)<0');
+    assert.ok(product.steps.some((s) => s.rule === 'trig-rational-sign'));
+    const hole = E.solveInequality('sin(x)^3/sin(x)>=0');
+    assert.ok(hole.steps.some((s) => s.rule === 'trig-poles'));
+    assert.ok(!hole.steps.some((s) => s.rule === 'trig-values'));
+});

@@ -258,6 +258,15 @@ export default {
         both_sides_are_positive_so_we: 'Both sides are positive, so we may take logarithms; $\\ln a^{f} = f\\ln a$.',
     },
     trigIneq: {
+        replace: 'Introduce a variable for the function value',
+        range: 'Both sine and cosine take values from −1 to 1, including the endpoints.',
+        quadratic: 'Solve the quadratic inequality',
+        up: 'The parabola opens upwards. The expression is positive outside the two roots and negative between them.',
+        down: 'The parabola opens downwards. The expression is negative outside the two roots and positive between them.',
+        boundaryValues: 'Find the two roots',
+        back: 'Restrict the values and substitute back',
+        intersection: 'Intersect the solution for $%{name}$ with $[-1,1]$. Find the angles for each remaining interval and take their union.',
+        oneRange: 'Find the angles for this interval',
         isolate: 'Isolate the trigonometric function',
         flip: 'Moving the function to the other side or dividing by a negative number reverses the comparison.',
         boundary: 'Find the boundary angles',
@@ -284,6 +293,9 @@ export default {
         hintSelect: 'Intersect each shifted interval with the requested range. Check the brackets at every endpoint.',
         unsupported: 'I cannot certify all the sign changes and excluded angles for this inequality.',
         rangeLimit: 'Use one bounded interval. For periodic inequalities use rational multiples of π and at most 400 interval pieces.',
+        valuePeriod:
+            'Start with one full turn of sine or cosine. Divide $2\\pi$ by the absolute value of the variable coefficient. The solution may repeat sooner.',
+        shorter: 'Within the chosen period the same intervals or points repeat every $%{period}$. Shift them by any integer multiple of this shorter period.',
         cycle: 'Choose a period',
         unit: 'Use the unit circle to locate the boundary angles. Divide the period of the function by the absolute value of the coefficient of the variable.',
         rational:

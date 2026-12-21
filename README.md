@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 348 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 350 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -170,6 +170,11 @@ sin(x)>=0; x∈[0;2pi]
 
 [0;pi]∪{2pi}
 ```
+
+For an inequality quadratic in sine or cosine, first solve for the function value.
+Intersect the result with `[-1;1]` and find the angles for each remaining interval.
+Try [замена и два промежутка](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=trig-ineq-3&q=sin%28x%29%5E2%3E%3D1%2F4%0A%0At%3Dsin%28x%29%3B%20-1%3C%3Dt%3C%3D1%0A%20%20t%5E2%3E%3D1%2F4%0A%20%20t%E2%88%88%28-%E2%88%9E%3B-1%2F2%5D%E2%88%AA%5B1%2F2%3B%2B%E2%88%9E%29%0A%0Asin%28x%29%E2%88%88%5B-1%3B-1%2F2%5D%E2%88%AA%5B1%2F2%3B1%5D%0Ax%E2%88%88%5Bpi%2F6%3B5pi%2F6%5D%2Bpi%2Ak) or
+[a cosine inequality on a closed interval](https://legostin.github.io/stepcas/#m=check&lang=en&topic=trig-ineq-3&q=4cos%282x%29%5E2%3C3%3B%20x%E2%88%88%5B0%3Bpi%5D%0A%0At%3Dcos%282x%29%3B%20-1%3C%3Dt%3C%3D1%0A%20%204t%5E2%3C3%0A%20%20t%E2%88%88%28-sqrt%283%29%2F2%3Bsqrt%283%29%2F2%29%0A%0Acos%282x%29%E2%88%88%28-sqrt%283%29%2F2%3Bsqrt%283%29%2F2%29%0Ax%E2%88%88%28pi%2F12%3B5pi%2F12%29%2Bpi%2Ak%2F2%0A%0A%28pi%2F12%3B5pi%2F12%29%E2%88%AA%287pi%2F12%3B11pi%2F12%29).
 
 The checker also verifies identities. For example, `tan(x)cos(x)` simplifies to
 `sin(x); cos(x)!=0`. Dropping that restriction introduces values where the original expression

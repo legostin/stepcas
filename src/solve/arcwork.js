@@ -134,26 +134,6 @@ export function compareArcs(a, b, v) {
     return { kind: 'incorrect', code, feedback: msg(key, { lost: render(lost), added: render(added) }) };
 }
 
-// The letter in a substitution ranges over the original function values.
-// Convert each bound back before comparing alternatives.
-export function trigPreimage(value, set, v) {
-    if (set.parts.length > 32) return null;
-    const rows = [];
-    for (const p of set.parts) {
-        const bounds = [];
-        if (p.lo) bounds.push(rel(p.loC ? '>=' : '>', value, p.lo.node));
-        if (p.hi) bounds.push(rel(p.hiC ? '<=' : '<', value, p.hi.node));
-        if (!bounds.length) bounds.push(rel('>=', value, value));
-        const piece = combineArcs(
-            bounds.map((n) => periodicInequality(n, v)?.cycle),
-            'and',
-        );
-        if (!piece) return null;
-        rows.push(piece);
-    }
-    return rows.length ? combineArcs(rows, 'or') : constantArcs(false);
-}
-
 // An expression and its declared guards define a partial function. The
 // self-equality recovers the domain before any cancellation. A statement
 // such as sin(x)/sin(x) = 1 still has to preserve every excluded point.
