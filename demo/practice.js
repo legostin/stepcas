@@ -86,6 +86,15 @@ const choices = [
     ['param-pole', 'A gap in the range of a fraction', 'Разрыв в множестве значений дроби', 1],
     ['param-pole', 'One intersection on either branch', 'Касание одной из двух ветвей', 2],
     ['param-pole', 'Two intersections beyond the gap', 'Два пересечения за пределами разрыва', 3],
+    ['param-sqrt-line', 'Two nonnegative substitution roots', 'Два неотрицательных корня после замены', 1],
+    ['param-sqrt-line', 'One valid root after squaring', 'Один допустимый корень после возведения в квадрат', 2],
+    ['param-sqrt-line', 'A square root with no intersections', 'Когда у графика с корнем нет пересечений', 3],
+    ['param-sqrt-arc', 'Both ends of a semicircle', 'Оба конца полуокружности', 1],
+    ['param-sqrt-arc', 'Two crossings of a semicircle', 'Два пересечения с полуокружностью', 2],
+    ['param-sqrt-arc', 'One crossing or a tangency', 'Одно пересечение или касание', 3],
+    ['param-sqrt-gap', 'Two separate parts of the domain', 'Две части области определения', 1],
+    ['param-sqrt-gap', 'An unattainable limiting value', 'Недостижимое предельное значение', 2],
+    ['param-sqrt-gap', 'The gap between two branches', 'Промежуток между двумя ветвями', 3],
 ];
 
 export const TOPICS = choices.map(([family, en, ru, level]) => ({ id: level ? family + '-' + level : family, family, en, ru, level }));

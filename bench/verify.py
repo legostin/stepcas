@@ -462,9 +462,42 @@ def numeric_ineq_check(rel, var, want_set):
     return 'ok', 'numeric'
 
 
-def exact_parameter_check(eq, kind, expected):
+def guarded_root_count(equation, guard, value):
+    """Check every distinct candidate against the unsquared sign condition."""
+    if equation.is_zero:
+        return None
+    if equation.degree() == 0:
+        return 0
+    roots = sp.roots(equation.as_expr(), x)
+    if sum(roots.values()) != equation.degree():
+        return None
+    count = 0
+    for candidate in roots:
+        if candidate.is_real is False:
+            continue
+        if candidate.is_real is None:
+            return None
+        sign_ok = sp.expand(guard.subs({x: candidate, a: value})).is_nonnegative
+        if sign_ok is None:
+            return None
+        if sign_ok:
+            count += 1
+    return count
+
+
+def exact_parameter_check(eq, kind, expected, radical=False):
     """Certify whole cells, including poles, tangent levels and degree drops."""
-    f, denominator = sp.together(eq.lhs - eq.rhs).as_numer_denom()
+    guard = None
+    if radical:
+        # The generated left side is a positive multiple of one square root.
+        # A root can enter or leave the allowed half-line only where guard=0.
+        scale, root_term = eq.lhs.as_coeff_Mul()
+        if scale.is_positive is not True or not root_term.is_Pow or root_term.exp != S.Half:
+            return 'unverified', 'expected one square root on the left'
+        guard = eq.rhs
+        f, denominator = sp.expand(eq.lhs**2 - guard**2), S.One
+    else:
+        f, denominator = sp.together(eq.lhs - eq.rhs).as_numer_denom()
     if denominator.has(a):
         return 'unverified', 'parameter-dependent denominator'
     collision = sp.resultant(f, denominator, x)
@@ -476,7 +509,10 @@ def exact_parameter_check(eq, kind, expected):
     if resultant == 0:
         return 'unverified', 'identically repeated factor'
     critical = set()
-    for expr in [sp.Poly(f, x).LC(), resultant, collision]:
+    cuts = [sp.Poly(f, x).LC(), resultant, collision]
+    if guard is not None:
+        cuts.append(sp.resultant(f, guard, x))
+    for expr in cuts:
         if expr.has(a):
             critical.update(sp.Poly(expr, a, domain=sp.QQ).real_roots())
     bounds = [-oo, *sorted(critical), oo]
@@ -490,8 +526,12 @@ def exact_parameter_check(eq, kind, expected):
 
     actual = EmptySet
     for value, cell in cells:
-        poly = sp.Poly(f.subs(a, value), x, domain=sp.QQ)
-        if poly.is_zero:
+        poly = sp.Poly(f.subs(a, value), x, extension=True)
+        if guard is not None:
+            count = guarded_root_count(poly, guard, value)
+            if count is None:
+                return 'unverified', f'unresolved candidate at {value}'
+        elif poly.is_zero:
             count = oo
         else:
             # Sturm counts on the square-free numerator, excluding all poles.
@@ -514,7 +554,7 @@ def param_check(t, ans):
     eq = e if isinstance(e, sp.Equality) else Eq(e, 0)
     kind = t.get('want', 'two-roots')
     if t['id'].startswith('gen-param-'):
-        return exact_parameter_check(eq, kind, ans['set'])
+        return exact_parameter_check(eq, kind, ans['set'], t['id'].startswith('gen-param-sqrt-'))
     want = parse_set(ans['set'])
     grid = [sp.Rational(i, 4) for i in range(-48, 49)]
     for bnd in list(getattr(want, 'boundary', [])):

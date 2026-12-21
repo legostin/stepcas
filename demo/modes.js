@@ -138,7 +138,17 @@ export const MODES = [
                 ],
             },
         ],
-        families: ['param-two-roots', 'param-leading', 'param-threshold', 'param-cubic', 'param-quartic', 'param-pole'],
+        families: [
+            'param-two-roots',
+            'param-leading',
+            'param-threshold',
+            'param-cubic',
+            'param-quartic',
+            'param-pole',
+            'param-sqrt-line',
+            'param-sqrt-arc',
+            'param-sqrt-gap',
+        ],
     },
     {
         id: 'derivative',

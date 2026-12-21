@@ -63,6 +63,123 @@ export const EXAMPLES = {
     ],
     check: [
         {
+            tag: 'Substitute a nonnegative variable',
+            ru: 'Замена на неотрицательную переменную',
+            f: { q: 'sqrt(x+3)=x+a; N=2\nx>=-3\n\nt=sqrt(x+3)\nt>=0\nx=t^2-3\nt=t^2-3+a\nt^2-t+a-3=0\nD=1-4(a-3)=13-4a\nD>0\nS=1\nP=a-3\nP>=0\n3<=a<13/4' },
+        },
+        {
+            tag: 'Keep the sign when squaring',
+            ru: 'Сохраняем условие на знак при возведении в квадрат',
+            f: {
+                q: 'sqrt(x+3)=x+a; N=2\nx>=-3\nx+3=(x+a)^2\nx^2+(2a-1)x+a^2-3=0\nx+a>=0\nD=(2a-1)^2-4(a^2-3)=13-4a\nD>0\n\na=3:\n  x=-3 or x=-2\n  N=2\n\n3<a<13/4:\n  N=2\n\na=13/4:\n  x=-11/4\n  N=1\n\n3<=a<13/4',
+            },
+        },
+        {
+            tag: 'Discard an extraneous root',
+            ru: 'Отбрасываем посторонний корень',
+            f: {
+                q: 'sqrt(x+3)=x+a; N=2\n\na=2:\n  x+3=(x+2)^2\n  x^2+3x+1=0\n  x=(-3-sqrt(5))/2 or x=(-3+sqrt(5))/2\n  x>=-2\n  x=(-3+sqrt(5))/2\n  N=1\n\n3<=a<13/4:\n  N=2\n\n3<=a<13/4',
+            },
+        },
+        {
+            tag: 'Graph in the new variable',
+            ru: 'График в новой переменной',
+            f: {
+                q: "sqrt(x+3)=x+a; N=2\nlet u=sqrt(x+3); u>=0\nx=u^2-3\na=-u^2+u+3\nf(u)=-u^2+u+3\nf'(u)=1-2u\nf'(u)=0\nu=1/2\nmax(1/2)=13/4\nf(0)=3\n3<=a<13/4",
+            },
+        },
+        {
+            tag: 'A semicircle and an oblique line',
+            ru: 'Полуокружность и наклонная прямая',
+            f: {
+                q: "sqrt(4-x^2)=x+a; N=2\n-2<=x<=2\nf(x)=sqrt(4-x^2)-x\nf'(x)=-x/sqrt(4-x^2)-1\nf'(x)=0\nx=-sqrt(2)\n\nf(-2)=2\nf(2)=-2\nmax(-sqrt(2))=2sqrt(2)\n\na=2:\n  x=-2 or x=0\n  N=2\n\n2<a<2sqrt(2):\n  N=2\n\na=2sqrt(2):\n  N=1\n\n2<=a<2sqrt(2)",
+            },
+        },
+        {
+            tag: 'A square root at the endpoint',
+            ru: 'Корень на границе области определения',
+            f: { q: "sqrt(x+3)=x+a; N=2\nx>=-3\nf(x)=sqrt(x+3)-x\nf'(x)=1/(2sqrt(x+3))-1\nf'(x)=0\nx=-11/4\nf(-3)=3\nmax(-11/4)=13/4\n3<=a<13/4" },
+        },
+        {
+            tag: 'A sign condition on the parameter',
+            ru: 'Условие на знак параметра',
+            f: { q: 'sqrt(4-x^2)=a; N=2\n-2<=x<=2\na>=0\n4-x^2=a^2\nx^2=4-a^2\n\na=0:\n  x=-2 or x=2\n  N=2\n0<a<2:\n  N=2\na=2:\n  x=0\n  N=1\n\n0<=a<2' },
+        },
+        {
+            tag: 'Two closed ends of the domain',
+            ru: 'Две включённые границы области определения',
+            f: {
+                q: "sqrt(x^2-4)=x+a; N=1\nx<=-2 or x>=2\nf(x)=sqrt(x^2-4)-x\nf(-2)=2\nf(2)=-2\nf'(x)=x/sqrt(x^2-4)-1\nf'(x)>0\nx>2\nf'(x)<0\nx<-2\na in [-2;0) U [2;+inf)",
+            },
+        },
+        {
+            tag: 'Approaching zero without reaching it',
+            ru: 'Приближаемся к нулю, не достигая его',
+            f: { q: "sqrt(x^2+1)=x+a; N=1\nf(x)=sqrt(x^2+1)-x\nf'(x)=x/sqrt(x^2+1)-1\nf'(x)<0\nx∈R\na>0" },
+        },
+        {
+            tag: 'Use another letter under the root',
+            ru: 'Другая неизвестная под корнем',
+            f: { q: 'sqrt(y+1)=y+b; N(y)=2\nlet u=sqrt(y+1); u>=0\ny=u^2-1\nu^2-u+b-1=0\nD=5-4b\nP=b-1\nD>0 and P>=0\n1<=b<5/4' },
+        },
+        {
+            tag: 'Missing sign check after squaring',
+            ru: 'Не проверен знак после возведения в квадрат',
+            f: { q: 'sqrt(x+3)=x+a; N=2\nx+3=(x+a)^2\nx^2+(2a-1)x+a^2-3=0\nD=13-4a\n3<=a<13/4' },
+            review: 'conditional',
+        },
+        {
+            tag: 'A false sign after squaring',
+            ru: 'Неверный знак после возведения в квадрат',
+            f: { q: 'sqrt(x+3)=x+a; N=2\nx>=-3\nx+3=(x+a)^2\nx+a<=0\n3<=a<13/4' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A missing cross term',
+            ru: 'Потеряно удвоенное произведение',
+            f: { q: 'sqrt(x+3)=x+a; N=2\nx+a>=0\nx+3=x^2+a^2\n3<=a<13/4' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'The substitution can be zero',
+            ru: 'После замены возможен ноль',
+            f: { q: 'sqrt(x+3)=x+a; N=2\nt=sqrt(x+3)\nt>0\n3<=a<13/4' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A sign error returning to x',
+            ru: 'Ошибка знака при возврате к x',
+            f: { q: 'sqrt(x+3)=x+a; N=2\nt=sqrt(x+3)\nx=t^2+3\n3<=a<13/4' },
+            review: 'incorrect',
+        },
+        { tag: 'A lost endpoint of a semicircle', ru: 'Потеряна граница полуокружности', f: { q: 'sqrt(4-x^2)=a; N=2\n-2<x<2\n0<=a<2' }, review: 'incorrect' },
+        {
+            tag: 'Two candidates but only one root',
+            ru: 'Два кандидата, один корень',
+            f: { q: 'sqrt(x+3)=x+a; N=2\na=2:\n  x+3=(x+2)^2\n  x=(-3-sqrt(5))/2 or x=(-3+sqrt(5))/2\n  N=2\n\n3<=a<13/4:\n  N=2\n\n3<=a<13/4' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'No derivative at the endpoint',
+            ru: 'На границе нет производной',
+            f: { q: "sqrt(x)=a-x; N=1\nx>=0\nf(x)=x+sqrt(x)\nf(0)=0\nf'(0)=1\na>=0" },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A repeated root at the upper bound',
+            ru: 'Кратный корень на верхней границе',
+            f: { q: 'sqrt(x+3)=x+a; N=2\nt=sqrt(x+3)\nt^2-t+a-3=0\nD=13-4a\n3<=a<=13/4' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'An unchecked candidate in one case',
+            ru: 'В одном случае остался непроверенный кандидат',
+            f: {
+                q: 'sqrt(x+3)=x+a; N=2\n\na=2:\n  x+3=(x+2)^2\n  x^2+3x+1=0\n  x=(-3-sqrt(5))/2 or x=(-3+sqrt(5))/2\n  N=1\n\n3<=a<13/4:\n  N=2\n\n3<=a<13/4',
+            },
+            review: 'conditional',
+        },
+        {
             tag: 'Three intersections of a cubic',
             ru: 'Три пересечения с кубической кривой',
             f: {
@@ -994,6 +1111,18 @@ export const EXAMPLES = {
         { tag: 'nonlinear', f: { q: 'x - y = 1\nx^2 + y^2 = 13' } },
     ],
     parameter: [
+        { tag: 'A boundary and a double root', ru: 'Граница области и кратный корень', f: { q: 'sqrt(x+3)=x+a', param: 'a', want: 'two-roots' } },
+        { tag: 'One admissible square root', ru: 'Один допустимый корень', f: { q: 'sqrt(x+3)=x+a', param: 'a', want: 'one-root' } },
+        { tag: 'Slope of a shifted square root', ru: 'Наклон сдвинутого графика корня', f: { q: '2sqrt(2x-3)=x+a', param: 'a', want: 'two-roots' } },
+        { tag: 'Semicircle with a moving line', ru: 'Полуокружность и подвижная прямая', f: { q: 'sqrt(4-x^2)=x+a', param: 'a', want: 'two-roots' } },
+        { tag: 'An irrational endpoint', ru: 'Иррациональная граница', f: { q: 'sqrt(2-x^2)=x+a', param: 'a', want: 'two-roots' } },
+        { tag: 'Count both ends of the arc', ru: 'Учитываем оба конца дуги', f: { q: 'sqrt(9-x^2)=a', param: 'a', want: 'two-roots' } },
+        { tag: 'Negative coefficient of a square root', ru: 'Отрицательный коэффициент при корне', f: { q: 'x-sqrt(4-x)=a', param: 'a', want: 'one-root' } },
+        { tag: 'A finite limit at infinity', ru: 'Конечный предел на бесконечности', f: { q: 'sqrt(x^2+1)=x+a', param: 'a', want: 'one-root' } },
+        { tag: 'A gap between the branches', ru: 'Промежуток между ветвями', f: { q: 'sqrt(x^2-4)=x+a', param: 'a', want: 'no-roots' } },
+        { tag: 'A whole ray of solutions', ru: 'Целый луч решений', f: { q: 'sqrt(x^2)=x+a', param: 'a', want: 'infinite-roots' } },
+        { tag: 'A single point in the domain', ru: 'Единственная точка области определения', f: { q: 'sqrt(-x^2)=a', param: 'a', want: 'one-root' } },
+        { tag: 'A radical with a different variable', ru: 'Корень с другой неизвестной', f: { q: 'sqrt(y+1)=y+b', param: 'b', want: 'two-roots', v: 'y' } },
         { tag: 'Quartic with two equal minima', ru: 'Четвёртая степень и два равных минимума', f: { q: 'x^4-2x^2=a', param: 'a', want: '4' } },
         { tag: 'A missing point on a line', ru: 'Выколотая точка на прямой', f: { q: '(x^2-1)/(x-1)=a', param: 'a', want: 'no-roots' } },
         { tag: 'A pole between branches', ru: 'Полюс между ветвями', f: { q: '(x^2+1)/x=a', param: 'a', want: 'two-roots' } },

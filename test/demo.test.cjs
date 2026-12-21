@@ -585,3 +585,41 @@ test('every generated graph has a drawable view and preserves the requested answ
                 );
             }
 });
+
+test('radical parameter practice grades copied answers, endpoints and sign checks in both languages', async () => {
+    const E = await import('../src/index.js');
+    for (const family of ['param-sqrt-line', 'param-sqrt-arc', 'param-sqrt-gap']) {
+        for (const level of [1, 2, 3])
+            for (let seed = 1; seed <= 12; seed++) {
+                const t = E.generateTask(family, { level, seed });
+                const key = E.parseIntervalSet(t.answer.set);
+                for (const lang of ['en', 'ru']) {
+                    const view = run('parameter', { q: t.task, param: 'a', want: t.want }, lang);
+                    assert.ok(view.plot, t.task);
+                    assert.ok(view.steps.some((s) => s.rule === 'parameter-square'));
+                    assert.ok(view.plot.states[view.plot.start].answer);
+                    const result = run('check', { q: view.practice + '\n' + view.answerText }, lang);
+                    assert.ok(result.complete, t.task);
+                    assert.equal(run('check', { q: view.practice + '\n' + key.complement().toText(lang) }, lang).kind, 'incorrect');
+                    assert.ok(E.parseIntervalSet(view.answerText, lang).equals(key));
+                }
+            }
+    }
+    const q = 'sqrt(2-x^2)=x+a';
+    const view = run('parameter', { q, want: 'two-roots' }, 'ru');
+    assert.deepEqual(
+        view.plot.states.map((s) => s.count),
+        [0, 1, 1, 2, 2, 1, 0],
+    );
+    assert.ok(view.plot.curves.flat().every(([x, y]) => Number.isFinite(x) && Number.isFinite(y)));
+    for (const lang of ['ru', 'en']) {
+        const draft = 'sqrt(x+3)=x+a; N=2\n\n  x+3=(x+a)^2\n3<=a<13/4';
+        const pending = run('check', { q: draft }, lang);
+        assert.equal(pending.firstIssueLine, 3);
+        assert.equal(pending.kind, 'conditional');
+        assert.equal(pending.worked.fields.q, 'sqrt(x+3)=x+a');
+        assert.match(pending.hint, lang === 'ru' ? /Проверьте/ : /Check/);
+        const done = run('check', { q: draft.replace('3<=a', '  x+a>=0\n3<=a') }, lang);
+        assert.ok(done.complete);
+    }
+});

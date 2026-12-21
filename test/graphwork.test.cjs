@@ -156,7 +156,8 @@ test('alternate letters, a quadratic graph and safe refusals outside the exact g
     assert.ok(E.checkSolution(['y^3-3y=t; N(y)=3', "g'(y)=3y^2-3", 'g(-1)=2', 'g(1)=-2', '-2<t<2']).complete);
     assert.ok(E.checkSolution(['x^2=a; N=2', "f'(x)=2x", 'min(0)=0', 'a>0']).complete);
     assert.equal(E.solveWithParameter('x^3=a+a/a', { want: 1 }).kind, 'unsupported');
-    for (const task of ['x^3=a+a/a', 'x^3+a*x=a^2', 'x*e^(-x)=a', 'sqrt(x)=a-x']) assert.equal(E.checkStep(task + '; N=1', 'a∈R').kind, 'unsupported', task);
+    for (const task of ['x^3=a+a/a', 'x^3+a*x=a^2', 'x*e^(-x)=a', 'sqrt(x)+sqrt(4-x)=a'])
+        assert.equal(E.checkStep(task + '; N=1', 'a∈R').kind, 'unsupported', task);
 });
 
 test('all three levels of the graph generators give exact keys in both languages', () => {

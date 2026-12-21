@@ -46,13 +46,18 @@ function locate(p, y, f, unit) {
 function makePlot(result, x, a, lang) {
     const data = (rule) => result.steps.find((s) => s.rule === rule)?.data;
     const { expr, domain } = data('parameter-function');
-    const pieces = result.steps.find((s) => s.rule === 'parameter-images').sub.map((s) => branch(s.data));
+    const images = result.steps.find((s) => s.rule === 'parameter-images');
+    if (!images) return null;
+    const pieces = images.sub.map((s) => branch(s.data));
     const points = data('parameter-heights')?.points ?? [];
     const fixed = data('parameter-fixed')?.fixed.pointList ?? [];
     const ends = IntervalSet.points(pieces.flatMap((p) => [p.image.parts[0].lo, p.image.parts[0].hi]).filter(Boolean)).pointList;
     if (ends.length > 10 || pieces.length > 16) return null;
     const samples = levels(ends);
-    const f = (v) => evaluate(expr, { [x]: v });
+    // Evaluate exact boundary heights once. Re-evaluating sqrt(2-x²) at a
+    // rounded ±sqrt(2) can make the radicand slightly negative.
+    const heights = new Map(points.map((p) => [evaluate(p.at), evaluate(p.value)]));
+    const f = (v) => heights.get(v) ?? evaluate(expr, { [x]: v });
     const cuts = pieces
         .flatMap((p) => [p.lo, p.hi])
         .filter(Boolean)

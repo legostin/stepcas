@@ -811,6 +811,24 @@ The resulting `v` is the parameter being solved for. The first step's
   headings like `x<0:` and `x>0:` with indented formulas for the corresponding pieces.
   Parameter headings like `a=2:` still refer to the original equation. Use `N=2`
   inside such a case to check the number of intersections, including any fixed roots.
+- For **square roots** the exact graph can have the form `a=h(x)+k sqrt(R(x))` with affine
+  `h`, nonzero constant `k` and linear or quadratic `R`, all with rational coefficients.
+  The radicand must be independent of the parameter. Count its zeros as possible endpoints.
+  The derivative is checked only where `R(x)>0`. Several distinct radicals are outside
+  this method.
+- In `sqrt(x+3)=x+a; N=2`, write `x>=-3` for the domain and `x+a>=0` for the sign.
+  Squaring without the sign check gives `conditional` with code `squared`. Supply the
+  condition on the same line with `and` or `и`, or on a separate line. A later sign
+  check gives `verified`. A reversed or strict condition gives `wrong-radical-guard`.
+  Inside `a=1:`, the candidates `x=-2 or x=1` from squaring can be followed by `x=1`.
+  Checks are local to their case. A correct final parameter set alone cannot settle an
+  outstanding sign check.
+- For a linear radicand you can use `let t=sqrt(x+3)`, `t>=0`, `x=t^2-3`, `t=x+a`,
+  `t^2-t+a-3=0`. A combined line such as `пусть t=sqrt(x+3)≥0` also works.
+  The last quadratic defines the coefficients `A,B,C` and discriminant `D`. In the
+  substitution variable, `S=-B/A` and `P=C/A` give the sum and product of the roots.
+  A necessary condition such as `D>0` can be correct with `complete:false`.
+  Finish with `3<=a<13/4`. Graph steps using `f(t)` are restricted to nonnegative `t`.
 - Graph grading requires an equation affine in the parameter after expansion, with
   compatible domain restrictions. It handles rational functions and polynomial pieces
   from absolute values when all required cuts can be obtained exactly. In particular,
@@ -1229,8 +1247,12 @@ An identity has `count === Infinity`. Undefined parameter values are outside all
 in the linear and quadratic methods. The discriminant applies only where the leading
 coefficient is nonzero. For other supported equations linear in the parameter,
 the graphical method counts intersections with the graph of `a = f(x)`.
-The exact method supplies `parameter-function`, `parameter-derivative` and `parameter-images`
-steps. `parameter-heights` lists the dividing points, when present. Each image substep has
+For a square root, `parameter-radical` gives `data.radicand` and `data.domain`.
+An empty domain ends the analysis. Otherwise `parameter-square` gives `data.squared`
+and the expression `data.rhs` that must be nonnegative. A linear radicand adds a
+substitution and, for a quadratic in the new variable, Vieta's formulas in substeps.
+The exact graph method gives `parameter-function`, plus `parameter-derivative` and
+`parameter-images` when the domain contains intervals. `parameter-heights` lists the dividing points, when present. Each image substep has
 `data.region`, `data.image`, `data.slope` (−1, 0 or 1) and `data.flat`. Roots shared by all
 levels are counted separately. Other graphs can use a fallback that samples monotonicity
 and computes limits. The step checker never grades work using this fallback.
@@ -1306,7 +1328,10 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
   Both supply `param`, `want` and `answer.set`.
 - `param-cubic`, `param-quartic` and `param-pole` use shifted graphs. Their answer keys
   come from the known turning heights. `want` can be the number `3` or `4`.
-- `TASK_KINDS` includes 51 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `param-sqrt-line`, `param-sqrt-arc` and `param-sqrt-gap` each have three levels.
+  They cover a nonnegative substitution, the upper semicircle, separated branches
+  and a finite limit that the graph never reaches.
+- `TASK_KINDS` includes 54 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.

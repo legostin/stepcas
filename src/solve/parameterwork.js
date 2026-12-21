@@ -9,6 +9,7 @@ import { completed } from './coach.js';
 import { exactZero, tex, texB } from './common.js';
 import { IntervalSet, intervalTex } from './intervals.js';
 import { graphProfile } from './graphprofile.js';
+import { radicalStep } from './radicalwork.js';
 import { graphStep } from './graphwork.js';
 import { parameterProfile } from './paramroots.js';
 import { comparable, solutions } from './student.js';
@@ -110,18 +111,18 @@ function rewrite(node, p, x, a, scope) {
 // Commas or semicolons between named coefficients mean that every
 // equality is asserted. A decimal comma stays inside its own expression.
 function coefficients(raw, scope, names, a, lang) {
-    const parts = raw.split(/[,;](?=\s*[ABCD]\s*=)/);
+    const parts = raw.split(/[,;](?=\s*[ABCDSP]\s*=)/);
     const rows = [];
     const keys = [];
     for (const value of parts) {
-        const key = /^\s*([ABCD])(?:\s*\/\s*\d+)?\s*=(?!=)/.exec(value)?.[1];
-        if (!key) return null;
+        const key = /^\s*([ABCDSP])(?:\s*\/\s*\d+)?\s*=(?!=)/.exec(value)?.[1];
+        if (!key || !Object.hasOwn(names, key)) return null;
         const row = workLine(value, { v: a, lang, afterRelation: true, names });
         if (row.kind) return { row, result: row };
         if (row.join || !row.set || !comparable(scope, row.set)) return null;
         const bad = scope.minus(row.set);
         // D=0 can be the criterion for one root, in contrast to D=B²-4AC.
-        if (!bad.isEmpty() && parts.length === 1 && /^[ABCD]\s*=\s*[+−-]?0$/.test(raw)) return null;
+        if (!bad.isEmpty() && parts.length === 1 && /^[ABCDSP]\s*=\s*[+−-]?0$/.test(raw)) return null;
         if (!bad.isEmpty())
             return {
                 row,
@@ -141,6 +142,8 @@ function coefficients(raw, scope, names, a, lang) {
 function checkWork(items, node, query, profile, lang) {
     const { v: x, param: a, want } = query;
     const target = selected(profile, want);
+    const rhs = profile.graph?.radical?.rhs;
+    const signSet = rhs && !containsVar(rhs, x) ? solutions(rel('>=', rhs, num(0)), a) : null;
     const start = items[0];
     const first = {
         node,
@@ -154,17 +157,20 @@ function checkWork(items, node, query, profile, lang) {
     let complete = false,
         missing;
     let hint = msg(
-        profile.graph
-            ? 'solve.parameter.graphHint'
-            : profile.method === 'linear'
-              ? 'solve.parameter.linearHint'
-              : !profile.special.isEmpty()
-                ? 'solve.parameter.specialHint'
-                : 'solve.parameter.discriminantHint',
+        profile.graph?.radical
+            ? 'solve.parameter.radicalHint'
+            : profile.graph
+              ? 'solve.parameter.graphHint'
+              : profile.method === 'linear'
+                ? 'solve.parameter.linearHint'
+                : !profile.special.isEmpty()
+                  ? 'solve.parameter.specialHint'
+                  : 'solve.parameter.discriminantHint',
         { x, a },
     );
     const finishHint = msg('solve.parameter.finishHint', { a });
     function visit(group, scope, parent, depth, p, state = { scope: IntervalSet.all() }) {
+        if (signSet && scope.minus(signSet).isEmpty()) state.guarded = true;
         let previous = parent,
             covered = IntervalSet.empty(),
             lastHeader;
@@ -175,7 +181,7 @@ function checkWork(items, node, query, profile, lang) {
                 result,
                 inner,
                 branch;
-            const names = p.graph ? {} : { A: p.A, B: p.B, C: p.C, D: p.D };
+            const names = p.graph ? (state.names ?? {}) : { A: p.A, B: p.B, C: p.C, D: p.D };
             const singleton = scope.isFinite() && scope.parts.length === 1;
             const count = request(raw);
             complete = false;
@@ -184,11 +190,11 @@ function checkWork(items, node, query, profile, lang) {
                 else if (count) {
                     row.formula = countTex(count.want, x);
                     const wrong = scope.minus(selected(profile, count.want));
-                    if ((count.v && count.v !== x) || header) result = invalid();
+                    if ((count.v && count.v !== x && count.v !== state.change?.t) || header) result = invalid();
                     else if (wrong.isEmpty()) result = ok('parameter-count', 'count');
                     else {
                         const actual = [...profile.count.values()].find(({ set }) => !set.intersect(wrong).isEmpty());
-                        result = fail('wrong-root-count', profile.graph ? 'wrongIntersections' : 'wrongCount', {
+                        result = fail('wrong-root-count', profile.graph?.radical ? 'wrongRadicalCount' : profile.graph ? 'wrongIntersections' : 'wrongCount', {
                             where: show(a, actual.set.intersect(wrong)),
                             actual: countTex(normalize(actual.n), x),
                         });
@@ -200,23 +206,28 @@ function checkWork(items, node, query, profile, lang) {
                             ? raw.replace(/\\?(?:infty|infinity|inf|in|cup|emptyset|varnothing|mathbb|sqrt|root|and|or|abs)/g, '').includes(x)
                             : containsVar(value, x);
                     const constantEq = singleton && /^[\s\d+*/().,^-]+=[\s\d+*/().,^-]+$/.test(raw);
-                    const graph = p.graph && graphStep(item, p, query, lang, state, hasX, singleton);
-                    const assignment = !p.graph && !header && /^[ABCD]/.test(raw) && coefficients(raw, scope, names, a, lang);
+                    const radical = p.graph?.radical && radicalStep(item, p, query, lang, state, scope, hasX);
+                    const graph = radical || (p.graph && graphStep(item, p, query, lang, state, hasX, singleton));
+                    const assignment = !graph && !header && /^[ABCDSP]/.test(raw) && coefficients(raw, scope, names, a, lang);
                     if (graph) {
                         ({ row, result, branch } = graph);
                         hint = msg(
-                            result.code === 'graph-function'
-                                ? 'solve.parameter.deriveHint'
-                                : result.code === 'graph-query'
-                                  ? 'solve.parameter.slopeHint'
-                                  : 'solve.parameter.levelHint',
+                            result.code.startsWith('radical-')
+                                ? 'solve.parameter.filterHint'
+                                : result.code === 'graph-function'
+                                  ? 'solve.parameter.deriveHint'
+                                  : result.code === 'graph-query'
+                                    ? 'solve.parameter.slopeHint'
+                                    : 'solve.parameter.levelHint',
                             { x, a },
                         );
                     } else if (assignment) {
                         ({ row, result } = assignment);
-                        hint = assignment.discriminant
-                            ? msg('solve.parameter.signHint', { goal: countTex(want, x) })
-                            : msg('solve.parameter.discriminantHint', { x });
+                        hint = p.graph?.radical
+                            ? msg('solve.parameter.filterHint', { x, a })
+                            : assignment.discriminant
+                              ? msg('solve.parameter.signHint', { goal: countTex(want, x) })
+                              : msg('solve.parameter.discriminantHint', { x });
                     } else if (!header && singleton && (hasX || constantEq)) {
                         ({ row, result } = localEquation(value, p, scope.pointList[0].node, x, a, lang));
                         hint = msg('solve.parameter.countHint', { x });
@@ -234,7 +245,9 @@ function checkWork(items, node, query, profile, lang) {
                         // Keep A, B, C and D as written for display. All comparisons use
                         // their expanded expressions in the original parameter.
                         row = workLine(value, { v: a, lang, afterRelation: true, names });
-                        const formula = /^([ABCD])(?:\s*\/\s*\d+)?\s*=(?!=)/.exec(raw);
+                        const checksSign = !header && row.set && signSet && comparable(row.set, signSet) && sameSet(row.set, signSet);
+                        if (checksSign) state.guarded = true;
+                        const formula = /^([ABCDSP])(?:\s*\/\s*\d+)?\s*=(?!=)/.exec(raw);
                         if (row.kind) result = row;
                         else if (!row.set || !comparable(scope, row.set) || !comparable(target, row.set)) result = unsupported();
                         else if (header) {
@@ -245,6 +258,9 @@ function checkWork(items, node, query, profile, lang) {
                                 covered = covered.union(inner);
                                 result = ok('case-start', 'case', { where: show(a, inner) });
                             }
+                        } else if (checksSign && (state.pending || item !== group.at(-1)) && !sameSet(target.intersect(scope), row.set.intersect(scope))) {
+                            result = ok(state.pending ? 'verified' : 'radical-guard', 'guarded', { rhs: texB(rhs) });
+                            state.pending = false;
                         } else if (formula && row.join === 'or') {
                             result = invalid();
                         } else {
@@ -256,7 +272,16 @@ function checkWork(items, node, query, profile, lang) {
                                 const exception = lost.union(added).intersect(profile.special);
                                 const outside = added.minus(profile.domain);
                                 const details = { lost, added };
-                                if (!outside.isEmpty()) result = fail('parameter-domain', 'outside', { where: show(a, outside) }, details);
+                                if (
+                                    p.graph?.radical &&
+                                    !expected.isEmpty() &&
+                                    lost.isEmpty() &&
+                                    row.node?.type === 'rel' &&
+                                    /^(?:D|P|S)\s*(?:>|>=|≥)\s*0$/.test(raw) &&
+                                    Object.hasOwn(names, raw[0])
+                                ) {
+                                    result = ok('radical-necessary', 'necessary', { where: show(a, added) });
+                                } else if (!outside.isEmpty()) result = fail('parameter-domain', 'outside', { where: show(a, outside) }, details);
                                 else if (!exception.isEmpty() && profile.method === 'quadratic')
                                     result = fail('parameter-exception', 'exception', { where: show(a, exception), x }, details);
                                 else if (added.isEmpty()) result = fail('lost-parameters', 'lost', { where: show(a, lost) }, details);
@@ -268,7 +293,8 @@ function checkWork(items, node, query, profile, lang) {
                                     return n && nodeSome(n, (term) => term.type === 'sym' && Object.hasOwn(names, term.name));
                                 });
                                 complete = depth === 0 && !shorthand && completed(row) === true;
-                                result = ok('parameter-set', complete ? 'finished' : 'condition');
+                                result = ok(state.pending && checksSign ? 'verified' : 'parameter-set', complete ? 'finished' : 'condition');
+                                if (checksSign) state.pending = false;
                             }
                             hint = finishHint;
                         }
@@ -283,7 +309,21 @@ function checkWork(items, node, query, profile, lang) {
             previous = current;
             if (header) {
                 if (!branch && result.kind === 'correct') lastHeader = entry;
-                if (item.children.length) previous = visit(item.children, inner ?? scope, current, depth + 1, p, branch ?? { scope: IntervalSet.all() });
+                if (item.children.length)
+                    previous = visit(
+                        item.children,
+                        inner ?? scope,
+                        current,
+                        depth + 1,
+                        p,
+                        branch ?? {
+                            scope: IntervalSet.all(),
+                            guarded: state.guarded,
+                            names: state.names,
+                            change: state.change ? { ...state.change, state: { scope: IntervalSet.all() } } : undefined,
+                            inT: state.inT,
+                        },
+                    );
                 hint = finishHint;
             }
         }

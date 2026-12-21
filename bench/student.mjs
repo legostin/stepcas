@@ -234,6 +234,7 @@ function submissions(a, lang) {
     powerSubmissions(a, b, and, or, letWord, add);
     parameterSubmissions(a, lang, and, or, add);
     graphSubmissions(a, or, add);
+    radicalParameterSubmissions(a, lang, or, add);
     add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=pi/4', kind: 'unsupported' });
     return tasks;
 }
@@ -393,6 +394,67 @@ function graphSubmissions(k, or, add) {
     add('Graph corners', 'finished', corner, ...arms, pass('max(0)=0'), range);
     add('Graph corners', 'incorrect', corner, ...arms, wrong("f'(0)=0"), range);
     add('Graph corners', 'incorrect', corner, arms[0], wrong("  f'(x)=2x-" + 2 * k), ...arms.slice(2), range);
+}
+
+function radicalParameterSubmissions(k, lang, or, add) {
+    // sqrt(x+k)=x+a becomes a=k+t-t^2 on t>=0.
+    const m = 4 * k + 1;
+    const q = 'sqrt(x+' + k + ')=x+a; N=2';
+    const end = pass(k + '<=a<' + m + '/4');
+    const guard = pass('x+a>=0');
+    const square = 'x+' + k + '=(x+a)^2';
+    const poly = pass('x^2+(2a-1)x+a^2-' + k + '=0');
+    const D = pass('D=' + m + '-4a');
+    const positive = pass('D>0');
+    const intro = pass((lang === 'ru' ? 'пусть ' : 'let ') + 't=sqrt(x+' + k + ')');
+    const range = pass('t>=0'),
+        back = pass('x=t^2-' + k),
+        changed = pass('t^2-t+a-' + k + '=0');
+    add('Radical substitutions', 'finished', q, intro, range, back, changed, D, positive, pass('S=1'), pass('P=a-' + k), pass('P>=0'), end);
+    add('Radical substitutions', 'progress', q, intro, range, back, changed, D, positive);
+    add('Radical substitutions', 'incorrect', q, intro, wrong('t>0'), back, changed, end);
+    add('Radical substitutions', 'incorrect', q, intro, range, wrong('x=t^2+' + k), changed, end);
+    add('Radical substitutions', 'incorrect', q, intro, range, back, wrong('t^2+t+a-' + k + '=0'), end);
+    add('Radical substitutions', 'incorrect', q, intro, range, back, changed, wrong('D=' + m + '+4a'), end);
+    add(
+        'Radical substitutions',
+        'finished',
+        q,
+        intro,
+        back,
+        pass('f(t)=-t^2+t+' + k),
+        pass("f'(t)=1-2t"),
+        pass("f'(t)=0"),
+        pass('t=1/2'),
+        pass('max(1/2)=' + m + '/4'),
+        end,
+    );
+    add('Guarded squaring', 'finished', q, guard, pass(square), poly, D, positive, end);
+    add('Guarded squaring', 'finished', q, pending(square), poly, guard, D, positive, end);
+    add('Guarded squaring', 'conditional', q, pending(square), poly, D, positive, end);
+    add('Guarded squaring', 'incorrect', q, wrong('x+a<=0'), pending(square), end);
+    add('Guarded squaring', 'incorrect', q, guard, wrong('x+' + k + '=x^2+a^2'), end);
+    add('Guarded squaring', 'incorrect', q, guard, pass(square), poly, D, wrong(k + '<=a<=' + m + '/4'));
+    // At a=k-2 the squared equation has t=2 or -1, so only x=4-k works.
+    const c = k - 2;
+    const section = pass('a=' + c + ':');
+    const cand = pending('  x+' + k + '=(x+' + c + ')^2');
+    const list = pass('  x=' + (1 - k) + ' ' + or + ' x=' + (4 - k));
+    const keep = pass('  x=' + (4 - k));
+    const levels = [pass(k + '<=a<' + m + '/4:'), pass('  N=2'), end];
+    add('Extraneous parameter roots', 'finished', q, section, cand, list, keep, pass('  N=1'), ...levels);
+    add('Extraneous parameter roots', 'conditional', q, section, cand, list, pass('  N=1'), ...levels);
+    add('Extraneous parameter roots', 'incorrect', q, section, cand, list, wrong('  x=' + (1 - k)), ...levels);
+    add('Extraneous parameter roots', 'incorrect', q, section, cand, list, wrong('  N=2'), ...levels);
+    const arc = 'sqrt(' + k * k + '-x^2)=x+a; N=2';
+    const interval = pass('-' + k + '<=x<=' + k);
+    const point = pass('f(-' + k + ')=' + k),
+        height = pass('max(-' + k + 'sqrt(2)/2)=' + k + 'sqrt(2)');
+    const answer = pass(k + '<=a<' + k + 'sqrt(2)');
+    add('Semicircle levels', 'finished', arc, interval, point, height, answer);
+    add('Semicircle levels', 'incorrect', arc, wrong('-' + k + '<x<' + k), point, height, answer);
+    add('Semicircle levels', 'incorrect', arc, interval, point, wrong("f'(-" + k + ')=0'), answer);
+    add('Semicircle levels', 'incorrect', arc, interval, point, height, wrong(k + '<a<' + k + 'sqrt(2)'));
 }
 
 const outcomes = {

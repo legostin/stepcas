@@ -146,7 +146,7 @@ function polynomial(node, x, a) {
 function exactGraph(node, x, a) {
     const result = graphProfile(node, x, a);
     if (!result) return null;
-    const { expr, domain, fixed, patches, signs, points, pieces, corners } = result.graph;
+    const { expr, domain, fixed, patches, signs, points, pieces, corners, radical } = result.graph;
     const where = (set, l) => x + ' \\in ' + intervalTex(set, l);
     const steps = [
         step({
@@ -157,6 +157,94 @@ function exactGraph(node, x, a) {
             data: { domain, expr },
         }),
     ];
+    if (radical) {
+        const { root, radicand, rhs, squared, change } = radical;
+        const sub = [];
+        if (change)
+            sub.push(
+                step({
+                    rule: 'parameter-radical-substitution',
+                    title: msg('problems.parameter.change', { t: change.name }),
+                    tex: eachLanguage(
+                        (l) =>
+                            change.name +
+                            ' = ' +
+                            tex(root, l) +
+                            ' \\ge 0,\\quad ' +
+                            x +
+                            ' = ' +
+                            tex(change.inverse, l) +
+                            ',\\quad ' +
+                            a +
+                            ' = ' +
+                            tex(change.formula, l),
+                    ),
+                    text: msg('problems.parameter.bijection', { x, t: change.name }),
+                    data: change,
+                }),
+            );
+        if (change) {
+            const { name: t, formula } = change;
+            const quadratic = parameterProfile(rel('=', formula, sym(a)), t, a);
+            if (quadratic?.method === 'quadratic') {
+                const { A, B, C, D } = quadratic;
+                const S = trySimplify(div(neg(B), A)),
+                    P = trySimplify(div(C, A));
+                sub.push(
+                    step({
+                        rule: 'parameter-vieta',
+                        title: msg('problems.parameter.vieta', { t }),
+                        tex: eachLanguage((l) => 'D = ' + tex(D, l) + ',\\quad S = ' + tex(S, l) + ',\\quad P = ' + tex(P, l)),
+                        text: msg('problems.parameter.twoPositive'),
+                        data: { D, S, P },
+                    }),
+                    step({
+                        rule: 'parameter-one-admissible',
+                        title: msg('problems.parameter.oneAdmissible'),
+                        tex: '(D=0\\land S\\ge 0)\\quad\\lor\\quad P<0\\quad\\lor\\quad(P=0\\land S<0)',
+                        text: msg('problems.parameter.onePositive'),
+                    }),
+                );
+            } else if (quadratic?.method === 'linear') {
+                const value = trySimplify(div(neg(quadratic.C), quadratic.B));
+                sub.push(
+                    step({
+                        rule: 'parameter-linear-substitution',
+                        title: msg('problems.parameter.nonnegative', { t }),
+                        tex: eachLanguage((l) => t + ' = ' + tex(value, l) + ' \\ge 0'),
+                    }),
+                );
+            }
+        }
+        steps.unshift(
+            step({
+                rule: 'parameter-radical',
+                title: msg('problems.parameter.radicand'),
+                tex: eachLanguage((l) => tex(radicand, l) + '\\ge 0 \\quad\\Longleftrightarrow\\quad ' + where(domain, l)),
+                text: msg('problems.parameter.endpoints'),
+                data: { domain, radicand },
+            }),
+            step({
+                rule: 'parameter-square',
+                title: msg('problems.parameter.guard'),
+                tex: eachLanguage(
+                    (l) =>
+                        tex(root, l) +
+                        ' = ' +
+                        tex(rhs, l) +
+                        ' \\quad\\Longleftrightarrow\\quad \\begin{cases}' +
+                        tex(squared, l) +
+                        '\\\\' +
+                        tex(rhs, l) +
+                        '\\ge 0\\end{cases}',
+                ),
+                text: msg('problems.parameter.positiveSide'),
+                data: { squared, rhs },
+                sub,
+            }),
+        );
+        if (domain.isEmpty()) return { ...result, steps: steps.slice(0, 1) };
+    }
     if (!fixed.isEmpty())
         steps.push(
             step({
@@ -167,27 +255,31 @@ function exactGraph(node, x, a) {
                 data: { fixed },
             }),
         );
-    steps.push(
-        step({
-            rule: 'parameter-derivative',
-            title: msg('problems.parameter.derivative'),
-            tex: eachLanguage((l) =>
-                patches.map((p) => "f'(" + x + ') = ' + tex(p.derivative, l) + (patches.length === 1 ? '' : ',\\quad ' + where(p.domain, l))).join('\\qquad '),
-            ),
-            sub: [
-                ['positive', '>'],
-                ['negative', '<'],
-                ['zero', '='],
-            ]
-                .filter(([key]) => !signs[key].isEmpty())
-                .map(([key, op]) => ({
-                    rule: 'parameter-slope',
-                    title: msg(`problems.parameter.${key}`),
-                    tex: eachLanguage((l) => "f'(" + x + ') ' + op + ' 0 \\quad\\Longleftrightarrow\\quad ' + where(signs[key], l)),
-                })),
-            data: { ...signs, corners },
-        }),
-    );
+    if (!radical?.inside.isEmpty())
+        steps.push(
+            step({
+                rule: 'parameter-derivative',
+                title: msg('problems.parameter.derivative'),
+                tex: eachLanguage((l) =>
+                    patches
+                        .map((p) => "f'(" + x + ') = ' + tex(p.derivative, l) + (patches.length === 1 ? '' : ',\\quad ' + where(p.domain, l)))
+                        .join('\\qquad '),
+                ),
+                sub: [
+                    ['positive', '>'],
+                    ['negative', '<'],
+                    ['zero', '='],
+                ]
+                    .filter(([key]) => !signs[key].isEmpty())
+                    .map(([key, op]) => ({
+                        rule: 'parameter-slope',
+                        title: msg(`problems.parameter.${key}`),
+                        tex: eachLanguage((l) => "f'(" + x + ') ' + op + ' 0 \\quad\\Longleftrightarrow\\quad ' + where(signs[key], l)),
+                    })),
+                text: radical ? msg('problems.parameter.slopeRule', { radicand: (l) => tex(radical.radicand, l) }) : undefined,
+                data: { ...signs, corners },
+            }),
+        );
     if (points.length)
         steps.push(
             step({
@@ -198,7 +290,13 @@ function exactGraph(node, x, a) {
                 sub: points.map((p) => ({
                     rule: 'parameter-point',
                     title: msg(
-                        p.extremum === 'max' ? 'problems.parameter.maximum' : p.extremum === 'min' ? 'problems.parameter.minimum' : 'problems.parameter.join',
+                        radical?.ends.contains(p.at)
+                            ? 'problems.parameter.zeroRadicand'
+                            : p.extremum === 'max'
+                              ? 'problems.parameter.maximum'
+                              : p.extremum === 'min'
+                                ? 'problems.parameter.minimum'
+                                : 'problems.parameter.join',
                     ),
                     tex: eachLanguage((l) => 'f(' + tex(p.at, l) + ') = ' + tex(p.value, l)),
                     text: corners.contains(p.at) ? msg('problems.parameter.corner') : undefined,
@@ -206,19 +304,20 @@ function exactGraph(node, x, a) {
                 data: { points },
             }),
         );
-    steps.push(
-        step({
-            rule: 'parameter-images',
-            title: msg('problems.parameter.images'),
-            text: msg('problems.parameter.intersections', { a }),
-            sub: pieces.map((p) => ({
-                rule: 'parameter-image',
-                title: msg(p.flat ? 'problems.parameter.flat' : p.slope > 0 ? 'problems.parameter.increasing' : 'problems.parameter.decreasing'),
-                tex: eachLanguage((l) => where(p.region, l) + '\\quad\\Longrightarrow\\quad f(' + x + ') \\in ' + intervalTex(p.image, l)),
-                data: p,
-            })),
-        }),
-    );
+    if (pieces.length)
+        steps.push(
+            step({
+                rule: 'parameter-images',
+                title: msg('problems.parameter.images'),
+                text: msg('problems.parameter.intersections', { a }),
+                sub: pieces.map((p) => ({
+                    rule: 'parameter-image',
+                    title: msg(p.flat ? 'problems.parameter.flat' : p.slope > 0 ? 'problems.parameter.increasing' : 'problems.parameter.decreasing'),
+                    tex: eachLanguage((l) => where(p.region, l) + '\\quad\\Longrightarrow\\quad f(' + x + ') \\in ' + intervalTex(p.image, l)),
+                    data: p,
+                })),
+            }),
+        );
     return { ...result, steps };
 }
 

@@ -260,10 +260,17 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   images of strictly monotone intervals. Each image raises the count by one on just that
   set. Each included dividing point adds a singleton, even if other points have the same
   height. Flat intervals contribute infinitely many roots at one level.
+  `solve/radicalgraph.js` keeps the zeros of a square root's radicand separate from
+  the open intervals on which the derivative exists. It compares squares only when
+  the terms in the derivative have opposite signs and rationalizes limits when leading
+  terms cancel. `solve/radicalwork.js` checks the sign guard, the polynomial obtained
+  by squaring and, for linear radicands, the bijection with a nonnegative variable.
+  Each parameter case gets its own record of outstanding checks.
   `solve/graphwork.js` verifies formulas, derivatives, their signs and strict extrema
   against this partition. The independent verifier in `bench/verify.py` instead partitions
   the parameter axis at degree drops and zeros of resultants with the derivative and
-  denominator, then counts distinct real roots using Sturm sequences.
+  denominator, then counts distinct real roots using Sturm sequences. For square roots
+  it also cuts at the resultant with the sign condition and filters candidates exactly.
   `solve/trigexact.js` converts related angles to a rational polynomial using the tangent of
   half the angle. It removes repeated and forbidden factors, counts real roots with a Sturm sequence,
   and matches factors against sine grids. Floating point only proposes rational cuts for those grids.

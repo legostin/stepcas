@@ -9,6 +9,7 @@ import { workLine } from './branches.js';
 import { comparable } from './student.js';
 import { ratParts } from './signs.js';
 import { graphProfile } from './graphprofile.js';
+import { radicalIdentity } from './radicalgraph.js';
 import { radicalSign } from './surd.js';
 
 const answer = (row, kind, code, key, params, details) => ({ row, result: { kind, code, feedback: msg(`solve.parameter.${key}`, params), ...details } });
@@ -19,15 +20,15 @@ const show = (x, set) => (l) => x + ' \\in ' + intervalTex(set, l);
 const same = (l, r) => l.minus(r).isEmpty() && r.minus(l).isEmpty();
 const functionLine = /^(f|g|max|min)\s*(['′’]?)\s*\((.+?)\)\s*(>=|<=|[=<>≤≥])\s*(.+)$/;
 
-function identity(expr, expected, x) {
+function identity(expr, expected, x, radical) {
     const difference = add(expr, neg(expected));
     if (exactZero(difference) === true) return true;
     const parts = ratParts(difference, x);
-    return parts ? parts.N.isZero() : null;
+    return parts ? parts.N.isZero() : radical ? radicalIdentity(difference, x, radical) : null;
 }
 
 function definition(row, rhs, derivative, g, x, scope) {
-    const region = scope.intersect(derivative ? g.domain.minus(g.corners) : g.domain);
+    const region = scope.intersect(derivative ? (g.radical?.inside ?? g.domain.minus(g.corners)) : g.domain);
     if (!comparable(region, rhs.domain)) return unknown(row);
     const lost = region.minus(rhs.domain);
     if (!lost.isEmpty()) return fail(row, 'graph-domain', 'graphDomain', { where: show(x, lost) }, { lost });
@@ -47,8 +48,8 @@ function definition(row, rhs, derivative, g, x, scope) {
             }
             continue;
         }
-        let matches = identity(rhs.main, expected, x);
-        if (matches === null && !derivative) matches = identity(rhs.main, g.expr, x);
+        let matches = identity(rhs.main, expected, x, g.radical);
+        if (matches === null && !derivative) matches = identity(rhs.main, g.expr, x, g.radical);
         if (matches === null) return unknown(row);
         if (!matches)
             return fail(row, derivative ? 'wrong-derivative' : 'wrong-function', derivative ? 'wrongDerivative' : 'wrongFunction', {
@@ -63,6 +64,7 @@ function point(row, t, rhs, derivative, extremum, g, x, scope) {
     if (freeVars(t).length || freeVars(rhs).length || radicalSign(t) === null) return unknown(row);
     const at = texB(t);
     if (!g.domain.contains(t) || !scope.contains(t)) return fail(row, 'graph-excluded', 'excludedPoint', { x, at });
+    if (derivative && g.radical?.ends.contains(t)) return fail(row, 'graph-boundary', 'noBoundaryDerivative', { x, at });
     if (derivative && g.corners.contains(t)) return fail(row, 'graph-corner', 'noDerivative', { x, at });
     const point = g.points.find((p) => exactZero(add(p.at, neg(t))) === true);
     const patch = g.patches.find((p) => p.domain.contains(t)) ?? g.patches[g.joins.pointList.findIndex((e) => exactZero(add(e.node, neg(t))) === true)];
@@ -125,7 +127,7 @@ function transformed(node, g, x, a) {
     const other = graphProfile(node, x, a)?.graph;
     if (!other || !comparable(g.domain, other.domain) || !comparable(g.fixed, other.fixed)) return unknown(row);
     if (!same(g.domain, other.domain) || !same(g.fixed, other.fixed)) return fail(row, 'graph-rewrite', 'graphRewrite');
-    const ok = identity(g.expr, other.expr, x);
+    const ok = identity(g.expr, other.expr, x, g.radical);
     if (ok === null) return unknown(row);
     return ok ? pass(row, 'graph-function', 'function') : fail(row, 'graph-rewrite', 'graphRewrite');
 }
@@ -173,7 +175,7 @@ export function graphStep(item, profile, query, lang, state, hasX, singleton) {
         : fail(
               row,
               slope ? 'wrong-derivative-set' : 'wrong-graph-domain',
-              slope ? 'wrongSlope' : 'wrongDomain',
+              slope ? 'wrongSlope' : g.radical ? 'radicalDomain' : 'wrongDomain',
               { expected: show(x, expected) },
               { lost, added },
           );

@@ -1,6 +1,22 @@
 // English messages of problems/ (keys problems.<module>.<message>).
 export default {
     parameter: {
+        vieta: 'Use the discriminant, sum and product of the roots in $%{t}$',
+        twoPositive:
+            'Two distinct nonnegative roots require $D>0$, a positive sum $S$ and a nonnegative product $P$. Together these conditions are sufficient.',
+        oneAdmissible: 'When does exactly one root remain?',
+        onePositive:
+            'Count a nonnegative double root once. With opposite signs only the positive root remains. If the roots are zero and a negative number, keep zero.',
+        nonnegative: 'Require the linear solution in $%{t}$ to be nonnegative',
+        change: 'Alternatively, substitute $%{t}$',
+        bijection: 'Each nonnegative $%{t}$ gives exactly one admissible $%{x}$ and conversely. Count only nonnegative roots in $%{t}$.',
+        radicand: 'Find the domain of the square root',
+        endpoints: 'Check points where the radicand is zero separately. They can be solutions.',
+        guard: 'Keep the sign condition when squaring',
+        positiveSide: 'A square root cannot be negative. A solution of the squared equation counts only if the other side is nonnegative.',
+        slopeRule:
+            'Where $%{radicand}>0$, multiply the derivative by $2\\sqrt{%{radicand}}$ to test its sign. This factor is positive. Check signs before squaring.',
+        zeroRadicand: 'The radicand vanishes here',
         horizontal:
             'Count intersections with the horizontal line $y=%{a}$ on the stated domain of $f(%{x})$. Keep any roots that work for every level separately.',
         fixed: 'Keep the roots that work for every $%{a}$',

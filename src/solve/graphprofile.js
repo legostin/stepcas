@@ -6,6 +6,7 @@ import { Poly } from '../core/poly.js';
 import { N0, expd, simpOr } from './common.js';
 import { IntervalSet, endOf, cmpEnd } from './intervals.js';
 import { polynomialSigns } from './paramroots.js';
+import { radicalForm } from './radicalgraph.js';
 import { ratParts } from './signs.js';
 import { radicalSign } from './surd.js';
 
@@ -89,6 +90,8 @@ function form(node, x, a) {
     if (node.type !== 'rel' || node.op !== '=' || x === a) return null;
     const vars = freeVars(node);
     if (vars.length !== 2 || !vars.includes(x) || !vars.includes(a)) return null;
+    const radical = radicalForm(node, x, a);
+    if (radical) return radical;
     if (
         nodeSome(
             node,
@@ -124,7 +127,8 @@ function form(node, x, a) {
 
 // On a strictly monotone interval the unbounded end is determined by the
 // direction. At a finite pole coprimality rules out a finite limit.
-function limitAt(patch, x, t) {
+function limitAt(patch, x, t, side) {
+    if (patch.limit) return t ? valueAt(patch.expr, x, t.node) : patch.limit(side);
     if (!t) {
         const { N, L } = patch;
         if (N.degree > L.degree) return null;
@@ -170,7 +174,7 @@ export function graphProfile(node, x, a) {
         levels.push(e);
         return true;
     }
-    let cuts = joins,
+    let cuts = graph.radical?.ends ?? joins,
         corners = empty();
     for (const p of patches) {
         for (const key of Object.keys(signs)) signs[key] = signs[key].union(p[key]);
@@ -183,8 +187,8 @@ export function graphProfile(node, x, a) {
             for (const part of p[key].parts) {
                 const region = new IntervalSet([part]);
                 if (region.isFinite()) continue;
-                const left = limitAt(p, x, part.lo),
-                    right = limitAt(p, x, part.hi);
+                const left = limitAt(p, x, part.lo, -1),
+                    right = limitAt(p, x, part.hi, 1);
                 if (!exact(left) || !exact(right)) return null;
                 const image = slope === 0 ? IntervalSet.point(left) : slope > 0 ? IntervalSet.interval(left, right) : IntervalSet.interval(right, left);
                 if (image.isEmpty()) return null;

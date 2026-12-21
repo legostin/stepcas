@@ -402,6 +402,43 @@ function graphTask(g, level, kind) {
     return task(lhs, 'two-roots', outside, 'generate.tasks.for_which_are_there_two_roots');
 }
 
+// The answer keys use the endpoint and turning heights of the unshifted
+// curve, translated by c. No call to the solver or the graph profiler.
+function radicalParameter(g, level, kind) {
+    const h = g.int(-7, 7),
+        c = g.nz(-8, 8),
+        r = g.int(1, 6);
+    const u = '(' + lin(h) + ')',
+        y = lin(c, 'a');
+    function task(lhs, rhs, count, set) {
+        const want = ['no-roots', 'one-root', 'two-roots'][count];
+        const key = ['generate.tasks.no_roots', 'generate.tasks.one_root', 'generate.tasks.for_which_are_there_two_roots'][count];
+        return { op: 'param', task: lhs + ' = ' + rhs, param: 'a', want, answer: { set }, prompt: msg(key) };
+    }
+    if (kind === 'line') {
+        const k = level === 1 ? 1 : r;
+        const root = (k === 1 ? '' : k) + 'sqrt' + u;
+        // t=sqrt(u) >= 0, so a=c+k*t-t².
+        const top = q(c).add(q(k * k).div(4));
+        if (level === 1) return task(root, u + ' + ' + y, 2, iv(c, top, true));
+        if (level === 2) return task(root, u + ' + ' + y, 1, setText([iv(null, c), '{' + top + '}']));
+        const low = q(c).sub(q(k * k).div(4));
+        return task(root, u + ' - (' + y + ')', 0, iv(null, low));
+    }
+    if (kind === 'arc') {
+        const root = 'sqrt(' + r * r + ' - ' + u + '^2)';
+        if (level === 1) return task(root, y, 2, iv(c, c + r, true));
+        // The upper semicircle meets y=±u+a-c at a tangent for a=c+r√2.
+        const top = c + ' + ' + (r === 1 ? '' : r) + 'sqrt(2)';
+        if (level === 2) return task(root, y + ' + ' + u, 2, '[' + (c + r) + '; ' + top + ')');
+        return task(root, y + ' - ' + u, 1, setText([iv(c - r, c + r, true), '{' + top + '}']));
+    }
+    const left = 'sqrt(' + u + '^2 - ' + r * r + ')';
+    if (level === 1) return task(left, y, 2, iv(c, null, true));
+    if (level === 2) return task('sqrt(' + u + '^2 + ' + r * r + ')', y + ' + ' + u, 1, iv(c, null));
+    return task(left, y + ' + ' + u, 0, setText([iv(null, c - r), iv(c, c + r, true)]));
+}
+
 const GEN = {
     'linear-eq'(g, level) {
         const r = level >= 3 ? q(g.nz(-9, 9)).div(q(g.pick([2, 3, 4, 5]))) : q(g.int(-9, 9));
@@ -1417,6 +1454,9 @@ const GEN = {
     'param-cubic': (g, level) => graphTask(g, level, 'cubic'),
     'param-quartic': (g, level) => graphTask(g, level, 'quartic'),
     'param-pole': (g, level) => graphTask(g, level, 'pole'),
+    'param-sqrt-line': (g, level) => radicalParameter(g, level, 'line'),
+    'param-sqrt-arc': (g, level) => radicalParameter(g, level, 'arc'),
+    'param-sqrt-gap': (g, level) => radicalParameter(g, level, 'gap'),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

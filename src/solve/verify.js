@@ -289,7 +289,8 @@ export function checkSolution(input, opts = {}) {
             if (row.part) check.part = row.part;
             if (caseLine) check.caseLine = caseLine;
             checks.push(check);
-            if (check.code === 'squared' && !outstanding.has(caseLine)) outstanding.set(caseLine, { required: previous.system ?? previous.set, line });
+            if (check.code === 'squared' && !outstanding.has(caseLine))
+                outstanding.set(caseLine, { required: previous.system ?? previous.set, line, hint: row.pendingHint });
             if (check.code === 'verified') outstanding.delete(caseLine);
         }
         if (result && result.kind !== 'correct' && result.kind !== 'conditional') {
@@ -305,7 +306,7 @@ export function checkSolution(input, opts = {}) {
         !error && missing && !pending
             ? msg('solve.student.hint.cases')
             : last && !complete && (!error || (error.code === 'input' && !last.kind))
-              ? (parameter?.hint ?? nextHint(last, pending))
+              ? (pending?.hint ?? parameter?.hint ?? nextHint(last, pending))
               : null;
     const common = { v: ctx.v ?? ctx.vars?.[0] ?? 'x', vars: ctx.vars, steps, checks, firstIssueLine: line, complete, hint };
     if (error && error.kind !== 'incorrect') {
