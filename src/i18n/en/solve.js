@@ -258,6 +258,26 @@ export default {
         both_sides_are_positive_so_we: 'Both sides are positive, so we may take logarithms; $\\ln a^{f} = f\\ln a$.',
     },
     trigIneq: {
+        splitSigns: 'Separate the sign cases',
+        quotientSigns: 'A positive denominator preserves the inequality. A negative denominator reverses it. Always exclude a zero denominator.',
+        productSigns:
+            'Equal signs give a positive product and opposite signs give a negative product. A zero product still requires both factors to be defined.',
+        lostSign: 'Missing intervals $%{lost}$. Check both signs of the denominator. Multiplying by a negative number reverses the inequality.',
+        restoredPole: 'The original fraction is undefined at $%{added}$. Keep the denominator restrictions after canceling.',
+        unbounded: 'Tangent and cotangent take all real values. Exclude angles where the function is undefined.',
+        returnUnbounded: 'Find the angles for each interval. Keep the endpoints of each tangent or cotangent branch open.',
+        rewrite: 'Rewrite the condition after substitution',
+        forbidden: 'Exclude the zeros of the original denominators',
+        keepHoles: 'Keep these restrictions when canceling factors or dividing by another fraction.',
+        valueZeros: 'Find the zeros of the numerator',
+        zerosAndHoles: 'A zero of the numerator can only be included if every original denominator is nonzero there.',
+        valueSigns: 'Move all terms to the left and mark the signs',
+        changeSign:
+            'The leading coefficients determine the sign on the rightmost interval. Moving left, switch signs where the total multiplicity in the numerator and denominator is odd.',
+        vanishes: 'The numerator is identically zero. Check whether the comparison allows equality and keep all exclusions.',
+        selectValues: 'Select the intervals that satisfy the comparison',
+        fractionHint:
+            'Find the zeros of the denominators before canceling. Compare the signs of the numerator and denominator on each interval. Multiplying by a negative number reverses the inequality.',
         allBoundaries: 'Find all angles of equality',
         reflect: 'Both angles give the same coordinate on the unit circle. Include both before solving for the variable.',
         oneBranch: 'Between consecutive poles there is one angle of equality. The poles are excluded even for a non-strict inequality.',

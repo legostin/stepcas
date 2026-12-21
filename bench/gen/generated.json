@@ -21866,5 +21866,509 @@
   "answer": {
    "set": "[0; asin(7/11)) U (pi-asin(7/11); pi]"
   }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-1-01",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 1,
+  "seed": 40100,
+  "op": "ineq",
+  "task": "(13sin(x) - 2) / (13sin(x) - 7) < 0",
+  "answer": {
+   "base": "(asin(2/13); asin(7/13)) U (pi-asin(7/13); pi-asin(2/13))",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-1-02",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 1,
+  "seed": 40101,
+  "op": "ineq",
+  "task": "(5sin(x) - 1) / (5sin(x) - 2) < 0",
+  "answer": {
+   "base": "(asin(1/5); asin(2/5)) U (pi-asin(2/5); pi-asin(1/5))",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-1-03",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 1,
+  "seed": 40102,
+  "op": "ineq",
+  "task": "(7sin(x) - 2) / (7sin(x) - 4) < 0",
+  "answer": {
+   "base": "(asin(2/7); asin(4/7)) U (pi-asin(4/7); pi-asin(2/7))",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-1-04",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 1,
+  "seed": 40103,
+  "op": "ineq",
+  "task": "(5cos(x) - 2) / (5cos(x) - 3) <= 0",
+  "answer": {
+   "base": "(acos(3/5); acos(2/5)] U [2pi-acos(2/5); 2pi-acos(3/5))",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-1-05",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 1,
+  "seed": 40104,
+  "op": "ineq",
+  "task": "(13sin(x) - 2) / (13sin(x) - 5) < 0",
+  "answer": {
+   "base": "(asin(2/13); asin(5/13)) U (pi-asin(5/13); pi-asin(2/13))",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-1-06",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 1,
+  "seed": 40105,
+  "op": "ineq",
+  "task": "(7cos(x) - 1) / (7cos(x) - 2) <= 0",
+  "answer": {
+   "base": "(acos(2/7); acos(1/7)] U [2pi-acos(1/7); 2pi-acos(2/7))",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-1-07",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 1,
+  "seed": 40106,
+  "op": "ineq",
+  "task": "(13sin(x) - 8) / (13sin(x) - 10) <= 0",
+  "answer": {
+   "base": "[asin(8/13); asin(10/13)) U (pi-asin(10/13); pi-asin(8/13)]",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-1-08",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 1,
+  "seed": 40107,
+  "op": "ineq",
+  "task": "(13cos(x) - 1) / (13cos(x) - 2) <= 0",
+  "answer": {
+   "base": "(acos(2/13); acos(1/13)] U [2pi-acos(1/13); 2pi-acos(2/13))",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-1-09",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 1,
+  "seed": 40108,
+  "op": "ineq",
+  "task": "(7cos(x) - 5) / (7cos(x) - 6) < 0",
+  "answer": {
+   "base": "(acos(6/7); acos(5/7)) U (2pi-acos(5/7); 2pi-acos(6/7))",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-1-10",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 1,
+  "seed": 40109,
+  "op": "ineq",
+  "task": "(5sin(x) - 1) / (5sin(x) - 4) < 0",
+  "answer": {
+   "base": "(asin(1/5); asin(4/5)) U (pi-asin(4/5); pi-asin(1/5))",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-1-11",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 1,
+  "seed": 40110,
+  "op": "ineq",
+  "task": "(13cos(x) - 8) / (13cos(x) - 9) < 0",
+  "answer": {
+   "base": "(acos(9/13); acos(8/13)) U (2pi-acos(8/13); 2pi-acos(9/13))",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-1-12",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 1,
+  "seed": 40111,
+  "op": "ineq",
+  "task": "(5sin(x) - 1) / (5sin(x) - 3) <= 0",
+  "answer": {
+   "base": "[asin(1/5); asin(3/5)) U (pi-asin(3/5); pi-asin(1/5)]",
+   "period": "2pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-2-01",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 2,
+  "seed": 40200,
+  "op": "ineq",
+  "task": "(tan(x) - 3) / (tan(x) + 3) < 0",
+  "answer": {
+   "base": "[0; atan(3)) U (pi-atan(3); pi)",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-2-02",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 2,
+  "seed": 40201,
+  "op": "ineq",
+  "task": "(cot(x) - 8) / (cot(x) + 3) <= 0",
+  "answer": {
+   "base": "[acot(8); pi-acot(3))",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-2-03",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 2,
+  "seed": 40202,
+  "op": "ineq",
+  "task": "(tan(x) - 9) / (tan(x) + 4) <= 0",
+  "answer": {
+   "base": "[0; atan(9)] U (pi-atan(4); pi)",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-2-04",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 2,
+  "seed": 40203,
+  "op": "ineq",
+  "task": "(tan(x) - 11) / (tan(x) + 7) < 0",
+  "answer": {
+   "base": "[0; atan(11)) U (pi-atan(7); pi)",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-2-05",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 2,
+  "seed": 40204,
+  "op": "ineq",
+  "task": "(cot(x) - 11) / (cot(x) + 5) >= 0",
+  "answer": {
+   "base": "(0; acot(11)] U (pi-acot(5); pi)",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-2-06",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 2,
+  "seed": 40205,
+  "op": "ineq",
+  "task": "(cot(x) - 3) / (cot(x) + 8) > 0",
+  "answer": {
+   "base": "(0; acot(3)) U (pi-acot(8); pi)",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-2-07",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 2,
+  "seed": 40206,
+  "op": "ineq",
+  "task": "(cot(x) - 7) / (cot(x) + 9) <= 0",
+  "answer": {
+   "base": "[acot(7); pi-acot(9))",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-2-08",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 2,
+  "seed": 40207,
+  "op": "ineq",
+  "task": "(tan(x) - 10) / (tan(x) + 11) >= 0",
+  "answer": {
+   "base": "[atan(10); pi/2) U (pi/2; pi-atan(11))",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-2-09",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 2,
+  "seed": 40208,
+  "op": "ineq",
+  "task": "(tan(x) - 7) / (tan(x) + 9) >= 0",
+  "answer": {
+   "base": "[atan(7); pi/2) U (pi/2; pi-atan(9))",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-2-10",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 2,
+  "seed": 40209,
+  "op": "ineq",
+  "task": "(cot(x) - 11) / (cot(x) + 11) <= 0",
+  "answer": {
+   "base": "[acot(11); pi-acot(11))",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-2-11",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 2,
+  "seed": 40210,
+  "op": "ineq",
+  "task": "(cot(x) - 8) / (cot(x) + 8) <= 0",
+  "answer": {
+   "base": "[acot(8); pi-acot(8))",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-2-12",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 2,
+  "seed": 40211,
+  "op": "ineq",
+  "task": "(tan(x) - 5) / (tan(x) + 11) > 0",
+  "answer": {
+   "base": "(atan(5); pi/2) U (pi/2; pi-atan(11))",
+   "period": "pi"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-3-01",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 3,
+  "seed": 40300,
+  "op": "ineq",
+  "task": "(10sin(x) - 1) / (10cos(x) - 1) <= 0",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[0; asin(1/10)] U (acos(1/10); pi-asin(1/10)] U (2pi-acos(1/10); 2pi]"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-3-02",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 3,
+  "seed": 40301,
+  "op": "ineq",
+  "task": "(3sin(x) - 1) / (10cos(x) - 1) <= 0",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[0; asin(1/3)] U (acos(1/10); pi-asin(1/3)] U (2pi-acos(1/10); 2pi]"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-3-03",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 3,
+  "seed": 40302,
+  "op": "ineq",
+  "task": "(3sin(x) - 1) / (6cos(x) - 1) < 0",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[0; asin(1/3)) U (acos(1/6); pi-asin(1/3)) U (2pi-acos(1/6); 2pi]"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-3-04",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 3,
+  "seed": 40303,
+  "op": "ineq",
+  "task": "(4sin(x) - 1) / (5cos(x) - 1) >= 0",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[asin(1/4); acos(1/5)) U [pi-asin(1/4); 2pi-acos(1/5))"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-3-05",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 3,
+  "seed": 40304,
+  "op": "ineq",
+  "task": "(3sin(x) - 1) / (7cos(x) - 1) < 0",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[0; asin(1/3)) U (acos(1/7); pi-asin(1/3)) U (2pi-acos(1/7); 2pi]"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-3-06",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 3,
+  "seed": 40305,
+  "op": "ineq",
+  "task": "(7sin(x) - 1) / (5cos(x) - 1) >= 0",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[asin(1/7); acos(1/5)) U [pi-asin(1/7); 2pi-acos(1/5))"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-3-07",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 3,
+  "seed": 40306,
+  "op": "ineq",
+  "task": "(8sin(x) - 1) / (5cos(x) - 1) > 0",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "(asin(1/8); acos(1/5)) U (pi-asin(1/8); 2pi-acos(1/5))"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-3-08",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 3,
+  "seed": 40307,
+  "op": "ineq",
+  "task": "(7sin(x) - 1) / (4cos(x) - 1) >= 0",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[asin(1/7); acos(1/4)) U [pi-asin(1/7); 2pi-acos(1/4))"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-3-09",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 3,
+  "seed": 40308,
+  "op": "ineq",
+  "task": "(10sin(x) - 1) / (7cos(x) - 1) <= 0",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[0; asin(1/10)] U (acos(1/7); pi-asin(1/10)] U (2pi-acos(1/7); 2pi]"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-3-10",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 3,
+  "seed": 40309,
+  "op": "ineq",
+  "task": "(9sin(x) - 1) / (8cos(x) - 1) < 0",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[0; asin(1/9)) U (acos(1/8); pi-asin(1/9)) U (2pi-acos(1/8); 2pi]"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-3-11",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 3,
+  "seed": 40310,
+  "op": "ineq",
+  "task": "(10sin(x) - 1) / (3cos(x) - 1) <= 0",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[0; asin(1/10)] U (acos(1/3); pi-asin(1/10)] U (2pi-acos(1/3); 2pi]"
+  }
+ },
+ {
+  "id": "gen-fraction-trig-ineq-3-12",
+  "source": "generated",
+  "topic": "fraction-trig-ineq",
+  "level": 3,
+  "seed": 40311,
+  "op": "ineq",
+  "task": "(11sin(x) - 1) / (3cos(x) - 1) >= 0",
+  "interval": [
+   "0",
+   "2pi"
+  ],
+  "answer": {
+   "set": "[asin(1/11); acos(1/3)) U [pi-asin(1/11); 2pi-acos(1/3))"
+  }
  }
 ]

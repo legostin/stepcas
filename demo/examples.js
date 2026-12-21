@@ -51,6 +51,78 @@ export const EXAMPLES = {
     ],
     check: [
         {
+            tag: 'Two signs of the denominator',
+            ru: 'Два знака знаменателя',
+            f: {
+                q: '(3sin(x)-1)/(2sin(x)+1)>=0\n\nt=sin(x); -1<=t<=1\n  (3t-1)/(2t+1)>=0\n  t∈[-1;-1/2)∪[1/3;1]\n\nα=asin(1/3)\nx∈[α;pi-α]+2pi*k ∪ (7pi/6;11pi/6)+2pi*k',
+            },
+        },
+        {
+            tag: 'The missing negative branch',
+            ru: 'Пропущен отрицательный знаменатель',
+            f: { q: '(3sin(x)-1)/(2sin(x)+1)>=0\n\n  3sin(x)-1>=0;2sin(x)+1!=0' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Cancel and keep the restriction',
+            ru: 'Сокращаем с ограничением',
+            f: { q: '(3sin(x)-1)^2/(3sin(x)-1)>=0\nt=sin(x)\n  3t-1>=0; 3t-1!=0\n  t>1/3\n\nα=asin(1/3)\nx∈(α;pi-α)+2pi*k' },
+        },
+        { tag: 'The forbidden endpoint', ru: 'Запрещённая граница', f: { q: '(3sin(x)-1)^2/(3sin(x)-1)>=0\nt=sin(x)\n\n    3t-1>=0' }, review: 'incorrect' },
+        {
+            tag: 'A product with a guard',
+            ru: 'Произведение с ограничением',
+            f: {
+                q: '(3sin(x)-1)/(2sin(x)+1)>=0\n(3sin(x)-1)(2sin(x)+1)>=0;2sin(x)+1!=0\nsin(x)>=1/3 or sin(x)<-1/2\nα=asin(1/3)\nx∈[α;pi-α]+2pi*k ∪ (7pi/6;11pi/6)+2pi*k',
+            },
+        },
+        {
+            tag: 'One interval across zero',
+            ru: 'Один промежуток через ноль',
+            f: { q: '(tan(x)-2)/(tan(x)+3)<=0\nt=tan(x)\n(t-2)/(t+3)<=0\nt∈(-3;2]\nx∈(-atan(3);atan(2)]+pi*k' },
+        },
+        {
+            tag: 'Both sine branches',
+            ru: 'Обе ветви для синуса',
+            f: {
+                q: '(3sin(x)-1)/(2sin(x)+1)>=0\nsin(x)>=1/3 or sin(x)<-1/2\n\nsin(x)>=1/3:\n   x∈[asin(1/3);pi-asin(1/3)]+2pi*k\n\nsin(x)<-1/2:\n  x∈(7pi/6;11pi/6)+2pi*k\n\nx∈[asin(1/3);pi-asin(1/3)]+2pi*k ∪ (7pi/6;11pi/6)+2pi*k',
+            },
+        },
+        {
+            tag: 'One full turn with two functions',
+            ru: 'Две функции на полном обороте',
+            f: {
+                q: '(3sin(x)-1)/(3cos(x)-1)>=0; x∈[0;2pi]\n\n(3sin(x)>=1 and 3cos(x)>1) or (3sin(x)<=1 and 3cos(x)<1)\n\nα=asin(1/3)\nβ=acos(1/3)\n\n[α;β) ∪ [pi-α;2pi-β)',
+            },
+        },
+        {
+            tag: 'A zero in the denominator',
+            ru: 'Ноль в знаменателе',
+            f: {
+                q: '(3sin(x)-1)/(3cos(x)-1)>=0; x∈[0;2pi]\n\n(3sin(x)>=1 and 3cos(x)>1) or (3sin(x)<=1 and 3cos(x)<1)\n\nα=asin(1/3)\nβ=acos(1/3)\n\n[α;β] ∪ [pi-α;2pi-β)',
+            },
+            review: 'incorrect',
+        },
+        { tag: 'A removable discontinuity', ru: 'Устранимый разрыв', f: { q: '(3sin(x)-1)/(3sin(x)-1)\n1;sin(x)!=1/3' } },
+        { tag: 'Identity with a lost exclusion', ru: 'Тождество с потерей ограничения', f: { q: '(3sin(x)-1)/(3sin(x)-1)\n1' }, review: 'incorrect' },
+        {
+            tag: 'A fraction inside a fraction',
+            ru: 'Дробь в знаменателе',
+            f: { q: '1/(1/(3sin(x)-1))>=0\n3sin(x)-1>=0; 3sin(x)-1!=0\nsin(x)>1/3\nx∈(asin(1/3);pi-asin(1/3))+2pi*k' },
+        },
+        {
+            tag: 'A tangent pole in the middle',
+            ru: 'Разрыв внутри промежутка',
+            f: { q: 'tan(x)^2>4\nt=tan(x)\nt^2>4\nt<-2 or t>2\n\nα=atan(2)\nx∈(α;pi-α)+pi*k' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A negative angle in cotangent',
+            ru: 'Отрицательный угол в котангенсе',
+            f: { q: '(cot(-x)+2)/(cot(-x)-2)<=0\nt=cot(-x)\n(t+2)/(t-2)<=0\nt∈[-2;2)\n\nα=acot(2)\nx∈[α;pi-α)+pi*k' },
+        },
+        { tag: 'An odd power of sine', ru: 'Нечётная степень синуса', f: { q: '27sin(x)^3>=1\nt=sin(x)\n(3t)^3>=1\nt>=1/3\nα=asin(1/3)\nx∈[α;pi-α]+2pi*k' } },
+        {
             tag: 'Name the principal angle',
             ru: 'Обозначаем главный угол',
             f: { q: '3sin(x)=1\nsin(x)=1/3\n\nα=arcsin(1/3)\n    x=α+2pi*k or x=pi-α+2pi*k\n\nx=(-1)^n*α+pi*n' },
@@ -420,6 +492,21 @@ export const EXAMPLES = {
         { tag: 'interval', f: { q: '-1 < 2x + 3 <= 7\n-4 < 2x <= 4\n-2 < x <= 2\n(-2; 2]' } },
     ],
     inequality: [
+        { tag: 'The sign of a sine fraction', ru: 'Знак дроби с синусом', f: { q: '(3sin(x)-1)/(2sin(x)+1)>=0' } },
+        { tag: 'A hole after cancellation', ru: 'Выколотая точка после сокращения', f: { q: '(3sin(x)-1)^2/(3sin(x)-1)>=0', interval: '[0;pi]' } },
+        { tag: 'Two cosine levels', ru: 'Два уровня косинуса', f: { q: '(3cos(x)-1)/(4cos(x)-1)<=0' } },
+        { tag: 'A nested denominator', ru: 'Вложенный знаменатель', f: { q: '1/(1/(3sin(x)-1))>=0' } },
+        { tag: 'A nonzero right side', ru: 'Ненулевая правая часть', f: { q: '(3sin(x)-1)/(2sin(x)+1)>=1/2' } },
+        { tag: 'Tangent in both parts', ru: 'Тангенс в обеих частях дроби', f: { q: '(tan(x-1)-2)/(tan(x-1)+3)>=0' } },
+        { tag: 'An open cotangent endpoint', ru: 'Открытая граница для котангенса', f: { q: '(cot(x)+2)/(cot(x)-2)<=0' } },
+        { tag: 'Between the tangent poles', ru: 'Между разрывами тангенса', f: { q: 'tan(x)^2>4' } },
+        { tag: 'A cubic in sine', ru: 'Куб синуса', f: { q: '27sin(x)^3>=1' } },
+        { tag: 'No sign change at a double root', ru: 'Двойной корень сохраняет знак', f: { q: '(3sin(x)-1)^2/(3sin(x)+1)>0' } },
+        { tag: 'A quotient of two functions', ru: 'Дробь с двумя функциями', f: { q: '(3sin(x)-1)/(3cos(x)-1)>=0', interval: '[0;2pi]' } },
+        { tag: 'Different frequencies', ru: 'Разные частоты', f: { q: '(3sin(x)-1)/(4cos(2x)-1)<0' } },
+        { tag: 'Two factors on the circle', ru: 'Два множителя на окружности', f: { q: '(3sin(x)-1)(3cos(x)-1)>0' } },
+        { tag: 'A cosine zero and a tangent pole', ru: 'Ноль косинуса и разрыв тангенса', f: { q: '(tan(x)-2)cos(x)>=0' } },
+        { tag: 'A negative power with a hole', ru: 'Отрицательная степень с исключением', f: { q: '(3cos(x)-1)^(-2)>0' } },
         { tag: 'An exact arcsine', ru: 'Точный арксинус', f: { q: '3sin(x)>1' } },
         { tag: 'Cosine and a negative threshold', ru: 'Косинус и отрицательная граница', f: { q: '5cos(2x)<=-2' } },
         { tag: 'A tangent interval', ru: 'Промежуток для тангенса', f: { q: 'tan(2x)>=2' } },

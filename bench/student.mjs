@@ -150,6 +150,33 @@ function submissions(a, lang) {
     const both = '[-1;-' + height + ']∪[' + height + ';1]';
     add('Inverse substitution', 'finished', squareTrig, sub, pass(B + 't^2>=1'), pass('t∈' + both), named, pass('x∈[α;pi-α]+pi*k'));
     add('Inverse substitution', 'incorrect', squareTrig, sub, pass(B + 't^2>=1'), wrong('t∈[' + height + ';1]'));
+    // The denominator changes sign at -1/2. Keeping only the positive
+    // branch loses a full arc. A common factor still excludes its zeros.
+    const numTrig = b + 'sin(x)-1';
+    const frac = '(' + numTrig + ')/(2sin(x)+1)>=0';
+    const ratio = pass('(' + b + 't-1)/(2t+1)>=0');
+    const intervals = pass('t∈[-1;-1/2)∪[' + height + ';1]');
+    const bothSigns = pass('x∈[α;pi-α]+2pi*k ∪ (7pi/6;11pi/6)+2pi*k');
+    add('Sine fractions', 'finished', frac, sub, ratio, intervals, named, bothSigns);
+    add('Sine fractions', 'finished', frac, pass('(' + numTrig + ')(2sin(x)+1)>=0; 2sin(x)+1!=0'), named, bothSigns);
+    add('Sine fractions', 'incorrect', frac, sub, ratio, wrong('t∈[-1;-1/2]∪[' + height + ';1]'));
+    add('Sine fractions', 'incorrect', frac, wrong(numTrig + '>=0; 2sin(x)+1!=0'));
+    const hole = '(' + numTrig + ')^2/(' + numTrig + ')>=0';
+    add('Canceled factors', 'finished', hole, sub, pass(b + 't-1>=0; ' + b + 't-1!=0'), pass('t>' + height), named, pass('x∈(α;pi-α)+2pi*k'));
+    add('Canceled factors', 'incorrect', hole, sub, wrong(b + 't-1>=0'));
+    add('Canceled factors', 'identity', '(' + numTrig + ')/(' + numTrig + ')', pass('1; ' + numTrig + '!=0'));
+    add('Canceled factors', 'incorrect', '(' + numTrig + ')/(' + numTrig + ')', wrong('1'));
+    const tangentFraction = '(tan(x)-' + a + ')/(tan(x)+' + b + ')<=0';
+    const replaceT = pass('t=tan(x)');
+    add('Tangent fractions', 'finished', tangentFraction, replaceT, pass('t∈(-' + b + ';' + a + ']'), pass('x∈(-atan(' + b + ');atan(' + a + ')]+pi*k'));
+    add('Tangent fractions', 'incorrect', tangentFraction, replaceT, wrong('t∈[-' + b + ';' + a + ']'));
+    const mixed = '(' + numTrig + ')/(' + b + 'cos(x)-1)>=0; x∈[0;2pi]';
+    const beta = pass('β=acos(' + height + ')');
+    const split = pass('(sin(x)>=' + height + ' ' + and + ' cos(x)>' + height + ') ' + or + ' (sin(x)<=' + height + ' ' + and + ' cos(x)<' + height + ')');
+    add('Mixed trig signs', 'finished', mixed, split, named, beta, pass('[α;β) ∪ [pi-α;2pi-β)'));
+    add('Mixed trig signs', 'incorrect', mixed, split, named, beta, wrong('[α;β] ∪ [pi-α;2pi-β)'));
+    add('Mixed trig signs', 'incorrect', mixed, wrong('sin(x)>=' + height + '; cos(x)>' + height));
+    add('Mixed trig signs', 'incorrect', mixed, split, named, beta, wrong('[α;β)'));
     add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=pi/4', kind: 'unsupported' });
     return tasks;
 }

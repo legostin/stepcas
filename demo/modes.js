@@ -71,7 +71,7 @@ export const MODES = [
             V,
             { key: 'interval', label: 'Restrict to', placeholder: '[0; 2pi]', size: 'sm' },
         ],
-        families: ['linear-ineq', 'quad-ineq', 'rat-ineq', 'log-ineq', 'exp-ineq', 'trig-ineq', 'inverse-trig-ineq'],
+        families: ['linear-ineq', 'quad-ineq', 'rat-ineq', 'log-ineq', 'exp-ineq', 'trig-ineq', 'inverse-trig-ineq', 'fraction-trig-ineq'],
     },
     {
         id: 'system',

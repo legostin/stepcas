@@ -1,6 +1,6 @@
 """stepcas bench: recompute every expected answer with SymPy, independently of the engine.
 
-    node bench/prep-verify.mjs && bench/.venv/bin/python bench/verify.py [--id ID] [--op system]
+    node bench/prep-verify.mjs && bench/.venv/bin/python bench/verify.py [--id ID] [--op system] [--prefix gen-fraction-trig-]
 
 Prints MISMATCH lines (a wrong expected answer in the corpus) and a summary. Tasks SymPy can't settle are
 'unverified' (they keep the hand-computed answer).
@@ -270,9 +270,18 @@ def trig_inequality_check(t, rel, var, ans):
         want = parse_set(ans['set'])
     if want - window != EmptySet:
         return 'MISMATCH', 'outside the requested interval'
-    # The generated families are continuous except for tangent/cotangent poles.
+    # Determine poles from the original quotient before solving its numerator.
+    # Otherwise solveset can change a sine zero into a half-angle expression.
     domain = continuous_domain(expr, var, window)
-    roots = solveset(expr, var, domain=window)
+    numerator, _ = sp.fraction(expr)
+    roots = solveset(numerator, var, domain=window)
+    # For positive arguments both principal angles lie in (0, pi/2).
+    # SymPy may use atan(1/u) in the domain and acot(u) in the key.
+    if expr.has(cot):
+        def principal(s):
+            return s.replace(lambda f: f.func == acot and f.args[0].is_positive is True,
+                             lambda f: atan(1/f.args[0]))
+        want, domain, roots = map(principal, (want, domain, roots))
     if roots.is_finite_set is not True:
         return 'unverified', str(roots)[:120]
     # SymPy can return acos(-u) where the key gives pi - acos(u).
@@ -582,6 +591,7 @@ def check(t):
 
 def main():
     only = sys.argv[sys.argv.index('--id') + 1] if '--id' in sys.argv else None
+    prefix = sys.argv[sys.argv.index('--prefix') + 1] if '--prefix' in sys.argv else None
     operation = sys.argv[sys.argv.index('--op') + 1] if '--op' in sys.argv else None
     tasks = json.loads((HERE / 'out' / 'verify.json').read_text())
     counts = {}
@@ -589,6 +599,8 @@ def main():
         if operation and tk['op'] != operation:
             continue
         if only and tk['id'] != only:
+            continue
+        if prefix and not tk['id'].startswith(prefix):
             continue
         if 'error' in tk:
             status, note = 'unverified', tk['error']

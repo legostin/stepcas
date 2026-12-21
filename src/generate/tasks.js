@@ -1114,6 +1114,68 @@ const GEN = {
     },
     'inverse-trig-eq': (g, level) => inverseTask(g, level, false),
     'inverse-trig-ineq': (g, level) => inverseTask(g, level, true),
+    'fraction-trig-ineq'(g, level) {
+        // Construct the key directly from the order of the crossings on
+        // the unit circle. A denominator crossing always has an open end.
+        const closed = g.pick([true, false]);
+        const band = (lo, hi, lc = false, hc = false) => (lc ? '[' : '(') + lo + '; ' + hi + (hc ? ']' : ')');
+        const problem = (num, den, positive) => '(' + num + ') / (' + den + ') ' + (positive ? '>' : '<') + (closed ? '= ' : ' ') + '0';
+        const periodic = (task, parts, period) => ({
+            op: 'ineq',
+            task,
+            answer: { base: setText(parts), period },
+            prompt: msg('generate.tasks.solve_inequality'),
+        });
+        if (level === 1) {
+            const d = g.pick([5, 7, 11, 13]),
+                n = g.int(1, d - 2),
+                m = g.int(n + 1, d - 1);
+            const f = g.pick(['sin', 'cos']);
+            const term = (k) => d + f + '(x) - ' + k;
+            const angle = (k) => 'a' + f + '(' + k + '/' + d + ')';
+            const a = angle(n),
+                b = angle(m);
+            const task = problem(term(n), term(m), false);
+            const parts =
+                f === 'sin'
+                    ? [band(a, b, closed), band('pi-' + b, 'pi-' + a, false, closed)]
+                    : [band(b, a, false, closed), band('2pi-' + a, '2pi-' + b, closed)];
+            return periodic(task, parts, '2pi');
+        }
+        const a = g.int(3, 11),
+            b = g.int(3, 11),
+            positive = g.pick([true, false]);
+        if (level === 2) {
+            const f = g.pick(['tan', 'cot']),
+                t = f + '(x)';
+            const alpha = 'a' + f + '(' + a + ')',
+                beta = 'pi-a' + f + '(' + b + ')';
+            const task = problem(t + ' - ' + a, t + ' + ' + b, positive);
+            const parts =
+                f === 'tan'
+                    ? positive
+                        ? [band(alpha, 'pi/2', closed), band('pi/2', beta)]
+                        : [band('0', alpha, true, closed), band(beta, 'pi')]
+                    : positive
+                      ? [band('0', alpha, false, closed), band(beta, 'pi')]
+                      : [band(alpha, beta, closed)];
+            return periodic(task, parts, 'pi');
+        }
+        // 0 < alpha < beta < pi-alpha < 2pi-beta < 2pi for a,b >= 3.
+        const alpha = 'asin(1/' + a + ')',
+            beta = 'acos(1/' + b + ')';
+        const task = problem(a + 'sin(x) - 1', b + 'cos(x) - 1', positive);
+        const parts = positive
+            ? [band(alpha, beta, closed), band('pi-' + alpha, '2pi-' + beta, closed)]
+            : [band('0', alpha, true, closed), band(beta, 'pi-' + alpha, false, closed), band('2pi-' + beta, '2pi', false, true)];
+        return {
+            op: 'ineq',
+            task,
+            interval: ['0', '2pi'],
+            answer: { set: setText(parts) },
+            prompt: msg('generate.tasks.solve_on_interval', { lo: '0', hi: '2pi' }),
+        };
+    },
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

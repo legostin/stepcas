@@ -672,6 +672,13 @@ The optional `interval` accepts one bounded interval as text, a closed pair or a
 The result on that interval has `kind: 'set'`. A periodic selection accepts rational radians,
 rational multiples of π and supported inverse angles, with at most 400 candidate pieces.
 
+A rational expression in a single sine, cosine, tangent or cotangent can use a sign chart
+in the function value. For example, `(3sin(x)-1)/(2sin(x)+1)>=0` accepts values in
+`[-1;-1/2) ∪ [1/3;1]`. The value −1/2 stays excluded even when a common factor cancels.
+For a product of two functions or a quotient compared with zero, StepCAS can also solve
+both sign conditions separately. Each must have a supported periodic solution. For example,
+`(3sin(x)-1)/(4cos(2x)-1)<0` needs opposite signs at two frequencies.
+
 ```js
 const r = solveInequality('sin(x)>=1/2');
 if (r.ok && r.kind === 'periodic') {
@@ -778,8 +785,12 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
   of π/12, π/8 and π/10, known angles such as `cos(x)=cos(pi/7)` and some rational expressions in these functions. The polynomial route requires arguments
   of the form mθ + jπ/2 with integers m and j, |m| ≤ 16 and θ = ax + bπ for rational a and b.
   It removes poles, including those of cancelled factors. It requires all real roots to be accounted
-  for on certified angle grids. A separate quadratic substitution in sine or cosine can also recover
-  inverse angles directly from the two real roots. Some angle sums, such as `atan(1/2)+atan(1/3)`,
+  for on certified angle grids. A separate substitution in one function works for rational
+  coefficients and integer powers through absolute exponent 12. The value chart handles
+  polynomials up to degree 12, subject to coefficient limits. Every real root must be
+  accounted for by linear or quadratic factors and every required inverse angle must be
+  supported. For example, `27sin(x)^3>=1` works while `sin(x)^3>=1/3` remains unsupported.
+  Some angle sums, such as `atan(1/2)+atan(1/3)`,
   can remain unproved. When exact cancellation and rational bounds cannot decide an ordering
   the checker returns `unsupported`. Limits include degree 48, 4096 terms expanded per
   common-period comparison and 400 candidates per interval selection. Sampled agreement cannot pass a step.
@@ -793,6 +804,21 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
   A common period can contain up to 1024 pieces per operand
   and at most 65536 pairs of pieces. A bounded problem such as `sin(x)>=0; x∈[0;2pi]` still
   requires the final selection `[0;pi]∪{2pi}` after a valid periodic intermediate result.
+- After cancellation, append any necessary restrictions on the same line. For example,
+  `3t-1>=0; 3t-1!=0` keeps the denominator zero out of the answer. A semicolon after
+  leading equations restricts all their alternatives. For two sign cases, combine the
+  conditions inside each branch with `and` or `и`, then join the branches with `or` or `или`.
+
+  ```text
+  (3sin(x)-1)/(2sin(x)+1)>=0
+  t=sin(x); -1<=t<=1
+    (3t-1)/(2t+1)>=0
+    (3t>=1 and 2t+1>0) or (3t<=1 and 2t+1<0)
+    t∈[-1;-1/2)∪[1/3;1]
+
+  α=asin(1/3)
+  x∈[α;pi-α]+2pi*k ∪ (7pi/6;11pi/6)+2pi*k
+  ```
 - For an identity the checker compares the original domains before testing equality.
   For example, `tan(x)cos(x)` and `sin(x); cos(x)!=0` agree. A missing restriction gives
   `domain-changed`. A wrong identity can return a counterexample in `check.witness`.
@@ -1140,7 +1166,10 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
   tangent or cotangent at level 2 and squared sine or cosine on [0, π] at level 3.
   Equations have `answer.families` or `answer.roots`. Inequalities have `answer.base` and
   `answer.period` or a bounded `answer.set`. Each answer key uses exact angles in radians.
-- `TASK_KINDS` includes 39 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `fraction-trig-ineq` practises two levels of sine or cosine at level 1 and tangent or
+  cotangent with an excluded pole at level 2. Both use `answer.base` and `answer.period`.
+  Level 3 mixes sine and cosine on [0, 2π] and returns `answer.set`.
+- `TASK_KINDS` includes 40 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.

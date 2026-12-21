@@ -11,11 +11,11 @@ import { inverseTurn, minusTurn, symbolicTurn } from './turns.js';
 const one = new Poly([1]);
 const zero = new Poly();
 const unit = new Poly([1, 0, 1]);
-const limit = Symbol();
+export const trigLimit = Symbol();
 export const trigAtom = (n) => n.type === 'fn' && ['sin', 'cos', 'tan', 'cot'].includes(n.name);
 
 function bounded(p) {
-    if (p.degree > 48 || p.c.some((q) => bigBitLength(q.n) + bigBitLength(q.d) > 1024)) throw limit;
+    if (p.degree > 48 || p.c.some((q) => bigBitLength(q.n) + bigBitLength(q.d) > 1024)) throw trigLimit;
     return p;
 }
 
@@ -32,7 +32,7 @@ function harmonic(m) {
 
 // The number of distinct real roots by Sturm's theorem. The signs at
 // +/- infinity depend only on the leading coefficient and degree.
-function realCount(p) {
+export function realCount(p) {
     if (p.degree <= 0) return 0;
     const signs = [];
     let next = p.derivative();
@@ -60,7 +60,7 @@ function grid(m) {
         cuts.push(new Q(BigInt(Math.round(x * 10000)), 10000n));
     }
     const signs = cuts.map((x) => p.evalAt(x).sign());
-    if (p.degree !== cuts.length - 1 || signs.some((s, i) => !s || (i && (cuts[i].cmp(cuts[i - 1]) <= 0 || s === signs[i - 1])))) throw limit;
+    if (p.degree !== cuts.length - 1 || signs.some((s, i) => !s || (i && (cuts[i].cmp(cuts[i - 1]) <= 0 || s === signs[i - 1])))) throw trigLimit;
     const result = { p, cuts };
     grids.set(m, result);
     return result;
@@ -115,7 +115,9 @@ function coordinates(atoms, v) {
     return { k, s, map };
 }
 
-function halfAngleFraction(expression, coords) {
+// For the half-angle substitution, atPi tracks the missing point separately.
+// For a direct substitution t = f(x), only the polynomials and restrictions matter.
+export function trigFraction(expression, { coords, variable }) {
     const restrictions = [];
     let excludedPi = false;
     function fraction(n, d, atPi) {
@@ -135,7 +137,8 @@ function halfAngleFraction(expression, coords) {
     function read(n) {
         const value = numValue(n);
         if (value) return fraction(new Poly([value]), one, value);
-        if (coords.map.has(n)) {
+        if (variable && n.type === 'sym' && n.name === variable) return fraction(new Poly([0, 1]), one, Q.ZERO);
+        if (coords?.map.has(n)) {
             const { m, q } = coords.map.get(n);
             const { c, s } = harmonic(Math.abs(m));
             const signed = s.scale(Math.sign(m));
@@ -156,20 +159,20 @@ function halfAngleFraction(expression, coords) {
         if (n.type === 'add' || n.type === 'mul') return n.args.map(read).reduce(n.type === 'add' ? plus : multiply);
         if (n.type === 'pow') {
             const e = numValue(n.exp);
-            if (!e?.isInt() || e.isZero() || e.abs().gt(12)) throw limit;
+            if (!e?.isInt() || e.isZero() || e.abs().gt(12)) throw trigLimit;
             const a = read(n.base),
                 m = Number(e.abs().n);
-            if (Math.max(a.n.degree, a.d.degree) * m > 48) throw limit;
+            if (Math.max(a.n.degree, a.d.degree) * m > 48) throw trigLimit;
             const raised = fraction(a.n.pow(m), a.d.pow(m), a.atPi.pow(m));
             return e.isNeg() ? divide(fraction(one, one, Q.ONE), raised) : raised;
         }
-        throw limit;
+        throw trigLimit;
     }
     return { r: read(expression), restrictions, excludedPi };
 }
 
 function rationalAngles(expression, coords, proof) {
-    const { r, restrictions, excludedPi } = halfAngleFraction(expression, coords);
+    const { r, restrictions, excludedPi } = trigFraction(expression, { coords });
     const roots = exactAngles(r.n, [r.d, ...restrictions], proof);
     if (!roots) return null;
     const includePi = !excludedPi && r.atPi.isZero();
@@ -408,13 +411,13 @@ function unitChart(expr, atom, v, known) {
 }
 
 function polynomialChart(expr, coords) {
-    const { r, restrictions, excludedPi } = halfAngleFraction(expr, coords);
+    const { r, restrictions, excludedPi } = trigFraction(expr, { coords });
     if (r.d.isZero() || restrictions.some((p) => p.isZero())) return null;
     const byAngle = new Map();
     function record(p, excluded, affectsSign) {
         for (const { poly, mult } of p.squareFree()) {
             const roots = exactAngles(poly, []);
-            if (!roots) throw limit;
+            if (!roots) throw trigLimit;
             for (const q of roots) {
                 const key = q.toString();
                 const cut = byAngle.get(key) ?? { q, at: 0, mult: 0 };

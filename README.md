@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 384 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 414 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -115,7 +115,7 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 48 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 51 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
 From a supported equation, inequality or system, **Try this problem in Check steps** opens a fresh attempt
@@ -191,6 +191,28 @@ For an inequality quadratic in sine or cosine, first solve for the function valu
 Intersect the result with `[-1;1]` and find the angles for each remaining interval.
 Try [замена и два промежутка](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=trig-ineq-3&q=sin%28x%29%5E2%3E%3D1%2F4%0A%0At%3Dsin%28x%29%3B%20-1%3C%3Dt%3C%3D1%0A%20%20t%5E2%3E%3D1%2F4%0A%20%20t%E2%88%88%28-%E2%88%9E%3B-1%2F2%5D%E2%88%AA%5B1%2F2%3B%2B%E2%88%9E%29%0A%0Asin%28x%29%E2%88%88%5B-1%3B-1%2F2%5D%E2%88%AA%5B1%2F2%3B1%5D%0Ax%E2%88%88%5Bpi%2F6%3B5pi%2F6%5D%2Bpi%2Ak) or
 [a cosine inequality on a closed interval](https://legostin.github.io/stepcas/#m=check&lang=en&topic=trig-ineq-3&q=4cos%282x%29%5E2%3C3%3B%20x%E2%88%88%5B0%3Bpi%5D%0A%0At%3Dcos%282x%29%3B%20-1%3C%3Dt%3C%3D1%0A%20%204t%5E2%3C3%0A%20%20t%E2%88%88%28-sqrt%283%29%2F2%3Bsqrt%283%29%2F2%29%0A%0Acos%282x%29%E2%88%88%28-sqrt%283%29%2F2%3Bsqrt%283%29%2F2%29%0Ax%E2%88%88%28pi%2F12%3B5pi%2F12%29%2Bpi%2Ak%2F2%0A%0A%28pi%2F12%3B5pi%2F12%29%E2%88%AA%287pi%2F12%3B11pi%2F12%29).
+
+For a trigonometric fraction, the denominator can be positive or negative. Both cases
+contribute angles here. The numerator can vanish, so the left end of each interval is
+included. Each right end makes the denominator zero.
+
+```text
+(3sin(x)-1)/(3cos(x)-1)>=0; x∈[0;2pi]
+
+(3sin(x)>=1 and 3cos(x)>1) or (3sin(x)<=1 and 3cos(x)<1)
+
+α=asin(1/3)
+β=acos(1/3)
+
+[α;β) ∪ [pi-α;2pi-β)
+```
+
+Try [оба знака знаменателя](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=fraction-trig-ineq-3&q=%283sin%28x%29-1%29%2F%283cos%28x%29-1%29%3E%3D0%3B%20x%E2%88%88%5B0%3B2pi%5D%0A%0A%283sin%28x%29%3E%3D1%20%D0%B8%203cos%28x%29%3E1%29%20%D0%B8%D0%BB%D0%B8%20%283sin%28x%29%3C%3D1%20%D0%B8%203cos%28x%29%3C1%29%0A%0A%CE%B1%3Dasin%281%2F3%29%0A%CE%B2%3Dacos%281%2F3%29%0A%0A%5B%CE%B1%3B%CE%B2%29%20%E2%88%AA%20%5Bpi-%CE%B1%3B2pi-%CE%B2%29) or
+[find the missing branch](https://legostin.github.io/stepcas/#m=check&lang=en&topic=fraction-trig-ineq-1&q=%283sin%28x%29-1%29%2F%282sin%28x%29%2B1%29%3E%3D0%0A%0A%20%203sin%28x%29-1%3E%3D0%3B2sin%28x%29%2B1!%3D0).
+When cancelling a factor, keep its zeros excluded. For example, after `t=sin(x)`,
+`(3t-1)^2/(3t-1)>=0` becomes `3t-1>=0; 3t-1!=0`, so `t>1/3`.
+Compare [сокращение с ограничением](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=fraction-trig-ineq-1&q=%283sin%28x%29-1%29%5E2%2F%283sin%28x%29-1%29%3E%3D0%0At%3Dsin%28x%29%0A%20%203t-1%3E%3D0%3B%203t-1!%3D0%0A%20%20t%3E1%2F3%0A%0A%CE%B1%3Dasin%281%2F3%29%0Ax%E2%88%88%28%CE%B1%3Bpi-%CE%B1%29%2B2pi%2Ak)
+and [лишняя точка после сокращения](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=fraction-trig-ineq-1&q=%283sin%28x%29-1%29%5E2%2F%283sin%28x%29-1%29%3E%3D0%0At%3Dsin%28x%29%0A%0A%20%20%20%203t-1%3E%3D0).
 
 The checker also verifies identities. For example, `tan(x)cos(x)` simplifies to
 `sin(x); cos(x)!=0`. Dropping that restriction introduces values where the original expression
@@ -548,7 +570,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-There are 39 families of exam-style tasks. The generators construct the expected answers independently
+There are 40 families of exam-style tasks. The generators construct the expected answers independently
 of the solver. The same seed gives the same task with a given generator version.
 
 ```js
@@ -588,7 +610,7 @@ with SymPy and flags cases it cannot verify. The benchmark uses numeric toleranc
 including system answers. Separate tests check exact signs, equivalence and case coverage.
 The [report](bench/REPORT.md) measures this corpus only.
 
-The 1416 generated cases include 1404 reproducible tasks and 12 earlier power exercises preserved
+The 1452 generated cases include 1440 reproducible tasks and 12 earlier power exercises preserved
 in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
 writing files. This check is part of `npm run check`.
 
@@ -597,6 +619,10 @@ To recompute just the systems with SymPy installed, run
 For systems with up to two absolute values, the verifier enumerates the possible signs and checks the
 resulting points in the original equations. The JavaScript solver uses squaring and sign conditions.
 
+To check the 36 generated trigonometric fractions independently, run
+`node bench/prep-verify.mjs && python3 bench/verify.py --prefix gen-fraction-trig- --all`.
+SymPy finds the domain and the numerator zeros, then checks each endpoint and each open interval.
+
 | | tasks | solved | wrong | with steps |
 |---|---:|---:|---:|---:|
 | ЕГЭ, профиль | 212 | 100% | 0 | 100% |
@@ -604,7 +630,7 @@ resulting points in the original equations. The JavaScript solver uses squaring 
 | ОГЭ | 54 | 100% | 0 | 100% |
 | ЕНТ | 67 | 100% | 0 | 100% |
 | First-year course | 190 | 100% | 0 | 100% |
-| Generated | 1416 | 100% | 0 | 100% |
+| Generated | 1452 | 100% | 0 | 100% |
 
 A wrong answer counts against the engine. A refusal only counts as unsolved. New methods check their answers by
 substituting them back.
@@ -616,10 +642,10 @@ The suite checks each transition, the first issue line and whether a derivation 
 It includes a wrong intermediate step followed by the right answer, a missing case and a squaring
 step that needs a later check. The expected verdicts are specified independently of the solver.
 
-On the same 70 synthetic templates with eight choices of constants in two languages,
-[the previous version](https://github.com/legostin/stepcas/commit/86536f13d614bd0820e41c6eb438841ff6d927df)
-matched 864 of 1120 submissions. With inverse angles, the checker matches all 1120,
-grades all 2480 transitions as labelled and locates the first error in all 576 incorrect
+On the same 84 synthetic templates with eight choices of constants in two languages,
+[the previous version](https://github.com/legostin/stepcas/commit/4595106044c17a7df4accc18d746c260271c0804)
+matched 1120 of 1344 submissions. With trigonometric fractions, the checker matches all 1344,
+grades all 3104 transitions as labelled and locates the first error in all 704 incorrect
 submissions. The templates share structure across constants and languages. Classroom accuracy
 and performance relative to other checkers remain unmeasured.
 
@@ -634,18 +660,14 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 1959 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 1995 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 
-What only stepcas does among them: school methods as they are taught (the domain, the method of intervals, tasks with
-a parameter, picking roots on a segment), steps in more than one language with the texts kept apart from the code,
-a measured score on real exam tasks, and task generators that build a task from its answer.
-
-Pick something else when you need raw power: SymPy and Maxima are far stronger computer algebra systems, with
-multiple integrals, PDEs, Gröbner bases and much more, and stepcas is not a replacement for them. Wolfram Alpha,
-Symbolab and Photomath show steps for more kinds of tasks, but they are closed services that you cannot embed or
-inspect.
+StepCAS focuses on school methods, step checking, bilingual explanations and exercises built
+from their answers. The table lists features documented by each project. A dash means we have
+no comparable published score for this corpus. The other engines have not been run on the
+same tasks here. The benchmark provides no ranking across projects.
 
 ## Development
 

@@ -7,8 +7,8 @@ import { tex } from './common.js';
 import { shiftedAngle, indexedOffset, comparePeriods, linearPi, progression, selectPeriods, seriesTex } from './periods.js';
 import { minusTurn } from './turns.js';
 import { indexedChain, integerSuffix, restrictArcs } from './arcwork.js';
-import { trigRelation, periodicInequality } from './trigineq.js';
-import { offset } from './arcs.js';
+import { holds, trigRelation, periodicInequality } from './trigineq.js';
+import { asArcs, combineArcs, constantArcs, offset, reduceArcs } from './arcs.js';
 import { exactTrig, trigAtom } from './trigexact.js';
 
 const unknown = () => ({ kind: 'unsupported', code: 'periodic', feedback: msg('solve.student.periodicUnknown') });
@@ -62,9 +62,27 @@ export function indexedLine(input, ctx) {
 }
 
 export function trigLine(node, v, formula) {
-    if (node.type === 'list' && node.items.every((n) => n.type === 'rel' && n.op === '=')) {
-        const parts = node.items.map((n) => trigLine(n, v));
-        if (parts.every((p) => p?.periodic)) return { node, formula, periodic: parts.flatMap((p) => p.periodic) };
+    if (
+        node.type === 'list' &&
+        node.items.some((n) => trigRelation(n, v)) &&
+        node.items.every((n) => trigRelation(n, v) || (n.type === 'rel' && numValue(n.lhs) && numValue(n.rhs)))
+    ) {
+        // As for algebraic steps, leading equations are alternatives and
+        // trailing inequalities restrict the entire line.
+        const firstGuard = node.items.findIndex((n) => n.op !== '=');
+        const count = firstGuard < 0 ? node.items.length : Math.max(1, firstGuard);
+        if (node.items.slice(count).some((n) => n.op === '=')) return unknown();
+        const parts = node.items.map((n) => {
+            if (trigRelation(n, v)) return trigLine(n, v);
+            // After cancellation a constant comparison can still carry a guard.
+            const s = numValue(n.lhs).cmp(numValue(n.rhs));
+            return { arcs: constantArcs(holds(n.op, s)) };
+        });
+        if (firstGuard < 0 && parts.every((p) => p?.periodic)) return { node, formula, periodic: parts.flatMap((p) => p.periodic) };
+        const cycles = parts.map(asArcs);
+        const main = combineArcs(cycles.slice(0, count), 'or');
+        const all = combineArcs([main, ...cycles.slice(count)], 'and');
+        return all ? { node, formula, main: node.items[0], arcs: reduceArcs(all) } : unknown();
     }
     if (node.op !== '=' && trigRelation(node, v)) {
         const cycle = periodicInequality(node, v)?.cycle;

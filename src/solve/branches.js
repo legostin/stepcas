@@ -244,6 +244,15 @@ export function workLine(input, ctx, previous, scope = {}) {
             const groups = spec.parts.map(group);
             if (groups.some(Boolean)) {
                 if (groups.some((g) => !g)) return mixed();
+                // The two sign cases of a quotient are unions of intersections
+                // in the same variable, including after t = sin(x).
+                if (ctx.periodic && ctx.v) {
+                    const rows = spec.parts.map((p) => {
+                        const inner = unwrap(p);
+                        return singleVariable(split(inner.value, false), ctx, start + inner.offset);
+                    });
+                    return rows.find((r) => r.kind) ?? combine(rows, 'or');
+                }
                 const vars = ctx.vars ?? sortVars(new Set(groups.flat(1).flatMap(freeVars)));
                 if (vars.length !== 2 || ctx.v) return mixed();
                 const row = systemCases(groups.map((g) => systemRow(g, vars, ctx.names)));

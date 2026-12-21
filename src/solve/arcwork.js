@@ -6,6 +6,7 @@ import { arcs, arcAnswer, arcDifference, asArcs, combineArcs, constantArcs, offs
 import { tex } from './common.js';
 import { shiftedAngle, indexedOffset, piNode } from './periods.js';
 import { compareTurns, minusTurn, plusTurn } from './turns.js';
+import { hasVariableDenominator } from './systemdomain.js';
 import { periodicInequality } from './trigineq.js';
 
 export const integerSuffix = /\s*[,;]?\s*\b([a-zA-Z])\s*(?:∈|\\in\b|\bin\b)\s*(?:ℤ|Z|\\mathbb\s*\{Z\})\s*$/u;
@@ -132,7 +133,16 @@ export function compareArcs(a, b, v) {
                 ? ['extra-boundary', 'solve.trigIneq.extraBoundary']
                 : ['extra-arcs', 'solve.trigIneq.added'];
     const render = (a) => (l) => inLanguage(arcAnswer(a, v).tex, l);
-    return { kind: 'incorrect', code, feedback: msg(key, { lost: render(lost), added: render(added) }) };
+    let explanation = key;
+    if (a.main?.type === 'rel' && hasVariableDenominator(a.main)) {
+        if (code === 'lost-arcs') explanation = 'solve.trigIneq.lostSign';
+        if (code === 'extra-boundary') {
+            const domains = [a.main.lhs, a.main.rhs].filter((side) => freeVars(side).length).map((side) => expressionDomain(side, [], v));
+            const domain = combineArcs(domains, 'and');
+            if (domain && combineArcs([domain, added], 'and')?.set.isEmpty()) explanation = 'solve.trigIneq.restoredPole';
+        }
+    }
+    return { kind: 'incorrect', code, feedback: msg(explanation, { lost: render(lost), added: render(added) }) };
 }
 
 // An expression and its declared guards define a partial function. The

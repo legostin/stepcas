@@ -36,9 +36,9 @@ import { hasRadical, splitRadicalTerm } from './radical.js';
 import { factoredNode } from './rational.js';
 import { solvePeriodicInequality, trigRelation } from './trigineq.js';
 import { mergeRoots, rootsTex, toIntervalOpt } from './roots.js';
-import { chartOf, chartOut, ratParts, realRootsMult, setFromChart, signSet } from './signs.js';
+import { chartOf, chartOut, signsTex, ratParts, realRootsMult, setFromChart, signSet } from './signs.js';
 import { casesTex } from './systems.js';
-import { msg, notation, eachLanguage } from '../i18n/index.js';
+import { msg, eachLanguage } from '../i18n/index.js';
 import { step } from '../core/steps.js';
 
 // ---------------------------------------------------------------- inequalities
@@ -55,16 +55,6 @@ const pointsListTex = (pts, v, l) =>
     pts
         .map((p) => `${v} = ${tex(p.node, l)}${p.mult > 1 || p.mN > 1 ? `\\ (${msg('solve.inequality.multiplicity').in(l)}${p.mult ?? p.mN})` : ''}`)
         .join(';\\ ');
-
-function signsTex(chart, l) {
-    const pts = chart.points;
-    const iv = (k) => {
-        const a = k ? tex(pts[k - 1].node, l) : '-\\infty';
-        const b = k < pts.length ? tex(pts[k].node, l) : '+\\infty';
-        return `(${a}${notation(l).intervalTex}${b})`;
-    };
-    return chart.signs.map((s, k) => `${iv(k)}\\!:\\ ${s > 0 ? '+' : s < 0 ? '-' : '0'}`).join(';\\quad ');
-}
 
 /** Method of intervals for N/L op 0 with steps. */
 function intervalMethod(N, L, op, ctx, pre = []) {

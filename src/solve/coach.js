@@ -244,6 +244,7 @@ export function nextHint(row, pending) {
     if (row.arcs || row.restrictedArcs || row.branches?.some((b) => b.restrictedArcs)) {
         if (row.restrictedArcs && row.index) return msg('solve.trigIneq.hintSelect');
         if (row.node?.type === 'rel') {
+            if (hasVariableDenominator(row.node)) return msg('solve.trigIneq.fractionHint');
             const sub = quadraticSubstitution(row.node);
             if (sub) return sub;
         }

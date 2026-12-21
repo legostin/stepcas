@@ -1,10 +1,11 @@
 // solve/signs — sign charts: the method of intervals.
 
+import { notation } from '../i18n/index.js';
 import { numDen } from '../core/fractions.js';
 import { Poly } from '../core/poly.js';
 import { Q } from '../core/rational.js';
 import { containsVar, summands } from '../core/ast.js';
-import { approxNode, approxOf, simp, texB, relHoldsNum } from './common.js';
+import { approxNode, approxOf, simp, tex, texB, relHoldsNum } from './common.js';
 import { IntervalSet, endOf } from './intervals.js';
 import { solveAnyPoly } from './polynomial.js';
 import { polyLcm } from './rational.js';
@@ -107,6 +108,16 @@ export function setFromChart(chart, op) {
 function endOfPoint(p) {
     if (!p.approxOnly) return endOf(p.node);
     return Object.freeze({ node: approxNode(p.approx, 5), x: p.approx, q: null, approx: true });
+}
+
+export function signsTex(chart, l) {
+    const pts = chart.points;
+    const iv = (k) => {
+        const a = k ? tex(pts[k - 1].node, l) : '-\\infty';
+        const b = k < pts.length ? tex(pts[k].node, l) : '+\\infty';
+        return `(${a}${notation(l).intervalTex}${b})`;
+    };
+    return chart.signs.map((s, k) => `${iv(k)}\\!:\\ ${s > 0 ? '+' : s < 0 ? '-' : '0'}`).join(';\\quad ');
 }
 
 /** Public chart shape for widgets. */

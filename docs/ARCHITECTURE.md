@@ -255,10 +255,15 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   For inequalities, `solve/trigineq.js` uses a unit circle or the sign of the half-angle fraction.
   If a quadratic substitution in sine or cosine yields two distinct real roots, the worked solution
   shows the allowed function values and each corresponding set of angles. Where the original
-  sign chart exists, the union must match it exactly. For non-table roots a polynomial in one sine
-  or cosine can be solved directly on [−1, 1], then lifted through its exact inverse images.
-  Odd multiplicities reverse the sign. Every original denominator contributes exclusions, including
-  nested reciprocals. `solve/arcs.js` stores intervals on one half-open turn in units of π.
+  sign chart exists, the union must match it exactly. For non-table roots, `solve/trigvalues.js`
+  constructs an uncancelled polynomial fraction in a single function value. It factors the
+  numerator and denominator, checks residual real-root counts with Sturm's theorem and compares
+  roots by exact radical signs. Odd total multiplicities reverse the sign. Every original
+  denominator contributes exclusions, including nested reciprocals. Those extra exclusions
+  do not change signs a second time. Sine and cosine values are clipped to [−1, 1]. A full
+  range for tangent or cotangent still has to omit the function's poles. A product or quotient
+  with two different functions can instead use intersections of periodic sign conditions.
+  `solve/arcs.js` stores intervals on one half-open turn in units of π.
   It compares sets over a common period and clips them to a requested interval by integer bounds.
   `solve/arcwork.js` reads indexed intervals and checks the domains of trigonometric identities
   before comparing values. A wrong identity can have a witness inside an arc of disagreement.
