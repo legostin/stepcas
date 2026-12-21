@@ -1,7 +1,7 @@
 // solve/student — read one line of a student's work, preserving its domain before any cancellation.
 
 import { radicalSign } from './surd.js';
-import { add, neg, freeVars, isConst, nodeSome, numValue, rel, sym } from '../core/ast.js';
+import { add, neg, freeVars, isConst, list, nodeSize, nodeSome, numValue, rel, substitute, sym } from '../core/ast.js';
 import { parse } from '../core/parse.js';
 import { MathError } from '../core/rational.js';
 import { eachLanguage, msg, wordsPattern } from '../i18n/index.js';
@@ -72,10 +72,48 @@ function unsafe(n) {
 
 function setNotation(s, afterRelation) {
     return (
-        /[∈∪∅ℝ]|^\s*[{[]|\\(?:in\b|cup|emptyset|varnothing|mathbb)/.test(s) ||
+        /[∈∪∅ℝ]|^\s*[a-zA-Z]\s+in\b|^\s*[{[]|\\(?:in\b|cup|emptyset|varnothing|mathbb)/.test(s) ||
         (afterRelation && /^\s*\(.*[,;].*[)\]]\s*$/.test(s)) ||
         new RegExp(`^\\s*(?:R|${wordsPattern('none')}|${wordsPattern('all')})\\s*$`, 'i').test(s)
     );
+}
+
+// Definitions store fully expanded expressions. Share the original AST with
+// the renderer, and only pass the expanded tree to the mathematical checks.
+export function expandNames(written, names) {
+    if (!names) return { node: written };
+    const using = freeVars(written).filter((v) => Object.hasOwn(names, v));
+    if (!using.length) return { node: written };
+    const node = substitute(written, names);
+    if (nodeSize(node) > 1024) throw new RangeError();
+    return { node, written, using: using.map((v) => rel('=', sym(v), names[v])) };
+}
+
+// A set written in a temporary variable represents its inverse image.
+// Every boundary problem must itself have an exact solution.
+function preimage(value, set, v) {
+    const domain = domainSet(value, v);
+    if (!usable(domain) || !usable(set) || set.parts.length > 64) return null;
+    let result = IntervalSet.empty();
+    const points = new Set(set.pointList);
+    for (const { lo, hi, loC, hiC } of set.parts) {
+        const bounds = points.has(lo)
+            ? [['=', lo]]
+            : [
+                  [loC ? '>=' : '>', lo],
+                  [hiC ? '<=' : '<', hi],
+              ];
+        let part = domain;
+        for (const [op, end] of bounds) {
+            if (!end) continue;
+            const side = solutions(rel(op, value, end.node), v);
+            if (!usable(side) || !comparable(side, part)) return null;
+            part = part.intersect(side);
+        }
+        if (!comparable(result, part)) return null;
+        result = result.union(part);
+    }
+    return result;
 }
 
 // The variable belongs to the whole derivation, including each alternative.
@@ -91,12 +129,29 @@ export function studentLine(input, ctx) {
             input = input.trimEnd().slice(0, -1);
         if (typeof input === 'string' && setNotation(input, ctx.afterRelation)) {
             const v = ctx.v ?? 'x';
-            const set = parseIntervalSet(input, ctx.lang, v);
-            return { set, formula: eachLanguage((l) => `${tex(sym(v), l)} \\in ${intervalTex(set, l)}`) };
+            const letter = /^\s*([a-zA-Z])\s*(?:∈|\\in\b|in\b)/.exec(input)?.[1];
+            const name = letter && ctx.names?.[letter] ? letter : v;
+            const set = parseIntervalSet(input, ctx.lang, name);
+            formula = eachLanguage((l) => `${tex(sym(name), l)} \\in ${intervalTex(set, l)}`);
+            if (name === v) return { set, formula };
+            const value = ctx.names[name];
+            const original = preimage(value, set, v);
+            return original ? { set: original, formula, using: [rel('=', sym(name), value)] } : { formula, ...unknown() };
         }
-        const node = typeof input === 'string' ? parse(input, { lang: ctx.lang, vars: ctx.v ? [ctx.v] : [] }) : input;
-        if (!node?.type) return { kind: 'invalid', code: 'input', feedback: msg('solve.student.input') };
-        formula = eachLanguage((l) => tex(node, l));
+        const written = typeof input === 'string' ? parse(input, { lang: ctx.lang, vars: ctx.v ? [ctx.v] : [] }) : input;
+        if (!written?.type) return { kind: 'invalid', code: 'input', feedback: msg('solve.student.input') };
+        formula = eachLanguage((l) => tex(written, l));
+        const { node, using } = expandNames(written, ctx.names);
+        if (using) {
+            // Expand the shorthand t=1, 4 before replacing t with x².
+            const first = written.items?.[0];
+            const rest = written.items?.slice(1);
+            if (written.type === 'list' && equation(first) && ctx.names[first.lhs.name] && rest.every((n) => !relation(n) && !freeVars(n).length)) {
+                return studentLine(list(first, ...rest.map((n) => rel('=', first.lhs, n))), ctx);
+            }
+            const row = studentLine(node, { ...ctx, names: undefined });
+            return { ...row, written, using, formula };
+        }
         const vars = freeVars(node);
         if (vars.length > 1 || (vars.length && ctx.v && vars[0] !== ctx.v)) {
             return { formula, kind: 'unsupported', code: 'variable', feedback: msg('solve.student.variable') };

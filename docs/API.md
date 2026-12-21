@@ -615,6 +615,9 @@ Classes and methods (steps say what we do and why):
 - degree ≥ 3: xᵏ out of brackets, xⁿ = c, trinomials t = xᵐ (biquadratic), reciprocal quartics
   (t = x + 1/x), grouping, rational root theorem (candidate list) + Horner tables, factoring into
   quadratics, then numeric roots with a note on Cardano / Ferrari / Abel–Ruffini; multiplicities;
+- for real polynomials of even degree 4 through 12, a rational shift and rescaling can turn an expanded
+  polynomial into a quadratic in a power. For example, `(x^2+2x)^2-5(x^2+2x)+2=0` with `z=x+1` becomes
+  `z^4-7z^2+8=0`. The solver checks the coefficients exactly, solves in `z` and returns to `x`.
 - product = 0: each factor, the rest checked against the ОДЗ;
 - rational: common denominator (true LCD, factored), numerator = 0, pole roots dropped;
 - absolute value: |f| = c, |f| = g(x) (g ≥ 0 and f = ±g), |f| = |g|, several moduli by intervals;
@@ -723,6 +726,22 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
 - Write cases with `or`, `или` or `∨`. Write simultaneous conditions with `and`, `и` or `∧`. Use spaces
   around the words. For one real variable, cases give a union and simultaneous
   conditions give an intersection. A semicolon between equations still denotes alternatives.
+- After a relation in one real variable or a system with a nonempty finite set of real pairs, define a
+  fresh Latin letter on its own line, e.g. `let t=x^2`, `пусть t=x^2` or `t=x^2`. A declaration is a
+  `substitution` check. A result of `substitution-domain` identifies the values or pairs lost by the
+  expression or a restriction on the same line, e.g. `t=x^2; t>0` when zero is a solution. Use one
+  declaration per line. Later definitions can refer to earlier ones. A definition inside an indented
+  block is local to that block. A declaration ending in a colon scopes the name to its indented body.
+- Subsequent lines are checked in the original variables. After `t=x^2`, both `t=1 or t=4` and
+  `t∈{1;4}` represent four real solutions. `t∈[1;4]` represents `[-2;-1]∪[1;2]`. Bare sets refer to
+  the original variable. A temporary value with no real preimage contributes no solutions. The checker
+  can flag this as `unreachable`. Equivalence concerns the original solutions, so it does not prove an
+  identity for arbitrary independent values of the new letters. Give explicit answers in the original
+  variables for `complete` to become true. Use `checkSolution` to keep definitions across steps.
+- For example, after `sqrt(x)+sqrt(y)=5 and x+y=13`, enter `u=sqrt(x)` and `v=sqrt(y)` on separate
+  lines, then `u+v=5 and u^2+v^2=13`. A heading such as `u=2:` can select pairs for a case.
+  Up to eight names may be active. Expanded definitions are limited to 256 tree nodes and expanded
+  expressions to 1024. Verification still requires a supported exact problem after substitution.
 - A line beginning with `2)` replaces only part 2 of the previous line. Parts are numbered left to right
   from 1. All other parts stay in place. A line without a number replaces the full line. A numbered case
   is compared to its own previous solution set, so a sibling case cannot hide an error. A case may
@@ -798,7 +817,7 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
   `x+y=1 and y=0/x`, the edit `2) xy=0` adds the forbidden pair `(0, 1)`. Keep the restriction by writing
   `x+y=1 and xy=0 and x!=0`. The extra conditions in a full line of student work may be polynomial
   disequalities such as `x!=1` or inequalities with `<`, `<=`, `>` or `>=`. The solver itself takes exactly two equalities.
-- The checker cannot assess an assigned method or a justification in prose. Changes of variable, periodic
+- The checker cannot assess an assigned method or a justification in prose. Periodic
   solution families and numeric root searches fall outside the supported checks. Expression sampling only
   provides counterexamples. Agreement at a few sample points cannot earn a positive verdict.
 
@@ -1026,7 +1045,10 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
   a repeated root or find both possible orders of two coordinates from a sum of square roots.
 - `generateTask('absolute-system', {level, seed})` starts with a shifted absolute value, then uses two
   absolute values giving four sign choices, then a circle with eight intersections.
-- `TASK_KINDS` includes 33 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `generateTask('shifted-power-eq', {level, seed})` covers biquadratics, shifted squares with one
+  inadmissible value and four roots with nested radicals. `generateTask('function-substitution-eq', {level, seed})`
+  covers quadratics in a square root, an exponential and a logarithm.
+- `TASK_KINDS` includes 35 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.

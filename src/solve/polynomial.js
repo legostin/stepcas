@@ -360,6 +360,57 @@ function numericNote(deg) {
     return msg('solve.polynomial.from_degree_5_on_there_is');
 }
 
+// Horner composition over Q. Translate the defining polynomials of the
+// roots back as well, so later multiplicity and domain checks use x.
+function composeLinear(P, linear) {
+    return P.descending().reduce((a, c) => a.mul(linear).add(new Poly([c])), new Poly());
+}
+
+function shiftedPower(P, ctx) {
+    const n = P.degree;
+    if (ctx.domain === 'complex' || n < 4 || n > 12 || n % 2 || P.coeff(n - 1).isZero()) return null;
+    // z = d x - p for h = p/d clears the next term and avoids fractions.
+    // Require all terms outside the quadratic in z^(n/2) to vanish exactly.
+    const h = P.coeff(n - 1)
+        .neg()
+        .div(P.lead.mul(n));
+    const forward = new Poly([-h.n, h.d]);
+    const inverse = new Poly([h, new Q(1n, h.d)]);
+    const T = composeLinear(P, inverse).primitive();
+    if (T.c.some((c, k) => k % (n / 2) && !c.isZero())) return null;
+    const { v } = ctx;
+    const z = v === 'z' ? 'u' : 'z';
+    const sub = solveAnyPoly(T, { v: z, domain: 'real' });
+    if (sub.numeric) return null;
+    const roots = sub.roots.map((r) => {
+        const node = simpOr(div(add(r.node, num(h.n)), num(h.d)));
+        const q = numValue(node);
+        if (q) return qRoot(q);
+        return mkRoot(node, { minPoly: r.minPoly ? composeLinear(r.minPoly, forward).primitive() : P });
+    });
+    const eq = eachLanguage((l) => `${polyTex(T, z, l)} = 0`);
+    const substitution = (l) => `${z} = ${polyTex(forward, v, l)}`;
+    const back = (l) => `${v} = ${tex(simpOr(div(add(sym(z), num(h.n)), num(h.d))), l)}`;
+    const steps = [
+        step({
+            title: msg('solve.polynomial.shift', { substitution }),
+            text: msg('solve.polynomial.cancelPower', { power: X_POW(z, n - 1), lower: X_POW(z, n / 2) }),
+            rule: 'shift-variable',
+            tex: eq,
+        }),
+        partStep(eq, sub, z),
+    ];
+    if (roots.length)
+        steps.push(
+            step({
+                title: msg('solve.polynomial.undoShift', { substitution: back }),
+                rule: 'back-substitution',
+                tex: eachLanguage((l) => rootsTex(mergeRoots(roots), v, l)),
+            }),
+        );
+    return { roots, cplx: [], steps, numeric: false };
+}
+
 /** Primitive polynomial of degree ≥ 3 with school methods → {roots, cplx, steps, numeric}. */
 function highSolve(P, ctx) {
     const v = ctx.v;
@@ -619,6 +670,9 @@ function highSolve(P, ctx) {
         }
         return { roots, cplx, steps, numeric };
     }
+
+    const shifted = shiftedPower(P, ctx);
+    if (shifted) return shifted;
 
     // 6. rational roots + Horner, reducing the degree
     const cands = candidatesOrdered(P);

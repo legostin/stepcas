@@ -59,7 +59,7 @@ export function squareCondition(n, variables) {
 
 export const isGuard = (n) => n.type === 'rel' && n.op !== '=';
 
-function allowedAt(g, pair) {
+export function allowedAt(g, pair) {
     const sign = radicalSign(substitute(add(g.lhs, neg(g.rhs)), pair));
     if (sign === null) return null;
     return { '!=': sign !== 0, '>': sign > 0, '>=': sign >= 0, '<': sign < 0, '<=': sign <= 0 }[g.op];

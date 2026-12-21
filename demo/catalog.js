@@ -23,6 +23,7 @@ function normal(s) {
     return s
         .toLowerCase()
         .replaceAll('ё', 'е')
+        .replace(/(^|\s)пусть\s+/g, '$1let ')
         .replaceAll('−', '-')
         .replaceAll('²', '^2')
         .replaceAll('³', '^3')
@@ -50,6 +51,7 @@ function indexEntry(mode, example, index) {
     const options = mode.fields.flatMap((fd) => (fd.type === 'select' ? fd.options.filter(([key]) => key === f[fd.key]).map(([, label]) => label) : []));
     const names = [mode.label, tabsRu[mode.id], tag, exampleName(mode.id, example, 'ru'), ...options, ...options.map((k) => labelsRu[k])];
     const formula = math(normal(mode.id === 'system' ? f.q.replaceAll('\n', ';') : f.q));
+    if (mode.id === 'check' && /\n\s*(?:let\s+)?[a-w]\s*=[^\n]*[xy]/i.test(f.q)) names.push('substitution change of variable замена переменной пусть let');
     if (formula.includes('sqrt')) names.push('root roots radical корень корни корня квадратный');
     if (formula.includes('abs(')) names.push('absolute value модуль модули модуля');
     const review = mode.id === 'check' ? (example.review ?? 'correct') : null;

@@ -3,6 +3,12 @@
 const choices = [
     ['linear-eq', 'Linear equations', 'Линейные уравнения'],
     ['quadratic-eq', 'Quadratic equations', 'Квадратные уравнения'],
+    ['shifted-power-eq', 'Substitution with x²', 'Замена t = x²', 1],
+    ['shifted-power-eq', 'Shifted square and a negative root', 'Квадрат со сдвигом и отрицательный корень', 2],
+    ['shifted-power-eq', 'Shifted square and nested radicals', 'Квадрат со сдвигом и вложенные корни', 3],
+    ['function-substitution-eq', 'Square root substitution', 'Замена квадратного корня', 1],
+    ['function-substitution-eq', 'Exponential substitution', 'Замена показательной функции', 2],
+    ['function-substitution-eq', 'Logarithmic substitution', 'Замена логарифма', 3],
     ['exp-eq', 'Exponential equations', 'Показательные уравнения'],
     ['log-eq', 'Logarithmic equations', 'Логарифмические уравнения'],
     ['radical-eq', 'Radical equations', 'Иррациональные уравнения'],

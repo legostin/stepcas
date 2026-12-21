@@ -388,9 +388,12 @@ test('catalog search understands both languages and common mathematical notation
     const roots = hits('sqrt(x)+sqrt(y)=5 and x+y=13');
     assert.deepEqual(roots, [
         ['system', 'Sum of two roots'],
+        ['check', 'Substitution and two pairs'],
         ['check', 'Sum of two roots'],
     ]);
     for (const q of ['√x + √y = 5 и x+y=13', 'sqrt(x)+sqrt(y)=5; x+y=13', '√(x)+√(y)=5 ∧ x+y=13']) assert.deepEqual(hits(q), roots, q);
+    assert.deepEqual(hits('пусть t=x²'), hits('let t=x^2'));
+    assert.ok(hits('замена переменной').some(([, name]) => name === 'Substitution and two pairs'));
     assert.deepEqual(hits('ошибка при делении'), hits('wrong division'));
     assert.deepEqual(hits('метод Крамера'), hits('Cramer'));
     assert.ok(hits('определитель').some(([id]) => id === 'matrices'));
@@ -448,5 +451,21 @@ test('localised calculator messages cover malformed input and special answers', 
     for (const q of ['0', '1']) {
         assert.match(run('numbers', { q, op: 'prime' }, 'ru').answerTex, /ни простым, ни составным/);
         assert.match(run('numbers', { q, op: 'prime' }, 'en').answerTex, /neither prime nor composite/);
+    }
+});
+
+test('the practice editor preserves temporary letters, gives a return hint and points to the bad sign', () => {
+    for (const lang of ['en', 'ru']) {
+        const q = EXAMPLES.check.find((e) => e.tag === 'Substitution with two cases').f.q;
+        const draft = q.split('\n\n')[0];
+        const v = run('check', { q: draft }, lang);
+        assert.equal(v.complete, false);
+        assert.match(v.hint, lang === 'ru' ? /исходным/ : /original/);
+        assert.match(v.steps[2].tex, /t/);
+        assert.doesNotMatch(v.steps[2].tex, /x/);
+        assert.equal(v.worked.fields.q, q.split('\n')[0]);
+        const wrong = run('check', { q: q.replace('x=±1', 'x=1') }, lang);
+        assert.equal(wrong.firstIssueLine, 9);
+        assert.equal(run('check', { q }, lang).complete, true);
     }
 });

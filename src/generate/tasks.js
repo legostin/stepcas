@@ -887,6 +887,71 @@ const GEN = {
         // a and b are distinct and positive, so exchanging magnitudes doubles the count.
         return pairTask(first + '; x^2 + y^2 = ' + (a * a + b * b), [...signs(a, b), ...signs(b, a)]);
     },
+    'shifted-power-eq'(g, level) {
+        // The two values of t=(x-h)^2 determine both the coefficients
+        // and all real preimages independently of the polynomial solver.
+        const [a, b] = g.distinct(2, 1, 8);
+        const h = level === 1 ? 0 : g.nz(-6, 6);
+        const z = h ? '(' + lin(h) + ')' : 'x';
+        const equation = (sumT, productT, roots) => ({
+            op: 'solve',
+            task:
+                sum([
+                    [1, z + '^4'],
+                    [-sumT, z + '^2'],
+                    [productT, ''],
+                ]) + ' = 0',
+            prompt: SOLVE,
+            answer: { roots: roots.map(String) },
+        });
+        if (level === 1) return equation(a * a + b * b, a * a * b * b, [-a, a, -b, b]);
+        if (level === 2) return equation(a * a - b, -a * a * b, [h - a, h + a]);
+        // a+3 ± √d are distinct, positive and irrational.
+        const d = g.pick([2, 3, 5, 6, 7, 10, 11, 13]);
+        const c = a + 3;
+        const roots = ['-', '+'].flatMap((sign) => ['-', '+'].map((inner) => h + ' ' + sign + ' sqrt(' + c + ' ' + inner + ' sqrt(' + d + '))'));
+        return equation(2 * c, c * c - d, roots);
+    },
+    'function-substitution-eq'(g, level) {
+        const base = g.pick([2, 3, 5]);
+        const [a, b] = g.distinct(2, 0, level === 1 ? 10 : 4);
+        const equation = (task, roots) => ({ op: 'solve', task: task + ' = 0', prompt: SOLVE, answer: { roots: roots.map(String) } });
+        if (level === 1) {
+            const u = a + 1,
+                v = b + 1;
+            return equation(
+                sum([
+                    [1, 'x'],
+                    [-u - v, 'sqrt(x)'],
+                    [u * v, ''],
+                ]),
+                [u * u, v * v],
+            );
+        }
+        if (level === 2) {
+            const u = base ** a,
+                v = base ** b;
+            return equation(
+                sum([
+                    [1, base * base + '^x'],
+                    [-u - v, '*' + base + '^x'],
+                    [u * v, ''],
+                ]),
+                [a, b],
+            );
+        }
+        const t = 'log_' + base + '(x)';
+        const u = -a - 1,
+            v = b + 1;
+        return equation(
+            sum([
+                [1, t + '^2'],
+                [-u - v, t],
+                [u * v, ''],
+            ]),
+            [qs(q(base).pow(u)), base ** v],
+        );
+    },
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

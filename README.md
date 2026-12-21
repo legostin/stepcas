@@ -115,7 +115,7 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 29 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 35 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
 From a supported equation, inequality or system, **Try this problem in Check steps** opens a fresh attempt
@@ -126,6 +126,31 @@ Open **Examples** to search the library in English or Russian. Try `Eight inters
 In **Check steps**, select **Correct**, **Mistakes** or **Check candidates** to search just that
 type of student work. Searching and filtering leave the draft untouched. Selecting an example loads it
 into the corresponding editor.
+
+Try [substitution in English](https://legostin.github.io/stepcas/#m=check&lang=en&topic=shifted-power-eq-1&q=x%5E4-5x%5E2%2B4%3D0%0Alet%20t%3Dx%5E2%0At%5E2-5t%2B4%3D0%0A%28t-1%29%28t-4%29%3D0%0At%3D1%20or%20t%3D4%0A%0At%3D1%3A%0A%20%20x%5E2%3D1%0A%20%20x%3D%C2%B11%0A%0At%3D4%3A%0A%20%20x%5E2%3D4%0A%20%20x%3D%C2%B12)
+or [замена переменной на русском](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=shifted-power-eq-1&q=x%5E4-5x%5E2%2B4%3D0%0A%D0%BF%D1%83%D1%81%D1%82%D1%8C%20t%3Dx%5E2%0At%5E2-5t%2B4%3D0%0A%28t-1%29%28t-4%29%3D0%0At%3D1%20%D0%B8%D0%BB%D0%B8%20t%3D4%0A%0At%3D1%3A%0A%20%20x%5E2%3D1%0A%20%20x%3D%C2%B11%0A%0At%3D4%3A%0A%20%20x%5E2%3D4%0A%20%20x%3D%C2%B12).
+Write the new letter on a separate line. Finish each branch in the original variable.
+
+```text
+x^4-5x^2+4=0
+let t=x^2
+t^2-5t+4=0
+(t-1)(t-4)=0
+t=1 or t=4
+
+t=1:
+  x^2=1
+  x=±1
+
+t=4:
+  x^2=4
+  x=±2
+```
+
+The checker accepts `t=x²`, `let t=x²` and `пусть t=x²`. At `t=1 or t=4` the work is correct
+and still needs back substitution. Writing just `x=1` in the first branch loses `x=-1`.
+For a system, [use two letters for the square roots](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=combined-root-system-3&q=sqrt%28x%29%2Bsqrt%28y%29%3D5%20%D0%B8%20x%2By%3D13%0Au%3Dsqrt%28x%29%0Av%3Dsqrt%28y%29%0Au%2Bv%3D5%20%D0%B8%20u%5E2%2Bv%5E2%3D13%0A2%29%20uv%3D6%0A1%29%20v%3D5-u%0A2%29%20u%285-u%29%3D6%0A2%29%20u%3D2%20%D0%B8%D0%BB%D0%B8%20u%3D3%0A%0Au%3D2%3A%0A%20%20v%3D3%0A%20%20x%3D4%20%D0%B8%20y%3D9%0A%0Au%3D3%3A%0A%20%20v%3D2%0A%20%20x%3D9%20%D0%B8%20y%3D4)
+and recover a pair in each branch. The checker compares the original pairs throughout.
 
 For separate cases use `or`. For equations that must hold together use `and`. Number the part you want to
 change and the other parts stay in place.
@@ -451,7 +476,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-There are 33 families of exam-style tasks. The generators construct the expected answers independently
+There are 35 families of exam-style tasks. The generators construct the expected answers independently
 of the solver. The same seed gives the same task with a given generator version.
 
 ```js
@@ -491,7 +516,7 @@ with SymPy and flags cases it cannot verify. The benchmark uses numeric toleranc
 including system answers. Separate tests check exact signs, equivalence and case coverage.
 The [report](bench/REPORT.md) measures this corpus only.
 
-The 1200 generated cases include 1188 reproducible tasks and 12 earlier power exercises preserved
+The 1272 generated cases include 1260 reproducible tasks and 12 earlier power exercises preserved
 in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
 writing files. This check is part of `npm run check`.
 
@@ -507,7 +532,7 @@ resulting points in the original equations. The JavaScript solver uses squaring 
 | ОГЭ | 54 | 100% | 0 | 100% |
 | ЕНТ | 67 | 100% | 0 | 100% |
 | First-year course | 190 | 100% | 0 | 100% |
-| Generated | 1200 | 100% | 0 | 100% |
+| Generated | 1272 | 100% | 0 | 100% |
 
 A wrong answer counts against the engine. A refusal only counts as unsolved. New methods check their answers by
 substituting them back.
@@ -523,7 +548,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 1743 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 1815 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 

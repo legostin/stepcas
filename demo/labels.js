@@ -51,8 +51,8 @@ export const labelsRu = {
     'no solutions': 'нет решений',
     nonlinear: 'нелинейная',
     'Problem first, then one step per line': 'Сначала условие, затем каждый шаг с новой строки',
-    'Join equations with “and” and cases with “or”. Indent steps after x=2: or 1). Blank lines are welcome anywhere.':
-        'Соединяйте уравнения словом «и», случаи — словом «или». После x=2: или 1) пишите шаги с отступом. Пустые строки можно оставлять везде.',
+    'Join equations with “and” and cases with “or”. Write a substitution on its own line, e.g. t=x². Indent steps after x=2: or 1). Blank lines are welcome anywhere.':
+        'Соединяйте уравнения словом «и», случаи — словом «или». Замену вроде t=x² пишите с новой строки. После x=2: или 1) пишите шаги с отступом. Пустые строки можно оставлять везде.',
     'two cases': 'два случая',
     'two quadratics': 'два квадратных уравнения',
     'lost pairs': 'потерянные пары',

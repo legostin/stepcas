@@ -18194,5 +18194,1133 @@
     ]
    ]
   }
+ },
+ {
+  "id": "gen-shifted-power-eq-1-01",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 1,
+  "seed": 34100,
+  "op": "solve",
+  "task": "x^4 - 80x^2 + 1024 = 0",
+  "answer": {
+   "roots": [
+    "-4",
+    "4",
+    "-8",
+    "8"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-1-02",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 1,
+  "seed": 34101,
+  "op": "solve",
+  "task": "x^4 - 17x^2 + 16 = 0",
+  "answer": {
+   "roots": [
+    "-1",
+    "1",
+    "-4",
+    "4"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-1-03",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 1,
+  "seed": 34102,
+  "op": "solve",
+  "task": "x^4 - 58x^2 + 441 = 0",
+  "answer": {
+   "roots": [
+    "-7",
+    "7",
+    "-3",
+    "3"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-1-04",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 1,
+  "seed": 34103,
+  "op": "solve",
+  "task": "x^4 - 52x^2 + 576 = 0",
+  "answer": {
+   "roots": [
+    "-6",
+    "6",
+    "-4",
+    "4"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-1-05",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 1,
+  "seed": 34104,
+  "op": "solve",
+  "task": "x^4 - 85x^2 + 1764 = 0",
+  "answer": {
+   "roots": [
+    "-6",
+    "6",
+    "-7",
+    "7"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-1-06",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 1,
+  "seed": 34105,
+  "op": "solve",
+  "task": "x^4 - 53x^2 + 196 = 0",
+  "answer": {
+   "roots": [
+    "-7",
+    "7",
+    "-2",
+    "2"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-1-07",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 1,
+  "seed": 34106,
+  "op": "solve",
+  "task": "x^4 - 100x^2 + 2304 = 0",
+  "answer": {
+   "roots": [
+    "-6",
+    "6",
+    "-8",
+    "8"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-1-08",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 1,
+  "seed": 34109,
+  "op": "solve",
+  "task": "x^4 - 65x^2 + 64 = 0",
+  "answer": {
+   "roots": [
+    "-1",
+    "1",
+    "-8",
+    "8"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-1-09",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 1,
+  "seed": 34110,
+  "op": "solve",
+  "task": "x^4 - 34x^2 + 225 = 0",
+  "answer": {
+   "roots": [
+    "-3",
+    "3",
+    "-5",
+    "5"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-1-10",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 1,
+  "seed": 34113,
+  "op": "solve",
+  "task": "x^4 - 20x^2 + 64 = 0",
+  "answer": {
+   "roots": [
+    "-2",
+    "2",
+    "-4",
+    "4"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-1-11",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 1,
+  "seed": 34114,
+  "op": "solve",
+  "task": "x^4 - 45x^2 + 324 = 0",
+  "answer": {
+   "roots": [
+    "-3",
+    "3",
+    "-6",
+    "6"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-1-12",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 1,
+  "seed": 34115,
+  "op": "solve",
+  "task": "x^4 - 25x^2 + 144 = 0",
+  "answer": {
+   "roots": [
+    "-4",
+    "4",
+    "-3",
+    "3"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-2-01",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 2,
+  "seed": 34200,
+  "op": "solve",
+  "task": "(x + 3)^4 - 62(x + 3)^2 - 128 = 0",
+  "answer": {
+   "roots": [
+    "-11",
+    "5"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-2-02",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 2,
+  "seed": 34201,
+  "op": "solve",
+  "task": "(x - 4)^4 + 2(x - 4)^2 - 3 = 0",
+  "answer": {
+   "roots": [
+    "3",
+    "5"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-2-03",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 2,
+  "seed": 34202,
+  "op": "solve",
+  "task": "(x + 3)^4 - 59(x + 3)^2 - 320 = 0",
+  "answer": {
+   "roots": [
+    "-11",
+    "5"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-2-04",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 2,
+  "seed": 34203,
+  "op": "solve",
+  "task": "(x + 3)^4 - 21(x + 3)^2 - 100 = 0",
+  "answer": {
+   "roots": [
+    "-8",
+    "2"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-2-05",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 2,
+  "seed": 34204,
+  "op": "solve",
+  "task": "(x + 3)^4 - (x + 3)^2 - 72 = 0",
+  "answer": {
+   "roots": [
+    "-6",
+    "0"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-2-06",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 2,
+  "seed": 34205,
+  "op": "solve",
+  "task": "(x - 4)^4 - 16 = 0",
+  "answer": {
+   "roots": [
+    "2",
+    "6"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-2-07",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 2,
+  "seed": 34206,
+  "op": "solve",
+  "task": "(x - 2)^4 - 4(x - 2)^2 - 45 = 0",
+  "answer": {
+   "roots": [
+    "-1",
+    "5"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-2-08",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 2,
+  "seed": 34207,
+  "op": "solve",
+  "task": "(x - 1)^4 - 45(x - 1)^2 - 196 = 0",
+  "answer": {
+   "roots": [
+    "-6",
+    "8"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-2-09",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 2,
+  "seed": 34208,
+  "op": "solve",
+  "task": "(x - 1)^4 - 10(x - 1)^2 - 96 = 0",
+  "answer": {
+   "roots": [
+    "-3",
+    "5"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-2-10",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 2,
+  "seed": 34209,
+  "op": "solve",
+  "task": "(x + 5)^4 - 60(x + 5)^2 - 256 = 0",
+  "answer": {
+   "roots": [
+    "-13",
+    "3"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-2-11",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 2,
+  "seed": 34210,
+  "op": "solve",
+  "task": "(x - 1)^4 - 16 = 0",
+  "answer": {
+   "roots": [
+    "-1",
+    "3"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-2-12",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 2,
+  "seed": 34211,
+  "op": "solve",
+  "task": "(x - 2)^4 + 6(x - 2)^2 - 7 = 0",
+  "answer": {
+   "roots": [
+    "1",
+    "3"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-3-01",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 3,
+  "seed": 34300,
+  "op": "solve",
+  "task": "(x + 1)^4 - 22(x + 1)^2 + 110 = 0",
+  "answer": {
+   "roots": [
+    "-1 - sqrt(11 - sqrt(11))",
+    "-1 - sqrt(11 + sqrt(11))",
+    "-1 + sqrt(11 - sqrt(11))",
+    "-1 + sqrt(11 + sqrt(11))"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-3-02",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 3,
+  "seed": 34301,
+  "op": "solve",
+  "task": "(x + 2)^4 - 14(x + 2)^2 + 39 = 0",
+  "answer": {
+   "roots": [
+    "-2 - sqrt(7 - sqrt(10))",
+    "-2 - sqrt(7 + sqrt(10))",
+    "-2 + sqrt(7 - sqrt(10))",
+    "-2 + sqrt(7 + sqrt(10))"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-3-03",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 3,
+  "seed": 34302,
+  "op": "solve",
+  "task": "(x + 6)^4 - 12(x + 6)^2 + 29 = 0",
+  "answer": {
+   "roots": [
+    "-6 - sqrt(6 - sqrt(7))",
+    "-6 - sqrt(6 + sqrt(7))",
+    "-6 + sqrt(6 - sqrt(7))",
+    "-6 + sqrt(6 + sqrt(7))"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-3-04",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 3,
+  "seed": 34303,
+  "op": "solve",
+  "task": "(x - 6)^4 - 22(x - 6)^2 + 108 = 0",
+  "answer": {
+   "roots": [
+    "6 - sqrt(11 - sqrt(13))",
+    "6 - sqrt(11 + sqrt(13))",
+    "6 + sqrt(11 - sqrt(13))",
+    "6 + sqrt(11 + sqrt(13))"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-3-05",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 3,
+  "seed": 34304,
+  "op": "solve",
+  "task": "(x - 1)^4 - 16(x - 1)^2 + 62 = 0",
+  "answer": {
+   "roots": [
+    "1 - sqrt(8 - sqrt(2))",
+    "1 - sqrt(8 + sqrt(2))",
+    "1 + sqrt(8 - sqrt(2))",
+    "1 + sqrt(8 + sqrt(2))"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-3-06",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 3,
+  "seed": 34305,
+  "op": "solve",
+  "task": "(x + 6)^4 - 18(x + 6)^2 + 76 = 0",
+  "answer": {
+   "roots": [
+    "-6 - sqrt(9 - sqrt(5))",
+    "-6 - sqrt(9 + sqrt(5))",
+    "-6 + sqrt(9 - sqrt(5))",
+    "-6 + sqrt(9 + sqrt(5))"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-3-07",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 3,
+  "seed": 34306,
+  "op": "solve",
+  "task": "(x + 1)^4 - 16(x + 1)^2 + 53 = 0",
+  "answer": {
+   "roots": [
+    "-1 - sqrt(8 - sqrt(11))",
+    "-1 - sqrt(8 + sqrt(11))",
+    "-1 + sqrt(8 - sqrt(11))",
+    "-1 + sqrt(8 + sqrt(11))"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-3-08",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 3,
+  "seed": 34307,
+  "op": "solve",
+  "task": "(x + 2)^4 - 10(x + 2)^2 + 20 = 0",
+  "answer": {
+   "roots": [
+    "-2 - sqrt(5 - sqrt(5))",
+    "-2 - sqrt(5 + sqrt(5))",
+    "-2 + sqrt(5 - sqrt(5))",
+    "-2 + sqrt(5 + sqrt(5))"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-3-09",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 3,
+  "seed": 34308,
+  "op": "solve",
+  "task": "(x - 6)^4 - 18(x - 6)^2 + 68 = 0",
+  "answer": {
+   "roots": [
+    "6 - sqrt(9 - sqrt(13))",
+    "6 - sqrt(9 + sqrt(13))",
+    "6 + sqrt(9 - sqrt(13))",
+    "6 + sqrt(9 + sqrt(13))"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-3-10",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 3,
+  "seed": 34309,
+  "op": "solve",
+  "task": "(x + 5)^4 - 12(x + 5)^2 + 30 = 0",
+  "answer": {
+   "roots": [
+    "-5 - sqrt(6 - sqrt(6))",
+    "-5 - sqrt(6 + sqrt(6))",
+    "-5 + sqrt(6 - sqrt(6))",
+    "-5 + sqrt(6 + sqrt(6))"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-3-11",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 3,
+  "seed": 34311,
+  "op": "solve",
+  "task": "(x - 5)^4 - 12(x - 5)^2 + 34 = 0",
+  "answer": {
+   "roots": [
+    "5 - sqrt(6 - sqrt(2))",
+    "5 - sqrt(6 + sqrt(2))",
+    "5 + sqrt(6 - sqrt(2))",
+    "5 + sqrt(6 + sqrt(2))"
+   ]
+  }
+ },
+ {
+  "id": "gen-shifted-power-eq-3-12",
+  "source": "generated",
+  "topic": "shifted-power-eq",
+  "level": 3,
+  "seed": 34312,
+  "op": "solve",
+  "task": "(x - 3)^4 - 12(x - 3)^2 + 26 = 0",
+  "answer": {
+   "roots": [
+    "3 - sqrt(6 - sqrt(10))",
+    "3 - sqrt(6 + sqrt(10))",
+    "3 + sqrt(6 - sqrt(10))",
+    "3 + sqrt(6 + sqrt(10))"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-1-01",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 1,
+  "seed": 35100,
+  "op": "solve",
+  "task": "x - 11sqrt(x) + 18 = 0",
+  "answer": {
+   "roots": [
+    "4",
+    "81"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-1-02",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 1,
+  "seed": 35101,
+  "op": "solve",
+  "task": "x - 3sqrt(x) + 2 = 0",
+  "answer": {
+   "roots": [
+    "1",
+    "4"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-1-03",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 1,
+  "seed": 35102,
+  "op": "solve",
+  "task": "x - 18sqrt(x) + 80 = 0",
+  "answer": {
+   "roots": [
+    "100",
+    "64"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-1-04",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 1,
+  "seed": 35103,
+  "op": "solve",
+  "task": "x - 10sqrt(x) + 21 = 0",
+  "answer": {
+   "roots": [
+    "49",
+    "9"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-1-05",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 1,
+  "seed": 35104,
+  "op": "solve",
+  "task": "x - 15sqrt(x) + 50 = 0",
+  "answer": {
+   "roots": [
+    "100",
+    "25"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-1-06",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 1,
+  "seed": 35105,
+  "op": "solve",
+  "task": "x - 13sqrt(x) + 30 = 0",
+  "answer": {
+   "roots": [
+    "100",
+    "9"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-1-07",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 1,
+  "seed": 35106,
+  "op": "solve",
+  "task": "x - 14sqrt(x) + 40 = 0",
+  "answer": {
+   "roots": [
+    "16",
+    "100"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-1-08",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 1,
+  "seed": 35107,
+  "op": "solve",
+  "task": "x - 5sqrt(x) + 4 = 0",
+  "answer": {
+   "roots": [
+    "1",
+    "16"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-1-09",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 1,
+  "seed": 35108,
+  "op": "solve",
+  "task": "x - 8sqrt(x) + 12 = 0",
+  "answer": {
+   "roots": [
+    "36",
+    "4"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-1-10",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 1,
+  "seed": 35109,
+  "op": "solve",
+  "task": "x - 16sqrt(x) + 55 = 0",
+  "answer": {
+   "roots": [
+    "121",
+    "25"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-1-11",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 1,
+  "seed": 35110,
+  "op": "solve",
+  "task": "x - 10sqrt(x) + 16 = 0",
+  "answer": {
+   "roots": [
+    "64",
+    "4"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-1-12",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 1,
+  "seed": 35111,
+  "op": "solve",
+  "task": "x - 9sqrt(x) + 8 = 0",
+  "answer": {
+   "roots": [
+    "1",
+    "64"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-2-01",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 2,
+  "seed": 35200,
+  "op": "solve",
+  "task": "9^x - 30*3^x + 81 = 0",
+  "answer": {
+   "roots": [
+    "3",
+    "1"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-2-02",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 2,
+  "seed": 35201,
+  "op": "solve",
+  "task": "25^x - 30*5^x + 125 = 0",
+  "answer": {
+   "roots": [
+    "2",
+    "1"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-2-03",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 2,
+  "seed": 35202,
+  "op": "solve",
+  "task": "4^x - 17*2^x + 16 = 0",
+  "answer": {
+   "roots": [
+    "4",
+    "0"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-2-04",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 2,
+  "seed": 35203,
+  "op": "solve",
+  "task": "25^x - 6*5^x + 5 = 0",
+  "answer": {
+   "roots": [
+    "1",
+    "0"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-2-05",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 2,
+  "seed": 35205,
+  "op": "solve",
+  "task": "25^x - 650*5^x + 15625 = 0",
+  "answer": {
+   "roots": [
+    "2",
+    "4"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-2-06",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 2,
+  "seed": 35207,
+  "op": "solve",
+  "task": "25^x - 150*5^x + 3125 = 0",
+  "answer": {
+   "roots": [
+    "3",
+    "2"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-2-07",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 2,
+  "seed": 35209,
+  "op": "solve",
+  "task": "9^x - 90*3^x + 729 = 0",
+  "answer": {
+   "roots": [
+    "4",
+    "2"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-2-08",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 2,
+  "seed": 35212,
+  "op": "solve",
+  "task": "9^x - 12*3^x + 27 = 0",
+  "answer": {
+   "roots": [
+    "2",
+    "1"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-2-09",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 2,
+  "seed": 35216,
+  "op": "solve",
+  "task": "4^x - 12*2^x + 32 = 0",
+  "answer": {
+   "roots": [
+    "2",
+    "3"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-2-10",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 2,
+  "seed": 35218,
+  "op": "solve",
+  "task": "9^x - 10*3^x + 9 = 0",
+  "answer": {
+   "roots": [
+    "0",
+    "2"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-2-11",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 2,
+  "seed": 35219,
+  "op": "solve",
+  "task": "25^x - 750*5^x + 78125 = 0",
+  "answer": {
+   "roots": [
+    "4",
+    "3"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-2-12",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 2,
+  "seed": 35220,
+  "op": "solve",
+  "task": "4^x - 6*2^x + 8 = 0",
+  "answer": {
+   "roots": [
+    "1",
+    "2"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-3-01",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 3,
+  "seed": 35300,
+  "op": "solve",
+  "task": "log_5(x)^2 + log_5(x) - 2 = 0",
+  "answer": {
+   "roots": [
+    "1/25",
+    "5"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-3-02",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 3,
+  "seed": 35301,
+  "op": "solve",
+  "task": "log_3(x)^2 - 2log_3(x) - 15 = 0",
+  "answer": {
+   "roots": [
+    "1/27",
+    "243"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-3-03",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 3,
+  "seed": 35302,
+  "op": "solve",
+  "task": "log_3(x)^2 - 3log_3(x) - 10 = 0",
+  "answer": {
+   "roots": [
+    "1/9",
+    "243"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-3-04",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 3,
+  "seed": 35303,
+  "op": "solve",
+  "task": "log_5(x)^2 + 4log_5(x) - 5 = 0",
+  "answer": {
+   "roots": [
+    "1/3125",
+    "5"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-3-05",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 3,
+  "seed": 35304,
+  "op": "solve",
+  "task": "log_3(x)^2 + log_3(x) - 6 = 0",
+  "answer": {
+   "roots": [
+    "1/27",
+    "9"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-3-06",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 3,
+  "seed": 35305,
+  "op": "solve",
+  "task": "log_5(x)^2 + 2log_5(x) - 8 = 0",
+  "answer": {
+   "roots": [
+    "1/625",
+    "25"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-3-07",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 3,
+  "seed": 35306,
+  "op": "solve",
+  "task": "log_5(x)^2 + 3log_5(x) - 10 = 0",
+  "answer": {
+   "roots": [
+    "1/3125",
+    "25"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-3-08",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 3,
+  "seed": 35307,
+  "op": "solve",
+  "task": "log_5(x)^2 - log_5(x) - 12 = 0",
+  "answer": {
+   "roots": [
+    "1/125",
+    "625"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-3-09",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 3,
+  "seed": 35309,
+  "op": "solve",
+  "task": "log_5(x)^2 + log_5(x) - 12 = 0",
+  "answer": {
+   "roots": [
+    "1/625",
+    "125"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-3-10",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 3,
+  "seed": 35310,
+  "op": "solve",
+  "task": "log_5(x)^2 - 2log_5(x) - 15 = 0",
+  "answer": {
+   "roots": [
+    "1/125",
+    "3125"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-3-11",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 3,
+  "seed": 35312,
+  "op": "solve",
+  "task": "log_2(x)^2 + log_2(x) - 12 = 0",
+  "answer": {
+   "roots": [
+    "1/16",
+    "8"
+   ]
+  }
+ },
+ {
+  "id": "gen-function-substitution-eq-3-12",
+  "source": "generated",
+  "topic": "function-substitution-eq",
+  "level": 3,
+  "seed": 35314,
+  "op": "solve",
+  "task": "log_3(x)^2 + log_3(x) - 12 = 0",
+  "answer": {
+   "roots": [
+    "1/81",
+    "27"
+   ]
+  }
  }
 ]

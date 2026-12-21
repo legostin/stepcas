@@ -224,7 +224,10 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
 
 - The solvers still record many intermediate expressions only as TeX. The student checker reads each
   part in `solve/student.js`. `solve/blocks.js` groups indented work and checks case coverage while
-  preserving source positions. `solve/branches.js` carries unchanged parts forward. `solve/systemcheck.js`
+  preserving source positions. `solve/bindings.js` checks the domain of each new name and keeps its
+  expanded expression in the current block. `solve/student.js` preserves the written tree for display,
+  evaluates relations in the original variable and takes the inverse image of any named interval set.
+  `solve/branches.js` carries unchanged parts forward. `solve/systemcheck.js`
   compares exact row reductions or finite solution sets. `solve/systemdomain.js` saves restrictions before
   clearing denominators or squaring square roots and absolute values. `solve/radicalsystem.js` records
   root domains before expansion, then collects coefficients of up to two repeated expressions per

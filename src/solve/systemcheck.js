@@ -70,7 +70,7 @@ export function systemOf(nodes, variables) {
     return unionSystems(equations[0].flatMap((a) => equations[1].map((b) => simultaneous([a, b, ...guards], variables))));
 }
 
-function showPairs(pairs) {
+export function showPairs(pairs) {
     return (l) => {
         const join = notation(l).listTex;
         const names = Object.keys(pairs[0]);

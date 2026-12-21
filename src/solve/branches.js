@@ -8,7 +8,7 @@ import { affineSystem, systemOf, unionSystems } from './systemcheck.js';
 import { polynomialEquation } from './systemdomain.js';
 import { tex } from './common.js';
 import { IntervalSet } from './intervals.js';
-import { studentLine } from './student.js';
+import { expandNames, studentLine } from './student.js';
 import { casesTex, sortVars } from './systems.js';
 
 const badPart = () => ({ kind: 'invalid', code: 'part', feedback: msg('solve.student.part') });
@@ -78,16 +78,22 @@ function formulaOf(branches, join) {
     });
 }
 
-function systemRow(nodes, variables, selecting) {
+function systemRow(inputs, variables, names, selecting) {
+    // Keep the spelling and expanded meaning of untouched numbered equations.
+    const rows = inputs.map((n) => (n.node ? n : expandNames(n, names)));
+    const nodes = rows.map((r) => r.node);
     // A heading such as x+y=√10 only filters already known pairs. Its
     // entire solution curve need not be representable as a system.
-    const filter = selecting && nodes.length === 1 && polynomialEquation(nodes[0], variables);
+    const filter =
+        selecting && nodes.length === 1 && (polynomialEquation(nodes[0], variables) || (rows[0].using && nodes[0].type === 'rel' && nodes[0].op === '='));
     const system = filter ? null : systemOf(nodes, variables);
     if (!system && !filter) return unsupported();
-    const branches = nodes.map((node) => {
-        if (node.type !== 'list') return { node, formula: eachLanguage((l) => tex(node, l)) };
+    const branches = rows.map((row) => {
+        if (row.formula) return row;
+        const node = row.written ?? row.node;
+        if (node.type !== 'list') return { ...row, formula: eachLanguage((l) => tex(node, l)) };
         const items = node.items.map((n) => ({ node: n, formula: eachLanguage((l) => tex(n, l)) }));
-        return { node, join: 'or', formula: formulaOf(items, 'or') };
+        return { ...row, join: 'or', formula: formulaOf(items, 'or') };
     });
     return { system, branches, join: 'and', formula: formulaOf(branches, 'and') };
 }
@@ -155,7 +161,7 @@ function singleVariable(spec, ctx, start) {
     const row = parts[0];
     // A semicolon list of equations has always meant alternatives in student work.
     if (row.node?.type === 'list' && row.node.items.every((n) => n.type === 'rel' && n.op === '=')) {
-        return { ...row, branches: row.node.items.map((n) => studentLine(n, ctx)), join: 'or' };
+        return { ...row, branches: (row.written ?? row.node).items.map((n) => studentLine(n, ctx)), join: 'or' };
     }
     return row;
 }
@@ -201,7 +207,7 @@ export function workLine(input, ctx, previous, scope = {}) {
                 if (groups.some((g) => !g)) return mixed();
                 const vars = ctx.vars ?? sortVars(new Set(groups.flat(1).flatMap(freeVars)));
                 if (vars.length !== 2 || ctx.v) return mixed();
-                const row = systemCases(groups.map((g) => systemRow(g, vars)));
+                const row = systemCases(groups.map((g) => systemRow(g, vars, ctx.names)));
                 if (!row.kind) ctx.vars = vars;
                 return row;
             }
@@ -213,24 +219,24 @@ export function workLine(input, ctx, previous, scope = {}) {
             if (prefix && previous.join === 'or') {
                 const nodes = group(full);
                 if (!nodes) return unsupported();
-                branches[part - 1] = systemRow(nodes, ctx.vars);
+                branches[part - 1] = systemRow(nodes, ctx.vars, ctx.names);
                 return { ...systemCases(branches), part };
             }
             if (!prefix && scope.condition && spec.join !== 'and' && !group(full)) {
-                const row = systemRow([scope.condition, equation(full)], ctx.vars);
+                const row = systemRow([scope.condition, equation(full)], ctx.vars, ctx.names);
                 if (row.system?.pairs) row.system.nonlinear = true;
                 return row;
             }
             if (!prefix && spec.join === 'or') {
                 const node = equation(full);
-                return freeVars(node).length === 1 ? systemRow([node], ctx.vars) : unsupported();
+                return freeVars(node).length === 1 ? systemRow([node], ctx.vars, ctx.names) : unsupported();
             }
             if (prefix && spec.join === 'and') return badPart();
-            const nodes = prefix ? branches.map((b) => b.node) : spec.join ? spec.parts.map(equation) : (group(full) ?? [read(full)]);
+            const nodes = prefix ? branches : spec.join ? spec.parts.map(equation) : (group(full) ?? [read(full)]);
             if (prefix) nodes[part - 1] = equation(full);
             const vars = ctx.vars ?? sortVars(new Set(nodes.flatMap(freeVars)));
             if (vars.length > 1) {
-                const row = systemRow(nodes, vars, scope.selecting);
+                const row = systemRow(nodes, vars, ctx.names, scope.selecting);
                 if (!row.kind) ctx.vars = vars;
                 return { ...row, part };
             }

@@ -1,6 +1,6 @@
 // solve/coach — recognise explicit answers and suggest a next move without exposing the solver's result.
 
-import { add, freeVars, isConst, neg, nodeEquals, nodeSome, numValue, pow } from '../core/ast.js';
+import { add, freeVars, isConst, mapNode, neg, nodeEquals, nodeSome, numValue, pow, rel, substitute, sym } from '../core/ast.js';
 import { linearForm, Poly } from '../core/poly.js';
 import { msg } from '../i18n/index.js';
 import { exactZero, texB } from './common.js';
@@ -21,6 +21,7 @@ function isolated(n) {
 
 // Look at the student's notation. The engine knows the set even for a completely unsolved equation.
 function explicit(row) {
+    if (row.definition || row.using) return false;
     if (row.branches) return row.branches.every(explicit);
     const n = row.node;
     if (!n) return !!row.set;
@@ -29,7 +30,7 @@ function explicit(row) {
 }
 
 export function completed(row, vars) {
-    if (row.condition) return false;
+    if (row.condition || row.definition || row.using || row.branches?.some((b) => b.using)) return false;
     if (row.system) {
         if (row.system.parametric) return true;
         if (row.system.empty) return !row.branches;
@@ -44,6 +45,33 @@ export function completed(row, vars) {
     if (!row.set) return null;
     if (row.join === 'and' && row.set.isEmpty()) return false;
     return explicit(row);
+}
+
+// Suggest a substitution only when it really leaves a quadratic in one new letter.
+function quadraticSubstitution(n) {
+    const variables = freeVars(n);
+    if (variables.length !== 1) return null;
+    const v = variables[0],
+        t = sym(v === 't' ? 'u' : 't');
+    const choices = [];
+    nodeSome(n, (x) => {
+        if (x.type === 'pow' && numValue(x.exp)?.eq(4)) choices.push(pow(x.base, 2));
+        if (x.type === 'pow' && numValue(x.base)?.isPos() && variable(x.exp)) choices.push(x);
+        if (x.type === 'fn' && ['sqrt', 'log', 'lg', 'ln'].includes(x.name) && variable(x.args.at(-1))) choices.push(x);
+        return choices.length >= 6;
+    });
+    for (const value of choices) {
+        let reduced = mapNode(n, (x) => {
+            if (nodeEquals(x, value)) return t;
+            if (x.type !== 'pow' || value.type !== 'pow') return;
+            if (numValue(x.exp)?.eq(4) && nodeEquals(x.base, value.base)) return pow(t, 2);
+            if (variable(value.exp) && nodeEquals(x.exp, value.exp) && numValue(x.base)?.eq(numValue(value.base).pow(2))) return pow(t, 2);
+        });
+        if (value.name === 'sqrt') reduced = substitute(reduced, { [v]: pow(t, 2) });
+        const p = Poly.fromNode(rel('=', reduced.lhs, reduced.rhs), t.name);
+        if (p?.degree === 2) return msg('solve.student.hint.quadraticSubstitution', { definition: texB(rel('=', t, value)), name: t.name });
+    }
+    return null;
 }
 
 function suggest(n) {
@@ -62,6 +90,8 @@ function suggest(n) {
             if (left.type === 'pow' && numValue(left.exp)?.eq(2) && variable(left.base) && radicalSign(right) === 1) return msg('solve.student.hint.bothSigns');
         }
     }
+    const change = quadraticSubstitution(n);
+    if (change) return change;
     if (nodeSome(n, (x) => x.type === 'fn' && x.name === 'sqrt' && !constant(x))) return msg('solve.student.hint.sqrt');
     if (nodeSome(n, (x) => x.type === 'fn' && ['log', 'lg', 'ln'].includes(x.name))) return msg('solve.student.hint.log');
     if (nodeSome(n, (x) => x.type === 'pow' && !constant(x.exp))) return msg('solve.student.hint.power');
@@ -142,6 +172,13 @@ function nonlinearHint(branches) {
 
 export function nextHint(row, pending) {
     if (pending) return msg(row.system ? 'solve.student.hint.verifyPairs' : 'solve.student.hint.verify');
+    if (row.definition) return msg('solve.student.hint.rewrite', { name: texB(row.definition.lhs) });
+    const used = row.using ?? row.branches?.find((b) => b.using)?.using;
+    if (used) {
+        const n = row.written;
+        if (!row.system && n?.type === 'rel' && !isolated(n)) return suggest(n);
+        return msg('solve.student.hint.backSubstitute', { definition: texB(used[0]) });
+    }
     if (row.condition || row.branches?.some((b) => b.condition)) return msg('solve.student.hint.indent');
     if (row.system) {
         if (row.system.empty) return msg('solve.student.hint.contradiction');

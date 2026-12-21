@@ -3,7 +3,7 @@
 import { add, neg, mul, pow, sym, num, nodeEquals, freeVars, substitute, rel } from '../core/ast.js';
 import { step } from '../core/steps.js';
 import { eachLanguage, msg } from '../i18n/index.js';
-import { exactZero, simp, tex } from './common.js';
+import { exactZero, simp, tex, texB } from './common.js';
 import { intervalTex } from './intervals.js';
 import { ratParts } from './signs.js';
 import { comparable, solutions } from './student.js';
@@ -133,6 +133,19 @@ function relations(a, b, v, required) {
     return sameSolutions(a.main, b.main);
 }
 
+// Explain what changed in the student's notation only after proving
+// equivalence in the original coordinates. Keep pending checks visible.
+function explainSubstitution(a, b, verdict) {
+    if (verdict.kind !== 'correct' || !['unchanged', 'simplified', 'balanced', 'same-solutions', 'same-system'].includes(verdict.code)) return verdict;
+    const branches = b.branches ?? [b];
+    const impossible = branches.find((r) => r.using && r.set?.isEmpty() && equation(r.written));
+    if (impossible) return pass('unreachable', msg('solve.student.unreachable', { case: texB(impossible.written), definition: texB(impossible.using[0]) }));
+    const active = (r) => r.using || r.branches?.some((p) => p.using);
+    if (active(a) && !active(b)) return pass('back-substitution', msg('solve.student.restored'));
+    if ((!active(a) || a.definition) && active(b)) return pass('substituted', msg('solve.student.applied'));
+    return verdict;
+}
+
 function compare(a, b, v, required) {
     if (b.kind) return b;
     if (a.kind) return { kind: 'unsupported', code: 'previous', feedback: msg('solve.student.previous') };
@@ -191,7 +204,7 @@ function display(row, result) {
             line,
             kind,
             code: result?.code,
-            node,
+            node: row.written ?? node,
             set,
             domain,
             part: row.part,
@@ -199,7 +212,7 @@ function display(row, result) {
             caseLine: row.caseLine,
             header: row.header,
             join: row.join,
-            branches: row.branches?.map((b) => b.node ?? b.set ?? b.branches?.map((item) => item.node)),
+            branches: row.branches?.map((b) => b.written ?? b.node ?? b.set ?? b.branches?.map((item) => item.written ?? item.node)),
         },
     });
 }
@@ -220,7 +233,9 @@ export function checkSolution(input, opts = {}) {
     const outstanding = new Map();
     for (const { row, from: previous, result: header } of entries) {
         const { line, caseLine } = row;
-        const result = header ?? (previous ? compare(previous, row, ctx.v ?? 'x', outstanding.get(caseLine)?.required) : row.kind ? row : null);
+        const result =
+            header ??
+            (previous ? explainSubstitution(previous, row, compare(previous, row, ctx.v ?? 'x', outstanding.get(caseLine)?.required)) : row.kind ? row : null);
         if (opts.steps !== false) steps.push(display(row, result));
         if (previous) {
             const { formula: _, ...detail } = result;
