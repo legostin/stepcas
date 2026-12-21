@@ -1,4 +1,4 @@
-// solve/systems — systems of equations: linear (Gauss, Cramer, substitution) and a linear with a quadratic.
+// solve/systems — systems of equations: linear (Gauss, Cramer, substitution) and nonlinear (substitution, elimination).
 
 import { parse } from '../core/parse.js';
 import { linearForm, Poly } from '../core/poly.js';
@@ -8,6 +8,8 @@ import { toText } from '../core/print.js';
 import { matSolveCramer, Matrix, matSolve } from '../linalg/index.js';
 import { approxOf, close, exactZero, simpOr, tex, monoNode, sumNode } from './common.js';
 import { sideValue } from './domain.js';
+import { analyzePairs, polynomialEquation } from './pairs.js';
+import { eliminationSteps } from './elimination.js';
 import { solveEquation } from './equation.js';
 import { solveLinearSchool } from './polynomial.js';
 import { rootsTex } from './roots.js';
@@ -57,11 +59,11 @@ const systemTexB = (rows, vars) => eachLanguage((l) => casesTex(rows.map((r) => 
 const tupleTex = (items, lang) => `\\left(${items.join(notation(lang).listTex)}\\right)`;
 
 /** Substitute a solution into every equation → {ok, step}. */
-function checkSystem(rels, sol) {
+function checkSystem(rels, sol, certified = false) {
     const items = rels.map((r) => {
         const Ls = substitute(r.lhs, sol);
         const Rs = substitute(r.rhs, sol);
-        const z = exactZero(add(Ls, neg(Rs)));
+        const z = certified || exactZero(add(Ls, neg(Rs)));
         const ok = z === true || (z === null && close(approxOf(Ls), approxOf(Rs), 1e-9));
         const tx = eachLanguage((l) => {
             const lv = sideValue(Ls);
@@ -408,8 +410,7 @@ export function solveLinearSystem(input, vars = null, opts = {}) {
 }
 
 /**
- * A linear and a non-linear equation in two unknowns, by substitution: express one unknown from the
- * linear equation and substitute it into the other. → {kind: 'solutions'|'none'|'unsupported',
+ * Two equations in two unknowns, by substitution or polynomial elimination. → {kind: 'solutions'|'none'|'unsupported',
  * solutions: [{x: node, y: node}], steps, check, answer, reason?}
  */
 export function solveSystem2(input, vars = null, opts = {}) {
@@ -453,7 +454,12 @@ export function solveSystem2(input, vars = null, opts = {}) {
         return done({ kind: 'unsupported', reason: msg('solve.systems.infinitely_many_solutions_see_linear_system'), steps: r.steps.slice(0, -1) });
     }
     const li = rows.findIndex(Boolean);
-    if (li < 0) return done({ kind: 'unsupported', reason: msg('solve.systems.neither_equation_is_linear_so_substitution') });
+    if (li < 0) {
+        const analysis = vars[0] !== vars[1] && rels.every((r) => polynomialEquation(r, vars)) && analyzePairs(rels, vars);
+        if (!analysis) return done({ kind: 'unsupported', reason: msg('solve.systems.noExactElimination') });
+        const steps = withSteps ? eliminationSteps(rels, analysis) : [];
+        return done(checkedPairs(rels, vars, sortPairs(analysis.pairs, vars), steps, true));
+    }
     const other = rels[1 - li];
     const row = rows[li];
     let j = row.a.findIndex((q) => q.abs().isOne());
@@ -477,19 +483,26 @@ export function solveSystem2(input, vars = null, opts = {}) {
     if (r.kind !== 'roots' || r.families || r.roots.some((x) => x.approxOnly)) {
         return done({ kind: 'unsupported', steps, reason: r.reason ?? msg('solve.systems.could_not_find_exact_roots_of') });
     }
-    const solutions = r.roots
-        .map((x) => ({ [vk]: x.node, [vj]: simpOr(substitute(expr, { [vk]: x.node })) }))
-        .sort((a, b) => approxOf(a[vars[0]]) - approxOf(b[vars[0]]) || approxOf(a[vars[1]]) - approxOf(b[vars[1]]));
+    const solutions = r.roots.map((x) => ({ [vk]: x.node, [vj]: simpOr(substitute(expr, { [vk]: x.node })) }));
+    sortPairs(solutions, vars);
     steps.push(
         step({
             title: msg('solve.systems.find_for_each_root', { vj }),
             tex: eachLanguage((l) => solutions.map((s) => `${vk} = ${tex(s[vk], l)}:\\ ${vj} = ${tex(s[vj], l)}`).join(notation(l).listWideTex)),
         }),
     );
+    return done(checkedPairs(rels, vars, solutions, steps));
+}
+
+function sortPairs(solutions, vars) {
+    return solutions.sort((a, b) => approxOf(a[vars[0]]) - approxOf(b[vars[0]]) || approxOf(a[vars[1]]) - approxOf(b[vars[1]]));
+}
+
+function checkedPairs(rels, vars, solutions, steps, certified = false) {
     const check = [];
     const good = [];
     for (const s of solutions) {
-        const ch = checkSystem(rels, s);
+        const ch = checkSystem(rels, s, certified);
         check.push({ solution: s, ok: ch.ok, items: ch.items });
         if (ch.ok) good.push(s);
         steps.push(
@@ -506,5 +519,5 @@ export function solveSystem2(input, vars = null, opts = {}) {
             }),
         );
     }
-    return done({ kind: good.length ? 'solutions' : 'none', solutions: good, steps, check });
+    return { kind: good.length ? 'solutions' : 'none', solutions: good, steps, check };
 }

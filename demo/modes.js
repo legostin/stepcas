@@ -58,6 +58,7 @@ export const MODES = [
             'log-ineq',
             'exp-ineq',
             'nonlinear-system',
+            'quadratic-system',
         ],
         fields: [{ key: 'q', label: 'Problem first, then one step per line', placeholder: '2x + 3 = 7\n2x = 4\nx = 2', main: true, lines: 6, noPreview: true }],
         note: 'Join equations with “and” and cases with “or”. Indent steps after x=2: or 1). Blank lines are welcome anywhere.',
@@ -86,7 +87,7 @@ export const MODES = [
                 ],
             },
         ],
-        families: ['linear-system', 'nonlinear-system'],
+        families: ['linear-system', 'nonlinear-system', 'quadratic-system'],
     },
     {
         id: 'parameter',

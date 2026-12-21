@@ -726,6 +726,43 @@ const GEN = {
         // (e^(kx²))′ = 2k·x·e^(kx²)
         return { op: 'diff', task: `e^(${kx(k, 'x^2')})`, answer: { expr: `${2 * k}x e^(${kx(k, 'x^2')})` }, prompt };
     },
+    'quadratic-system'(g, level) {
+        const [a, b] = g.distinct(2, 1, 8);
+        const r = a * a + b * b;
+        const make = (task, pairs) => ({
+            op: 'system',
+            task,
+            answer: { solutions: pairs.map((pair) => pair.map(String)) },
+            prompt: msg('generate.tasks.solve_system'),
+        });
+        if (level === 1) {
+            // Adding/subtracting fixes both squares. The signs are independent.
+            return make(`x^2 + y^2 = ${r}; x^2 - y^2 = ${a * a - b * b}`, [
+                [a, b],
+                [-a, b],
+                [a, -b],
+                [-a, -b],
+            ]);
+        }
+        if (level === 2) {
+            // The product links the signs. Interchanging coordinates keeps both equations.
+            const c = g.pick([-b, b]);
+            return make(`x^2 + y^2 = ${r}; x y = ${a * c}`, [
+                [a, c],
+                [c, a],
+                [-a, -c],
+                [-c, -a],
+            ]);
+        }
+        // Equal circles with distinct centres (h ± a,k), meeting at (h,k ± b).
+        const h = g.int(-5, 5);
+        const k = g.int(-5, 5);
+        const circle = (cx) => `(${lin(cx)})^2 + (${lin(k, 'y')})^2 = ${r}`;
+        return make(`${circle(h - a)}; ${circle(h + a)}`, [
+            [h, k - b],
+            [h, k + b],
+        ]);
+    },
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

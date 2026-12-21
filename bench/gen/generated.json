@@ -13862,5 +13862,953 @@
   "answer": {
    "expr": "2x/(x^2 + 3)"
   }
+ },
+ {
+  "id": "gen-quadratic-system-1-01",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 1,
+  "seed": 29100,
+  "op": "system",
+  "task": "x^2 + y^2 = 52; x^2 - y^2 = -20",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "6"
+    ],
+    [
+     "-4",
+     "6"
+    ],
+    [
+     "4",
+     "-6"
+    ],
+    [
+     "-4",
+     "-6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-1-02",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 1,
+  "seed": 29101,
+  "op": "system",
+  "task": "x^2 + y^2 = 65; x^2 - y^2 = -63",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "8"
+    ],
+    [
+     "-1",
+     "8"
+    ],
+    [
+     "1",
+     "-8"
+    ],
+    [
+     "-1",
+     "-8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-1-03",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 1,
+  "seed": 29102,
+  "op": "system",
+  "task": "x^2 + y^2 = 113; x^2 - y^2 = 15",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "7"
+    ],
+    [
+     "-8",
+     "7"
+    ],
+    [
+     "8",
+     "-7"
+    ],
+    [
+     "-8",
+     "-7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-1-04",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 1,
+  "seed": 29103,
+  "op": "system",
+  "task": "x^2 + y^2 = 5; x^2 - y^2 = -3",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "2"
+    ],
+    [
+     "-1",
+     "2"
+    ],
+    [
+     "1",
+     "-2"
+    ],
+    [
+     "-1",
+     "-2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-1-05",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 1,
+  "seed": 29104,
+  "op": "system",
+  "task": "x^2 + y^2 = 68; x^2 - y^2 = -60",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "8"
+    ],
+    [
+     "-2",
+     "8"
+    ],
+    [
+     "2",
+     "-8"
+    ],
+    [
+     "-2",
+     "-8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-1-06",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 1,
+  "seed": 29105,
+  "op": "system",
+  "task": "x^2 + y^2 = 45; x^2 - y^2 = -27",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "6"
+    ],
+    [
+     "-3",
+     "6"
+    ],
+    [
+     "3",
+     "-6"
+    ],
+    [
+     "-3",
+     "-6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-1-07",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 1,
+  "seed": 29106,
+  "op": "system",
+  "task": "x^2 + y^2 = 80; x^2 - y^2 = 48",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "4"
+    ],
+    [
+     "-8",
+     "4"
+    ],
+    [
+     "8",
+     "-4"
+    ],
+    [
+     "-8",
+     "-4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-1-08",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 1,
+  "seed": 29107,
+  "op": "system",
+  "task": "x^2 + y^2 = 65; x^2 - y^2 = -33",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "7"
+    ],
+    [
+     "-4",
+     "7"
+    ],
+    [
+     "4",
+     "-7"
+    ],
+    [
+     "-4",
+     "-7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-1-09",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 1,
+  "seed": 29109,
+  "op": "system",
+  "task": "x^2 + y^2 = 73; x^2 - y^2 = 55",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "3"
+    ],
+    [
+     "-8",
+     "3"
+    ],
+    [
+     "8",
+     "-3"
+    ],
+    [
+     "-8",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-1-10",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 1,
+  "seed": 29111,
+  "op": "system",
+  "task": "x^2 + y^2 = 68; x^2 - y^2 = 60",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "2"
+    ],
+    [
+     "-8",
+     "2"
+    ],
+    [
+     "8",
+     "-2"
+    ],
+    [
+     "-8",
+     "-2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-1-11",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 1,
+  "seed": 29113,
+  "op": "system",
+  "task": "x^2 + y^2 = 50; x^2 - y^2 = -48",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "7"
+    ],
+    [
+     "-1",
+     "7"
+    ],
+    [
+     "1",
+     "-7"
+    ],
+    [
+     "-1",
+     "-7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-1-12",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 1,
+  "seed": 29114,
+  "op": "system",
+  "task": "x^2 + y^2 = 89; x^2 - y^2 = -39",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "8"
+    ],
+    [
+     "-5",
+     "8"
+    ],
+    [
+     "5",
+     "-8"
+    ],
+    [
+     "-5",
+     "-8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-2-01",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 2,
+  "seed": 29200,
+  "op": "system",
+  "task": "x^2 + y^2 = 65; x y = -28",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "-4"
+    ],
+    [
+     "-4",
+     "7"
+    ],
+    [
+     "-7",
+     "4"
+    ],
+    [
+     "4",
+     "-7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-2-02",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 2,
+  "seed": 29201,
+  "op": "system",
+  "task": "x^2 + y^2 = 41; x y = -20",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "-4"
+    ],
+    [
+     "-4",
+     "5"
+    ],
+    [
+     "-5",
+     "4"
+    ],
+    [
+     "4",
+     "-5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-2-03",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 2,
+  "seed": 29202,
+  "op": "system",
+  "task": "x^2 + y^2 = 40; x y = -12",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "-6"
+    ],
+    [
+     "-6",
+     "2"
+    ],
+    [
+     "-2",
+     "6"
+    ],
+    [
+     "6",
+     "-2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-2-04",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 2,
+  "seed": 29203,
+  "op": "system",
+  "task": "x^2 + y^2 = 65; x y = -8",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "-8"
+    ],
+    [
+     "-8",
+     "1"
+    ],
+    [
+     "-1",
+     "8"
+    ],
+    [
+     "8",
+     "-1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-2-05",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 2,
+  "seed": 29204,
+  "op": "system",
+  "task": "x^2 + y^2 = 61; x y = 30",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "5"
+    ],
+    [
+     "5",
+     "6"
+    ],
+    [
+     "-6",
+     "-5"
+    ],
+    [
+     "-5",
+     "-6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-2-06",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 2,
+  "seed": 29205,
+  "op": "system",
+  "task": "x^2 + y^2 = 45; x y = -18",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "-6"
+    ],
+    [
+     "-6",
+     "3"
+    ],
+    [
+     "-3",
+     "6"
+    ],
+    [
+     "6",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-2-07",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 2,
+  "seed": 29206,
+  "op": "system",
+  "task": "x^2 + y^2 = 50; x y = 7",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "7"
+    ],
+    [
+     "7",
+     "1"
+    ],
+    [
+     "-1",
+     "-7"
+    ],
+    [
+     "-7",
+     "-1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-2-08",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 2,
+  "seed": 29207,
+  "op": "system",
+  "task": "x^2 + y^2 = 25; x y = -12",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "-4"
+    ],
+    [
+     "-4",
+     "3"
+    ],
+    [
+     "-3",
+     "4"
+    ],
+    [
+     "4",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-2-09",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 2,
+  "seed": 29208,
+  "op": "system",
+  "task": "x^2 + y^2 = 65; x y = 28",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "4"
+    ],
+    [
+     "4",
+     "7"
+    ],
+    [
+     "-7",
+     "-4"
+    ],
+    [
+     "-4",
+     "-7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-2-10",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 2,
+  "seed": 29209,
+  "op": "system",
+  "task": "x^2 + y^2 = 53; x y = 14",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "2"
+    ],
+    [
+     "2",
+     "7"
+    ],
+    [
+     "-7",
+     "-2"
+    ],
+    [
+     "-2",
+     "-7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-2-11",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 2,
+  "seed": 29210,
+  "op": "system",
+  "task": "x^2 + y^2 = 20; x y = 8",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "2"
+    ],
+    [
+     "2",
+     "4"
+    ],
+    [
+     "-4",
+     "-2"
+    ],
+    [
+     "-2",
+     "-4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-2-12",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 2,
+  "seed": 29211,
+  "op": "system",
+  "task": "x^2 + y^2 = 5; x y = 2",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "1"
+    ],
+    [
+     "1",
+     "2"
+    ],
+    [
+     "-2",
+     "-1"
+    ],
+    [
+     "-1",
+     "-2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-3-01",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 3,
+  "seed": 29300,
+  "op": "system",
+  "task": "(x - 4)^2 + (y - 1)^2 = 17; (x - 6)^2 + (y - 1)^2 = 17",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "-3"
+    ],
+    [
+     "5",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-3-02",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 3,
+  "seed": 29301,
+  "op": "system",
+  "task": "(x + 9)^2 + (y - 3)^2 = 50; (x - 5)^2 + (y - 3)^2 = 50",
+  "answer": {
+   "solutions": [
+    [
+     "-2",
+     "2"
+    ],
+    [
+     "-2",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-3-03",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 3,
+  "seed": 29302,
+  "op": "system",
+  "task": "(x + 9)^2 + (y - 2)^2 = 45; (x - 3)^2 + (y - 2)^2 = 45",
+  "answer": {
+   "solutions": [
+    [
+     "-3",
+     "-1"
+    ],
+    [
+     "-3",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-3-04",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 3,
+  "seed": 29303,
+  "op": "system",
+  "task": "(x - 2)^2 + (y + 3)^2 = 13; (x - 6)^2 + (y + 3)^2 = 13",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "-6"
+    ],
+    [
+     "4",
+     "0"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-3-05",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 3,
+  "seed": 29304,
+  "op": "system",
+  "task": "(x + 3)^2 + (y + 5)^2 = 34; (x - 7)^2 + (y + 5)^2 = 34",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "-8"
+    ],
+    [
+     "2",
+     "-2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-3-06",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 3,
+  "seed": 29305,
+  "op": "system",
+  "task": "(x + 7)^2 + (y - 5)^2 = 80; (x - 9)^2 + (y - 5)^2 = 80",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-3-07",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 3,
+  "seed": 29306,
+  "op": "system",
+  "task": "(x + 4)^2 + (y - 3)^2 = 53; (x - 10)^2 + (y - 3)^2 = 53",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "1"
+    ],
+    [
+     "3",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-3-08",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 3,
+  "seed": 29307,
+  "op": "system",
+  "task": "(x + 1)^2 + (y + 2)^2 = 65; (x - 1)^2 + (y + 2)^2 = 65",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "-10"
+    ],
+    [
+     "0",
+     "6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-3-09",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 3,
+  "seed": 29308,
+  "op": "system",
+  "task": "(x + 7)^2 + (y + 5)^2 = 34; (x + 1)^2 + (y + 5)^2 = 34",
+  "answer": {
+   "solutions": [
+    [
+     "-4",
+     "-10"
+    ],
+    [
+     "-4",
+     "0"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-3-10",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 3,
+  "seed": 29309,
+  "op": "system",
+  "task": "(x + 9)^2 + (y - 2)^2 = 74; (x - 5)^2 + (y - 2)^2 = 74",
+  "answer": {
+   "solutions": [
+    [
+     "-2",
+     "-3"
+    ],
+    [
+     "-2",
+     "7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-3-11",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 3,
+  "seed": 29310,
+  "op": "system",
+  "task": "(x + 4)^2 + (y - 4)^2 = 17; (x + 2)^2 + (y - 4)^2 = 17",
+  "answer": {
+   "solutions": [
+    [
+     "-3",
+     "0"
+    ],
+    [
+     "-3",
+     "8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-quadratic-system-3-12",
+  "source": "generated",
+  "topic": "quadratic-system",
+  "level": 3,
+  "seed": 29311,
+  "op": "system",
+  "task": "(x + 3)^2 + (y)^2 = 53; (x - 1)^2 + (y)^2 = 53",
+  "answer": {
+   "solutions": [
+    [
+     "-1",
+     "-7"
+    ],
+    [
+     "-1",
+     "7"
+    ]
+   ]
+  }
  }
 ]

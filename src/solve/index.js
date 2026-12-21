@@ -4,7 +4,7 @@
 //   solveTrig(input, v, opts)                  → the same shape, trigonometric equations only
 //   solveInequality(input, v, {steps})         → {set: IntervalSet, steps, signChart}
 //   solveLinearSystem(rels, vars, {method})    → unique / none / infinite (parametric)
-//   solveSystem2(rels, vars)                   → a linear and a quadratic equation, by substitution
+//   solveSystem2(rels, vars)                   → two equations by substitution or polynomial elimination
 //   checkRoot(rel, v, value)                   → substitution with steps
 //   checkStep(before, after), checkSolution(lines) → verdicts for the student's own transformations
 //   domainSet(f, v)                            → where a function is defined

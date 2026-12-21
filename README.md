@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 191 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 204 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -268,6 +268,8 @@ generalised one.
 | `solveLinearSystem('x + y = 3; x - y = 1')` | `(2, 1)` |
 | `solveLinearSystem(['x + y + z = 6', '2x - y + z = 3', 'x + 2y - z = 2'], null, {method: 'gauss'})` | `(1, 2, 3)` |
 | `solveSystem2('x + y = 5; x y = 6')` | `(2, 3), (3, 2)` |
+| `solveSystem2('x^2 + y^2 = 25; x^2 - y^2 = 7')` | `(-4, -3), (-4, 3), (4, -3), (4, 3)` |
+| `solveSystem2('x^2 + y^2 = 5; xy = 2')` | `(-2, -1), (-1, -2), (1, 2), (2, 1)` |
 | `solveWithParameter({task: 'x^3 - 3x = a', want: 3})` | `(-2, 2)` (the graphical way) |
 | `solveWithParameter('x^2 - 2a x + a + 6 = 0', {want: 'two-roots'})` | `(-∞, -2) ∪ (3, +∞)` (the discriminant) |
 
@@ -371,7 +373,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-28 families of exam-style tasks. Each task is built backwards from its answer, so the answer is always right
+29 families of exam-style tasks. Each task is built backwards from its answer, so the answer is always right
 and nice. The same seed always gives the same task.
 
 ```js
@@ -417,7 +419,7 @@ first-year university course, plus generated tasks. Every expected answer is che
 | ОГЭ | 54 | 100% | 0 | 100% |
 | ЕНТ | 67 | 100% | 0 | 100% |
 | First-year course | 190 | 100% | 0 | 100% |
-| Generated | 1008 | 100% | 0 | 100% |
+| Generated | 1044 | 100% | 0 | 100% |
 
 A wrong answer counts against the engine. A refusal only counts as unsolved. New methods check their answers by
 substituting them back.
@@ -433,7 +435,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 1551 exam tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 1587 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 

@@ -680,16 +680,18 @@ otherwise Gauss via `matSolve` (every row operation also shows the system as equ
 solution?: {x: node}, general?: {x: node in params}, params?: ['t'] (2×2: the free unknown itself),
 method, vars, steps, check, answer}`; answers `\left(x;\ y\right) = \left(2;\ 1\right)` (one unknown: `x = 2`);
 `answer.text` is always `{lang: text}`.
-`solveSystem2(rels, vars?)` — a linear and a non-linear equation: express an unknown from the linear
-one, substitute, solve with `solveEquation`, back-substitute, check → `{ok, kind: 'solutions' | 'none',
-solutions: [{x, y}] (sorted), steps, check, answer}`.
+`solveSystem2(rels, vars?, opts?)` returns `{ok, kind: 'solutions' | 'none', solutions: [{x, y}], steps, check, answer}`
+with pairs sorted by the given variables. The solver substitutes from a linear equation when available.
+For two polynomial equations it can also eliminate variables, solve the resulting equations and
+test the candidate pairs against both originals using exact arithmetic. If a coefficient might vanish,
+the solver keeps those candidates for checking. For example, `xy=0; x^2+y^2=9` gives four points.
+`{steps: false}` omits the explanation. See the polynomial limits under [Checking student work](#checking-student-work).
 
 **Refusals** (`ok: false`, `kind: 'unsupported'` with a reason): letters besides the unknown (parameters),
 inequalities passed to `solveEquation` and vice versa, systems passed to `solveEquation`,
 trigonometric equations with unrelated arguments or other structures (cubic in sin with mixed terms,
 sin 3x + sin x + cos x = 0) and mixed algebraic–transcendental equations (they go to the
-numeric fallback), trigonometric/radical inequalities other than √f ≶ c, non-linear systems other
-than linear + one non-linear equation, `solveSystem2` whose one-variable equation has no exact roots.
+numeric fallback), trigonometric/radical inequalities other than √f ≶ c, nonlinear systems with no supported exact elimination or substitution.
 
 ### Checking student work
 
@@ -743,8 +745,8 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
 - Linear and quadratic equations, pairs of quadratics, and some higher-degree substitution steps work
   when elimination yields polynomials of degree at most four that split into linear or quadratic factors
   over the rationals. Each candidate is substituted into both equations. An unsupported elimination,
-  variable denominator, infinite nonlinear family or unresolved radical gives `unsupported`. The standalone
-  `solveSystem2` solver has its own scope, described above.
+  variable denominator, infinite nonlinear family or unresolved radical gives `unsupported`. The same exact elimination is used by
+  `solveSystem2` when neither equation is linear.
 - The checker cannot assess an assigned method or a justification in prose. Changes of variable, periodic
   solution families and numeric root searches fall outside the supported checks. Expression sampling only
   provides counterexamples. Agreement at a few sample points cannot earn a positive verdict.
@@ -962,9 +964,12 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 
 ## generate/tasks.js — task generators
 
-- `TASK_KINDS` — 28 families: linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `generateTask('quadratic-system', {level, seed})` builds equations from known pairs. Level 1 varies
+  the signs independently, level 2 links them by a product, and level 3 intersects two translated circles.
+  Each task has `op: 'system'` and an array of coordinate pairs in `answer.solutions`.
+- `TASK_KINDS` — 29 families: linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
-  powers, trigonometry), extrema, definite integrals, antiderivatives, linear and nonlinear systems, factoring,
+  powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.
 - `generateTask(kind, {seed, level})` → `{family, level, seed, op, task, prompt (a message), answer, …}` — built
   backwards from the answer (roots → equation), never through the solver; the same seed gives the same task.

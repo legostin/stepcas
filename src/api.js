@@ -139,7 +139,7 @@ export const solveInequality = solver(solveInequality0, { opts: 2, ok: (r) => !!
  */
 export const solveLinearSystem = solver(solveLinearSystem0, { opts: 2, ok: notUnsupported });
 /**
- * Two equations, a linear and a quadratic one, by substitution.
+ * Two equations in two variables, by substitution or exact polynomial elimination.
  * @type {(rels: Input | Input[], vars?: string[] | null, opts?: Options) => Result<'solutions' | 'none', {solutions: Record<string, Node>[]}>}
  */
 export const solveSystem2 = solver(solveSystem20, { opts: 2, ok: notUnsupported });

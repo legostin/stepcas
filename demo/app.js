@@ -202,7 +202,7 @@ function renderExamples() {
             const source = String(exampleFields(ex.f).q);
             const q = checking() && ex.ru ? source.split('\n')[0] + ' · ' + bilingual(ex.tag, ex.ru) : source.replace(/\n/g, checking() ? ' → ' : '; ');
             const suffix = exampleSuffix(m, ex.f);
-            const tag = checking() || suffix.toLowerCase().includes(ex.tag.toLowerCase()) ? '' : ex.tag;
+            const tag = checking() || suffix.toLowerCase().includes(ex.tag.toLowerCase()) ? '' : bilingual(ex.tag, ex.ru ?? ex.tag);
             return `<button type="button" class="chip" data-example="${i}"><span class="chip-q">${escape(q)}</span>${suffix ? `<span class="chip-x">${escape(suffix)}</span>` : ''}${tag ? `<span class="chip-tag">${escape(tag)}</span>` : ''}</button>`;
         })
         .join('');
@@ -369,7 +369,7 @@ function setLang(lang) {
     state.lang = lang;
     renderTabs();
     updateLabels();
-    if (checking()) renderExamples();
+    renderExamples();
     for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     solve();
 }

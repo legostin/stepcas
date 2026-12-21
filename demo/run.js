@@ -14,7 +14,7 @@ const SOLVE = {
         const rels = f.q.split(/\n|;/).filter((s) => s.trim());
         const method = opt(f.method);
         const r = E.solveLinearSystem(rels, null, { method });
-        // automatic: a system that is not linear goes to substitution
+        // automatic: a system that is not linear goes to substitution or elimination
         return r.ok || method || r.kind === 'invalid' ? r : E.solveSystem2(rels);
     },
     parameter: (f) => {
@@ -302,7 +302,7 @@ export function randomTask(modeId, seed) {
     const mode = MODE[modeId];
     if (!mode?.families?.length) return null;
     const family = mode.families[seed % mode.families.length];
-    const level = 1 + ((modeId === 'check' ? Math.floor(seed / mode.families.length) : seed) % 3);
+    const level = 1 + ((modeId === 'check' || modeId === 'system' ? Math.floor(seed / mode.families.length) : seed) % 3);
     const t = E.generateTask(family, { seed, level });
     const s = (x) => (x == null ? '' : typeof x === 'string' ? x : E.toText(E.asNode(x), { lang: 'en' }));
     const f = { q: t.task };

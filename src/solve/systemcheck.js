@@ -1,26 +1,12 @@
 // solve/systemcheck — preserve simultaneous constraints, including finite sets of ordered pairs.
 
-import { freeVars, isConst, nodeSome, num, numValue, sym } from '../core/ast.js';
+import { freeVars, num, sym } from '../core/ast.js';
 import { linearForm } from '../core/poly.js';
 import { msg, notation } from '../i18n/index.js';
 import { matRref } from '../linalg/index.js';
 import { tex } from './common.js';
 import { solutions } from './student.js';
-import { distinctPairs, polynomialPairs, samePair } from './pairs.js';
-
-// Check the original syntax before any expansion can hide a domain restriction.
-function allowed(n, variables) {
-    if (n.type !== 'rel' || n.op !== '=' || freeVars(n).some((v) => !variables.includes(v))) return false;
-    return !nodeSome(n, (x) => {
-        if (isConst(x)) return true;
-        if (x.type === 'fn') return x.name !== 'sqrt' || !numValue(x.args[0])?.ge(0);
-        if (x.type === 'div') return !numValue(x.den)?.sign();
-        if (x.type !== 'pow') return false;
-        const e = numValue(x.exp);
-        if (e?.eq('1/2') && numValue(x.base)?.ge(0)) return false;
-        return !e?.isInt() || e.isNeg();
-    });
-}
+import { distinctPairs, polynomialEquation, polynomialPairs, samePair } from './pairs.js';
 
 // RREF also handles redundant rows and underdetermined linear systems of arbitrary size.
 function simultaneous(nodes, variables) {
@@ -49,7 +35,7 @@ export function unionSystems(systems) {
 // Each numbered equation can split into several cases. Keep the other equation in every case.
 export function systemOf(nodes, variables) {
     const choices = nodes.map((n) => (n.type === 'list' ? n.items : [n]));
-    if (!choices.flat().every((n) => allowed(n, variables))) return null;
+    if (!choices.flat().every((n) => polynomialEquation(n, variables))) return null;
     // A polynomial in just one coordinate leaves the other free. This usually means
     // the student meant to edit a numbered equation and dropped its companion.
     if (nodes.length === 1 && variables.length === 2 && freeVars(nodes[0]).length === 1 && !linearForm(nodes[0], variables)) {
