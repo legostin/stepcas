@@ -225,8 +225,10 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
 - The solvers still record many intermediate expressions only as TeX. The student checker reads each
   part in `solve/student.js`. `solve/blocks.js` groups indented work and checks case coverage while
   preserving source positions. `solve/branches.js` carries unchanged parts forward. `solve/systemcheck.js`
-  compares exact row reductions or finite solution sets. `solve/pairs.js` eliminates each variable from
-  two polynomial equations, then checks the resulting candidate pairs against both original equations.
+  compares exact row reductions or finite solution sets. `solve/systemdomain.js` saves restrictions before
+  clearing denominators and filters the pairs. `solve/pairs.js` eliminates variables in polynomial systems
+  and checks each pair against both equations. `solve/elimination.js` explains those calculations and
+  displays the rejected candidates. The system solver and checker share this exact analysis.
   `solve/verify.js` compares adjacent states. `solve/coach.js` reads the submitted form to recognise explicit
   answers and suggest the next move. Parsed nodes live in `step.data`, independently of the solver’s TeX.
   Matching a student's method to a specific solver trace would require richer data in those traces.

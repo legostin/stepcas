@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 204 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 213 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -173,8 +173,12 @@ Try the [English example](https://legostin.github.io/stepcas/#m=check&lang=en&q=
 or the [Russian example](https://legostin.github.io/stepcas/#m=check&lang=ru&q=x%2By%3D5%20%D0%B8%20xy%3D6%0A1%29%20y%3D5-x%0A2%29%20x%285-x%29%3D6%0A2%29%20x%5E2-5x%2B6%3D0%0A2%29%20x%3D2%20%D0%B8%D0%BB%D0%B8%20x%3D3%0A%0Ax%3D2%3A%0A%20%20y%3D5-2%0A%20%20y%3D3%0A%0Ax%3D3%3A%0A%20%20y%3D5-3%0A%20%20y%3D2).
 Both input languages work with either feedback language.
 
+A denominator can change which pairs work. In `x+y=5 and xy=6`, writing `2) y=6/x` is safe because
+the product is nonzero. In `x+y=1 and xy=0`, writing `2) y=0/x` loses `(0, 1)`. To clear a denominator
+and keep its restriction, write a full line such as `x+y=1 and xy=0 and x!=0`.
+
 The checker covers real expressions, equations and inequalities in one variable, linear systems over the
-rationals and two polynomial equations in two variables when it can certify all real pairs exactly.
+rationals and two polynomial or rational equations in two variables when it can certify all real pairs exactly.
 See [student work in the API](docs/API.md#checking-student-work) for limits, notation and result fields.
 
 ## Showing the solution
@@ -270,6 +274,7 @@ generalised one.
 | `solveSystem2('x + y = 5; x y = 6')` | `(2, 3), (3, 2)` |
 | `solveSystem2('x^2 + y^2 = 25; x^2 - y^2 = 7')` | `(-4, -3), (-4, 3), (4, -3), (4, 3)` |
 | `solveSystem2('x^2 + y^2 = 5; xy = 2')` | `(-2, -1), (-1, -2), (1, 2), (2, 1)` |
+| `solveSystem2('1/x + 1/y = 1; x + y = 4')` | `(2, 2)` |
 | `solveWithParameter({task: 'x^3 - 3x = a', want: 3})` | `(-2, 2)` (the graphical way) |
 | `solveWithParameter('x^2 - 2a x + a + 6 = 0', {want: 'two-roots'})` | `(-∞, -2) ∪ (3, +∞)` (the discriminant) |
 

@@ -229,7 +229,8 @@ test('simultaneous conditions use intersection or exact row equivalence', () => 
     assert.equal(E.checkStep(system, '1) x-y=1').valid, false);
     assert.equal(E.checkStep(system, 'x=3 or y=2').kind, 'unsupported');
     assert.equal(E.checkStep(system, '1) x^2=9').checks[0].code, 'extra-pairs');
-    for (const s of ['1) x^2/x=3', '1) 1/0=x', '2) z=2']) assert.equal(E.checkStep(system, s).kind, 'unsupported', s);
+    assert.equal(E.checkStep(system, '1) x^2/x=3').valid, true);
+    for (const s of ['1) x/(x-x)=3', '1) 1/0=x', '2) z=2']) assert.equal(E.checkStep(system, s).kind, 'unsupported', s);
     assert.equal(E.checkSolution('x+y+z=6 and x-y=0 and z=2\n1) 2x=4\n1) x=2\n2) y=2').complete, true);
     const dependent = E.checkStep('x+y=2 and 2x+2y=4', 'x+y=2');
     assert.equal(dependent.valid, true);
@@ -366,7 +367,7 @@ test('quadratic systems use exact real roots, including tangencies, radicals and
 });
 
 test('unsupported nonlinear work never receives a positive or negative grade', () => {
-    for (const q of ['sin(x)=y and x+y=1', 'xy=0 and x=0', 'x+y=1 and x^2/x=y', 'x^2+y^2=1 and x^2-y=0', 'x^2+y^2=1 and x^2+y^2=1', 'x+y+z=2 and x^2=y']) {
+    for (const q of ['sin(x)=y and x+y=1', 'xy=0 and x=0', 'x+y=1 and 1/(x+1/x)=y', 'x^2+y^2=1 and x^2-y=0', 'x^2+y^2=1 and x^2+y^2=1', 'x+y+z=2 and x^2=y']) {
         const r = E.checkStep(q, 'x=0 and y=1');
         assert.equal(r.kind, 'unsupported', q);
         assert.equal(r.valid, null);

@@ -2,7 +2,7 @@
 
 import { msg } from '../i18n/index.js';
 import { mergeCases, workLine } from './branches.js';
-import { satisfiesPair } from './pairs.js';
+import { equalAtPair } from './pairs.js';
 import { comparable } from './student.js';
 
 const invalid = (code) => ({ kind: 'invalid', code, feedback: msg(`solve.student.${code}`) });
@@ -38,7 +38,7 @@ function selectCase(base, row) {
     if (base.system?.pairs && row.join === 'and' && row.branches.length === 1) {
         const condition = row.branches[0].node;
         if (condition.type !== 'rel' || condition.op !== '=') return unknown();
-        const matches = base.system.pairs.map((pair) => satisfiesPair(condition, pair));
+        const matches = base.system.pairs.map((pair) => equalAtPair(condition, pair));
         if (matches.includes(null)) return unknown();
         const pairs = base.system.pairs.filter((_, i) => matches[i]);
         if (!pairs.length) return { kind: 'incorrect', code: 'empty-case', feedback: msg('solve.student.emptyCase') };

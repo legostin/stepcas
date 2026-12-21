@@ -6,15 +6,15 @@ import { msg, notation } from '../i18n/index.js';
 import { matRref } from '../linalg/index.js';
 import { tex } from './common.js';
 import { solutions } from './student.js';
-import { distinctPairs, polynomialEquation, polynomialPairs, samePair } from './pairs.js';
+import { distinctPairs, samePair } from './pairs.js';
+import { excludedBy, polynomialEquation, systemPairs } from './systemdomain.js';
 
 // RREF also handles redundant rows and underdetermined linear systems of arbitrary size.
 function simultaneous(nodes, variables) {
-    const forms = nodes.map((n) => linearForm(n, variables));
+    const forms = nodes.map((n) => polynomialEquation(n, variables) && linearForm(n, variables));
     if (forms.some((f) => !f)) {
-        if (variables.length !== 2) return null;
-        const pairs = polynomialPairs(nodes, variables);
-        return pairs && { pairs, empty: !pairs.length, nonlinear: true };
+        const result = systemPairs(nodes, variables);
+        return result && { pairs: result.pairs, guards: result.guards, empty: !result.pairs.length, nonlinear: true };
     }
     const matrix = forms.map((form) => [...variables.map((v) => form.coeffs[v]), form.constant.neg()]);
     const reduced = matRref(matrix);
@@ -35,7 +35,7 @@ export function unionSystems(systems) {
 // Each numbered equation can split into several cases. Keep the other equation in every case.
 export function systemOf(nodes, variables) {
     const choices = nodes.map((n) => (n.type === 'list' ? n.items : [n]));
-    if (!choices.flat().every((n) => polynomialEquation(n, variables))) return null;
+    if (nodes.length === 1 && !choices[0].every((n) => polynomialEquation(n, variables))) return null;
     // A polynomial in just one coordinate leaves the other free. This usually means
     // the student meant to edit a numbered equation and dropped its companion.
     if (nodes.length === 1 && variables.length === 2 && freeVars(nodes[0]).length === 1 && !linearForm(nodes[0], variables)) {
@@ -49,8 +49,10 @@ export function systemOf(nodes, variables) {
             choices.map(([n]) => n),
             variables,
         );
-    if (variables.length !== 2 || nodes.length !== 2 || choices[0].length * choices[1].length > 32) return null;
-    return unionSystems(choices[0].flatMap((a) => choices[1].map((b) => simultaneous([a, b], variables))));
+    const guards = nodes.filter((n) => n.op === '!=');
+    const equations = choices.filter(([n]) => n.op !== '!=');
+    if (variables.length !== 2 || equations.length !== 2 || nodes.length !== guards.length + 2 || equations[0].length * equations[1].length > 32) return null;
+    return unionSystems(equations[0].flatMap((a) => equations[1].map((b) => simultaneous([a, b, ...guards], variables))));
 }
 
 function showPairs(pairs) {
@@ -77,6 +79,10 @@ export function compareSystems(a, b) {
         const lost = showPairs(lostPairs);
         const added = showPairs(addedPairs);
         const result = { kind: 'incorrect', lostPairs, addedPairs };
+        if (!addedPairs.length && lostPairs.every((p) => excludedBy(b.guards, p)))
+            return { ...result, code: 'lost-pairs', feedback: msg('solve.student.dividedPairs', { lost }) };
+        if (!lostPairs.length && addedPairs.every((p) => excludedBy(a.guards, p)))
+            return { ...result, code: 'extra-pairs', feedback: msg('solve.student.excludedPairs', { added }) };
         if (!addedPairs.length) return { ...result, code: 'lost-pairs', feedback: msg('solve.student.lostPairs', { lost }) };
         if (!lostPairs.length) return { ...result, code: 'extra-pairs', feedback: msg('solve.student.extraPairs', { added }) };
         return { ...result, code: 'pairs-changed', feedback: msg('solve.student.pairsChanged', { lost, added }) };

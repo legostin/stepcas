@@ -58,7 +58,7 @@ test('conics, tangency, a repeated factor, exact radicals and no intersection', 
 });
 
 test('unsupported elimination does not certify a partial answer or erase an original domain restriction', () => {
-    for (const q of ['x^2+y^2=1; 2x^2+2y^2=2', 'x^2+y^2=1; x^2-y=0', 'sin(x)=y; x^2+y^2=1', 'x^2+y^2=1; y^2<1', 'x^2/y=y; y^2=1', 'x^2+y^2=1; x^2+z=1']) {
+    for (const q of ['x^2+y^2=1; 2x^2+2y^2=2', 'x^2+y^2=1; x^2-y=0', 'sin(x)=y; x^2+y^2=1', 'x^2+y^2=1; y^2<1', 'x^2/(1/y)=y; y^2=1', 'x^2+y^2=1; x^2+z=1']) {
         const r = E.solveSystem2(q, ['x', 'y']);
         assert.equal(r.kind, 'unsupported', q);
         assert.ok(r.reason.en && r.reason.ru);
@@ -81,4 +81,79 @@ test('generated systems at all three levels match their construction and diagnos
             assert.equal(missing.lostPairs.length, 1);
         }
     }
+});
+
+test('variable denominators survive cancellation, zero numerators and negative powers', () => {
+    for (const [q, expected] of [
+        ['x^2/x=y; x+y=0', []],
+        ['x/x=y; x=0', []],
+        ['y=0/x; x+y=1', ['1,0']],
+        ['y=x; (x^2-1)/(x-1)=2', []],
+        ['y=1/(x-1); x^2=1', ['-1,-1/2']],
+        ['x^2/y=y; y^2=1', ['-1,-1', '-1,1', '1,-1', '1,1']],
+        ['1/x+1/y=1; x+y=4', ['2,2']],
+        ['x^2=2; y=x^2/x', ['-sqrt(2),-sqrt(2)', 'sqrt(2),sqrt(2)']],
+        ['y=x^(-1); x=2y', ['-sqrt(2),-sqrt(2)/2', 'sqrt(2),sqrt(2)/2']],
+        ['(x-2)^(-2)=y; x^2=4', ['-2,1/16']],
+        ['x+y=1; x^2/x=y', ['1/2,1/2']],
+        ['x=y; (x-y)/(x-y)=1', null],
+    ]) {
+        const r = E.solveSystem2(q);
+        assert.equal(E.solveLinearSystem(q).kind, 'unsupported', q);
+        if (expected === null) {
+            assert.equal(r.kind, 'unsupported', q);
+            continue;
+        }
+        assert.equal(r.kind, expected.length ? 'solutions' : 'none', q);
+        assert.deepEqual(coords(r), expected, q);
+        assert.ok(r.steps[0].title.en.includes('fractions'));
+        assert.ok(r.steps[0].title.ru.includes('область'));
+        assert.ok(
+            r.check.every((c) => c.ok),
+            q,
+        );
+        const answer = expected.length ? expected.map((p) => '(' + p + ')').join(' or ') : '∅';
+        assert.equal(E.checkStep(q.replace(';', ' and'), answer).complete, true, q);
+    }
+    assert.equal(E.solveSystem2('x+y=2; xy!=0').kind, 'unsupported');
+    assert.equal(E.solveSystem2('x+y=2; x^2>y').kind, 'unsupported');
+    assert.equal(E.solveSystem2('x/(x-x)=1;y=0').kind, 'unsupported');
+});
+
+test('nonzero guards follow numbered edits and cases and explain missing and extraneous pairs', () => {
+    const divided = E.checkSolution('x+y=1 and xy=0\n\n  2) y=0/x\n(1,0)');
+    assert.equal(divided.firstIssueLine, 3);
+    const loss = divided.checks[0];
+    assert.equal(loss.code, 'lost-pairs');
+    assert.equal(E.toText(loss.lostPairs[0].x), '0');
+    assert.match(loss.feedback.en, /dividing/);
+    assert.match(loss.feedback.ru, /делением/);
+    const extra = E.checkStep('x+y=1 и y=0/x', '2) xy=0').checks[0];
+    assert.equal(extra.code, 'extra-pairs');
+    assert.equal(E.toText(extra.addedPairs[0].y), '1');
+    assert.match(extra.feedback.ru, /ограничение/);
+    assert.match(extra.feedback.en, /restriction/);
+    for (const s of [
+        'x+y=5 and xy=6\n2) y=6/x\n1) x+6/x=5\n1) x^2-5x+6=0\n1) x=2 or x=3\n\nx=2:\n  y=6/2\n  y=3\n\nx=3:\n  y=6/3\n  y=2',
+        'x+y=1 и y=0/x\nx+y=1 и xy=0 и x!=0\n2) y=0\n1) x=1',
+        'x+y=0 and x^2/x=y\nx+y=0 and x=y and x!=0\n∅',
+        'x^2=1 and y=x/x\nx^2=1 and y=1 and x!=0\n1) x=±1',
+        'x^2=1 and y=x/x\nx^2=1 and y=1 and x!=0\n(-1,1) or (1,1)',
+    ])
+        assert.equal(E.checkSolution(s).complete, true, s);
+    assert.equal(E.checkStep('x+y=0 and x^2/x=y', 'x+y=0 and x=y').valid, false);
+    assert.equal(E.checkStep('x+y=1 and y=0/x', 'x+y=1 and xy=0 and y!=0').valid, false);
+});
+
+test('every cancelled linear factor excludes just the pole among two constructed roots', () => {
+    for (let a = -4; a <= 4; a++)
+        for (let b = -4; b <= 4; b++) {
+            if (a === b) continue;
+            const eq = '(x-(' + a + '))(x-(' + b + '))=0';
+            const q = eq + '; y=(x-(' + a + '))/(x-(' + a + '))';
+            assert.deepEqual(coords(E.solveSystem2(q)), [b + ',1'], q);
+            const step = E.checkStep(q.replace(';', ' and'), '2) y=1').checks[0];
+            assert.equal(step.code, 'extra-pairs', q);
+            assert.equal(E.toText(step.addedPairs[0].x), String(a));
+        }
 });

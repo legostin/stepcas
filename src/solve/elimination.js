@@ -101,8 +101,23 @@ function solveAxis({ x, values, polynomial }) {
     });
 }
 
-export function eliminationSteps(nodes, { axes, back, pairs, rejected }) {
+export function eliminationSteps({ equations: nodes, axes, back, pairs, rejected, guards, excluded }) {
     const steps = [];
+    if (guards.length) {
+        steps.push(
+            step({
+                title: msg('solve.systems.recordDomain'),
+                text: msg('solve.systems.keepDomain'),
+                tex: eachLanguage((l) => guards.map((g) => tex(g, l)).join(notation(l).listWideTex)),
+            }),
+        );
+        steps.push(
+            step({
+                title: msg('solve.systems.clearDenominators'),
+                tex: eachLanguage((l) => aligned(nodes.map((n, i) => '(' + (i + 1) + ')\\quad ' + tex(n, l)))),
+            }),
+        );
+    }
     for (const axis of axes) {
         if (axis.linear || axis.quadratic) steps.push(eliminate(axis, nodes));
         if (axis.at) {
@@ -127,7 +142,7 @@ export function eliminationSteps(nodes, { axes, back, pairs, rejected }) {
             }),
         );
     }
-    if (axes.length === 2 || rejected.length) {
+    if (axes.length === 2 || rejected.length || excluded.length) {
         const sub = rejected.map(({ pair, index }) =>
             step({
                 title: msg('solve.systems.reject', { index: index + 1 }),
@@ -140,8 +155,26 @@ export function eliminationSteps(nodes, { axes, back, pairs, rejected }) {
                 }),
             }),
         );
+        for (const { pair, guard } of excluded) {
+            steps.push(
+                step({
+                    title: msg('solve.systems.excludePoint', { guard: texB(guard) }),
+                    tex: eachLanguage((l) => {
+                        const point = Object.values(pair)
+                            .map((v) => tex(v, l))
+                            .join(notation(l).listTex);
+                        const n = substitute(guard, pair);
+                        return '(' + point + ')\\quad\\Rightarrow\\quad ' + tex(rel('=', n.lhs, n.rhs), l);
+                    }),
+                }),
+            );
+        }
         steps.push(
-            step({ title: msg('solve.systems.match'), text: msg('solve.systems.filter', { total: rejected.length + pairs.length, kept: pairs.length }), sub }),
+            step({
+                title: msg('solve.systems.match'),
+                text: msg('solve.systems.filter', { total: rejected.length + excluded.length + pairs.length, kept: pairs.length }),
+                sub,
+            }),
         );
     }
     return steps;

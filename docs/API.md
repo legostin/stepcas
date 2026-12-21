@@ -685,6 +685,9 @@ with pairs sorted by the given variables. The solver substitutes from a linear e
 For two polynomial equations it can also eliminate variables, solve the resulting equations and
 test the candidate pairs against both originals using exact arithmetic. If a coefficient might vanish,
 the solver keeps those candidates for checking. For example, `xy=0; x^2+y^2=9` gives four points.
+For fractions, the solver records nonzero denominators before cancellation and clears the equations.
+For example, `x^2/x=y; x+y=0` has no solution because the only candidate makes the original denominator zero.
+`solveLinearSystem` declines variable denominators even if they cancel. Use `solveSystem2` or automatic mode.
 `{steps: false}` omits the explanation. See the polynomial limits under [Checking student work](#checking-student-work).
 
 **Refusals** (`ok: false`, `kind: 'unsupported'` with a reason): letters besides the unknown (parameters),
@@ -745,8 +748,13 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
 - Linear and quadratic equations, pairs of quadratics, and some higher-degree substitution steps work
   when elimination yields polynomials of degree at most four that split into linear or quadratic factors
   over the rationals. Each candidate is substituted into both equations. An unsupported elimination,
-  variable denominator, infinite nonlinear family or unresolved radical gives `unsupported`. The same exact elimination is used by
-  `solveSystem2` when neither equation is linear.
+  infinite nonlinear family or unresolved radical gives `unsupported`.
+- Fractions with polynomial denominators and negative integer powers are supported if the cleared
+  equations admit the same finite-pair check. Denominators containing other variable denominators are
+  unsupported. Original nonzero conditions survive cancellation, including `x/x` and `0/x`. After
+  `x+y=1 and y=0/x`, the edit `2) xy=0` adds the forbidden pair `(0, 1)`. Keep the restriction by writing
+  `x+y=1 and xy=0 and x!=0`. The extra conditions in a full line of student work may be polynomial
+  disequalities such as `x!=1`. The solver itself takes exactly two equalities.
 - The checker cannot assess an assigned method or a justification in prose. Changes of variable, periodic
   solution families and numeric root searches fall outside the supported checks. Expression sampling only
   provides counterexamples. Agreement at a few sample points cannot earn a positive verdict.

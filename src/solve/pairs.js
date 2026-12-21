@@ -1,24 +1,10 @@
 // solve/pairs — exact finite real solution sets for solving and checking systems of two polynomial equations.
 
-import { add, div, freeVars, isConst, neg, nodeSome, num, numValue, substitute } from '../core/ast.js';
+import { add, div, freeVars, neg, num, numValue, substitute } from '../core/ast.js';
 import { collectTerms } from '../core/expand.js';
 import { Poly } from '../core/poly.js';
 import { Q } from '../core/rational.js';
 import { expd, simpOr, sq } from './common.js';
-
-// Check the original syntax before any expansion can hide a domain restriction.
-export function polynomialEquation(n, variables) {
-    if (n.type !== 'rel' || n.op !== '=' || freeVars(n).some((v) => !variables.includes(v))) return false;
-    return !nodeSome(n, (x) => {
-        if (isConst(x)) return true;
-        if (x.type === 'fn') return x.name !== 'sqrt' || !numValue(x.args[0])?.ge(0);
-        if (x.type === 'div') return !numValue(x.den)?.sign();
-        if (x.type !== 'pow') return false;
-        const e = numValue(x.exp);
-        if (e?.eq('1/2') && numValue(x.base)?.ge(0)) return false;
-        return !e?.isInt() || e.isNeg();
-    });
-}
 
 // After expansion, each term is a rational multiple of the square root of a positive rational.
 // Two radicals are proportional over Q exactly when their ratio is rational. Group them without
@@ -49,7 +35,7 @@ function zero(expression) {
 }
 
 // Test a case against a previously certified pair without solving the remaining equation for the student.
-export function satisfiesPair(equation, pair) {
+export function equalAtPair(equation, pair) {
     return zero(substitute(add(equation.lhs, neg(equation.rhs)), pair));
 }
 
@@ -208,14 +194,10 @@ export function analyzePairs(nodes, [x, y]) {
     const rejected = [];
     for (const candidate of candidates) {
         const pair = { [x]: candidate[x], [y]: candidate[y] };
-        const tests = nodes.map((n) => satisfiesPair(n, pair));
+        const tests = nodes.map((n) => equalAtPair(n, pair));
         if (tests.includes(false)) rejected.push({ pair, index: tests.indexOf(false) });
         else if (tests.includes(null)) return null;
         else pairs.push(pair);
     }
     return { pairs: distinctPairs(pairs), axes, back, rejected };
-}
-
-export function polynomialPairs(nodes, vars) {
-    return analyzePairs(nodes, vars)?.pairs ?? null;
 }

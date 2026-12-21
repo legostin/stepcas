@@ -8,7 +8,7 @@ import { toText } from '../core/print.js';
 import { matSolveCramer, Matrix, matSolve } from '../linalg/index.js';
 import { approxOf, close, exactZero, simpOr, tex, monoNode, sumNode } from './common.js';
 import { sideValue } from './domain.js';
-import { analyzePairs, polynomialEquation } from './pairs.js';
+import { hasVariableDenominator, systemPairs } from './systemdomain.js';
 import { eliminationSteps } from './elimination.js';
 import { solveEquation } from './equation.js';
 import { solveLinearSchool } from './polynomial.js';
@@ -40,7 +40,7 @@ function relsOf(input, varsHint = []) {
 /** Rows {a: Q[], b: Q} of a linear system (null for a non-linear equation). */
 function linearRows(rels, vars) {
     return rels.map((r) => {
-        if (r.type !== 'rel' || r.op !== '=') return null;
+        if (r.type !== 'rel' || r.op !== '=' || hasVariableDenominator(r)) return null;
         const lf = linearForm(r, vars);
         return lf && { a: vars.map((x) => lf.coeffs[x]), b: lf.constant.neg() };
     });
@@ -445,7 +445,8 @@ export function solveSystem2(input, vars = null, opts = {}) {
         if (!withSteps) out.steps = [];
         return out;
     };
-    if (rels.length !== 2 || vars.length !== 2) return done({ kind: 'unsupported', reason: msg('solve.systems.two_equations_in_two_unknowns_are') });
+    if (rels.length !== 2 || vars.length !== 2 || rels.some((n) => n.type !== 'rel' || n.op !== '='))
+        return done({ kind: 'unsupported', reason: msg('solve.systems.two_equations_in_two_unknowns_are') });
     const rows = linearRows(rels, vars);
     if (rows.every(Boolean)) {
         const r = solveLinearSystem(rels, vars, opts);
@@ -454,10 +455,10 @@ export function solveSystem2(input, vars = null, opts = {}) {
         return done({ kind: 'unsupported', reason: msg('solve.systems.infinitely_many_solutions_see_linear_system'), steps: r.steps.slice(0, -1) });
     }
     const li = rows.findIndex(Boolean);
-    if (li < 0) {
-        const analysis = vars[0] !== vars[1] && rels.every((r) => polynomialEquation(r, vars)) && analyzePairs(rels, vars);
+    if (li < 0 || rels.some(hasVariableDenominator)) {
+        const analysis = systemPairs(rels, vars);
         if (!analysis) return done({ kind: 'unsupported', reason: msg('solve.systems.noExactElimination') });
-        const steps = withSteps ? eliminationSteps(rels, analysis) : [];
+        const steps = withSteps ? eliminationSteps(analysis) : [];
         return done(checkedPairs(rels, vars, sortPairs(analysis.pairs, vars), steps, true));
     }
     const other = rels[1 - li];
