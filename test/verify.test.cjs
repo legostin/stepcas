@@ -119,7 +119,7 @@ test('arithmetic and symbolic counterexamples, without guessing from matching sa
     assert.equal(E.checkStep('0.1+0.2', '0.3').valid, true);
     assert.equal(E.checkStep('1/3', '0.3333333333333333').valid, false);
     assert.equal(E.checkStep('x=1', 'x=1.0000000000000001').valid, false);
-    assert.equal(E.checkStep('x^2=2', 'x=±1.4142135623730951').valid, null);
+    assert.equal(E.checkStep('x^2=2', 'x=±1.4142135623730951').valid, false);
     assert.equal(E.checkStep('(x+1)^2', 'x^2+2x+1').valid, true);
     assert.equal(E.checkStep('1/x', 'x^(-1)').valid, true);
     const c = E.checkStep('(x+1)^2', 'x^2+1').checks[0];
@@ -367,7 +367,14 @@ test('quadratic systems use exact real roots, including tangencies, radicals and
 });
 
 test('unsupported nonlinear work never receives a positive or negative grade', () => {
-    for (const q of ['sin(x)=y and x+y=1', 'xy=0 and x=0', 'x+y=1 and 1/(x+1/x)=y', 'x^2+y^2=1 and x^2-y=0', 'x^2+y^2=1 and x^2+y^2=1', 'x+y+z=2 and x^2=y']) {
+    for (const q of [
+        'sin(x)=y and x+y=1',
+        'xy=0 and x=0',
+        'x+y=1 and 1/(x+1/x)=y',
+        'x^2+y^2=1 and x^2+x-y=0',
+        'x^2+y^2=1 and x^2+y^2=1',
+        'x+y+z=2 and x^2=y',
+    ]) {
         const r = E.checkStep(q, 'x=0 and y=1');
         assert.equal(r.kind, 'unsupported', q);
         assert.equal(r.valid, null);

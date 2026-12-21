@@ -763,6 +763,47 @@ const GEN = {
             [h, k + b],
         ]);
     },
+    'nested-system'(g, level) {
+        const prompt = msg('generate.tasks.solve_system');
+        if (level === 1) {
+            let d;
+            do d = g.int(2, 40);
+            while (Number.isInteger(Math.sqrt(d)));
+            const x = 'sqrt(' + d + ')';
+            // y² = x forces the positive root. Both signs of y remain.
+            return {
+                op: 'system',
+                prompt,
+                task: 'x^2 = ' + d + '; y^2 = x',
+                answer: {
+                    solutions: [
+                        [x, 'sqrt(' + x + ')'],
+                        [x, '-sqrt(' + x + ')'],
+                    ],
+                },
+            };
+        }
+        // Intersect y = x² with a circle centred at (0,h).
+        // y² + (1-2h)y + h²-r = 0, discriminant 1+4(r-h).
+        // At h=0 only one root is positive. For h>0 and h<r<h² both are.
+        const h = level === 2 ? 0 : g.int(3, 8);
+        let r;
+        let d;
+        do {
+            r = g.int(h + 1, h ? h * h - 1 : 35);
+            d = 1 + 4 * (r - h);
+        } while (Number.isInteger(Math.sqrt(d)));
+        const square = h ? '(y - ' + h + ')^2' : 'y^2';
+        const task = 'x^2 + ' + square + ' = ' + r + '; y = x^2';
+        const solutions = (h ? ['-', '+'] : ['+']).flatMap((sign) => {
+            const y = '(' + (2 * h - 1) + sign + 'sqrt(' + d + '))/2';
+            return [
+                ['-sqrt(' + y + ')', y],
+                ['sqrt(' + y + ')', y],
+            ];
+        });
+        return { op: 'system', task, prompt, answer: { solutions } };
+    },
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

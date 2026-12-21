@@ -186,7 +186,7 @@ No module outside `src/i18n/` changes.
 | i18n | `test/i18n.test.cjs` | complete catalogs, used keys, no language in the code, a third language works |
 | contract | `test/contract.test.cjs` | the shape of every result and every step over the whole corpus |
 | golden record | `bench/snapshot.mjs`, `bench/golden.json` | every corpus answer and step rendered in every language, and the extra API calls, one hash per record; a refactoring must leave them unchanged |
-| benchmark | `bench/run.mjs`, `bench/verify.py` | ~1480 exam and university tasks; the expected answers are checked by SymPy |
+| benchmark | `bench/run.mjs`, `bench/verify.py` | exam, university and generated tasks with independent answer checks via SymPy |
 | types | `test/types/consumer.ts` | the generated declarations serve a strict TypeScript consumer |
 | style | ESLint, Prettier | `npm run lint`, `npm run format:check` |
 
@@ -227,7 +227,9 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   preserving source positions. `solve/branches.js` carries unchanged parts forward. `solve/systemcheck.js`
   compares exact row reductions or finite solution sets. `solve/systemdomain.js` saves restrictions before
   clearing denominators and filters the pairs. `solve/pairs.js` eliminates variables in polynomial systems
-  and checks each pair against both equations. `solve/elimination.js` explains those calculations and
+  and checks each pair against both equations. `solve/surd.js` represents constants using nested real
+  square roots and compares opposite signs by reducing to earlier radicals. Over-budget comparisons
+  give no verdict. `solve/elimination.js` explains each branch of the substitution and
   displays the rejected candidates. The system solver and checker share this exact analysis.
   `solve/verify.js` compares adjacent states. `solve/coach.js` reads the submitted form to recognise explicit
   answers and suggest the next move. Parsed nodes live in `step.data`, independently of the solver’s TeX.

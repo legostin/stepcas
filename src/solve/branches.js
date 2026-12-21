@@ -98,7 +98,9 @@ function tupleValues(p, vars, read) {
     if (!vars || typeof p.value !== 'string') return null;
     const inner = unwrap(p);
     if (inner === p || /[=<>]/.test(inner.value)) return null;
-    const parts = partition(inner.value, inner.value.includes(';') ? /;/g : /,/g);
+    // A semicolon in root(2;4) is an argument separator, not a tuple separator.
+    const semicolons = partition(inner.value, /;/g);
+    const parts = semicolons.length > 1 ? semicolons : partition(inner.value, /,/g);
     if (parts.length !== vars.length) return null;
     return parts.map(({ value, offset }) => read({ value, offset: inner.offset + offset }));
 }

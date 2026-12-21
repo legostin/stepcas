@@ -58,7 +58,7 @@ test('conics, tangency, a repeated factor, exact radicals and no intersection', 
 });
 
 test('unsupported elimination does not certify a partial answer or erase an original domain restriction', () => {
-    for (const q of ['x^2+y^2=1; 2x^2+2y^2=2', 'x^2+y^2=1; x^2-y=0', 'sin(x)=y; x^2+y^2=1', 'x^2+y^2=1; y^2<1', 'x^2/(1/y)=y; y^2=1', 'x^2+y^2=1; x^2+z=1']) {
+    for (const q of ['x^2+y^2=1; 2x^2+2y^2=2', 'x^2+y^2=1; x^2+x-y=0', 'sin(x)=y; x^2+y^2=1', 'x^2+y^2=1; y^2<1', 'x^2/(1/y)=y; y^2=1', 'x^2+y^2=1; x^2+z=1']) {
         const r = E.solveSystem2(q, ['x', 'y']);
         assert.equal(r.kind, 'unsupported', q);
         assert.ok(r.reason.en && r.reason.ru);

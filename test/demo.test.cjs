@@ -297,3 +297,24 @@ test('startup and computation timeouts both settle requests and terminate the fa
     assert.equal((await job).timeout, true);
     assert.ok(workers.every((w) => w.stopped));
 });
+
+test('nested radicals have bilingual branch explanations, sign feedback and a substitution hint', () => {
+    const byTag = (tag) => EXAMPLES.check.find((e) => e.tag === tag).f;
+    for (const lang of ['ru', 'en']) {
+        const task = randomTask('check', 47, 'nested-system-2', lang);
+        const start = run('check', task.fields, lang);
+        assert.match(start.hint, lang === 'ru' ? /неотрицательные/ : /nonnegative/);
+        const solution = run(start.worked.mode, start.worked.fields, lang);
+        const explanations = solution.steps.map((s) => s.text).join(' ');
+        assert.match(explanations, lang === 'ru' ? /отрицательным/ : /negative/);
+        assert.match(explanations, lang === 'ru' ? /оба знака/ : /both signs/);
+        for (const tag of ['Use the square', 'Via a biquadratic', 'Four intersections', 'Separate irrational cases', 'Equal radicals']) {
+            const checked = run('check', byTag(tag), lang);
+            assert.equal(checked.complete, true, tag);
+            assert.deepEqual(structuredClone(checked), checked);
+        }
+        const error = run('check', byTag('Missing a sign'), lang);
+        assert.equal(error.firstIssueLine, 5);
+        assert.match(error.steps.at(-1).text, lang === 'ru' ? /поменять знак/ : /Reverse the sign/);
+    }
+});

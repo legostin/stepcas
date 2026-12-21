@@ -74,7 +74,7 @@ export const MODES = [
                 ],
             },
         ],
-        families: ['linear-system', 'nonlinear-system', 'quadratic-system'],
+        families: ['linear-system', 'nonlinear-system', 'quadratic-system', 'nested-system'],
     },
     {
         id: 'parameter',

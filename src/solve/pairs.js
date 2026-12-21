@@ -1,37 +1,14 @@
 // solve/pairs — exact finite real solution sets for solving and checking systems of two polynomial equations.
 
-import { add, div, freeVars, neg, num, numValue, substitute } from '../core/ast.js';
+import { add, div, freeVars, mul, neg, nodeKey, num, numValue, pow, substitute } from '../core/ast.js';
 import { collectTerms } from '../core/expand.js';
 import { Poly } from '../core/poly.js';
-import { Q } from '../core/rational.js';
+import { radicalSign } from './surd.js';
 import { expd, simpOr, sq } from './common.js';
 
-// After expansion, each term is a rational multiple of the square root of a positive rational.
-// Two radicals are proportional over Q exactly when their ratio is rational. Group them without
-// assuming that simplification factored every large radicand. Distinct square classes are independent.
 function zero(expression) {
-    const n = expd(expression);
-    if (n?.type === 'num') return n.value.isZero();
-    if (!n) return null;
-    const groups = [];
-    for (const term of n.type === 'add' ? n.args : [n]) {
-        let coefficient = Q.ONE;
-        let radicand = Q.ONE;
-        for (const f of term.type === 'mul' ? term.args : [term]) {
-            if (f.type === 'num') coefficient = coefficient.mul(f.value);
-            else if (f.type === 'pow' && numValue(f.exp)?.eq('1/2') && numValue(f.base)?.isPos()) radicand = radicand.mul(numValue(f.base));
-            else return null;
-        }
-        for (const group of groups) {
-            const ratio = radicand.div(group.radicand).exactRoot(2);
-            if (!ratio) continue;
-            group.coefficient = group.coefficient.add(coefficient.mul(ratio));
-            coefficient = Q.ZERO;
-            break;
-        }
-        if (!coefficient.isZero()) groups.push({ coefficient, radicand });
-    }
-    return groups.every((g) => g.coefficient.isZero());
+    const sign = radicalSign(expression);
+    return sign === null ? null : !sign;
 }
 
 // Test a case against a previously certified pair without solving the remaining equation for the student.
@@ -39,15 +16,32 @@ export function equalAtPair(equation, pair) {
     return zero(substitute(add(equation.lhs, neg(equation.rhs)), pair));
 }
 
-export function samePair(a, b) {
-    return Object.keys(a).every((v) => {
-        if (a[v].type === 'num' && b[v].type === 'num') return a[v].value.eq(b[v].value);
-        return zero(add(a[v], neg(b[v]))) === true;
-    });
+// A bounded exact comparison can run out of work. Do not report a missing
+// solution (or an extra one) when equality was undecidable.
+export function includesPair(pairs, pair) {
+    let unknown = false;
+    for (const other of pairs) {
+        const equal = Object.keys(pair).map((v) => {
+            const a = pair[v];
+            const b = other[v];
+            if (a.type === 'num' && b.type === 'num') return a.value.eq(b.value);
+            return nodeKey(a) === nodeKey(b) || zero(add(a, neg(b)));
+        });
+        if (equal.includes(false)) continue;
+        if (!equal.includes(null)) return true;
+        unknown = true;
+    }
+    return unknown ? null : false;
 }
 
 export function distinctPairs(pairs) {
-    return pairs.filter((p, i) => pairs.findIndex((q) => samePair(p, q)) === i);
+    const result = [];
+    for (const p of pairs) {
+        const present = includesPair(result, p);
+        if (present === null) return null;
+        if (!present) result.push(p);
+    }
+    return result;
 }
 
 // Regard the equation as a polynomial in y, with polynomials in x as coefficients.
@@ -87,7 +81,7 @@ function projection(a, b, index = 0) {
     return { polynomial, quadratic: { a, b, m21, m20, m10 } };
 }
 
-function roots(p) {
+function roots(p, nested = false) {
     if (!p || p.isZero() || p.degree > 4) return null;
     if (p.degree === 0) return [];
     if (p.degree === 1) return [num(p.coeff(0).neg().div(p.lead))];
@@ -100,8 +94,17 @@ function roots(p) {
         return [simpOr(add(num(center), neg(delta))), simpOr(add(num(center), delta))];
     }
     const parts = p.factor().factors;
-    if (parts.some((f) => f.poly.degree > 2)) return null;
-    return parts.flatMap((f) => roots(f.poly));
+    if (parts.every((f) => f.poly.degree <= 2)) return parts.flatMap((f) => roots(f.poly));
+    if (!nested || p.degree !== 4 || !p.coeff(3).isZero() || !p.coeff(1).isZero()) return null;
+    // t = x². Determine the sign before extracting either square root.
+    const values = [];
+    for (const t of roots(new Poly([p.coeff(0), p.coeff(2), p.coeff(4)]))) {
+        const sign = radicalSign(t);
+        if (sign === null) return null;
+        if (!sign) values.push(num(0));
+        if (sign > 0) values.push(neg(sq(t)), sq(t));
+    }
+    return values;
 }
 
 function fixed(n, v) {
@@ -116,7 +119,7 @@ function fixed(n, v) {
 
 // Also accept explicit answers containing radicals, including a substitution such as
 // x = sqrt(2) and y = 3 - x. A variable on both sides is handled by projection instead.
-function coordinate(nodes, x, y) {
+function coordinate(nodes, x, y, nested) {
     for (const n of nodes) {
         const value = fixed(n, x);
         if (value) return { x, y, values: [value], index: nodes.indexOf(n) };
@@ -124,11 +127,15 @@ function coordinate(nodes, x, y) {
     for (const [index, n] of nodes.entries()) {
         if (freeVars(n).includes(y)) continue;
         const polynomial = Poly.fromNode(n, x);
-        const values = roots(polynomial);
+        const values = roots(polynomial, nested);
         if (values) return { x, y, values, polynomial, index };
+        if (!polynomial) {
+            const local = solveAt(n, x);
+            if (local) return { x, y, values: local.values, local: { ...local, equation: n }, index };
+        }
     }
     const info = projection(...nodes.map((n) => coefficients(n, x, y)));
-    const values = roots(info?.polynomial);
+    const values = roots(info?.polynomial, nested);
     return values && { ...info, x, y, values };
 }
 
@@ -165,10 +172,57 @@ function atFixedCoordinate(nodes, { x, y, values }) {
     return null;
 }
 
+// One projection can suffice even if the polynomial on the other axis is
+// irreducible. For each coordinate solve a fresh equation of degree at most
+// two, including branches where the leading coefficient disappears.
+function solveAt(equation, y) {
+    const terms = collectTerms(equation, y);
+    if (!terms || [...terms.keys()].some((k) => ![0, 1, 2].includes(k))) return null;
+    const [c, b, a] = [0, 1, 2].map((i) => terms.get(i) ?? num(0));
+    const [sa, sb, sc] = [a, b, c].map(radicalSign);
+    if ([sa, sb, sc].includes(null)) return null;
+    if (!sa) {
+        if (!sb) return sc ? { values: [], contradiction: c } : null;
+        return { values: [simpOr(div(neg(c), b))] };
+    }
+    // Complete the square. (y - center)² = radicand.
+    const center = sb ? simpOr(div(neg(b), mul(2, a))) : num(0);
+    const radicand = expd(add(pow(center, 2), neg(div(c, a))));
+    if (!radicand) return null;
+    const sign = radicalSign(radicand);
+    if (sign === null) return null;
+    if (sign <= 0) return { center, radicand, sign, values: sign ? [] : [center] };
+    const delta = numValue(radicand) ? simpOr(sq(radicand)) : sq(radicand);
+    const value = (d) => (sb ? add(center, d) : d);
+    const values = [value(neg(delta)), value(delta)];
+    return { center, radicand, sign, values };
+}
+
+function lift(nodes, { x, y, values }) {
+    const cases = [];
+    const candidates = [];
+    for (const value of values) {
+        const choices = [];
+        for (const [index, n] of nodes.entries()) {
+            if (!freeVars(n).includes(y)) continue;
+            const equation = substitute(n, { [x]: value });
+            const result = solveAt(equation, y);
+            if (result) choices.push({ ...result, index, equation, value });
+        }
+        if (!choices.length) return null;
+        // Prefer the simplest substitution (for instance x² = y).
+        const best = choices.sort((a, b) => nodeKey(a.equation).length - nodeKey(b.equation).length)[0];
+        cases.push(best);
+        for (const b of best.values) candidates.push({ [x]: value, [y]: b });
+    }
+    return { cases, candidates };
+}
+
 // Keep a certificate of the elimination for the solver. The checker needs only the pairs.
 export function analyzePairs(nodes, [x, y]) {
     if (nodes.length !== 2) return null;
     let axes = [coordinate(nodes, x, y), coordinate(nodes, y, x)].filter(Boolean);
+    if (!axes.length) axes = [coordinate(nodes, x, y, true), coordinate(nodes, y, x, true)].filter(Boolean);
     const empty = axes.find((axis) => !axis.values.length);
     if (empty) return { pairs: [], axes: [empty], rejected: [] };
     let back;
@@ -179,6 +233,7 @@ export function analyzePairs(nodes, [x, y]) {
             break;
         }
     }
+    let lifted;
     if (!back) {
         for (const axis of axes) {
             const other = atFixedCoordinate(nodes, axis);
@@ -187,9 +242,17 @@ export function analyzePairs(nodes, [x, y]) {
                 break;
             }
         }
-        if (axes.length !== 2) return null;
+        if (axes.length === 1) {
+            const first = axes[0];
+            lifted = lift(nodes, first);
+            if (!lifted) {
+                const other = coordinate(nodes, first.y, first.x, true);
+                if (other) axes.push(other);
+            }
+        }
+        if (!lifted && axes.length !== 2) return null;
     }
-    const candidates = back ? back.candidates : axes[0].values.flatMap((a) => axes[1].values.map((b) => ({ [axes[0].x]: a, [axes[1].x]: b })));
+    const candidates = back?.candidates ?? lifted?.candidates ?? axes[0].values.flatMap((a) => axes[1].values.map((b) => ({ [axes[0].x]: a, [axes[1].x]: b })));
     const pairs = [];
     const rejected = [];
     for (const candidate of candidates) {
@@ -199,5 +262,6 @@ export function analyzePairs(nodes, [x, y]) {
         else if (tests.includes(null)) return null;
         else pairs.push(pair);
     }
-    return { pairs: distinctPairs(pairs), axes, back, rejected };
+    const unique = distinctPairs(pairs);
+    return unique && { pairs: unique, axes, back, lifted, rejected };
 }

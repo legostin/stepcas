@@ -753,10 +753,17 @@ but count toward the one-based line numbers. Options include `v` (otherwise infe
   The checker eliminates the parameters by exact
   row reduction and compares the entire solution space. A smaller dimension gives `missing-parameters`.
   Nonlinear maps and restricted parameter domains are outside this check.
-- Linear and quadratic equations, pairs of quadratics, and some higher-degree substitution steps work
-  when elimination yields polynomials of degree at most four that split into linear or quadratic factors
-  over the rationals. Each candidate is substituted into both equations. An unsupported elimination,
-  infinite nonlinear family or unresolved radical gives `unsupported`.
+- Elimination supports polynomials of degree at most four that split into linear or quadratic factors
+  over the rationals, and biquadratics via the substitution `t=x^2`. A single projection can suffice
+  when substitution leaves a linear or quadratic equation for each value. For example, after
+  `x^2+y^2=1 and y=x^2`, use `1) y+y^2=1` or `1) x^4+x^2=1`. Each candidate is checked against
+  both equations. An unsupported elimination or infinite nonlinear family gives `unsupported`.
+- Exact coordinate comparison handles rational arithmetic, nested square roots and equivalent
+  representations such as `sqrt(sqrt(2))`, `2^(1/4)`, `root(2;4)` and `∜2`. Multiple root signs are
+  independent unless linked by an equation. With `x^2=2 and y^2=x`, only the positive value of `x`
+  survives. Omitting either value of `y` gives `lost-pairs`. Negative real radicands, zero divisors and
+  expressions beyond the exact comparison budget can produce `unsupported`. The solver does not
+  handle general quartics by radicals in this system check.
 - Fractions with polynomial denominators and negative integer powers are supported if the cleared
   equations admit the same finite-pair check. Denominators containing other variable denominators are
   unsupported. Original nonzero conditions survive cancellation, including `x/x` and `0/x`. After
@@ -983,9 +990,11 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `generateTask('quadratic-system', {level, seed})` builds equations from known pairs. Level 1 varies
   the signs independently, level 2 links them by a product, and level 3 intersects two translated circles.
   Each task has `op: 'system'` and an array of coordinate pairs in `answer.solutions`.
-- `TASK_KINDS` — 29 families: linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `generateTask('nested-system', {level, seed})` starts with fourth roots at level 1, then intersects
+  a parabola with a circle at two points (level 2) or four points (level 3).
+- `TASK_KINDS` — 30 families: linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
-  powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, factoring,
+  powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.
 - `generateTask(kind, {seed, level})` → `{family, level, seed, op, task, prompt (a message), answer, …}` — built
   backwards from the answer (roots → equation), never through the solver; the same seed gives the same task.

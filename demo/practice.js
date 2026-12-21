@@ -18,6 +18,9 @@ const choices = [
     ['quadratic-system', 'Independent signs', 'Независимые знаки', 1],
     ['quadratic-system', 'Circle and hyperbola', 'Окружность и гипербола', 2],
     ['quadratic-system', 'Two circles', 'Две окружности', 3],
+    ['nested-system', 'Fourth roots', 'Корни четвёртой степени', 1],
+    ['nested-system', 'Circle and parabola', 'Окружность и парабола', 2],
+    ['nested-system', 'Four intersections with a parabola', 'Четыре пересечения с параболой', 3],
 ];
 
 export const TOPICS = choices.map(([family, en, ru, level]) => ({ id: level ? family + '-' + level : family, family, en, ru, level }));

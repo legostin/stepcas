@@ -1,5 +1,6 @@
 // solve/student — read one line of a student's work, preserving its domain before any cancellation.
 
+import { radicalSign } from './surd.js';
 import { add, neg, freeVars, isConst, nodeSome, numValue, rel, sym } from '../core/ast.js';
 import { parse } from '../core/parse.js';
 import { MathError } from '../core/rational.js';
@@ -146,7 +147,8 @@ export function comparable(a, b) {
     for (const x of ends(a)) {
         for (const y of right) {
             if ((x.q && y.q) || Math.abs(x.x - y.x) > 1e-10 * Math.max(1, Math.abs(x.x), Math.abs(y.x))) continue;
-            if (exactZero(add(x.node, neg(y.node))) !== true) return false;
+            const difference = add(x.node, neg(y.node));
+            if (radicalSign(difference) === null && exactZero(difference) !== true) return false;
         }
     }
     return true;

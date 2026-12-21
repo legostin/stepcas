@@ -1,6 +1,7 @@
 // solve/domain — the domain (ОДЗ): conditions of an expression, their solution, the ОДЗ step, trigonometric families
 // against the domain.
 
+import { radicalSign } from './surd.js';
 import { containsVar, nodeKey, numValue, add, num, neg, nodeChildren, fn, substitute, rel, mul } from '../core/ast.js';
 import { Q, MathError } from '../core/rational.js';
 import { parse } from '../core/parse.js';
@@ -145,6 +146,10 @@ function condHolds(c, v, root) {
         }
         return false;
     }
+    if (root.node && !root.approxOnly) {
+        const sign = radicalSign(substitute(c.expr, { [v]: root.node }));
+        if (sign !== null) return c.kind === 'ne0' ? sign !== 0 : c.kind === 'ge0' ? sign >= 0 : sign > 0;
+    }
     const val = approxOf(c.expr, { [v]: x });
     if (!Number.isFinite(val)) return false;
     let zero = Math.abs(val) <= 1e-10 * Math.max(1, Math.abs(x));
@@ -207,6 +212,9 @@ export function checkRel(r, v, root, opts = {}) {
         rr = approxOf(Rs);
         defined = Number.isFinite(l) && Number.isFinite(rr);
     }
+    const difference = add(Ls, neg(Rs));
+    const comparison = complex || root.approxOnly ? null : radicalSign(difference);
+    if (comparison !== null) defined = true;
     const inDomain =
         complex ||
         conds.every((c) => condHolds(c, v, { node: val, approx: typeof root.approx === 'number' ? root.approx : approxOf(val), approxOnly: root.approxOnly }));
@@ -217,8 +225,14 @@ export function checkRel(r, v, root, opts = {}) {
     if (defined && inDomain) {
         lv = root.approxOnly ? null : sideValue(Ls, complex);
         rv = root.approxOnly ? null : sideValue(Rs, complex);
-        const dz = root.approxOnly ? null : exactZero(add(Ls, neg(Rs)), complex ? { complex: true } : undefined);
-        if (r.op === '=') {
+        if (comparison !== null) {
+            exact = true;
+            ok =
+                { '=': comparison === 0, '!=': comparison !== 0, '<': comparison < 0, '<=': comparison <= 0, '>': comparison > 0, '>=': comparison >= 0 }[
+                    r.op
+                ] ?? false;
+        } else if (r.op === '=') {
+            const dz = root.approxOnly ? null : exactZero(difference, complex ? { complex: true } : undefined);
             if (dz === true) {
                 ok = true;
                 exact = true;

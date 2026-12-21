@@ -1,7 +1,7 @@
 // solve/elimination — explain exact elimination and the matching of coordinates in polynomial systems.
 
 import { Poly } from '../core/poly.js';
-import { add, div, mul, num, pow, rel, substitute, sym } from '../core/ast.js';
+import { add, div, mul, neg, num, pow, rel, substitute, sym } from '../core/ast.js';
 import { step } from '../core/steps.js';
 import { eachLanguage, msg, notation } from '../i18n/index.js';
 import { approxOf, simpOr, tex, texB } from './common.js';
@@ -87,7 +87,36 @@ function eliminate({ x, y, polynomial: p, linear, quadratic }, nodes) {
     });
 }
 
-function solveAxis({ x, values, polynomial }) {
+// A substitution may leave irrational coefficients. Show the completed
+// square and its sign, including the branches with no real continuation.
+function solveBranch(y, branch, title) {
+    const { equation, center, radicand, sign, values, contradiction } = branch;
+    let text;
+    if (contradiction) text = msg('solve.systems.inconsistentBranch');
+    else if (sign < 0) text = msg('solve.systems.negativeSquare');
+    else if (sign === 0) text = msg('solve.systems.zeroSquare');
+    else if (sign > 0) text = msg('solve.systems.positiveSquare');
+    return step({
+        title,
+        text,
+        tex: eachLanguage((l) => {
+            const lines = [tex(equation, l)];
+            if (contradiction) lines.push(tex(contradiction, l) + '\\ne 0');
+            if (radicand) {
+                const base = simpOr(add(sym(y), neg(center)));
+                const condition = tex(rel('=', square(base), radicand), l);
+                const comparison = sign < 0 ? ' < 0' : sign > 0 ? ' > 0' : '';
+                if (condition === lines[0]) lines.pop();
+                lines.push(condition + comparison);
+            }
+            for (const [i, node] of values.entries()) lines.push(rootsTex([{ node }], values.length === 1 ? y : y + '_{' + (i + 1) + '}', l));
+            return aligned(lines);
+        }),
+    });
+}
+
+function solveAxis({ x, values, polynomial, local }) {
+    if (local) return solveBranch(x, local, msg('solve.systems.solve_for', { vk: x }));
     // Only use the equation solver for a worked derivation. The certificate determines the roots.
     const roots = values.map((node) => ({ node, approx: approxOf(node) })).sort((a, b) => a.approx - b.approx);
     const worked = polynomial && solveEquation(rel('=', polynomial.toNode(x), num(0)), x);
@@ -101,7 +130,7 @@ function solveAxis({ x, values, polynomial }) {
     });
 }
 
-export function eliminationSteps({ equations: nodes, axes, back, pairs, rejected, guards, excluded }) {
+export function eliminationSteps({ equations: nodes, axes, back, lifted, pairs, rejected, guards, excluded }) {
     const steps = [];
     if (guards.length) {
         steps.push(
@@ -125,6 +154,13 @@ export function eliminationSteps({ equations: nodes, axes, back, pairs, rejected
             steps.push(step({ title: msg('solve.systems.substitute_into_equation_2', { v: axis.y, value: texB(value), n: index + 1 }), tex: equation }));
         }
         steps.push(solveAxis(axis));
+    }
+    if (lifted) {
+        const { x, y } = axes[0];
+        for (const branch of lifted.cases) {
+            const title = msg('solve.systems.substitute_into_equation_2', { v: x, value: texB(branch.value), n: branch.index + 1 });
+            steps.push(solveBranch(y, branch, title));
+        }
     }
     if (back) {
         const { x, y } = axes[0];

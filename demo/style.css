@@ -833,3 +833,45 @@ h2 {
     margin-top: 10px;
     font-size: 0.9rem;
 }
+
+.formula-list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: 1em;
+    margin: 0.5em 0;
+}
+.formula-list .katex-display {
+    margin: 0;
+    max-width: 100%;
+}
+.step-title > .katex,
+.step-text > .katex {
+    display: inline-block;
+    max-width: 100%;
+    overflow-x: auto;
+    vertical-align: middle;
+}
+@media (max-width: 480px) {
+    .actions:has(#practice-topic:not([hidden])) > :is(#practice-topic, #random) {
+        flex-basis: 100%;
+    }
+    .steps > li,
+    .sub .steps > li {
+        padding-left: 0;
+    }
+    .steps > li > .step-title {
+        padding-left: 32px;
+        min-height: 26px;
+    }
+    .sub .steps {
+        padding-inline: 8px;
+    }
+    #worked > div {
+        margin-inline: -10px;
+    }
+    .step-tex,
+    .answer-tex {
+        font-size: 0.92rem;
+    }
+}

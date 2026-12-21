@@ -3852,9 +3852,9 @@
   "level": 1,
   "seed": 9100,
   "op": "value",
-  "task": "3^(5/3) * 3^(1/3)",
+  "task": "3^(4/3) * 3^(5/3)",
   "answer": {
-   "value": "9"
+   "value": "27"
   }
  },
  {
@@ -3888,9 +3888,9 @@
   "level": 1,
   "seed": 9103,
   "op": "value",
-  "task": "27^(3/3)",
+  "task": "27^(4/3)",
   "answer": {
-   "value": "27"
+   "value": "81"
   }
  },
  {
@@ -3900,9 +3900,9 @@
   "level": 1,
   "seed": 9104,
   "op": "value",
-  "task": "2^(5/7) * 2^(16/7)",
+  "task": "2^(12/7) * 2^(2/7)",
   "answer": {
-   "value": "8"
+   "value": "4"
   }
  },
  {
@@ -3934,27 +3934,15 @@
   "source": "generated",
   "topic": "power-value",
   "level": 1,
-  "seed": 9107,
+  "seed": 9108,
   "op": "value",
-  "task": "9^(2/2)",
+  "task": "3^(2/5) * 3^(8/5)",
   "answer": {
    "value": "9"
   }
  },
  {
   "id": "gen-power-value-1-09",
-  "source": "generated",
-  "topic": "power-value",
-  "level": 1,
-  "seed": 9108,
-  "op": "value",
-  "task": "3^(5/5) * 3^(0/5)",
-  "answer": {
-   "value": "3"
-  }
- },
- {
-  "id": "gen-power-value-1-10",
   "source": "generated",
   "topic": "power-value",
   "level": 1,
@@ -3966,7 +3954,7 @@
   }
  },
  {
-  "id": "gen-power-value-1-11",
+  "id": "gen-power-value-1-10",
   "source": "generated",
   "topic": "power-value",
   "level": 1,
@@ -3978,7 +3966,7 @@
   }
  },
  {
-  "id": "gen-power-value-1-12",
+  "id": "gen-power-value-1-11",
   "source": "generated",
   "topic": "power-value",
   "level": 1,
@@ -3987,6 +3975,18 @@
   "task": "3^3 * 9^2 / 3^5",
   "answer": {
    "value": "9"
+  }
+ },
+ {
+  "id": "gen-power-value-1-12",
+  "source": "generated",
+  "topic": "power-value",
+  "level": 1,
+  "seed": 9112,
+  "op": "value",
+  "task": "3^(1/7) * 3^(6/7)",
+  "answer": {
+   "value": "3"
   }
  },
  {
@@ -4032,9 +4032,9 @@
   "level": 2,
   "seed": 9203,
   "op": "value",
-  "task": "2^(3/3) * 2^(0/3)",
+  "task": "2^(1/3) * 2^(5/3)",
   "answer": {
-   "value": "2"
+   "value": "4"
   }
  },
  {
@@ -4068,9 +4068,9 @@
   "level": 2,
   "seed": 9206,
   "op": "value",
-  "task": "5^(3/5) * 5^(12/5)",
+  "task": "5^(3/5) * 5^(2/5)",
   "answer": {
-   "value": "125"
+   "value": "5"
   }
  },
  {
@@ -4080,9 +4080,9 @@
   "level": 2,
   "seed": 9207,
   "op": "value",
-  "task": "8^(3/3)",
+  "task": "8^(4/3)",
   "answer": {
-   "value": "8"
+   "value": "16"
   }
  },
  {
@@ -4104,9 +4104,9 @@
   "level": 2,
   "seed": 9209,
   "op": "value",
-  "task": "5^(1/7) * 5^(13/7)",
+  "task": "5^(4/7) * 5^(3/7)",
   "answer": {
-   "value": "25"
+   "value": "5"
   }
  },
  {
@@ -4128,9 +4128,9 @@
   "level": 2,
   "seed": 9211,
   "op": "value",
-  "task": "25^(2/2)",
+  "task": "25^(3/2)",
   "answer": {
-   "value": "25"
+   "value": "125"
   }
  },
  {
@@ -4140,9 +4140,9 @@
   "level": 3,
   "seed": 9300,
   "op": "value",
-  "task": "125^(3/3)",
+  "task": "125^(4/3)",
   "answer": {
-   "value": "125"
+   "value": "625"
   }
  },
  {
@@ -4260,9 +4260,9 @@
   "level": 3,
   "seed": 9310,
   "op": "value",
-  "task": "2^(4/7) * 2^(10/7)",
+  "task": "2^(3/7) * 2^(4/7)",
   "answer": {
-   "value": "4"
+   "value": "2"
   }
  },
  {
@@ -14807,6 +14807,858 @@
     [
      "-1",
      "7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-1-01",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 1,
+  "seed": 30100,
+  "op": "system",
+  "task": "x^2 = 11; y^2 = x",
+  "answer": {
+   "solutions": [
+    [
+     "sqrt(11)",
+     "sqrt(sqrt(11))"
+    ],
+    [
+     "sqrt(11)",
+     "-sqrt(sqrt(11))"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-1-02",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 1,
+  "seed": 30102,
+  "op": "system",
+  "task": "x^2 = 8; y^2 = x",
+  "answer": {
+   "solutions": [
+    [
+     "sqrt(8)",
+     "sqrt(sqrt(8))"
+    ],
+    [
+     "sqrt(8)",
+     "-sqrt(sqrt(8))"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-1-03",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 1,
+  "seed": 30103,
+  "op": "system",
+  "task": "x^2 = 7; y^2 = x",
+  "answer": {
+   "solutions": [
+    [
+     "sqrt(7)",
+     "sqrt(sqrt(7))"
+    ],
+    [
+     "sqrt(7)",
+     "-sqrt(sqrt(7))"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-1-04",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 1,
+  "seed": 30104,
+  "op": "system",
+  "task": "x^2 = 33; y^2 = x",
+  "answer": {
+   "solutions": [
+    [
+     "sqrt(33)",
+     "sqrt(sqrt(33))"
+    ],
+    [
+     "sqrt(33)",
+     "-sqrt(sqrt(33))"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-1-05",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 1,
+  "seed": 30105,
+  "op": "system",
+  "task": "x^2 = 6; y^2 = x",
+  "answer": {
+   "solutions": [
+    [
+     "sqrt(6)",
+     "sqrt(sqrt(6))"
+    ],
+    [
+     "sqrt(6)",
+     "-sqrt(sqrt(6))"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-1-06",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 1,
+  "seed": 30106,
+  "op": "system",
+  "task": "x^2 = 34; y^2 = x",
+  "answer": {
+   "solutions": [
+    [
+     "sqrt(34)",
+     "sqrt(sqrt(34))"
+    ],
+    [
+     "sqrt(34)",
+     "-sqrt(sqrt(34))"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-1-07",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 1,
+  "seed": 30108,
+  "op": "system",
+  "task": "x^2 = 10; y^2 = x",
+  "answer": {
+   "solutions": [
+    [
+     "sqrt(10)",
+     "sqrt(sqrt(10))"
+    ],
+    [
+     "sqrt(10)",
+     "-sqrt(sqrt(10))"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-1-08",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 1,
+  "seed": 30109,
+  "op": "system",
+  "task": "x^2 = 12; y^2 = x",
+  "answer": {
+   "solutions": [
+    [
+     "sqrt(12)",
+     "sqrt(sqrt(12))"
+    ],
+    [
+     "sqrt(12)",
+     "-sqrt(sqrt(12))"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-1-09",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 1,
+  "seed": 30110,
+  "op": "system",
+  "task": "x^2 = 21; y^2 = x",
+  "answer": {
+   "solutions": [
+    [
+     "sqrt(21)",
+     "sqrt(sqrt(21))"
+    ],
+    [
+     "sqrt(21)",
+     "-sqrt(sqrt(21))"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-1-10",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 1,
+  "seed": 30111,
+  "op": "system",
+  "task": "x^2 = 28; y^2 = x",
+  "answer": {
+   "solutions": [
+    [
+     "sqrt(28)",
+     "sqrt(sqrt(28))"
+    ],
+    [
+     "sqrt(28)",
+     "-sqrt(sqrt(28))"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-1-11",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 1,
+  "seed": 30112,
+  "op": "system",
+  "task": "x^2 = 31; y^2 = x",
+  "answer": {
+   "solutions": [
+    [
+     "sqrt(31)",
+     "sqrt(sqrt(31))"
+    ],
+    [
+     "sqrt(31)",
+     "-sqrt(sqrt(31))"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-1-12",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 1,
+  "seed": 30113,
+  "op": "system",
+  "task": "x^2 = 24; y^2 = x",
+  "answer": {
+   "solutions": [
+    [
+     "sqrt(24)",
+     "sqrt(sqrt(24))"
+    ],
+    [
+     "sqrt(24)",
+     "-sqrt(sqrt(24))"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-2-01",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 2,
+  "seed": 30200,
+  "op": "system",
+  "task": "x^2 + y^2 = 29; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((-1+sqrt(117))/2)",
+     "(-1+sqrt(117))/2"
+    ],
+    [
+     "sqrt((-1+sqrt(117))/2)",
+     "(-1+sqrt(117))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-2-02",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 2,
+  "seed": 30201,
+  "op": "system",
+  "task": "x^2 + y^2 = 10; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((-1+sqrt(41))/2)",
+     "(-1+sqrt(41))/2"
+    ],
+    [
+     "sqrt((-1+sqrt(41))/2)",
+     "(-1+sqrt(41))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-2-03",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 2,
+  "seed": 30202,
+  "op": "system",
+  "task": "x^2 + y^2 = 28; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((-1+sqrt(113))/2)",
+     "(-1+sqrt(113))/2"
+    ],
+    [
+     "sqrt((-1+sqrt(113))/2)",
+     "(-1+sqrt(113))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-2-04",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 2,
+  "seed": 30203,
+  "op": "system",
+  "task": "x^2 + y^2 = 9; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((-1+sqrt(37))/2)",
+     "(-1+sqrt(37))/2"
+    ],
+    [
+     "sqrt((-1+sqrt(37))/2)",
+     "(-1+sqrt(37))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-2-05",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 2,
+  "seed": 30205,
+  "op": "system",
+  "task": "x^2 + y^2 = 16; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((-1+sqrt(65))/2)",
+     "(-1+sqrt(65))/2"
+    ],
+    [
+     "sqrt((-1+sqrt(65))/2)",
+     "(-1+sqrt(65))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-2-06",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 2,
+  "seed": 30208,
+  "op": "system",
+  "task": "x^2 + y^2 = 19; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((-1+sqrt(77))/2)",
+     "(-1+sqrt(77))/2"
+    ],
+    [
+     "sqrt((-1+sqrt(77))/2)",
+     "(-1+sqrt(77))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-2-07",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 2,
+  "seed": 30209,
+  "op": "system",
+  "task": "x^2 + y^2 = 23; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((-1+sqrt(93))/2)",
+     "(-1+sqrt(93))/2"
+    ],
+    [
+     "sqrt((-1+sqrt(93))/2)",
+     "(-1+sqrt(93))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-2-08",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 2,
+  "seed": 30211,
+  "op": "system",
+  "task": "x^2 + y^2 = 21; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((-1+sqrt(85))/2)",
+     "(-1+sqrt(85))/2"
+    ],
+    [
+     "sqrt((-1+sqrt(85))/2)",
+     "(-1+sqrt(85))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-2-09",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 2,
+  "seed": 30215,
+  "op": "system",
+  "task": "x^2 + y^2 = 5; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((-1+sqrt(21))/2)",
+     "(-1+sqrt(21))/2"
+    ],
+    [
+     "sqrt((-1+sqrt(21))/2)",
+     "(-1+sqrt(21))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-2-10",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 2,
+  "seed": 30216,
+  "op": "system",
+  "task": "x^2 + y^2 = 32; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((-1+sqrt(129))/2)",
+     "(-1+sqrt(129))/2"
+    ],
+    [
+     "sqrt((-1+sqrt(129))/2)",
+     "(-1+sqrt(129))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-2-11",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 2,
+  "seed": 30218,
+  "op": "system",
+  "task": "x^2 + y^2 = 17; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((-1+sqrt(69))/2)",
+     "(-1+sqrt(69))/2"
+    ],
+    [
+     "sqrt((-1+sqrt(69))/2)",
+     "(-1+sqrt(69))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-2-12",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 2,
+  "seed": 30219,
+  "op": "system",
+  "task": "x^2 + y^2 = 34; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((-1+sqrt(137))/2)",
+     "(-1+sqrt(137))/2"
+    ],
+    [
+     "sqrt((-1+sqrt(137))/2)",
+     "(-1+sqrt(137))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-3-01",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 3,
+  "seed": 30300,
+  "op": "system",
+  "task": "x^2 + (y - 4)^2 = 12; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((7-sqrt(33))/2)",
+     "(7-sqrt(33))/2"
+    ],
+    [
+     "sqrt((7-sqrt(33))/2)",
+     "(7-sqrt(33))/2"
+    ],
+    [
+     "-sqrt((7+sqrt(33))/2)",
+     "(7+sqrt(33))/2"
+    ],
+    [
+     "sqrt((7+sqrt(33))/2)",
+     "(7+sqrt(33))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-3-02",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 3,
+  "seed": 30301,
+  "op": "system",
+  "task": "x^2 + (y - 3)^2 = 4; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((5-sqrt(5))/2)",
+     "(5-sqrt(5))/2"
+    ],
+    [
+     "sqrt((5-sqrt(5))/2)",
+     "(5-sqrt(5))/2"
+    ],
+    [
+     "-sqrt((5+sqrt(5))/2)",
+     "(5+sqrt(5))/2"
+    ],
+    [
+     "sqrt((5+sqrt(5))/2)",
+     "(5+sqrt(5))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-3-03",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 3,
+  "seed": 30302,
+  "op": "system",
+  "task": "x^2 + (y - 8)^2 = 15; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((15-sqrt(29))/2)",
+     "(15-sqrt(29))/2"
+    ],
+    [
+     "sqrt((15-sqrt(29))/2)",
+     "(15-sqrt(29))/2"
+    ],
+    [
+     "-sqrt((15+sqrt(29))/2)",
+     "(15+sqrt(29))/2"
+    ],
+    [
+     "sqrt((15+sqrt(29))/2)",
+     "(15+sqrt(29))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-3-04",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 3,
+  "seed": 30303,
+  "op": "system",
+  "task": "x^2 + (y - 4)^2 = 14; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((7-sqrt(41))/2)",
+     "(7-sqrt(41))/2"
+    ],
+    [
+     "sqrt((7-sqrt(41))/2)",
+     "(7-sqrt(41))/2"
+    ],
+    [
+     "-sqrt((7+sqrt(41))/2)",
+     "(7+sqrt(41))/2"
+    ],
+    [
+     "sqrt((7+sqrt(41))/2)",
+     "(7+sqrt(41))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-3-05",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 3,
+  "seed": 30304,
+  "op": "system",
+  "task": "x^2 + (y - 4)^2 = 15; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((7-sqrt(45))/2)",
+     "(7-sqrt(45))/2"
+    ],
+    [
+     "sqrt((7-sqrt(45))/2)",
+     "(7-sqrt(45))/2"
+    ],
+    [
+     "-sqrt((7+sqrt(45))/2)",
+     "(7+sqrt(45))/2"
+    ],
+    [
+     "sqrt((7+sqrt(45))/2)",
+     "(7+sqrt(45))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-3-06",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 3,
+  "seed": 30305,
+  "op": "system",
+  "task": "x^2 + (y - 8)^2 = 13; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((15-sqrt(21))/2)",
+     "(15-sqrt(21))/2"
+    ],
+    [
+     "sqrt((15-sqrt(21))/2)",
+     "(15-sqrt(21))/2"
+    ],
+    [
+     "-sqrt((15+sqrt(21))/2)",
+     "(15+sqrt(21))/2"
+    ],
+    [
+     "sqrt((15+sqrt(21))/2)",
+     "(15+sqrt(21))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-3-07",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 3,
+  "seed": 30306,
+  "op": "system",
+  "task": "x^2 + (y - 6)^2 = 14; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((11-sqrt(33))/2)",
+     "(11-sqrt(33))/2"
+    ],
+    [
+     "sqrt((11-sqrt(33))/2)",
+     "(11-sqrt(33))/2"
+    ],
+    [
+     "-sqrt((11+sqrt(33))/2)",
+     "(11+sqrt(33))/2"
+    ],
+    [
+     "sqrt((11+sqrt(33))/2)",
+     "(11+sqrt(33))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-3-08",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 3,
+  "seed": 30307,
+  "op": "system",
+  "task": "x^2 + (y - 5)^2 = 22; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((9-sqrt(69))/2)",
+     "(9-sqrt(69))/2"
+    ],
+    [
+     "sqrt((9-sqrt(69))/2)",
+     "(9-sqrt(69))/2"
+    ],
+    [
+     "-sqrt((9+sqrt(69))/2)",
+     "(9+sqrt(69))/2"
+    ],
+    [
+     "sqrt((9+sqrt(69))/2)",
+     "(9+sqrt(69))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-3-09",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 3,
+  "seed": 30308,
+  "op": "system",
+  "task": "x^2 + (y - 8)^2 = 54; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((15-sqrt(185))/2)",
+     "(15-sqrt(185))/2"
+    ],
+    [
+     "sqrt((15-sqrt(185))/2)",
+     "(15-sqrt(185))/2"
+    ],
+    [
+     "-sqrt((15+sqrt(185))/2)",
+     "(15+sqrt(185))/2"
+    ],
+    [
+     "sqrt((15+sqrt(185))/2)",
+     "(15+sqrt(185))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-3-10",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 3,
+  "seed": 30309,
+  "op": "system",
+  "task": "x^2 + (y - 4)^2 = 9; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((7-sqrt(21))/2)",
+     "(7-sqrt(21))/2"
+    ],
+    [
+     "sqrt((7-sqrt(21))/2)",
+     "(7-sqrt(21))/2"
+    ],
+    [
+     "-sqrt((7+sqrt(21))/2)",
+     "(7+sqrt(21))/2"
+    ],
+    [
+     "sqrt((7+sqrt(21))/2)",
+     "(7+sqrt(21))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-3-11",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 3,
+  "seed": 30310,
+  "op": "system",
+  "task": "x^2 + (y - 6)^2 = 23; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((11-sqrt(69))/2)",
+     "(11-sqrt(69))/2"
+    ],
+    [
+     "sqrt((11-sqrt(69))/2)",
+     "(11-sqrt(69))/2"
+    ],
+    [
+     "-sqrt((11+sqrt(69))/2)",
+     "(11+sqrt(69))/2"
+    ],
+    [
+     "sqrt((11+sqrt(69))/2)",
+     "(11+sqrt(69))/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-nested-system-3-12",
+  "source": "generated",
+  "topic": "nested-system",
+  "level": 3,
+  "seed": 30311,
+  "op": "system",
+  "task": "x^2 + (y - 4)^2 = 8; y = x^2",
+  "answer": {
+   "solutions": [
+    [
+     "-sqrt((7-sqrt(17))/2)",
+     "(7-sqrt(17))/2"
+    ],
+    [
+     "sqrt((7-sqrt(17))/2)",
+     "(7-sqrt(17))/2"
+    ],
+    [
+     "-sqrt((7+sqrt(17))/2)",
+     "(7+sqrt(17))/2"
+    ],
+    [
+     "sqrt((7+sqrt(17))/2)",
+     "(7+sqrt(17))/2"
     ]
    ]
   }

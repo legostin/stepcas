@@ -1,12 +1,12 @@
 // solve/systemcheck — preserve simultaneous constraints, including finite sets of ordered pairs.
 
-import { freeVars, num, rel, sym } from '../core/ast.js';
+import { freeVars, neg, num, rel, sym } from '../core/ast.js';
 import { linearForm } from '../core/poly.js';
 import { msg, notation } from '../i18n/index.js';
 import { matRref } from '../linalg/index.js';
 import { tex } from './common.js';
 import { solutions } from './student.js';
-import { distinctPairs, samePair } from './pairs.js';
+import { distinctPairs, includesPair } from './pairs.js';
 import { excludedBy, polynomialEquation, systemPairs } from './systemdomain.js';
 
 // The real image of v = D*t + c has one constraint for each row left after
@@ -44,7 +44,7 @@ function simultaneous(nodes, variables) {
 export function unionSystems(systems) {
     if (systems.some((s) => !s?.pairs)) return null;
     const pairs = distinctPairs(systems.flatMap((s) => s.pairs));
-    return { pairs, empty: !pairs.length, nonlinear: true };
+    return pairs && { pairs, empty: !pairs.length, nonlinear: true };
 }
 
 // Each numbered equation can split into several cases. Keep the other equation in every case.
@@ -88,8 +88,11 @@ export function compareSystems(a, b) {
     if (b.free && a.pairs) return lostCondition;
     if ((a.free || b.free) && !a.pairs && !b.pairs) return { kind: 'unsupported', code: 'system', feedback: msg('solve.student.system') };
     if ((a.nonlinear || b.nonlinear) && a.pairs && b.pairs) {
-        const lostPairs = a.pairs.filter((p) => !b.pairs.some((q) => samePair(p, q)));
-        const addedPairs = b.pairs.filter((p) => !a.pairs.some((q) => samePair(p, q)));
+        const kept = a.pairs.map((p) => includesPair(b.pairs, p));
+        const known = b.pairs.map((p) => includesPair(a.pairs, p));
+        if (kept.includes(null) || known.includes(null)) return { kind: 'unsupported', code: 'system', feedback: msg('solve.student.system') };
+        const lostPairs = a.pairs.filter((_, i) => !kept[i]);
+        const addedPairs = b.pairs.filter((_, i) => !known[i]);
         if (!lostPairs.length && !addedPairs.length) return same;
         const lost = showPairs(lostPairs);
         const added = showPairs(addedPairs);
@@ -98,7 +101,11 @@ export function compareSystems(a, b) {
             return { ...result, code: 'lost-pairs', feedback: msg('solve.student.dividedPairs', { lost }) };
         if (!lostPairs.length && addedPairs.every((p) => excludedBy(a.guards, p)))
             return { ...result, code: 'extra-pairs', feedback: msg('solve.student.excludedPairs', { added }) };
-        if (!addedPairs.length) return { ...result, code: 'lost-pairs', feedback: msg('solve.student.lostPairs', { lost }) };
+        if (!addedPairs.length) {
+            const v = Object.keys(lostPairs[0]).find((key) => lostPairs.every((p) => includesPair(b.pairs, { ...p, [key]: neg(p[key]) })));
+            const feedback = v ? msg('solve.student.oppositePairs', { lost, v }) : msg('solve.student.lostPairs', { lost });
+            return { ...result, code: 'lost-pairs', feedback };
+        }
         if (!lostPairs.length) return { ...result, code: 'extra-pairs', feedback: msg('solve.student.extraPairs', { added }) };
         return { ...result, code: 'pairs-changed', feedback: msg('solve.student.pairsChanged', { lost, added }) };
     }

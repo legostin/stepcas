@@ -1,5 +1,6 @@
 // solve/intervals — IntervalSet (unions of intervals with exact ends), printing and reading sets typed by people.
 
+import { radicalSign } from './surd.js';
 import { Q, MathError } from '../core/rational.js';
 import { num, numValue, add, neg, nodeSome } from '../core/ast.js';
 import { parse } from '../core/parse.js';
@@ -26,9 +27,14 @@ export function endOf(v) {
 }
 
 export function cmpEnd(a, b) {
+    if (a === b) return 0;
     if (a.q && b.q) return a.q.cmp(b.q);
     const d = a.x - b.x;
     if (Math.abs(d) <= 1e-10 * Math.max(1, Math.abs(a.x), Math.abs(b.x))) {
+        if (a.node && b.node && !a.approx && !b.approx) {
+            const sign = radicalSign(add(a.node, neg(b.node)));
+            if (sign !== null) return sign;
+        }
         if (a.node && b.node && Math.abs(d) > 0) {
             const z = exactZero(add(a.node, neg(b.node)));
             if (z === false) return d < 0 ? -1 : 1;

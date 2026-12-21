@@ -1,5 +1,6 @@
 // solve/polynomial — linear, quadratic and higher-degree equations, school style; «a product equals zero».
 
+import { radicalSign } from './surd.js';
 import { Q, rootExtract, bigGcd, bigLcm } from '../core/rational.js';
 import { Poly } from '../core/poly.js';
 import { num, sym, mul, div, neg, add, pow, numValue, containsVar, nodeSome, nodeKey } from '../core/ast.js';
@@ -73,7 +74,13 @@ function quadFormulaRoots(a, b, c) {
     const pr = Number(p) / Number(r);
     const im = (Number(q) * Math.sqrt(Number(inn))) / Number(r);
     if (D > 0n) {
-        return { D, real: [-1, 1].map((s) => ({ node: surdNode(p, q, inn, r, s), approx: pr + s * im, mult: 1, minPoly: mp })), cplx: [], p, q, r, inn };
+        // When the two terms nearly cancel, recover the smaller root from
+        // Vieta's product. Even a nonzero pr ± im can round to zero.
+        const approximation = (s) => {
+            const value = pr + s * im;
+            return Math.abs(value) < 0.01 * im ? new Q(c, a).toNumber() / (pr - s * im) : value;
+        };
+        return { D, real: [-1, 1].map((s) => ({ node: surdNode(p, q, inn, r, s), approx: approximation(s), mult: 1, minPoly: mp })), cplx: [], p, q, r, inn };
     }
     return {
         D,
@@ -463,7 +470,8 @@ function highSolve(P, ctx) {
             const tMin = t.minPoly ?? new Poly([tq.neg(), Q.ONE]);
             const mp = composeXm(tMin, m).primitive();
             const tt = (l) => tex(t.node, l);
-            if (m % 2 === 0 && t.approx < -1e-12) {
+            const sign = radicalSign(t.node) ?? Math.sign(t.approx);
+            if (m % 2 === 0 && sign < 0) {
                 back.push(
                     step({
                         title: eachLanguage((l) => `$${xm} = ${tt(l)}$`),
@@ -481,13 +489,13 @@ function highSolve(P, ctx) {
                 }
                 continue;
             }
-            if (Math.abs(t.approx) <= 1e-12) {
+            if (sign === 0) {
                 back.push(step({ title: eachLanguage((l) => `$${xm} = 0$`), rule: 'back-substitution', tex: `${v} = 0` }));
                 roots.push(qRoot(Q.ZERO));
                 continue;
             }
             const rootNode = simpOr(pow(t.node, num(new Q(1n, BigInt(m)))));
-            const a = Math.sign(t.approx) * Math.abs(t.approx) ** (1 / m);
+            const a = sign * Math.abs(t.approx) ** (1 / m);
             const rq = numValue(rootNode);
             if (m % 2 === 0) {
                 back.push(

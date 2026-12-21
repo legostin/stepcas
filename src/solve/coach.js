@@ -4,6 +4,7 @@ import { add, freeVars, isConst, neg, nodeSome, numValue, pow } from '../core/as
 import { linearForm, Poly } from '../core/poly.js';
 import { msg } from '../i18n/index.js';
 import { texB } from './common.js';
+import { radicalSign } from './surd.js';
 import { hasVariableDenominator } from './systemdomain.js';
 
 const variable = (n) => n.type === 'sym' && !isConst(n);
@@ -52,7 +53,15 @@ function suggest(n) {
     if (eq && ((product(n.lhs) && numValue(n.rhs)?.isZero()) || (product(n.rhs) && numValue(n.lhs)?.isZero()))) return msg('solve.student.hint.product');
     if (nodeSome(n, (x) => x.type === 'div' && !constant(x.den))) return msg('solve.student.hint.denominator');
     if (nodeSome(n, (x) => x.type === 'fn' && x.name === 'abs')) return msg('solve.student.hint.absolute');
-    if (nodeSome(n, (x) => x.type === 'fn' && x.name === 'sqrt')) return msg('solve.student.hint.sqrt');
+    if (eq) {
+        for (const [left, right] of [
+            [n.lhs, n.rhs],
+            [n.rhs, n.lhs],
+        ]) {
+            if (left.type === 'pow' && numValue(left.exp)?.eq(2) && variable(left.base) && radicalSign(right) === 1) return msg('solve.student.hint.bothSigns');
+        }
+    }
+    if (nodeSome(n, (x) => x.type === 'fn' && x.name === 'sqrt' && !constant(x))) return msg('solve.student.hint.sqrt');
     if (nodeSome(n, (x) => x.type === 'fn' && ['log', 'lg', 'ln'].includes(x.name))) return msg('solve.student.hint.log');
     if (nodeSome(n, (x) => x.type === 'pow' && !constant(x.exp))) return msg('solve.student.hint.power');
     if (constant(n)) return msg('solve.student.hint.answer');
@@ -110,6 +119,16 @@ function nonlinearHint(branches) {
         ]) {
             if (side.type === 'pow' && numValue(side.exp)?.eq(2) && numValue(other)?.isPos()) {
                 return msg('solve.student.hint.part', { part: i + 1, move: msg('solve.student.hint.bothSigns') });
+            }
+            if (
+                variable(side) &&
+                other.type === 'pow' &&
+                variable(other.base) &&
+                other.base.name !== side.name &&
+                numValue(other.exp)?.eq(2) &&
+                nodeSome(branches[1 - i].node, (x) => x.type === 'pow' && x.base.name === other.base.name && numValue(x.exp)?.eq(2))
+            ) {
+                return msg('solve.student.hint.replaceSquare', { part: 2 - i, square: texB(other), v: texB(side) });
             }
             if (variable(side) && !freeVars(other).includes(side.name) && freeVars(branches[1 - i].node).includes(side.name)) {
                 return msg('solve.student.hint.replace', { part: 2 - i, v: texB(side), value: texB(other) });

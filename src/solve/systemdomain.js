@@ -4,6 +4,7 @@ import { freeVars, isConst, mul, nodeKey, nodeSome, num, numValue, rel } from '.
 import { numDen } from '../core/fractions.js';
 import { expd, simpOr } from './common.js';
 import { analyzePairs, equalAtPair } from './pairs.js';
+import { radicalSign } from './surd.js';
 
 function denominator(n) {
     if (n.type === 'div') return n.den;
@@ -24,15 +25,14 @@ function allowed(n, variables, restrictions) {
     if (freeVars(n).some((v) => !variables.includes(v))) return false;
     return !nodeSome(n, (x) => {
         if (isConst(x)) return true;
-        if (x.type === 'fn') return x.name !== 'sqrt' || !numValue(x.args[0])?.ge(0);
+        if (x.type === 'fn') return radicalSign(x) === null;
         if (x.type === 'pow') {
             const e = numValue(x.exp);
-            if (e?.eq('1/2') && numValue(x.base)?.ge(0)) return false;
-            if (!e?.isInt()) return true;
+            if (!e?.isInt()) return radicalSign(x) === null;
         }
         const d = denominator(x);
         if (!d) return false;
-        if (!freeVars(d).length) return !numValue(d)?.sign();
+        if (!freeVars(d).length) return !radicalSign(d);
         if (!restrictions || hasVariableDenominator(d)) return true;
         const expanded = expd(d);
         if (!expanded || numValue(expanded)?.isZero()) return true;

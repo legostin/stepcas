@@ -115,7 +115,7 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 17 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 20 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
 From a supported equation, inequality or system, **Try this problem in Check steps** opens a fresh attempt
@@ -181,6 +181,24 @@ x=3:
 Try the [English example](https://legostin.github.io/stepcas/#m=check&lang=en&q=x%2By%3D5%20and%20xy%3D6%0A1%29%20y%3D5-x%0A2%29%20x%285-x%29%3D6%0A2%29%20x%5E2-5x%2B6%3D0%0A2%29%20x%3D2%20or%20x%3D3%0A%0Ax%3D2%3A%0A%20%20y%3D5-2%0A%20%20y%3D3%0A%0Ax%3D3%3A%0A%20%20y%3D5-3%0A%20%20y%3D2)
 or the [Russian example](https://legostin.github.io/stepcas/#m=check&lang=ru&q=x%2By%3D5%20%D0%B8%20xy%3D6%0A1%29%20y%3D5-x%0A2%29%20x%285-x%29%3D6%0A2%29%20x%5E2-5x%2B6%3D0%0A2%29%20x%3D2%20%D0%B8%D0%BB%D0%B8%20x%3D3%0A%0Ax%3D2%3A%0A%20%20y%3D5-2%0A%20%20y%3D3%0A%0Ax%3D3%3A%0A%20%20y%3D5-3%0A%20%20y%3D2).
 Both input languages work with either feedback language.
+
+For a [circle and a parabola](https://legostin.github.io/stepcas/#m=check&topic=nested-system-2&q=x%5E2%2By%5E2%3D1%20and%20y%3Dx%5E2%0A),
+replace the square in equation 1 by `y`. Both roots of the quadratic are candidates, but only the
+nonnegative one can equal `x^2`. The last step needs both signs.
+
+```text
+x^2+y^2=1 and y=x^2
+1) y+y^2=1
+1) y=(-1±sqrt(5))/2
+1) y=(sqrt(5)-1)/2
+
+2) x^2=(sqrt(5)-1)/2
+2) x=±sqrt((sqrt(5)-1)/2)
+```
+
+Another route starts with `1) x^4+x^2=1`. The checker accepts equivalent nested square roots.
+It distinguishes exact constants such as `sqrt(2)` and `sqrt(2)+1/10^18` even when their
+floating-point values coincide.
 
 A denominator can change which pairs work. In `x+y=5 and xy=6`, writing `2) y=6/x` is safe because
 the product is nonzero. In `x+y=1 and xy=0`, writing `2) y=0/x` loses `(0, 1)`. To clear a denominator
@@ -387,8 +405,8 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-29 families of exam-style tasks. Each task is built backwards from its answer, so the answer is always right
-and nice. The same seed always gives the same task.
+There are 30 families of exam-style tasks. The generators construct the expected answers independently
+of the solver. The same seed gives the same task with a given generator version.
 
 ```js
 import { TASK_KINDS, generateTask, generateSet, localize } from 'stepcas';
@@ -422,9 +440,14 @@ Some readings to know: `1/2x` is (1/2)·x, `sin x^2` is sin(x²), `log x` is log
 ## The bench
 
 `bench/` runs the engine against real exam tasks: ЕГЭ (profile and base levels), ОГЭ, ЕНТ (Kazakhstan) and a
-first-year university course, plus generated tasks. Every expected answer is checked independently with SymPy
-(`bench/verify.py`). Where SymPy itself errs, numeric substitution checks decide. The current scoreboard is
-[bench/REPORT.md](bench/REPORT.md):
+first-year university course, plus generated tasks. `bench/verify.py` checks expected answers independently
+with SymPy and flags cases it cannot verify. The benchmark uses numeric tolerances for some comparisons,
+including system answers. Separate tests check exact signs, equivalence and case coverage.
+The [report](bench/REPORT.md) measures this corpus only.
+
+The 1092 generated cases include 1080 reproducible tasks and 12 earlier power exercises preserved
+in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
+writing files. This check is part of `npm run check`.
 
 | | tasks | solved | wrong | with steps |
 |---|---:|---:|---:|---:|
@@ -433,7 +456,7 @@ first-year university course, plus generated tasks. Every expected answer is che
 | ОГЭ | 54 | 100% | 0 | 100% |
 | ЕНТ | 67 | 100% | 0 | 100% |
 | First-year course | 190 | 100% | 0 | 100% |
-| Generated | 1044 | 100% | 0 | 100% |
+| Generated | 1092 | 100% | 0 | 100% |
 
 A wrong answer counts against the engine. A refusal only counts as unsolved. New methods check their answers by
 substituting them back.
@@ -449,7 +472,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 1587 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 1635 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 

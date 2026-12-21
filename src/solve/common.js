@@ -1,5 +1,6 @@
 // solve/common — small helpers shared by the solvers: TeX, safe simplification, numbers, trees.
 
+import { radicalSign } from './surd.js';
 import { toTex } from '../core/print.js';
 import { num, sym, freeVars, neg, mul, add, fn, nodeKey, mapNode, nodeChildren, containsVar, pow } from '../core/ast.js';
 import { Q, bigGcd } from '../core/rational.js';
@@ -66,7 +67,8 @@ export function exactZero(node, opts) {
         const s = f(node, opts);
         if (s && s.type === 'num') return s.value.isZero();
     }
-    return null;
+    const sign = opts?.complex ? null : radicalSign(node);
+    return sign === null ? null : !sign;
 }
 
 export const close = (a, b, tol = 1e-9) => Math.abs(a - b) <= tol * Math.max(1, Math.abs(a), Math.abs(b));

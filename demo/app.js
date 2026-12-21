@@ -21,6 +21,15 @@ const state = {
 
 const escape = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 const tex = (s, displayMode) => katex.renderToString(s, { displayMode, throwOnError: false, strict: false, output: 'html' });
+// Keep each coordinate pair or numbered root intact, but let the list wrap
+// at its wide separators. Never split a single equation or a cases environment.
+function displayMath(s) {
+    const items = s.split(/(?<=[,;])\\quad /);
+    const tuples = items.every((item) => /^\\left\(.*\\right\)[,;]?$/.test(item));
+    const roots = items.every((item) => /^[a-zA-Z]_\{\d+\} = /.test(item));
+    if (items.length < 2 || !(tuples || roots)) return tex(s, true);
+    return '<div class="formula-list">' + items.map((item) => tex(item, true)).join('') + '</div>';
+}
 // "text with $inline$ maths": the odd pieces are TeX
 const inline = (s) =>
     String(s ?? '')
@@ -250,7 +259,7 @@ function stepsHtml(steps) {
                 s,
             ) => `<li class="${s.final ? 'final' : s.verdict || ''}"${s.line ? ` data-line="${s.line}" style="--depth:${Math.min(s.depth ?? 0, 4)}"` : ''}${s.header ? ' data-header' : ''}>
                 <div class="step-title">${inline(s.title)}${!s.verdict && s.rule && s.rule !== 'answer' ? `<span class="rule">${escape(s.rule)}</span>` : ''}</div>
-                ${s.tex ? `<div class="step-tex">${tex(s.tex, true)}</div>` : ''}
+                ${s.tex ? `<div class="step-tex">${displayMath(s.tex)}</div>` : ''}
                 ${s.text ? `<p class="step-text">${inline(s.text)}</p>` : ''}
                 ${s.sub ? `<details class="sub"><summary>${bilingual(s.sub.length === 1 ? 'Detail' : `${s.sub.length} details`, `Подробнее (${s.sub.length})`)}</summary>${stepsHtml(s.sub)}</details>` : ''}
             </li>`,
@@ -336,7 +345,7 @@ function renderResult(res, fields) {
         .join('');
     out.innerHTML = `<div class="card answer">
             <div class="card-label">${bilingual('Answer', 'Ответ')} ${meta}</div>
-            <div class="answer-tex">${v.answerTex ? tex(v.answerTex, true) : escape(v.answerText ?? '')}</div>
+            <div class="answer-tex">${v.answerTex ? displayMath(v.answerTex) : escape(v.answerText ?? '')}</div>
             ${v.extras.map((x) => `<div class="extra"><span>${escape(x.label)}</span>${tex(x.tex, false)}</div>`).join('')}
             ${v.answerText ? `<div class="plain"><code>${escape(v.answerText)}</code><button type="button" class="copy small" data-text="${escape(v.answerText)}">${bilingual('Copy', 'Копировать')}</button></div>` : ''}
             ${practiceLink(v.practice)}
