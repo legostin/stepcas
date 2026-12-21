@@ -121,6 +121,12 @@ Choose **New problem** for another task on that topic. **Hint** suggests one mov
 From a supported equation, inequality or system, **Try this problem in Check steps** opens a fresh attempt
 in a separate tab.
 
+Open **Examples** to search the library in English or Russian. Try `Eight intersections`,
+`Восемь точек` or `|x|+|y|=7`. A search covers all sections, with the current section first.
+In **Check steps**, select **Correct**, **Mistakes** or **Check candidates** to search just that
+type of student work. Searching and filtering leave the draft untouched. Selecting an example loads it
+into the corresponding editor.
+
 For separate cases use `or`. For equations that must hold together use `and`. Number the part you want to
 change and the other parts stay in place.
 

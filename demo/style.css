@@ -418,6 +418,57 @@ h2 {
     display: inline;
 }
 
+.example-search {
+    margin-top: 10px;
+    position: relative;
+}
+
+.example-search input {
+    padding-right: 102px;
+    font-size: 0.9rem;
+}
+
+#example-count {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+}
+
+#example-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 9px;
+}
+
+#example-filter button {
+    background: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    font-size: 0.8rem;
+    padding: 5px 7px;
+    color: var(--muted);
+}
+
+#example-filter button[aria-pressed='true'] {
+    color: var(--accent);
+    background: var(--soft);
+    border-color: var(--accent);
+}
+
+#example-filter button:hover {
+    color: var(--accent);
+}
+
+#examples h3 {
+    margin: 15px 0 0;
+    font-size: 0.85rem;
+}
+
 .chips {
     display: flex;
     flex-wrap: wrap;

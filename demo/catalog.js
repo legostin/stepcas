@@ -1,0 +1,80 @@
+// Search the local example library independently of the current editor and the maths worker.
+import { EXAMPLES } from './examples.js';
+import { MODES } from './modes.js';
+import { tabsRu, labelsRu } from './labels.js';
+
+export const REVIEWS = [
+    { id: '', en: 'All', ru: 'Все' },
+    { id: 'correct', en: 'Correct', ru: 'Верные' },
+    { id: 'incorrect', en: 'Mistakes', ru: 'С ошибкой' },
+    { id: 'conditional', en: 'Check candidates', ru: 'Нужна проверка' },
+];
+
+export function exampleName(id, example, lang) {
+    if (lang !== 'ru') return example.tag;
+    if (id === 'system' && example.tag === 'linear') return 'линейная';
+    if (id === 'numbers' && example.tag === 'inverse') return 'обратное число';
+    return example.ru ?? labelsRu[example.tag] ?? example.tag;
+}
+
+// Input normalisation affects only search. The original task and its spelling
+// are preserved when the user selects a result.
+function normal(s) {
+    return s
+        .toLowerCase()
+        .replaceAll('ё', 'е')
+        .replaceAll('−', '-')
+        .replaceAll('²', '^2')
+        .replaceAll('³', '^3')
+        .replace(/[×·]/g, '*')
+        .replaceAll('≤', '<=')
+        .replaceAll('≥', '>=')
+        .replaceAll('≠', '!=')
+        .replaceAll('π', 'pi')
+        .replace(/√\s*([a-z]|\d+)/g, 'sqrt($1)')
+        .replaceAll('√', 'sqrt')
+        .replace(/\|([^|\n]+)\|/g, 'abs($1)')
+        .replace(/\s+/g, ' ')
+        .trim();
+}
+
+function math(s) {
+    return s
+        .replace(/\s+(?:and|и)\s+|∧/g, ';')
+        .replace(/\s+(?:or|или)\s+|∨/g, '∨')
+        .replaceAll(' ', '');
+}
+
+function indexEntry(mode, example, index) {
+    const { f, tag } = example;
+    const options = mode.fields.flatMap((fd) => (fd.type === 'select' ? fd.options.filter(([key]) => key === f[fd.key]).map(([, label]) => label) : []));
+    const names = [mode.label, tabsRu[mode.id], tag, exampleName(mode.id, example, 'ru'), ...options, ...options.map((k) => labelsRu[k])];
+    const formula = math(normal(mode.id === 'system' ? f.q.replaceAll('\n', ';') : f.q));
+    if (formula.includes('sqrt')) names.push('root roots radical корень корни корня квадратный');
+    if (formula.includes('abs(')) names.push('absolute value модуль модули модуля');
+    const review = mode.id === 'check' ? (example.review ?? 'correct') : null;
+    if (review === 'incorrect') names.push('mistake error ошибка ошибки');
+    if (review === 'conditional') names.push('candidate pending проверка кандидатов');
+    return { index, formula, review, terms: normal(names.join(' ')) };
+}
+
+const library = MODES.map((mode) => ({ id: mode.id, entries: EXAMPLES[mode.id].map((example, i) => indexEntry(mode, example, i)) }));
+
+// Without a query show the active section. A search covers all sections
+// unless a student-work filter is selected. Keep original indices for clicks.
+export function searchExamples(active, query = '', review = '') {
+    const q = normal(query);
+    // Math fragments should match as a whole regardless of spacing.
+    const formula = math(q);
+    const words = /[+*=<>^]/.test(q) && !/[а-я]|[a-z]{5,}/.test(formula) ? [formula] : q.split(' ');
+    const matches = (entry) => {
+        if (review && entry.review !== review) return false;
+        if (!q) return true;
+        return words.every((word) => entry.terms.includes(word) || entry.formula.includes(word));
+    };
+    return library
+        .filter((group) => group.id === active || q)
+        .map((group) => ({ id: group.id, indices: group.entries.filter(matches).map((e) => e.index) }))
+        .filter((group) => group.indices.length)
+        .sort((a, b) => Number(b.id === active) - Number(a.id === active));
+}

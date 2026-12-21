@@ -374,3 +374,79 @@ test('combined radicals give bilingual next moves, complete cases, warnings and 
         assert.match(run('check', { q: 'x*sqrt(y)=x and x+y=3' }, lang).hint, lang === 'ru' ? /перед делением/ : /before dividing/);
     }
 });
+
+test('catalog search understands both languages and common mathematical notation', async () => {
+    const { searchExamples } = await import('../demo/catalog.js');
+    for (const m of MODES) assert.deepEqual(searchExamples(m.id, '  '), [{ id: m.id, indices: EXAMPLES[m.id].map((_, i) => i) }]);
+    const hits = (q) => searchExamples('system', q).flatMap(({ id, indices }) => indices.map((i) => [id, EXAMPLES[id][i].tag]));
+    const eight = [
+        ['system', 'Eight intersections'],
+        ['check', 'Eight intersections'],
+    ];
+    for (const q of ['Eight intersections', 'ВОСЕМЬ точек', '|x| + |y| = 7', 'abs(x)+abs(y)=7', 'x² + y² = 25 и |x|+|y|=7'])
+        assert.deepEqual(hits(q), eight, q);
+    const roots = hits('sqrt(x)+sqrt(y)=5 and x+y=13');
+    assert.deepEqual(roots, [
+        ['system', 'Sum of two roots'],
+        ['check', 'Sum of two roots'],
+    ]);
+    for (const q of ['√x + √y = 5 и x+y=13', 'sqrt(x)+sqrt(y)=5; x+y=13', '√(x)+√(y)=5 ∧ x+y=13']) assert.deepEqual(hits(q), roots, q);
+    assert.deepEqual(hits('ошибка при делении'), hits('wrong division'));
+    assert.deepEqual(hits('метод Крамера'), hits('Cramer'));
+    assert.ok(hits('определитель').some(([id]) => id === 'matrices'));
+    assert.ok(hits('корни четвертой степени').length);
+    assert.deepEqual(hits('[no such example]'), []);
+});
+
+test('each verdict filter agrees with the actual grading of every example in both languages', async () => {
+    const { REVIEWS, searchExamples } = await import('../demo/catalog.js');
+    const covered = [];
+    for (const { id: review } of REVIEWS.slice(1)) {
+        const groups = searchExamples('check', '', review);
+        assert.equal(groups.length, 1);
+        assert.equal(groups[0].id, 'check');
+        for (const i of groups[0].indices) {
+            const task = EXAMPLES.check[i];
+            covered.push(i);
+            for (const lang of ['en', 'ru']) assert.equal(run('check', task.f, lang).kind, review, task.tag);
+        }
+    }
+    assert.deepEqual(
+        covered.sort((a, b) => a - b),
+        EXAMPLES.check.map((_, i) => i),
+    );
+    assert.deepEqual(searchExamples('check', 'Eight intersections', 'incorrect'), []);
+    const wrong = searchExamples('check', 'division', 'incorrect');
+    assert.equal(EXAMPLES.check[wrong[0].indices[0]].tag, 'Wrong division');
+});
+
+test('every mode has Russian controls, options, example labels and method labels', async () => {
+    const { tabsRu, labelsRu, methodsRu } = await import('../demo/labels.js');
+    const { exampleName } = await import('../demo/catalog.js');
+    const common = new Set(['0/0', 'φ(n)', 'RSA', '2 × 2', '3 × 3', 'Ax = b']);
+    for (const m of MODES) {
+        assert.ok(tabsRu[m.id]);
+        if (m.note) assert.ok(labelsRu[m.note], m.note);
+        for (const fd of m.fields) {
+            assert.ok(labelsRu[fd.label], fd.label);
+            for (const [, name] of fd.options ?? []) assert.ok(labelsRu[name], name);
+        }
+        for (const ex of EXAMPLES[m.id]) {
+            assert.equal(exampleName(m.id, ex, 'en'), ex.tag);
+            if (!common.has(ex.tag)) assert.match(exampleName(m.id, ex, 'ru'), /[а-яё]/i, ex.tag);
+            const method = run(m.id, ex.f, 'ru').method;
+            if (method) assert.ok(methodsRu[method] ?? labelsRu[method], method);
+        }
+    }
+});
+
+test('localised calculator messages cover malformed input and special answers', () => {
+    assert.match(run('matrices', { q: '1 2\n3', op: 'det' }, 'ru').reason, /одинаковое число/);
+    assert.match(run('matrices', { q: '1 2\n2 4', op: 'inverse' }, 'ru').answerTex, /обратной матрицы нет/);
+    assert.match(run('matrices', { q: '1 2\n2 4', op: 'inverse' }, 'en').answerTex, /no inverse/);
+    assert.match(run('numbers', { q: '17', op: 'gcd' }, 'ru').reason, /Введите 2 числа/);
+    for (const q of ['0', '1']) {
+        assert.match(run('numbers', { q, op: 'prime' }, 'ru').answerTex, /ни простым, ни составным/);
+        assert.match(run('numbers', { q, op: 'prime' }, 'en').answerTex, /neither prime nor composite/);
+    }
+});

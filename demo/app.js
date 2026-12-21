@@ -1,11 +1,12 @@
 // The demo page: the form for each mode, examples, the worker that solves, and the solution drawn with KaTeX.
 import katex from 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.mjs';
 import { MODES, MODE } from './modes.js';
+import { exampleName, REVIEWS, searchExamples } from './catalog.js';
 import { EXAMPLES } from './examples.js';
 import { indentLines, lineBreak } from './indent.js';
 import { TOPICS } from './practice.js';
 import { engineClient } from './engine.js';
-import { tabsRu, labelsRu } from './labels.js';
+import { tabsRu, labelsRu, methodsRu } from './labels.js';
 
 const $ = (sel) => document.querySelector(sel);
 const TIMEOUT_MS = 8000;
@@ -14,6 +15,7 @@ const state = {
     mode: 'equation',
     lang: 'en',
     topic: '',
+    review: '',
     fields: {}, // mode → the values typed in it, kept when switching tabs
 };
 
@@ -81,7 +83,7 @@ function fieldHtml(fd, v) {
             .join('');
         return `<label class="field select" data-key="${fd.key}"><span>${escape(labelText(fd.label))}</span><select id="${id}" name="${fd.key}">${opts}</select></label>`;
     }
-    const placeholder = escape((fd.main && mode().hint?.(v)) || fd.placeholder || '');
+    const placeholder = escape(labelText((fd.main && mode().hint?.(v)) || fd.placeholder || ''));
     // HTML consumes a newline immediately after the opening textarea tag.
     const rows = checking() ? Math.min(14, Math.max(fd.lines, val.split('\n').length)) : fd.lines;
     const input = fd.lines
@@ -99,7 +101,6 @@ function renderForm() {
     $('#form').innerHTML = m.fields.map((fd) => fieldHtml(fd, v)).join('') + indent + '<div class="field-error" id="field-error" hidden></div>';
     syncVisibility();
     $('#note').hidden = !m.note;
-    $('#note').textContent = m.note ?? '';
     $('#random').hidden = !m.families;
     $('.examples').open = !checking() || !window.matchMedia('(max-width: 979px)').matches;
     renderExamples();
@@ -108,6 +109,13 @@ function renderForm() {
 
 function updateLabels() {
     document.documentElement.lang = state.lang;
+    document.title = bilingual('stepcas: a CAS that shows its work', 'stepcas — пошаговая математика');
+    $('#course-label').textContent = bilingual(
+        'stepcas powers the course «Математика — царица наук» on',
+        'stepcas используется в курсе «Математика — царица наук» на',
+    );
+    $('#privacy-note').textContent = bilingual('The calculations run in your browser.', 'Все вычисления выполняются в браузере.');
+    $('.foot a[href*=github]').textContent = bilingual('Source on GitHub', 'Исходный код на GitHub');
     $('.tagline').textContent = bilingual('a CAS that shows its work', 'пошаговая математика');
     $('.intro p').textContent = bilingual(
         'Get a worked solution or check your own steps. Choose a topic to practise in Check steps. All calculations run in your browser.',
@@ -123,8 +131,11 @@ function updateLabels() {
     $('.out-head h2').textContent = checking() ? bilingual('Feedback', 'Проверка') : bilingual('Solution', 'Решение');
     $('.examples h2').textContent = bilingual('Examples', 'Примеры');
     $('.read-label').textContent = bilingual('Read as', 'Запись');
+    $('#note').textContent = labelText(mode().note ?? '');
     $('#practice-topic').hidden = !checking();
     if (!checking()) return;
+    // Changing language in the checker preserves the textarea and its selection.
+    $('.field.main span').textContent = labelText(mode().fields[0].label);
     $('#practice-topic span').textContent = bilingual('Next problem', 'Следующая задача');
     const select = $('#topic');
     select.replaceChildren(new Option(bilingual('All topics', 'Все темы'), ''), ...TOPICS.map((t) => new Option(t[state.lang], t.id)));
@@ -137,11 +148,6 @@ function updateLabels() {
             'Tab to indent, Shift+Tab to outdent, Escape then Tab to leave the editor.',
             'Tab увеличивает отступ, Shift+Tab уменьшает. Чтобы выйти из редактора, нажмите Escape, затем Tab.',
         ),
-    );
-    $('.field.main span').textContent = bilingual(mode().fields[0].label, 'Сначала условие, затем каждый шаг с новой строки');
-    $('#note').textContent = bilingual(
-        mode().note,
-        'Соединяйте уравнения словом «и», случаи — словом «или». После x=2: или 1) пишите шаги с отступом. Пустые строки можно оставлять везде.',
     );
 }
 
@@ -178,8 +184,8 @@ function fill(fields) {
 
 // ---------------------------------------------------------------- examples
 
-function exampleFields(f) {
-    if (checking() && state.lang === 'ru') return { ...f, q: f.q.replaceAll(' or ', ' или ').replaceAll(' and ', ' и ') };
+function exampleFields(f, id = state.mode) {
+    if (id === 'check' && state.lang === 'ru') return { ...f, q: f.q.replaceAll(' or ', ' или ').replaceAll(' and ', ' и ') };
     return { ...f };
 }
 
@@ -191,27 +197,56 @@ function exampleSuffix(m, f) {
         if (fd.type === 'check') parts.push(labelText(fd.label).toLowerCase());
         else if (fd.type === 'select') {
             if (fd.key === 'op' && m.id !== 'matrices' && m.id !== 'numbers' && m.id !== 'algebra') continue;
-            parts.push(fd.options.find(([k]) => k === String(val))?.[1] ?? val);
+            parts.push(labelText(fd.options.find(([k]) => k === String(val))?.[1] ?? val));
         } else parts.push(`${labelText(fd.label).toLowerCase()} ${val}`);
     }
     return parts.join(' · ');
 }
 
-function renderExamples() {
-    const m = mode();
-    const list = EXAMPLES[m.id] ?? [];
-    $('#examples').innerHTML = list
-        .map((ex, i) => {
-            const source = String(exampleFields(ex.f).q);
-            const q = checking() && ex.ru ? source.split('\n')[0] + ' · ' + bilingual(ex.tag, ex.ru) : source.replace(/\n/g, checking() ? ' → ' : '; ');
-            const suffix = exampleSuffix(m, ex.f);
-            const tag =
-                checking() || suffix.toLowerCase().includes(ex.tag.toLowerCase())
-                    ? ''
-                    : bilingual(ex.tag, ex.ru ?? (m.id === 'system' && ex.tag === 'linear' ? 'линейная' : (labelsRu[ex.tag] ?? ex.tag)));
-            return `<button type="button" class="chip" data-example="${i}"><span class="chip-q">${escape(q)}</span>${suffix ? `<span class="chip-x">${escape(labelText(suffix))}</span>` : ''}${tag ? `<span class="chip-tag">${escape(tag)}</span>` : ''}</button>`;
+function exampleButton(id, i) {
+    const ex = EXAMPLES[id][i];
+    const name = exampleName(id, ex, state.lang);
+    const source = String(ex.f.q);
+    const q = id === 'check' ? exampleFields(ex.f, id).q.split('\n')[0] : source.replace(/\n/g, '; ');
+    const suffix = exampleSuffix(MODE[id], ex.f);
+    const tag = suffix.toLowerCase().includes(name.toLowerCase()) ? '' : name;
+    return `<button type="button" class="chip" data-source="${id}" data-example="${i}"><span class="chip-q">${escape(q)}</span>${suffix ? `<span class="chip-x">${escape(suffix)}</span>` : ''}${tag ? `<span class="chip-tag">${escape(tag)}</span>` : ''}</button>`;
+}
+
+function renderMatches() {
+    const query = $('#example-query').value;
+    const groups = searchExamples(state.mode, query, state.review);
+    const count = groups.reduce((n, g) => n + g.indices.length, 0);
+    $('#example-count').textContent = bilingual(`${count} found`, `Найдено ${count}`);
+    const empty = $('#example-empty');
+    empty.hidden = count > 0;
+    empty.textContent = bilingual('No matches. Try a shorter query or clear the filter.', 'Совпадений нет. Сократите запрос или снимите фильтр.');
+    $('#examples').innerHTML = groups
+        .map(({ id, indices }) => {
+            const title = query.trim() && !state.review ? `<h3>${escape(bilingual(MODE[id].label, tabsRu[id]))}</h3>` : '';
+            return title + `<div class="chips">${indices.map((i) => exampleButton(id, i)).join('')}</div>`;
         })
         .join('');
+}
+
+function renderExamples() {
+    const search = $('#example-query');
+    const placeholder = state.review ? bilingual('Search student work', 'Поиск по решениям') : bilingual('Topic or formula', 'Тема или формула');
+    search.placeholder = placeholder;
+    search.setAttribute(
+        'aria-label',
+        state.review ? placeholder : bilingual('Search all examples by topic or formula', 'Искать во всех примерах по теме или формуле'),
+    );
+    const group = $('#example-filter');
+    group.hidden = !checking();
+    group.setAttribute('aria-label', bilingual('Filter by verdict', 'Отбор по результату проверки'));
+    group.innerHTML = checking()
+        ? REVIEWS.map(
+              (r) =>
+                  `<button type="button" data-review="${r.id}" aria-pressed="${state.review === r.id}" aria-controls="examples">${escape(r[state.lang])}</button>`,
+          ).join('')
+        : '';
+    renderMatches();
 }
 
 // ---------------------------------------------------------------- solving
@@ -340,7 +375,10 @@ function renderResult(res, fields) {
         </div>${v.steps.length ? stepsHtml(v.steps) : ''}`;
         return;
     }
-    const meta = [v.method && `<span class="chip-meta">${escape(v.method)}</span>`, `<span class="ms">${v.ms < 1 ? '<1' : Math.round(v.ms)} ms</span>`]
+    const meta = [
+        v.method && `<span class="chip-meta">${escape(bilingual(v.method, methodsRu[v.method] ?? labelsRu[v.method] ?? v.method))}</span>`,
+        `<span class="ms">${v.ms < 1 ? '<1' : Math.round(v.ms)} ${bilingual('ms', 'мс')}</span>`,
+    ]
         .filter(Boolean)
         .join('');
     out.innerHTML = `<div class="card answer">
@@ -399,6 +437,8 @@ function loadHash() {
 
 function switchMode(id) {
     readForm();
+    state.review = '';
+    $('#example-query').value = '';
     state.mode = id;
     if (!state.fields[id]) state.fields[id] = exampleFields(EXAMPLES[id][0].f);
     renderTabs();
@@ -507,9 +547,23 @@ function wire() {
         input.setSelectionRange(start, start + lines[index].length);
         input.scrollIntoView({ block: 'center', behavior: 'smooth' });
     });
+    $('#example-query').addEventListener('input', renderMatches);
+    $('#example-filter').addEventListener('click', (e) => {
+        const b = e.target.closest('[data-review]');
+        if (!b) return;
+        state.review = b.dataset.review;
+        renderExamples();
+        $('#example-filter [aria-pressed=true]').focus({ preventScroll: true });
+    });
     $('#examples').addEventListener('click', (e) => {
         const b = e.target.closest('[data-example]');
         if (!b) return;
+        if (b.dataset.source !== state.mode) {
+            readForm();
+            state.mode = b.dataset.source;
+            state.review = '';
+            renderTabs();
+        }
         fill(exampleFields(EXAMPLES[state.mode][Number(b.dataset.example)].f));
         solve({ scroll: true });
     });

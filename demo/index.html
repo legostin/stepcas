@@ -57,7 +57,13 @@
                 </div>
                 <details class="examples" open>
                     <summary><h2>Examples</h2></summary>
-                    <div id="examples" class="chips"></div>
+                    <div class="example-search field">
+                        <input id="example-query" type="search" autocomplete="off" spellcheck="false" aria-controls="examples" />
+                        <span id="example-count" role="status"></span>
+                    </div>
+                    <div id="example-filter" role="group" hidden></div>
+                    <div id="examples"></div>
+                    <p id="example-empty" class="note" hidden></p>
                 </details>
             </section>
 
@@ -75,8 +81,8 @@
 
         <footer class="foot">
             <p>
-                stepcas is the maths engine of the course «Математика — царица наук» on <a href="https://legost.in/utilities/math">legost.in</a>. Every answer
-                here is computed in your browser; nothing is sent anywhere.
+                <span id="course-label">stepcas powers the course «Математика — царица наук» on</span> <a href="https://legost.in/utilities/math">legost.in</a>.
+                <span id="privacy-note">The calculations run in your browser.</span>
             </p>
             <p>
                 <a href="https://github.com/legostin/stepcas">Source on GitHub</a> ·

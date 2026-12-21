@@ -49,11 +49,18 @@ const NO_POSITION = new Set(['series', 'numbers', 'matrices', 'system']);
 
 // ---------------------------------------------------------------- calculators: a value, its TeX, and the steps
 
+function inputError(en, ru) {
+    return Object.assign(new Error(en), { msg: { en, ru } });
+}
+
+const noSolutions = { en: '\\text{no solutions}', ru: '\\text{нет решений}' };
+
 const ints = (s, n) => {
     const list = String(s ?? '')
         .split(/[\s,;]+/)
         .filter(Boolean);
-    if (n && list.length !== n) throw new Error(`Type ${n} number${n > 1 ? 's' : ''}, separated by commas.`);
+    if (n && list.length !== n)
+        throw inputError(`Type ${n} number${n > 1 ? 's' : ''}, separated by commas.`, n === 1 ? 'Введите одно число.' : `Введите ${n} числа через запятую.`);
     return list;
 };
 
@@ -90,7 +97,10 @@ const NT = {
         run: (s) => {
             const [n] = ints(s, 1);
             const r = E.ntMillerRabin(n, { steps: true });
-            return [r, `${n}\\ \\text{is ${r.prime ? 'prime' : 'composite'}}`];
+            const belowTwo = BigInt(n) < 2n;
+            const en = belowTwo ? 'is neither prime nor composite' : r.prime ? 'is prime' : 'is composite';
+            const ru = belowTwo ? 'не является ни простым, ни составным' : r.prime ? 'простое число' : 'составное число';
+            return [r, { en: `${n}\\ \\text{${en}}`, ru: `${n}\\ \\text{— ${ru}}` }];
         },
     },
     modpow: {
@@ -104,19 +114,19 @@ const NT = {
         run: (s) => {
             const [a, m] = ints(s, 2);
             const r = E.ntModInv(a, m, { steps: true });
-            return [r, r.value == null ? '\\text{no inverse}' : `${a}^{-1} \\equiv ${r.value} \\pmod{${m}}`];
+            return [r, r.value == null ? { en: '\\text{no inverse}', ru: '\\text{обратного числа нет}' } : `${a}^{-1} \\equiv ${r.value} \\pmod{${m}}`];
         },
     },
     congruence: {
         run: (s) => {
             const r = E.ntSolveCongruence(...ints(s, 3), { steps: true });
-            return [r, r.solvable ? r.steps.at(-1).tex : '\\text{no solutions}'];
+            return [r, r.solvable ? r.steps.at(-1).tex : noSolutions];
         },
     },
     diophantine: {
         run: (s) => {
             const r = E.ntDiophantine(...ints(s, 3), { steps: true });
-            return [r, r.solvable ? r.steps.at(-1).tex : '\\text{no integer solutions}'];
+            return [r, r.solvable ? r.steps.at(-1).tex : { en: '\\text{no integer solutions}', ru: '\\text{нет целых решений}' }];
         },
     },
     crt: {
@@ -125,13 +135,14 @@ const NT = {
                 .split(/[,;\n]+/)
                 .filter((p) => p.trim())
                 .map((p) => p.match(/^\s*(-?\d+)\s*\(?\s*mod\s*(\d+)\s*\)?\s*$/i));
-            if (!pairs.length || pairs.some((p) => !p)) throw new Error('Type congruences like: 2 mod 3, 3 mod 5, 2 mod 7');
+            if (!pairs.length || pairs.some((p) => !p))
+                throw inputError('Enter congruences such as 2 mod 3, 3 mod 5, 2 mod 7.', 'Введите сравнения вида 2 mod 3, 3 mod 5, 2 mod 7.');
             const r = E.ntCrt(
                 pairs.map((p) => p[1]),
                 pairs.map((p) => p[2]),
                 { steps: true },
             );
-            return [r, r.solvable ? `x \\equiv ${r.x} \\pmod{${r.m}}` : '\\text{no solutions}'];
+            return [r, r.solvable ? `x \\equiv ${r.x} \\pmod{${r.m}}` : noSolutions];
         },
     },
     base: {
@@ -170,8 +181,9 @@ const matrix = (s) => {
         .split(/\n|;/)
         .map((r) => r.split(/[\s,]+/).filter(Boolean))
         .filter((r) => r.length);
-    if (!rows.length) throw new Error('Type the matrix row by row: 2 1; 1 3');
-    if (rows.some((r) => r.length !== rows[0].length)) throw new Error('Every row needs the same number of entries.');
+    if (!rows.length) throw inputError('Enter one matrix row per line.', 'Введите каждую строку матрицы с новой строки.');
+    if (rows.some((r) => r.length !== rows[0].length))
+        throw inputError('Every row needs the same number of entries.', 'В каждой строке матрицы должно быть одинаковое число элементов.');
     return E.Matrix.from(rows);
 };
 
@@ -185,7 +197,12 @@ const MAT = {
     inverse: {
         run: (s) => {
             const r = E.matInverse(matrix(s), { steps: true });
-            return [r, r.value ? `A^{-1} = ${r.value.toTex()}` : '\\text{no inverse: } \\det A = 0'];
+            return [
+                r,
+                r.value
+                    ? `A^{-1} = ${r.value.toTex()}`
+                    : { en: '\\det A=0 \\Rightarrow \\text{no inverse}', ru: '\\det A=0 \\Rightarrow \\text{обратной матрицы нет}' },
+            ];
         },
     },
     rref: {
@@ -203,19 +220,24 @@ const MAT = {
     diagonalize: {
         run: (s) => {
             const r = E.matDiagonalize(matrix(s), { steps: true });
-            return [r, r.diagonalizable ? `P = ${r.P.toTex()},\\quad D = ${r.D.toTex()}` : '\\text{not diagonalisable over } \\mathbb{Q}'];
+            return [
+                r,
+                r.diagonalizable
+                    ? `P = ${r.P.toTex()},\\quad D = ${r.D.toTex()}`
+                    : { en: '\\text{not diagonalisable over } \\mathbb{Q}', ru: '\\text{не диагонализируется над } \\mathbb{Q}' },
+            ];
         },
     },
     solve: {
         run: (s, b) => {
             const r = E.matSolve(matrix(s), ints(b), { steps: true });
-            return [r, r.kind === 'none' ? '\\text{no solutions}' : r.tex];
+            return [r, r.kind === 'none' ? noSolutions : r.tex];
         },
     },
 };
 
 function calc(op, s, b) {
-    if (!op) throw new Error('Pick what to find.');
+    if (!op) throw inputError('Pick what to find.', 'Выберите, что нужно найти.');
     const [r, tex] = op.run(s, b);
     return { ok: true, kind: 'value', answer: { tex, text: null }, steps: r.steps ?? [] };
 }
