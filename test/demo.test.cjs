@@ -147,3 +147,62 @@ test('indent and outdent preserve the selection, blank lines and untouched text'
     assert.deepEqual(edit('\n', 0, 0), ['  \n', 2, 2]);
     assert.deepEqual(edit('\ty=2', 4, 4, true), ['y=2', 3, 3]);
 });
+
+test('a selected practice topic produces a fresh problem, bilingual guidance and a separate worked solution', async () => {
+    const { TOPICS } = await import('../demo/practice.js');
+    const E = await import('../src/index.js');
+    assert.equal(new Set(TOPICS.map((t) => t.id)).size, TOPICS.length);
+    for (const t of TOPICS) {
+        assert.ok(t.en && t.ru && E.TASK_KINDS.includes(t.family));
+        for (const lang of ['en', 'ru'])
+            for (const seed of [2, 19, 37]) {
+                const task = randomTask('check', seed, t.id, lang);
+                const level = t.level ?? 1 + (Math.floor(seed / MODES.find((m) => m.id === 'check').families.length) % 3);
+                const expected = E.generateTask(t.family, { seed, level });
+                assert.equal(task.fields.q, expected.task.replace(/;\s*/g, ' and '));
+                assert.equal(task.prompt, expected.prompt.in(lang));
+                const view = run('check', task.fields, lang);
+                assert.equal(view.kind, 'start', t.id);
+                assert.ok(view.hint, t.id);
+                assert.equal(view.answerText, null);
+                assert.equal(view.steps.length, 1);
+                assert.ok(view.worked, t.id);
+                const solution = run(view.worked.mode, view.worked.fields, lang);
+                assert.equal(solution.ok, true, t.id);
+                assert.ok(solution.steps.length > 1, t.id);
+                assert.equal(solution.practice, task.fields.q.replaceAll(' and ', lang === 'ru' ? ' и ' : ' and '));
+            }
+    }
+});
+
+test('a worked example only receives the first nonblank problem and preserves denominators', () => {
+    for (const [input, mode, q] of [
+        ['\r\n  x^2/x=y и x+y=0\r\n  1) x=y', 'system', 'x^2/x=y\nx+y=0'],
+        ['2x=6\nx=999', 'equation', '2x=6'],
+        ['\n1<2t<=4\n2t+ =4', 'inequality', '1<2t<=4'],
+        ['x+y=4 ∧ xy=3\n(2,2)', 'system', 'x+y=4\nxy=3'],
+    ]) {
+        const v = run('check', { q: input }, 'ru');
+        assert.equal(v.worked.mode, mode);
+        assert.equal(v.worked.fields.q, q);
+        assert.ok(run(mode, v.worked.fields, 'ru').ok);
+        if (q.includes('x^2/x')) assert.equal(run(mode, v.worked.fields, 'en').kind, 'none');
+    }
+    for (const q of ['x=1 or x=2', '2x>0 and x<1', 'x+y=5 and xy=6 and x!=0', 'x+ = 2', '(x+1)^2']) assert.equal(run('check', { q }).worked, null, q);
+    assert.equal(run('equation', { q: 'x^2-1' }).practice, 'x^2-1 = 0');
+    assert.equal(run('equation', { q: 'x^2+1=0', complex: true }).practice, undefined);
+    assert.equal(run('equation', { q: 'sin(x)=0', interval: '[0;pi]' }).practice, undefined);
+});
+
+test('the three quadratic practice topics suggest different first moves without revealing the solutions', () => {
+    for (const [level, en, ru] of [
+        [1, /Add the equations/, /Сложите/],
+        [2, /twice equation/, /удвоенное/],
+        [3, /Subtract equation/, /Вычтите/],
+    ]) {
+        const task = randomTask('check', 42, 'quadratic-system-' + level);
+        assert.match(run('check', task.fields, 'en').hint, en);
+        assert.match(run('check', task.fields, 'ru').hint, ru);
+    }
+    assert.match(run('check', { q: 'x^2+y^2=9 and xy=0' }).hint, /product is zero/);
+});

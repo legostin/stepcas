@@ -1,6 +1,8 @@
 // What each mode of the demo asks for: its fields, the generator families behind «Random task», and hints.
 // Plain data with no engine import, so the page draws the form before the engine has loaded; run.js solves.
 
+import { PRACTICE_FAMILIES } from './practice.js';
+
 const V = { key: 'v', label: 'Variable', placeholder: 'x', size: 'xs' };
 
 export const NUMBER_OPS = [
@@ -44,22 +46,7 @@ export const MODES = [
     {
         id: 'check',
         label: 'Check steps',
-        families: [
-            'linear-eq',
-            'quadratic-eq',
-            'exp-eq',
-            'log-eq',
-            'radical-eq',
-            'rational-eq',
-            'abs-eq',
-            'linear-ineq',
-            'quad-ineq',
-            'rat-ineq',
-            'log-ineq',
-            'exp-ineq',
-            'nonlinear-system',
-            'quadratic-system',
-        ],
+        families: PRACTICE_FAMILIES,
         fields: [{ key: 'q', label: 'Problem first, then one step per line', placeholder: '2x + 3 = 7\n2x = 4\nx = 2', main: true, lines: 6, noPreview: true }],
         note: 'Join equations with “and” and cases with “or”. Indent steps after x=2: or 1). Blank lines are welcome anywhere.',
     },

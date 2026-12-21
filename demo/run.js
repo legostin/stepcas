@@ -2,6 +2,7 @@
 // run(mode, fields, lang) always returns a plain view (strings, numbers, arrays) that crosses postMessage.
 import * as E from '../src/index.js';
 import { MODE } from './modes.js';
+import { TOPICS, practiceInput, workedProblem } from './practice.js';
 
 const opt = (s) => (s == null || String(s).trim() === '' ? undefined : String(s).trim());
 
@@ -269,7 +270,15 @@ export function run(modeId, fields, lang = 'en') {
         ms,
         read: null,
     };
+    if (view.ok) {
+        const input = practiceInput(modeId, f, lang);
+        if (input) {
+            const start = E.checkSolution(input, { lang });
+            if (start.code === 'input' && workedProblem(start, input)?.mode === modeId) view.practice = input;
+        }
+    }
     if (modeId === 'check') {
+        view.worked = workedProblem(r, f.q);
         view.firstIssueLine = r.firstIssueLine ?? null;
         view.complete = r.complete ?? null;
         view.hint = texOf(r.hint);
@@ -298,11 +307,12 @@ export function run(modeId, fields, lang = 'en') {
 
 // ---------------------------------------------------------------- a generated task as the mode's fields
 
-export function randomTask(modeId, seed) {
+export function randomTask(modeId, seed, topicId, lang = 'en') {
     const mode = MODE[modeId];
     if (!mode?.families?.length) return null;
-    const family = mode.families[seed % mode.families.length];
-    const level = 1 + ((modeId === 'check' || modeId === 'system' ? Math.floor(seed / mode.families.length) : seed) % 3);
+    const topic = modeId === 'check' ? TOPICS.find((t) => t.id === topicId) : null;
+    const family = topic?.family ?? mode.families[seed % mode.families.length];
+    const level = topic?.level ?? 1 + ((modeId === 'check' || modeId === 'system' ? Math.floor(seed / mode.families.length) : seed) % 3);
     const t = E.generateTask(family, { seed, level });
     const s = (x) => (x == null ? '' : typeof x === 'string' ? x : E.toText(E.asNode(x), { lang: 'en' }));
     const f = { q: t.task };
@@ -318,5 +328,5 @@ export function randomTask(modeId, seed) {
         const m = t.task.match(/^sum\((.*),\s*(\w+),\s*([^,]+),\s*([^,]+)\)$/);
         if (m) Object.assign(f, { q: m[1], k: m[2], a: m[3], b: m[4] });
     }
-    return { fields: f, prompt: E.localize(t.prompt, 'en') };
+    return { fields: f, prompt: E.localize(t.prompt, lang) };
 }

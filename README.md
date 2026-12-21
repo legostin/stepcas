@@ -115,7 +115,11 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student try a new problem and open hints on demand.
+student choose from 17 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+Choose **New problem** for another task on that topic. **Hint** suggests one move.
+**Show worked solution** solves just the original problem and leaves the student's draft in place.
+From a supported equation, inequality or system, **Try this problem in Check steps** opens a fresh attempt
+in a separate tab.
 
 For separate cases use `or`. For equations that must hold together use `and`. Number the part you want to
 change and the other parts stay in place.

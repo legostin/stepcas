@@ -1,7 +1,7 @@
 // solve/coach — recognise explicit answers and suggest a next move without exposing the solver's result.
 
-import { freeVars, isConst, nodeSome, numValue } from '../core/ast.js';
-import { linearForm } from '../core/poly.js';
+import { add, freeVars, isConst, neg, nodeSome, numValue, pow } from '../core/ast.js';
+import { linearForm, Poly } from '../core/poly.js';
 import { msg } from '../i18n/index.js';
 import { texB } from './common.js';
 import { hasVariableDenominator } from './systemdomain.js';
@@ -66,6 +66,39 @@ function suggest(n) {
     return msg('solve.student.hint.answer');
 }
 
+// Give a move specific to the two equations, without revealing a coordinate.
+function quadraticHint(nodes) {
+    const [first, second] = nodes;
+    const variables = freeVars(first);
+    const residual = (n) => add(n.lhs, neg(n.rhs));
+    if (variables.length !== 2 || freeVars(second).length !== 2) return null;
+    for (const [i, n] of nodes.entries()) {
+        if (!product(n.lhs) || !numValue(n.rhs)) continue;
+        if (numValue(n.rhs).isZero()) return msg('solve.student.hint.part', { part: i + 1, move: msg('solve.student.hint.product') });
+        const other = nodes[1 - i];
+        const squares = other.lhs;
+        if (
+            n.lhs.args.length === 2 &&
+            n.lhs.args.every(variable) &&
+            numValue(other.rhs) &&
+            squares.type === 'add' &&
+            squares.args.length === 2 &&
+            squares.args.every((a) => a.type === 'pow' && variable(a.base) && numValue(a.exp)?.eq(2))
+        ) {
+            const formula = texB(pow(add(n.lhs.args), 2));
+            return msg('solve.student.hint.completeSquare', { first: 2 - i, second: i + 1, formula });
+        }
+    }
+    const difference = linearForm(add(residual(first), neg(residual(second))), variables);
+    if (difference && variables.some((v) => !difference.coeffs[v].isZero())) return msg('solve.student.hint.subtract');
+    const sum = add(residual(first), residual(second));
+    for (const v of variables) {
+        const p = Poly.fromNode(sum, v);
+        if (p && p.degree === 2) return msg('solve.student.hint.addSquares', { v });
+    }
+    return null;
+}
+
 function nonlinearHint(branches) {
     if (branches.some((b) => b.node.type === 'list')) return msg('solve.student.hint.pairs');
     for (const [i, { node }] of branches.entries()) {
@@ -82,7 +115,8 @@ function nonlinearHint(branches) {
             }
         }
     }
-    return branches.some((b) => linearForm(b.node, freeVars(b.node))) ? msg('solve.student.hint.isolate') : msg('solve.student.hint.quadratics');
+    if (branches.some((b) => linearForm(b.node, freeVars(b.node)))) return msg('solve.student.hint.isolate');
+    return quadraticHint(branches.map((b) => b.node)) ?? msg('solve.student.hint.quadratics');
 }
 
 export function nextHint(row, pending) {

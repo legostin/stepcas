@@ -26,6 +26,10 @@ export default {
             bothSigns: 'The square is positive. Consider both signs of the square root and separate the two cases with “or”.',
             pairs: 'Find the second coordinate for each root. Join the equations in each pair with “and” and separate the pairs with “or”.',
             isolate: 'Isolate a variable in the linear equation and substitute into the other one. Keep the linear equation for back substitution.',
+            completeSquare:
+                'Add twice equation %{second} to equation %{first}. The left side becomes $%{formula}$. Keep equation %{second}. If the square is positive, use both signs.',
+            subtract: 'Subtract equation 2 from equation 1. The quadratic terms cancel. Use the resulting linear equation for substitution.',
+            addSquares: 'Add the equations to get a quadratic in $%{v}$ alone. Replace equation 1 and keep equation 2.',
             quadratics: 'Try adding or subtracting equations to eliminate a term. Keep the other equation in the system.',
             part: 'Continue part %{part}. Start a new line with “%{part})”. %{move}',
             eliminate:

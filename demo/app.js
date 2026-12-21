@@ -3,6 +3,8 @@ import katex from 'https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.mjs';
 import { MODES, MODE } from './modes.js';
 import { EXAMPLES } from './examples.js';
 import { indentLines, lineBreak } from './indent.js';
+import { TOPICS } from './practice.js';
+import { tabsRu, labelsRu } from './labels.js';
 
 const $ = (sel) => document.querySelector(sel);
 const TIMEOUT_MS = 8000;
@@ -10,6 +12,7 @@ const TIMEOUT_MS = 8000;
 const state = {
     mode: 'equation',
     lang: 'en',
+    topic: '',
     fields: {}, // mode → the values typed in it, kept when switching tabs
 };
 
@@ -79,10 +82,12 @@ const values = () => (state.fields[state.mode] ??= {});
 const checking = () => state.mode === 'check';
 const bilingual = (en, ru) => (state.lang === 'ru' ? ru : en);
 
+const labelText = (label) => bilingual(label, labelsRu[label] ?? label);
+
 function renderTabs() {
     $('#tabs').innerHTML = MODES.map(
         (m) =>
-            `<button type="button" role="tab" data-mode="${m.id}" aria-selected="${m.id === state.mode}">${escape(m.id === 'check' ? bilingual(m.label, 'Проверка шагов') : m.label)}</button>`,
+            `<button type="button" role="tab" data-mode="${m.id}" aria-selected="${m.id === state.mode}">${escape(bilingual(m.label, tabsRu[m.id]))}</button>`,
     ).join('');
 }
 
@@ -90,10 +95,12 @@ function fieldHtml(fd, v) {
     const id = `f-${fd.key}`;
     const val = v[fd.key] ?? '';
     if (fd.type === 'check')
-        return `<label class="field check" data-key="${fd.key}"><input type="checkbox" id="${id}" name="${fd.key}" ${val ? 'checked' : ''}> ${escape(fd.label)}</label>`;
+        return `<label class="field check" data-key="${fd.key}"><input type="checkbox" id="${id}" name="${fd.key}" ${val ? 'checked' : ''}> ${escape(labelText(fd.label))}</label>`;
     if (fd.type === 'select') {
-        const opts = fd.options.map(([k, label]) => `<option value="${escape(k)}" ${String(val) === k ? 'selected' : ''}>${escape(label)}</option>`).join('');
-        return `<label class="field select" data-key="${fd.key}"><span>${escape(fd.label)}</span><select id="${id}" name="${fd.key}">${opts}</select></label>`;
+        const opts = fd.options
+            .map(([k, label]) => `<option value="${escape(k)}" ${String(val) === k ? 'selected' : ''}>${escape(labelText(label))}</option>`)
+            .join('');
+        return `<label class="field select" data-key="${fd.key}"><span>${escape(labelText(fd.label))}</span><select id="${id}" name="${fd.key}">${opts}</select></label>`;
     }
     const placeholder = escape((fd.main && mode().hint?.(v)) || fd.placeholder || '');
     // HTML consumes a newline immediately after the opening textarea tag.
@@ -101,7 +108,7 @@ function fieldHtml(fd, v) {
     const input = fd.lines
         ? `<textarea id="${id}" name="${fd.key}" rows="${rows}" placeholder="${placeholder}">\n${escape(val)}</textarea>`
         : `<input id="${id}" name="${fd.key}" value="${escape(val)}" placeholder="${placeholder}" autocapitalize="off" autocorrect="off">`;
-    return `<label class="field ${fd.main ? 'main' : fd.size || ''}" data-key="${fd.key}"><span>${escape(fd.label)}</span>${input}</label>`;
+    return `<label class="field ${fd.main ? 'main' : fd.size || ''}" data-key="${fd.key}"><span>${escape(labelText(fd.label))}</span>${input}</label>`;
 }
 
 function renderForm() {
@@ -121,11 +128,28 @@ function renderForm() {
 }
 
 function updateLabels() {
-    $('#random').textContent = checking() ? bilingual('New problem', 'Дать задачу') : 'Random task';
-    $('.solve').textContent = checking() ? bilingual('Check steps', 'Проверить шаги') : 'Solve';
-    $('.out-head h2').textContent = checking() ? bilingual('Feedback', 'Проверка') : 'Solution';
-    $('.examples h2').textContent = checking() ? bilingual('Examples', 'Примеры') : 'Examples';
+    document.documentElement.lang = state.lang;
+    $('.tagline').textContent = bilingual('a CAS that shows its work', 'пошаговая математика');
+    $('.intro p').textContent = bilingual(
+        'Get a worked solution or check your own steps. Choose a topic to practise in Check steps. All calculations run in your browser.',
+        'Откройте готовое решение или проверьте свои шаги. Для тренировки выберите тему во вкладке «Проверка шагов». Все вычисления идут в браузере.',
+    );
+    $('.top nav a').textContent = bilingual('Docs', 'Справка');
+    $('.install .copy').textContent = bilingual('Copy', 'Копировать');
+    $('.ask').setAttribute('aria-label', bilingual('Task', 'Задача'));
+    $('.lang').setAttribute('aria-label', bilingual('Language', 'Язык'));
+    $('#output').setAttribute('aria-label', bilingual('Solution', 'Решение'));
+    $('#random').textContent = checking() ? bilingual('New problem', 'Дать задачу') : bilingual('Random task', 'Случайная задача');
+    $('.solve').textContent = checking() ? bilingual('Check steps', 'Проверить шаги') : bilingual('Solve', 'Решить');
+    $('.out-head h2').textContent = checking() ? bilingual('Feedback', 'Проверка') : bilingual('Solution', 'Решение');
+    $('.examples h2').textContent = bilingual('Examples', 'Примеры');
+    $('.read-label').textContent = bilingual('Read as', 'Запись');
+    $('#practice-topic').hidden = !checking();
     if (!checking()) return;
+    $('#practice-topic span').textContent = bilingual('Next problem', 'Следующая задача');
+    const select = $('#topic');
+    select.replaceChildren(new Option(bilingual('All topics', 'Все темы'), ''), ...TOPICS.map((t) => new Option(t[state.lang], t.id)));
+    select.value = state.topic;
     $('[data-shift="left"]').textContent = bilingual('← Outdent', '← Уменьшить отступ');
     $('[data-shift="right"]').textContent = bilingual('Indent →', 'Увеличить отступ →');
     $('#f-q').setAttribute(
@@ -185,11 +209,11 @@ function exampleSuffix(m, f) {
     for (const fd of m.fields) {
         const val = f[fd.key];
         if (fd.main || val == null || val === '' || fd.key === 'v') continue;
-        if (fd.type === 'check') parts.push(fd.label.toLowerCase());
+        if (fd.type === 'check') parts.push(labelText(fd.label).toLowerCase());
         else if (fd.type === 'select') {
             if (fd.key === 'op' && m.id !== 'matrices' && m.id !== 'numbers' && m.id !== 'algebra') continue;
             parts.push(fd.options.find(([k]) => k === String(val))?.[1] ?? val);
-        } else parts.push(`${fd.label.toLowerCase()} ${val}`);
+        } else parts.push(`${labelText(fd.label).toLowerCase()} ${val}`);
     }
     return parts.join(' · ');
 }
@@ -202,8 +226,11 @@ function renderExamples() {
             const source = String(exampleFields(ex.f).q);
             const q = checking() && ex.ru ? source.split('\n')[0] + ' · ' + bilingual(ex.tag, ex.ru) : source.replace(/\n/g, checking() ? ' → ' : '; ');
             const suffix = exampleSuffix(m, ex.f);
-            const tag = checking() || suffix.toLowerCase().includes(ex.tag.toLowerCase()) ? '' : bilingual(ex.tag, ex.ru ?? ex.tag);
-            return `<button type="button" class="chip" data-example="${i}"><span class="chip-q">${escape(q)}</span>${suffix ? `<span class="chip-x">${escape(suffix)}</span>` : ''}${tag ? `<span class="chip-tag">${escape(tag)}</span>` : ''}</button>`;
+            const tag =
+                checking() || suffix.toLowerCase().includes(ex.tag.toLowerCase())
+                    ? ''
+                    : bilingual(ex.tag, ex.ru ?? (m.id === 'system' && ex.tag === 'linear' ? 'линейная' : (labelsRu[ex.tag] ?? ex.tag)));
+            return `<button type="button" class="chip" data-example="${i}"><span class="chip-q">${escape(q)}</span>${suffix ? `<span class="chip-x">${escape(labelText(suffix))}</span>` : ''}${tag ? `<span class="chip-tag">${escape(tag)}</span>` : ''}</button>`;
         })
         .join('');
 }
@@ -226,11 +253,13 @@ async function solve({ scroll = false } = {}) {
     status('');
     if (!fields[main.key]?.trim()) {
         $('#field-error').hidden = true;
-        $('#result').innerHTML = checking() ? '' : '<p class="muted">Type a task or pick an example.</p>';
+        $('#result').innerHTML = checking()
+            ? ''
+            : `<p class="muted">${bilingual('Type a task or pick an example.', 'Введите задачу или выберите пример.')}</p>`;
         $('#read').hidden = true;
         return;
     }
-    const slow = setTimeout(() => ticket === latest && status('Solving…'), 150);
+    const slow = setTimeout(() => ticket === latest && status(bilingual('Solving…', 'Решаем…')), 150);
     const res = await ask({ type: 'solve', mode: state.mode, fields, lang: state.lang });
     clearTimeout(slow);
     if (ticket !== latest) return;
@@ -253,10 +282,33 @@ function stepsHtml(steps) {
                 <div class="step-title">${inline(s.title)}${!s.verdict && s.rule && s.rule !== 'answer' ? `<span class="rule">${escape(s.rule)}</span>` : ''}</div>
                 ${s.tex ? `<div class="step-tex">${tex(s.tex, true)}</div>` : ''}
                 ${s.text ? `<p class="step-text">${inline(s.text)}</p>` : ''}
-                ${s.sub ? `<details class="sub"><summary>${s.sub.length === 1 ? 'Detail' : `${s.sub.length} details`}</summary>${stepsHtml(s.sub)}</details>` : ''}
+                ${s.sub ? `<details class="sub"><summary>${bilingual(s.sub.length === 1 ? 'Detail' : `${s.sub.length} details`, `Подробнее (${s.sub.length})`)}</summary>${stepsHtml(s.sub)}</details>` : ''}
             </li>`,
         )
         .join('')}</ol>`;
+}
+
+// Solving is opt-in. A disclosure uses only the original problem and leaves the draft in place.
+function workedExample(target) {
+    const details = $('#worked');
+    if (!details) return;
+    details.addEventListener('toggle', async () => {
+        if (!details.open || details.dataset.requested) return;
+        details.dataset.requested = 'yes';
+        const panel = details.querySelector('div');
+        panel.textContent = bilingual('Solving…', 'Решаем…');
+        const { view } = await ask({ type: 'solve', ...target, lang: state.lang });
+        if (!details.isConnected) return;
+        if (view?.ok) panel.innerHTML = stepsHtml(view.steps);
+        else panel.textContent = view?.reason ?? bilingual('The solver timed out.', 'Время решения истекло.');
+    });
+}
+
+function practiceLink(problem) {
+    if (!problem) return '';
+    // A new tab keeps a previous attempt in the checker intact.
+    const hash = new URLSearchParams({ m: 'check', q: problem + '\n', lang: state.lang });
+    return `<a class="practice-link" target="_blank" rel="noopener" href="#${escape(hash)}">${bilingual('Try this problem in Check steps', 'Попробовать в проверке шагов')} ↗</a>`;
 }
 
 function renderResult(res, fields) {
@@ -287,8 +339,10 @@ function renderResult(res, fields) {
         out.innerHTML = `<div class="card ${tone} review" role="status"><strong>${escape(title ?? v.reason)}</strong>
             ${line ? `<button type="button" class="ghost" data-edit="${line}">${escape(edit)}</button>` : ''}
             ${v.hint ? `<details class="sub hint"><summary>${bilingual('Hint', 'Подсказка')}</summary><p>${inline(v.hint)}</p></details>` : ''}
+            ${v.worked ? `<details id="worked" class="sub"><summary>${bilingual('Show worked solution', 'Показать решение')}</summary><div aria-live="polite"></div></details>` : ''}
             ${v.kind === 'incorrect' ? `<p class="muted small">${bilingual('Check the highlighted step in its case.', 'Проверьте выделенный шаг с учётом условий.')}</p>` : ''}
         </div>${v.steps.length ? stepsHtml(v.steps) : ''}`;
+        workedExample(v.worked);
         return;
     }
 
@@ -296,9 +350,9 @@ function renderResult(res, fields) {
         // a parse error points into the input; anything else is a task the engine cannot solve
         const unsupported = v.kind === 'unsupported' && v.pos == null;
         out.innerHTML = `<div class="card ${unsupported ? 'warn' : 'bad'}">
-            <div class="card-label">${unsupported ? 'No answer' : 'Can’t read this'}</div>
+            <div class="card-label">${unsupported ? bilingual('No answer', 'Нет ответа') : bilingual('Can’t read this', 'Ошибка ввода')}</div>
             <p>${inline(v.reason)}</p>
-            ${unsupported ? '<p class="muted small">The engine says so rather than guess. Try another form of the task.</p>' : ''}
+            ${unsupported ? `<p class="muted small">${bilingual('Try another form of the task.', 'Попробуйте другую запись задачи.')}</p>` : ''}
         </div>${v.steps.length ? stepsHtml(v.steps) : ''}`;
         return;
     }
@@ -306,10 +360,11 @@ function renderResult(res, fields) {
         .filter(Boolean)
         .join('');
     out.innerHTML = `<div class="card answer">
-            <div class="card-label">Answer ${meta}</div>
+            <div class="card-label">${bilingual('Answer', 'Ответ')} ${meta}</div>
             <div class="answer-tex">${v.answerTex ? tex(v.answerTex, true) : escape(v.answerText ?? '')}</div>
             ${v.extras.map((x) => `<div class="extra"><span>${escape(x.label)}</span>${tex(x.tex, false)}</div>`).join('')}
-            ${v.answerText ? `<div class="plain"><code>${escape(v.answerText)}</code><button type="button" class="copy small" data-text="${escape(v.answerText)}">Copy</button></div>` : ''}
+            ${v.answerText ? `<div class="plain"><code>${escape(v.answerText)}</code><button type="button" class="copy small" data-text="${escape(v.answerText)}">${bilingual('Copy', 'Копировать')}</button></div>` : ''}
+            ${practiceLink(v.practice)}
         </div>
         ${stepsHtml(v.steps)}`;
 }
@@ -339,6 +394,7 @@ function saveHash() {
     const p = new URLSearchParams({ m: state.mode });
     for (const [k, val] of Object.entries(values())) p.set(k, val === true ? '1' : val);
     if (state.lang !== 'en') p.set('lang', state.lang);
+    if (checking() && state.topic) p.set('topic', state.topic);
     history.replaceState(null, '', `#${p}`);
 }
 
@@ -348,6 +404,7 @@ function loadHash() {
     if (p.get('lang') === 'ru') state.lang = 'ru';
     if (!MODE[m]) return false;
     state.mode = m;
+    state.topic = TOPICS.find((t) => t.id === p.get('topic'))?.id ?? '';
     const f = {};
     for (const fd of MODE[m].fields) if (p.has(fd.key)) f[fd.key] = fd.type === 'check' ? true : p.get(fd.key);
     state.fields[m] = f;
@@ -368,8 +425,13 @@ function switchMode(id) {
 function setLang(lang) {
     state.lang = lang;
     renderTabs();
-    updateLabels();
-    renderExamples();
+    if (checking()) {
+        updateLabels();
+        renderExamples();
+    } else {
+        readForm();
+        renderForm();
+    }
     for (const b of document.querySelectorAll('.lang button')) b.setAttribute('aria-pressed', String(b.dataset.lang === lang));
     solve();
 }
@@ -378,7 +440,7 @@ async function copy(text, button) {
     try {
         await navigator.clipboard.writeText(text);
         const was = button.textContent;
-        button.textContent = 'Copied';
+        button.textContent = bilingual('Copied', 'Скопировано');
         setTimeout(() => (button.textContent = was), 1200);
     } catch {}
 }
@@ -467,10 +529,20 @@ function wire() {
         fill(exampleFields(EXAMPLES[state.mode][Number(b.dataset.example)].f));
         solve({ scroll: true });
     });
+    window.matchMedia('(max-width: 979px)').addEventListener('change', ({ matches }) => {
+        if (checking()) $('.examples').open = !matches;
+    });
+    $('#topic').addEventListener('change', () => {
+        state.topic = $('#topic').value;
+        readForm();
+        saveHash();
+    });
     $('#random').addEventListener('click', async () => {
         const mode = state.mode;
-        const res = await ask({ type: 'random', mode, seed: Math.floor(Math.random() * 1e9) });
-        if (!res.task || mode !== state.mode) return;
+        const topic = state.topic;
+        const submitted = $('#f-q').value;
+        const res = await ask({ type: 'random', mode, topic, lang: state.lang, seed: Math.floor(Math.random() * 1e9) });
+        if (!res.task || mode !== state.mode || topic !== state.topic || submitted !== $('#f-q').value) return;
         if (checking()) {
             fill(exampleFields({ q: res.task.fields.q + '\n' }));
             solve();
@@ -481,7 +553,7 @@ function wire() {
         }
         fill(res.task.fields);
         solve({ scroll: true });
-        status(`Generated: ${res.task.prompt}`);
+        status(res.task.prompt);
     });
     document.querySelector('.lang').addEventListener('click', (e) => {
         const b = e.target.closest('[data-lang]');
