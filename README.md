@@ -537,6 +537,18 @@ resulting points in the original equations. The JavaScript solver uses squaring 
 A wrong answer counts against the engine. A refusal only counts as unsolved. New methods check their answers by
 substituting them back.
 
+### Grading student work
+
+Run `npm run bench:student` to reproduce the [student work report](bench/STUDENT.md).
+The suite checks each transition, the first issue line and whether a derivation is finished.
+It includes a wrong intermediate step followed by the right answer, a missing case and a squaring
+step that needs a later check. The expected verdicts are specified independently of the solver.
+
+On this suite, [the earlier version](https://github.com/legostin/stepcas/commit/8c0f92e132fa4ef85bc020891702ac715848ab9c)
+matched 288 of 448 submissions. [The version with substitutions](https://github.com/legostin/stepcas/commit/81a2a6d83f4d259652c9beae8b55027361150202)
+matched all 448. The difference comes from the templates that use substitutions. These are 28 synthetic
+templates with eight choices of constants in two languages. The figures describe those templates only.
+
 ## How it compares
 
 The other open-source projects with step-by-step output, as their own READMEs describe them in November 2026:

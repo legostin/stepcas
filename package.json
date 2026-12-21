@@ -22,6 +22,7 @@
   "scripts": {
     "test": "node --test test/*.test.cjs",
     "bench": "node bench/run.mjs",
+    "bench:student": "node bench/student.mjs",
     "bench:verify": "bench/.venv/bin/python bench/verify.py",
     "lint": "eslint .",
     "snapshot": "node bench/snapshot.mjs",
@@ -31,7 +32,7 @@
     "format:check": "prettier --check \"src/**/*.js\" \"test/**/*.cjs\" \"bench/**/*.mjs\" \"scripts/**/*.mjs\" \"demo/**/*.{js,html,css}\" eslint.config.js",
     "types": "tsc -p tsconfig.types.json",
     "types:check": "npm run types && tsc -p test/types/tsconfig.json",
-    "check": "npm run lint && npm run format:check && npm test && npm run types:check && node bench/gen.mjs --check && npm run snapshot:verify",
+    "check": "npm run lint && npm run format:check && npm test && npm run types:check && node bench/gen.mjs --check && npm run bench:student -- --check && npm run snapshot:verify",
     "prepare": "npm run types"
   },
   "engines": {

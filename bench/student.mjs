@@ -1,0 +1,188 @@
+// Whole student submissions. Expected marks come from the constructions below,
+// independently of the solver, the demo catalog and the task generators.
+import fs from 'node:fs';
+import { checkSolution } from '../src/index.js';
+
+const pass = (text) => ({ text, kind: 'correct' });
+const wrong = (text) => ({ text, kind: 'incorrect' });
+const pending = (text) => ({ text, kind: 'conditional' });
+
+function submissions(a, lang) {
+    const b = a + 2,
+        sum = a + b,
+        product = a * b,
+        A = a * a,
+        B = b * b;
+    const and = lang === 'ru' ? 'и' : 'and',
+        or = lang === 'ru' ? 'или' : 'or',
+        letWord = lang === 'ru' ? 'пусть' : 'let';
+    const tasks = [];
+    function add(topic, expected, problem, ...lines) {
+        tasks.push({ topic, expected, problem, lines });
+    }
+    // A correct final line cannot repair an earlier sign mistake.
+    const linear = '2x+' + a + '=' + 3 * a;
+    add('Linear equations', 'finished', linear, pass('2x=' + 2 * a), pass('x=' + a));
+    add('Linear equations', 'progress', linear, pass('2x=' + 2 * a));
+    add('Linear equations', 'incorrect', linear, wrong('2x=' + 4 * a), wrong('x=' + a));
+    add('Linear equations', 'invalid', linear, { text: '2x+ =' + a, kind: 'invalid' });
+    const productEq = 'x(x-' + a + ')=0';
+    add('Zero factors', 'finished', productEq, pass('x=0 ' + or + ' x-' + a + '=0'), pass('2) x=' + a));
+    add('Zero factors', 'incorrect', productEq, wrong('x-' + a + '=0'), pass('x=' + a));
+    add('Zero factors', 'incorrect', productEq, wrong('t=1/x'));
+    const negative = '-2x>' + 2 * a;
+    add('Inequalities', 'finished', negative, pass('x<-' + a));
+    add('Inequalities', 'incorrect', negative, wrong('x>-' + a));
+    add('Inequalities', 'incorrect', negative, wrong('x<=-' + a));
+    // The extra solution 1-a is negative since a >= 2.
+    const rootEq = 'sqrt(x+' + (A - a) + ')=x';
+    const square = pending('x+' + (A - a) + '=x^2');
+    add('Squaring', 'conditional', rootEq, square);
+    add('Squaring', 'finished', rootEq, square, pass('x=' + a));
+    add('Squaring', 'incorrect', rootEq, square, wrong('x=' + (1 - a)));
+    const fraction = '(x^2-' + A + ')/(x-' + a + ')=' + 2 * a;
+    add('Denominator restrictions', 'finished', fraction, pass('x+' + a + '=' + 2 * a + '; x!=' + a), pass('∅'));
+    add('Denominator restrictions', 'incorrect', fraction, wrong('x+' + a + '=' + 2 * a), pass('x=' + a));
+    // A and B are positive, distinct and have two real square roots each.
+    const quartic = 'x^4-' + (A + B) + 'x^2+' + A * B + '=0';
+    const t = pass(letWord + ' t=x^2');
+    const quadratic = pass('t^2-' + (A + B) + 't+' + A * B + '=0');
+    const alternatives = pass('t=' + A + ' ' + or + ' t=' + B);
+    const cases = [t, quadratic, alternatives, pass('t=' + A + ':'), pass('  x=±' + a), pass('t=' + B + ':')];
+    add('Substitution in equations', 'finished', quartic, ...cases, pass('  x=±' + b));
+    add('Substitution in equations', 'incorrect', quartic, ...cases, wrong('  x=' + b));
+    add('Substitution in equations', 'progress', quartic, t, quadratic, alternatives);
+    add('Substitution in equations', 'incorrect', quartic, t, wrong('t^2-' + (A + B + 1) + 't+' + A * B + '=0'));
+    const range = quartic.replace('=0', '<=0');
+    add('Substitution in inequalities', 'finished', range, t, pass('t∈[' + A + ';' + B + ']'), pass('[-' + b + ';-' + a + ']∪[' + a + ';' + b + ']'));
+    add('Substitution in inequalities', 'incorrect', range, t, wrong('t∈(' + A + ';' + B + ']'));
+    const system = 'x+y=' + sum + ' ' + and + ' xy=' + product;
+    const reduce = [pass('1) y=' + sum + '-x'), pass('2) x(' + sum + '-x)=' + product)];
+    const first = [...reduce, pass('x=' + a + ':'), pass('  y=' + b)];
+    add('Nonlinear cases', 'finished', system, ...first, pass('x=' + b + ':'), pass('  y=' + a));
+    add('Nonlinear cases', 'incorrect', system, ...first, pass('x=' + b + ':'), wrong('  y=' + b));
+    add('Nonlinear cases', 'conditional', system, ...reduce, pending('x=' + a + ':'), pass('  y=' + b));
+    const radicals = 'sqrt(x)+sqrt(y)=' + sum + ' ' + and + ' sqrt(x)-sqrt(y)=-2';
+    const letters = [
+        pass('u=sqrt(x)'),
+        pass('v=sqrt(y)'),
+        pass('u+v=' + sum + ' ' + and + ' u-v=-2'),
+        pass('1) 2u=' + 2 * a),
+        pass('1) u=' + a),
+        pass('2) v=' + b),
+    ];
+    add('Two substitutions', 'progress', radicals, ...letters);
+    add('Two substitutions', 'finished', radicals, ...letters, pass('1) x=' + A), pass('2) y=' + B));
+    add('Two substitutions', 'incorrect', radicals, ...letters, wrong('1) x=' + a));
+    // A periodic restriction on an infinite domain cannot be graded as a finite list.
+    add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=0', kind: 'unsupported' });
+    return tasks;
+}
+
+const outcomes = {
+    finished: ['correct', true, true],
+    progress: ['correct', true, false],
+    incorrect: ['incorrect', false, false],
+    conditional: ['conditional', null, false],
+    invalid: ['invalid', null, null],
+    unsupported: ['unsupported', null, null],
+};
+
+function evaluate({ problem, lines, expected }, a, lang) {
+    const input = [problem];
+    const marks = lines.map(({ text, kind }, i) => {
+        if ((a + i) % 3 === 0) input.push('  ');
+        input.push(text);
+        return { kind, line: input.length };
+    });
+    const source = input.join(a % 2 ? '\r\n' : '\n');
+    const [kind, valid, complete] = outcomes[expected];
+    const first = marks.find((m) => m.kind === kind)?.line;
+    const issue = kind === 'correct' ? null : first;
+    const r = checkSolution(source, { lang, steps: false });
+    const actual = r.checks.map(({ kind, line }) => ({ kind, line }));
+    const matched = marks.filter((m, i) => m.kind === actual[i]?.kind && m.line === actual[i]?.line).length;
+    const verdict = r.kind === kind && r.valid === valid && r.complete === complete;
+    const located = r.firstIssueLine === issue;
+    const exact = verdict && located && matched === marks.length && actual.length === marks.length;
+    return { source, marks, actual, matched, verdict, located, exact, issue, received: r.firstIssueLine, kind: r.kind, complete: r.complete };
+}
+
+const groups = new Map();
+const failures = [];
+for (const lang of ['en', 'ru'])
+    for (let a = 2; a <= 9; a++) {
+        for (const [i, t] of submissions(a, lang).entries()) {
+            const result = evaluate(t, a, lang);
+            if (!result.exact) failures.push({ id: [lang, a, i + 1].join('-'), topic: t.topic, expected: t.expected, ...result });
+            for (const key of [t.topic, 'Total']) {
+                if (!groups.has(key)) groups.set(key, { count: 0, exact: 0, lines: 0, matched: 0, verdict: 0, issues: 0, located: 0 });
+                const g = groups.get(key);
+                g.count++;
+                g.exact += Number(result.exact);
+                g.verdict += Number(result.verdict);
+                g.lines += result.marks.length;
+                g.matched += result.matched;
+                if (t.expected === 'incorrect') {
+                    g.issues++;
+                    g.located += Number(result.located && result.kind === 'incorrect');
+                }
+            }
+        }
+    }
+
+const total = groups.get('Total');
+console.log(
+    'Student work: ' +
+        total.exact +
+        '/' +
+        total.count +
+        ' submissions, ' +
+        total.matched +
+        '/' +
+        total.lines +
+        ' transitions, ' +
+        total.located +
+        '/' +
+        total.issues +
+        ' first errors located.',
+);
+if (failures.length) {
+    fs.mkdirSync(new URL('./out/', import.meta.url), { recursive: true });
+    fs.writeFileSync(new URL('./out/student-failures.json', import.meta.url), JSON.stringify(failures, null, 2) + '\n');
+    console.error('First mismatch', failures[0]);
+    process.exitCode = 1;
+}
+
+function tableRow(topic, g) {
+    const rate = (n, total) => (total ? n + '/' + total : '—');
+    return '| ' + [topic, rate(g.exact, g.count), rate(g.verdict, g.count), rate(g.matched, g.lines), rate(g.located, g.issues)].join(' | ') + ' |';
+}
+
+const report = [
+    '# StepCAS student work benchmark',
+    '',
+    'Run `npm run bench:student` to grade the suite. Regenerate this file with `npm run bench:student -- --write`.',
+    '',
+    'The suite uses ' + submissions(2, 'en').length + ' hand-labelled templates, eight choices of constants per template and both English and Russian input.',
+    'These are synthetic submissions. Translations and parameter variations share mathematical structure.',
+    'The results measure regression coverage on these examples. They do not estimate accuracy on classroom work.',
+    '',
+    '| Topic | Full matches | Final verdicts | Step verdicts | First errors located |',
+    '|---|---:|---:|---:|---:|',
+    ...[...groups].filter(([k]) => k !== 'Total').map(([k, g]) => tableRow(k, g)),
+    tableRow('**Total**', total),
+    '',
+    '- A full match requires every step, the final verdict and the first issue line to agree with the labels.',
+    '- The final verdict includes validity and whether the solution is complete. A valid intermediate result can still need work.',
+    '- Each transition must have the expected verdict and physical line number. The inputs include blank lines, indentation and both LF and CRLF.',
+    '- First errors count only submissions with mathematical errors. Pending checks, invalid input and unsupported problems are scored separately from mistakes.',
+    '- Labels come from the constructions in [student.mjs](student.mjs). The suite omits feedback wording and does not use the solver to generate labels.',
+    '',
+].join('\n');
+const target = new URL('./STUDENT.md', import.meta.url);
+if (process.argv.includes('--write')) fs.writeFileSync(target, report);
+if (process.argv.includes('--check') && fs.readFileSync(target, 'utf8') !== report) {
+    console.error('Student report changed. Inspect the failures or regenerate the report after reviewing changes to the suite.');
+    process.exitCode = 1;
+}
