@@ -13,3 +13,4 @@
 export { limit } from './limit.js';
 export { taylorPolynomial, taylorRemainderBound } from './taylor.js';
 export { limitWork } from './work.js';
+export { sameValue } from './local.js';

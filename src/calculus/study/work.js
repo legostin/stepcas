@@ -3,10 +3,13 @@ import { nodeSize, freeVars } from '../../core/ast.js';
 import { parse } from '../../core/parse.js';
 import { toTex } from '../../core/print.js';
 import { eachLanguage, msg, wordsPattern } from '../../i18n/index.js';
-import { comparable, functionAssertion, IntervalSet, intervalTex, parseIntervalSet, workLine } from '../../solve/index.js';
+import { comparable, functionAssertion, IntervalSet, intervalTex, parseIntervalSet, workLine, selectArcs } from '../../solve/index.js';
 import { checkExpr } from '../display.js';
 import { compareFormula } from '../derivative/index.js';
 import { studyProfile } from './profile.js';
+
+import { cycleOf } from './waves.js';
+import { repeatClaim, periodClaim, limitClaim, horizontalClaim, analyticClaim, sameEndpoints } from './claims.js';
 
 const tell = (key, params) => msg(`calculus.study.${key}`, params);
 const result = (kind, key, extra = {}, params) => ({ kind, code: 'study-' + key, feedback: tell(key, params), ...extra });
@@ -56,6 +59,15 @@ function compareSet(ctx, row, key, expected, raw, label) {
     if (!expected) return unknown();
     const { lang, v, scope, known, branch } = ctx;
     if (branch && key === 'range') return unknown();
+    if (ctx.p.period && key !== 'range') {
+        if (!branch) {
+            const verdict = repeatClaim(ctx, row, expected, raw);
+            if (verdict.kind === 'correct') known.add(key);
+            return verdict;
+        }
+        expected = selectArcs(cycleOf(expected, ctx.p.period), scope);
+        if (!expected) return unknown();
+    }
     const variable = key === 'range' ? 'y' : v;
     let got;
     try {
@@ -68,15 +80,18 @@ function compareSet(ctx, row, key, expected, raw, label) {
     }
     row.set = got;
     row.formula ??= eachLanguage((l) => (label ?? labels[key] ?? '\\text{' + tell(key).in(l) + '}') + '\\colon ' + intervalTex(got, l));
-    if (!comparable(got, expected) || !comparable(got, scope)) return unknown();
+    if (!comparable(got, scope)) return unknown();
+    const exact = !comparable(got, expected);
+    const same = exact && ctx.graph.analytic ? sameEndpoints(got, expected.intersect(scope)) : null;
+    if (exact && same === null) return unknown();
     const target = expected.intersect(scope);
     const lost = target.minus(got),
         added = got.minus(target);
-    if (!lost.isEmpty() || !added.isEmpty()) {
+    if (exact ? !same : !lost.isEmpty() || !added.isEmpty()) {
         const error =
             {
                 range: 'wrongRange',
-                domain: 'wrongDomain',
+                domain: ctx.graph.analytic ? 'wrongGuard' : 'wrongDomain',
                 slopeDomain: 'wrongSlopeDomain',
                 increasing: 'wrongVariation',
                 decreasing: 'wrongVariation',
@@ -85,7 +100,7 @@ function compareSet(ctx, row, key, expected, raw, label) {
                 minima: 'wrongExtrema',
                 inflections: 'wrongInflection',
                 holes: 'wrongBreak',
-                poles: 'wrongBreak',
+                poles: ctx.graph.analytic ? 'wrongPole' : 'wrongBreak',
                 critical: 'wrongCritical',
                 stationary: 'wrongCritical',
                 zeros: 'wrongZeros',
@@ -100,6 +115,7 @@ function equation(ctx, row, key, rhs) {
     const { p, v, lang } = ctx;
     if (ctx.branch) return unknown();
     const asym = key === 'asymptote';
+    if (asym && p.horizontal) return horizontalClaim(ctx, row, rhs);
     const expected = asym ? p.asymptote : p.secondDerivative;
     if (!expected) return asym && !ctx.graph.radical && ctx.graph.joins.isEmpty() ? result('incorrect', 'wrongLine') : unknown();
     const domain = asym ? IntervalSet.all() : Object.values(p.secondSigns).reduce((a, b) => a.union(b));
@@ -135,26 +151,34 @@ function check(item, ctx, row) {
         if (!item.children.length || ctx.branch) return invalid();
         const scope = parseIntervalSet(s, lang, v);
         row.formula = eachLanguage((l) => v + '\\in ' + intervalTex(scope, l));
-        if (!comparable(scope, p.domain)) return unknown();
-        if (scope.intersect(p.domain).isEmpty()) return result('incorrect', 'emptyCase');
+        const full = p.period ? selectArcs(cycleOf(p.domain, p.period), scope) : p.domain;
+        if (!full || !comparable(scope, full)) return unknown();
+        if (scope.intersect(full).isEmpty()) return result('incorrect', 'emptyCase');
         row.header = true;
         ctx.child = { ...ctx, scope, branch: item.line, query: null };
         return pass('branch');
     }
+    const limit = /^lim\s*\((.+)\)\s*=\s*(.+)$/i.exec(s);
+    if (limit) return limitClaim(ctx, row, limit);
     const sign = /^f('*)\s*(?:\(\s*([a-z])\s*\))?\s*(=|[<>]=?)\s*0(?:\s*(?::|=>|⇒|⇔)\s*(.+))?$/.exec(s);
-    if (sign && (sign[4] || sign[2] || sign[3] !== '=')) return signClaim(ctx, row, sign);
-    const namedLine = /^(.+?)\s*(?:=|:|∈)\s*(.+)$/.exec(s) ?? /^([↗↘→])\s+(.+)$/.exec(s);
+    if (sign && (!sign[2] || sign[2] === v) && (sign[4] || sign[2] || sign[3] !== '=')) return signClaim(ctx, row, sign);
+    const namedLine = /^([↗↘→])\s+(.+)$/.exec(s) ?? /^(.+?)\s*(?:=|:|∈)\s*(.+)$/.exec(s);
     if (namedLine) {
+        if (namedLine[1] === 'T' || words('period').test(namedLine[1])) return periodClaim(ctx, row, namedLine[2]);
         const key = nameOf(namedLine[1], v);
         if (key === 'asymptote') return equation(ctx, row, key, namedLine[2].replace(/^y\s*=\s*/, ''));
         if (key) return compareSet(ctx, row, key, key === 'zeros' ? p.signs?.zero : p[key], namedLine[2]);
     }
     const second = /^f''\s*(?:\(\s*([a-z])\s*\))?\s*=\s*(.+)$/.exec(s);
+    if (ctx.graph.analytic && /^f''/.test(s)) return analyticClaim(s.replace(/^f''\s*=/, "f''(" + v + ')='), ctx, row);
     if (second) return second[1] && second[1] !== v ? invalid() : equation(ctx, row, 'second', second[2]);
     const written = s.replace(/^f('?)\s*=/, 'f$1(' + v + ')=');
     if (/^(?:f'?|max|min)\s*\(/.test(written)) {
         const chain = /^f'\s*\(\s*([a-z])\s*\)\s*=\s*(.+)\s*=\s*0$/.exec(written);
-        const claim = functionAssertion(chain?.[1] === v ? written.slice(0, written.lastIndexOf('=')).trim() : written, ctx.graph, v, lang, ctx.scope);
+        const expression = chain?.[1] === v ? written.slice(0, written.lastIndexOf('=')).trim() : written;
+        const claim = ctx.graph.analytic
+            ? { row: {}, result: analyticClaim(expression, ctx, row) }
+            : functionAssertion(expression, ctx.graph, v, lang, ctx.scope);
         if (!claim) return invalid();
         Object.assign(row, claim.row);
         const verdict = claim.result;

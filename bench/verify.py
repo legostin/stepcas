@@ -1056,6 +1056,11 @@ def verify_study(t, v):
     f = ev(t['task'])
     excluded = Union(*(solveset(ev(d), v, S.Reals) for d in t['denominators']))
     domain = continuous_domain(f, v, S.Reals) - excluded
+    period = ev(t['period']) if t.get('period') else None
+    if period is not None:
+        if period <= 0 or sp.trigsimp(f.subs(v, v + period) - f) != 0:
+            return 'MISMATCH', 'invalid shift'
+        domain = domain.intersect(Interval.Ropen(0, period))
     # singularities also finds removable discontinuities before cancellation.
     poles = sp.singularities(sp.cancel(f), v)
     got = {'domain': domain, 'poles': poles, 'holes': excluded - poles}
@@ -1091,6 +1096,8 @@ def verify_study(t, v):
             signs.setdefault(right, {})['left'] = slope
             branches.append((left, right, slope))
 
+    if period is not None and S.Zero in domain:
+        signs[S.Zero]['left'] = signs[period]['left']
     maxs, mins = [], []
     for c in cuts:
         if c not in domain:

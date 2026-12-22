@@ -20,8 +20,8 @@ export const tabsRu = {
 };
 
 export const labelsRu = {
-    'Use maximal open intervals. Only strict interior extrema count. Move the horizontal line to explore the range.':
-        'Пишите максимальные открытые промежутки. Учитывайте только строгие внутренние экстремумы. Двигайте горизонтальную прямую, чтобы исследовать область значений.',
+    'Use maximal open intervals and strict interior extrema. For periodic functions use k ∈ Z in your answer. The graph shows one period.':
+        'Пишите максимальные открытые промежутки и строгие внутренние экстремумы. Для периодических функций укажите в ответе k ∈ Z. График показывает один период.',
     Equation: 'Уравнение',
     Inequality: 'Неравенство',
     Variable: 'Переменная',

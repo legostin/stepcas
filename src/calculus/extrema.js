@@ -265,7 +265,7 @@ export function extremePoints(fIn, v = 'x', opts = {}) {
     // over a nearby critical point, or miss a corner whose derivative never vanishes.
     if (!opts.range) {
         const study = studyFunction(fIn, v, { steps: wantSteps });
-        if (study.kind !== 'unsupported') {
+        if (study.kind !== 'unsupported' && !study.period) {
             const critical = study.points
                 .filter((p) => study.critical.contains(p.at))
                 .map((p) => ({ x: p.at, y: p.value, approx: approx(p.value), kind: p.extremum ?? 'none' }));

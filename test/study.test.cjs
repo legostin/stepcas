@@ -167,7 +167,7 @@ test('claims keep exclusions and report exact missing and extra sets, even for t
 });
 
 test('unsupported or invalid studies never silently become sample-based verdicts', () => {
-    for (const s of ['sin(x)', 'x+y', '1/(x-x)', 'x^(2/3)', 'sqrt(-x^2-1)']) {
+    for (const s of ['sin(x^2)', 'x+y', '1/(x-x)', 'x^(2/3)', 'sqrt(-x^2-1)']) {
         assert.equal(E.studyFunction(s).kind, 'unsupported', s);
         assert.equal(E.checkStep('study(' + s + ')', 'D(f)=R').kind, 'unsupported', s);
     }

@@ -902,6 +902,20 @@ test('student studies locate the first mistake in the original text and keep the
         ['Confusing the two domains', 3],
         ['A false zero after squaring', 2],
         ['A minimum that is only a limit', 3],
+        ['A lost minus sign in the exponent', 4],
+        ['An unattained lower bound', 3],
+        ['The wrong limit of a logistic curve', 3],
+        ['A decimal in place of an exact maximum', 3],
+        ['Approaching zero from the wrong side', 3],
+        ['A logarithm at an excluded point', 3],
+        ['A positive log argument is required', 2],
+        ['A negative factor in a derivative', 3],
+        ['Only one sine maximum was recorded', 4],
+        ['Half a period is missing', 2],
+        ['A closed endpoint on a rising arc', 3],
+        ['A missing family of inflections', 3],
+        ['The tangent poles have been restored', 2],
+        ['A wrong sine maximum in a complete study', 4],
     ]);
     const studies = EXAMPLES.check.filter((e) => e.f.q.startsWith('study('));
     assert.ok(studies.length >= 36);

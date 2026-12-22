@@ -58,6 +58,9 @@ function makePlot(result, x, a, lang) {
     // Evaluate exact boundary heights once. Re-evaluating sqrt(2-x²) at a
     // rounded ±sqrt(2) can make the radicand slightly negative.
     const heights = new Map(points.map((p) => [evaluate(p.at), evaluate(p.value)]));
+    // A finite one-sided limit closes the drawn curve, without creating
+    // a solution at an excluded endpoint. Only certified points count.
+    for (const t of result.limits ?? []) if (typeof t.at !== 'string' && typeof t.value !== 'string') heights.set(evaluate(t.at), evaluate(t.value));
     const f = (v) => heights.get(v) ?? evaluate(expr, { [x]: v });
     const cuts = pieces
         .flatMap((p) => [p.lo, p.hi])
@@ -132,7 +135,20 @@ function makePlot(result, x, a, lang) {
         curves.push(curve);
     }
     const start = study ? states.findIndex((s) => s.dots.some((d) => d.extremum)) : states.findIndex((s) => s.answer);
-    return { study, x, a, xmin, xmax, ymin, ymax, curves, holes, states, start: start < 0 ? Math.floor(states.length / 2) : start };
+    return {
+        study,
+        period: result.period ? toText(result.period, { lang }) : null,
+        x,
+        a,
+        xmin,
+        xmax,
+        ymin,
+        ymax,
+        curves,
+        holes,
+        states,
+        start: start < 0 ? Math.floor(states.length / 2) : start,
+    };
 }
 
 export function levelPlot(result, fields, lang) {

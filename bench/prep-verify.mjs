@@ -44,6 +44,7 @@ for (const t of tasks) {
         if (t.op === 'study') {
             // SymPy may cancel a factor while constructing an expression.
             // Retain the original denominator restrictions separately.
+            if (t.period) o.period = toSympy(E.parse(t.period));
             o.denominators = [];
             E.nodeSome(E.parse(t.task), (n) => {
                 if (n.type === 'div') o.denominators.push(toSympy(n.den));

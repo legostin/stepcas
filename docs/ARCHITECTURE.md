@@ -440,6 +440,13 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   boundary heights. `calculus/study/work.js` checks each global or local claim against
   this original partition. The demo uses exact counts and range membership with
   numerical coordinates only for the drawing.
+  `calculus/study/elementary.js` reduces signs to polynomial charts by an invertible
+  change of variable or a positive factor. It keeps original exclusions before
+  cancelling. `order.js` uses outward-rounded bounds for elementary heights when
+  exact simplification alone cannot separate them. `waves.js` clips periodic
+  charts to [0,T). `branches.js` combines monotone images with attained points
+  and compares the slopes across the seam. `claims.js` compares periodic answers
+  over a common period and checks limits and point values on the original domain.
   For limits, `calculus/limit/expansion.js` takes each real direction separately.
   It uses a positive parameter h with distance h⁶ or reciprocal distance h⁶ at
   infinity. Integer powers of h can then represent square and cube roots.

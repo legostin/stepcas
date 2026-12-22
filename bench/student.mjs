@@ -274,6 +274,67 @@ function studySubmissions(a, lang, add) {
         dy = "f'=3x^2-" + 3 * b,
         outer = '(-inf;-' + a + ') U (' + a + ';inf)',
         inner = '(-' + a + ';' + a + ')';
+    // Check each wrong intermediate claim even when followed by a repair.
+    const expStudy = (...args) => record('Exponential variation', ...args);
+    const product = a + '*x*exp(-x)',
+        expSlope = "f'=" + a + '*(1-x)*exp(-x)';
+    const peak = ['max=1', low, inc + 'x<1', dec + 'x>1', 'E(f)=(-inf;' + a + '/e]'];
+    expStudy('finished', product, all, expSlope, 'max(1)=' + a + '/e', ...peak);
+    expStudy('finished', product, all, 'lim(+inf)=0', bend + 2, ...peak);
+    expStudy('progress', product, all, expSlope, "f'(x)=0", 'x=1');
+    expStudy('incorrect', product, wrong("f'=" + a + '*(1+x)*exp(-x)'), expSlope, ...peak);
+    expStudy('incorrect', product, wrong('max(1)=' + a + '/e+1/10^24'), 'max(1)=' + a + '/e');
+    expStudy('incorrect', product, all, wrong('lim(-inf)=0'), 'lim(+inf)=0');
+    expStudy('incorrect', product, expSlope, wrong(bend + 1), bend + 2);
+    expStudy('incorrect', product, all, wrong('E(f)=(0;' + a + '/e]'), peak.at(-1));
+    const bell = a + '*exp(-x^2)';
+    expStudy('finished', bell, all, inc + 'x<0', dec + 'x>0', 'max=0', low, 'E(f)=(0;' + a + ']');
+    expStudy('incorrect', bell, wrong('E(f)=[0;' + a + ']'), 'E(f)=(0;' + a + ']');
+    const logistic = a + '/(1+exp(-x))',
+        limit = 'lim(+inf)=' + a;
+    expStudy('finished', logistic, all, inc + 'R', dec + '∅', low, high, 'lim(-inf)=0', limit, 'E(f)=(0;' + a + ')');
+    expStudy('incorrect', logistic, wrong('lim(+inf)=0'), limit);
+
+    const logStudy = (...args) => record('Logarithmic variation', ...args);
+    const quotient = a + '*ln(x)/x',
+        guard = 'D(f)=x>0',
+        logSlope = "f'=" + a + '*(1-ln(x))/x^2';
+    const logRows = [inc + '(0;e)', dec + 'x>e', 'max=e', low, 'E(f)=(-inf;' + a + '/e]'];
+    logStudy('finished', quotient, guard, logSlope, 'max(e)=' + a + '/e', ...logRows);
+    logStudy('finished', quotient, guard, 'lim(0+)=-inf', 'lim(+inf)=0', ...logRows);
+    logStudy('progress', quotient, guard, logSlope, "f'(x)=0", 'x=e');
+    logStudy('incorrect', quotient, guard, wrong('lim(0-)=-inf'), 'lim(0+)=-inf');
+    logStudy('incorrect', quotient, wrong('D(f)=x!=0'), guard);
+    logStudy('incorrect', quotient, wrong("f'=" + a + '*(ln(x)-1)/x^2'), logSlope);
+    logStudy('incorrect', quotient, guard, logSlope, wrong('max=2.718281828459045'), 'max=e');
+    logStudy('incorrect', quotient, guard, wrong('max(e)=' + a + '/e+1/10^20'), 'max(e)=' + a + '/e');
+    const times = a + '*x*ln(x)';
+    logStudy('finished', times, guard, 'lim(0+)=0', dec + '(0;1/e)', inc + 'x>1/e', high, 'min=1/e', 'E(f)=[-' + a + '/e;inf)');
+    logStudy('incorrect', times, guard, wrong('f(0)=0'), 'lim(0+)=0');
+    const bowl = 'ln(' + b + '-x^2)';
+    logStudy('finished', bowl, 'D(f)=' + inner, poles + set, inc + '(-' + a + ';0)', dec + '(0;' + a + ')', 'max=0', low, 'E(f)=(-inf;ln(' + b + ')]');
+    logStudy('incorrect', bowl, wrong('D(f)=[-' + a + ';' + a + ']'), 'D(f)=' + inner);
+
+    const wave = (...args) => record('Periodic variation', ...args);
+    const sine = a + '*sin(x)',
+        waveSlope = "f'=" + a + '*cos(x)',
+        period = ru ? 'период=' : 'period=';
+    const sineRows = [inc + '(-pi/2;pi/2)+2pi*k', dec + '(pi/2;3pi/2)+2pi*k', 'max=pi/2+2pi*k', 'min=-pi/2+2pi*k', 'E(f)=[-' + a + ';' + a + ']'];
+    wave('finished', sine, all, period + '2pi', waveSlope, ...sineRows);
+    wave('finished', sine, all, 'max(pi/2)=' + a, 'min(-pi/2)=-' + a, bend + 'pi*k', ...sineRows);
+    wave('progress', sine, 'T=4pi', waveSlope, "f'(x)=0", 'x=pi/2+pi*k');
+    wave('incorrect', sine, all, wrong(period + 'pi'), period + '2pi');
+    wave('incorrect', sine, 'max(pi/2)=' + a, wrong('max={pi/2}'), sineRows[2]);
+    wave('incorrect', sine, wrong('min=pi/2+2pi*k'), sineRows[3]);
+    wave('incorrect', sine, wrong(inc + '[-pi/2;pi/2)+2pi*k'), sineRows[0]);
+    wave('incorrect', sine, wrong(bend + 'pi+2pi*k'), bend + 'pi*k');
+    wave('incorrect', sine, wrong("f'=-" + a + '*cos(x)'), waveSlope);
+    const tangent = a + '*tan(x)',
+        open = 'D(f)=x!=pi/2+pi*k';
+    wave('finished', tangent, open, 'T=pi', inc + '(-pi/2;pi/2)+pi*k', dec + '∅', low, high, whole);
+    wave('incorrect', tangent, wrong(all), open);
+    wave('incorrect', tangent, open, wrong('f(pi/2)=0'), 'f(0)=0');
+
     const summary = [inc + outer, dec + inner, 'max=-' + a, 'min=' + a, whole];
     const turns = (...args) => record('Function variation', ...args);
     turns('finished', cubic, all, dy, "f'(x)=0", 'x^2=' + b, set, ...summary);

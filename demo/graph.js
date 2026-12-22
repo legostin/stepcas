@@ -2,7 +2,7 @@
 // exact levels already classified by the solver and never re-solves the task.
 export function showLevels(host, plot, bilingual, tex) {
     if (!plot) return;
-    const { study, x, a, xmin, xmax, ymin, ymax, states, curves, holes, start } = plot;
+    const { study, period, x, a, xmin, xmax, ymin, ymax, states, curves, holes, start } = plot;
     const ordinate = ['y', 'z', 'u'].find((letter) => letter !== x && letter !== a);
     const w = 460,
         h = 254,
@@ -22,9 +22,11 @@ export function showLevels(host, plot, bilingual, tex) {
         .filter((s, i) => i % 2 && s.value !== 0)
         .map((s) => line(s.value, 'level-guide'))
         .join('');
-    const title = study
-        ? bilingual('Explore the range', 'Исследуйте область значений')
-        : bilingual('Move the horizontal line', 'Двигайте горизонтальную прямую');
+    const title = period
+        ? bilingual('Explore one period', 'Исследуйте один период')
+        : study
+          ? bilingual('Explore the range', 'Исследуйте область значений')
+          : bilingual('Move the horizontal line', 'Двигайте горизонтальную прямую');
     figure.innerHTML = `
       <figcaption><span class="level-value"></span><strong class="level-count"></strong></figcaption>
       <svg viewBox="0 0 ${w} ${h}" role="img">
@@ -92,7 +94,14 @@ export function showLevels(host, plot, bilingual, tex) {
                     : bilingual('The turning points at ' + at + ' are distinct roots.', 'Точки экстремума при ' + at + ' дают разные корни.'),
             );
         }
-        if (holes.length && (!fixed.length || holes.some((h) => h.y !== value || !fixed.some((d) => d.x === h.x))))
+        if (period)
+            notes.push(
+                bilingual(
+                    'Count intersections on 0 ≤ ' + x + ' < ' + period + '. The right end belongs to the next period.',
+                    'Считаем пересечения при 0 ≤ ' + x + ' < ' + period + '. Правый конец относится к следующему периоду.',
+                ),
+            );
+        if (!period && holes.length && (!fixed.length || holes.some((h) => h.y !== value || !fixed.some((d) => d.x === h.x))))
             notes.push(
                 bilingual('An open circle marks a hole at ' + positions(holes) + '.', 'Пустой кружок отмечает выколотую точку при ' + positions(holes) + '.'),
             );

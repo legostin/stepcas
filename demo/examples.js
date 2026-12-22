@@ -112,6 +112,169 @@ export const EXAMPLES = {
     ],
     check: [
         {
+            tag: 'A maximum despite exponential decay',
+            ru: 'Максимум при показательном убывании',
+            f: {
+                q: "study(x*e^(-x), x)\nD(f)=R\nlim(+inf)=0\nasymptote: y=0\n\nf'=e^(-x)-x*e^(-x)=(1-x)*e^(-x)\nf'(x)=0\n    x=1\nf'>0: x<1\nf'<0: x>1\n\nincreasing: x<1\ndecreasing: x>1\nmax=1\n    max(1)=1/e\nmin=∅\nf''=(x-2)*e^(-x)\ninflections=2\nE(f)=(-inf;1/e]",
+            },
+        },
+        {
+            tag: 'A lost minus sign in the exponent',
+            ru: 'Потерян минус при дифференцировании',
+            review: 'incorrect',
+            f: { q: "study(x*e^(-x))\nD(f)=R\n\n    f'=(1+x)*e^(-x)\n    f'=(1-x)*e^(-x)\nmax(1)=1/e" },
+        },
+        {
+            tag: 'The bell curve never reaches zero',
+            ru: 'Колокол не достигает нуля',
+            f: {
+                q: "study(exp(-x^2))\nD(f)=R\nlim(-inf)=0\nlim(+inf)=0\nf'=-2x*exp(-x^2)\nincreasing: x<0\ndecreasing: x>0\nmax=0\nmin=∅\ninflections={-sqrt(2)/2;sqrt(2)/2}\nE(f)=(0;1]",
+            },
+        },
+        {
+            tag: 'An unattained lower bound',
+            ru: 'Нижняя грань не достигается',
+            review: 'incorrect',
+            f: { q: 'study(exp(-x^2))\nlim(-inf)=0\nE(f)=[0;1]\nE(f)=(0;1]' },
+        },
+        {
+            tag: 'An exponential substitution with two zeros',
+            ru: 'Замена экспоненты и два нуля',
+            f: {
+                q: "study(e^(2x)-4e^x+3)\nD(f)=R\nzeros={0;ln(3)}\nlim(-inf)=3\nf'=2e^(2x)-4e^x\nstationary=ln(2)\nincreasing: x>ln(2)\ndecreasing: x<ln(2)\nmin=ln(2)\nmin(ln(2))=-1\nmax=∅\ninflections=0\nE(f)=[-1;inf)",
+            },
+        },
+        {
+            tag: 'Two bounds of the logistic function',
+            ru: 'Две границы логистической функции',
+            f: {
+                q: 'study(1/(1+e^(-x)))\nD(f)=R\nlim(-inf)=0\nlim(+inf)=1\nasymptote: y=0\nasymptote: y=1\nincreasing: R\ndecreasing: ∅\nmin=∅\nmax=∅\ninflections=0\nE(f)=(0;1)',
+            },
+        },
+        {
+            tag: 'The wrong limit of a logistic curve',
+            ru: 'Неверный предел логистической кривой',
+            review: 'incorrect',
+            f: { q: 'study(1/(1+e^(-x)))\nlim(-inf)=0\nlim(+inf)=0\nlim(+inf)=1' },
+        },
+        {
+            tag: 'A maximum of ln(x) divided by x',
+            ru: 'Максимум отношения ln(x) к x',
+            f: {
+                q: "study(ln(x)/x, x)\nD(f)=x>0\nlim(0+)=-inf\nlim(+inf)=0\npoles=0\n\nf'=(1-ln(x))/x^2\nf'(x)=0\n    x=e\nf'>0: (0;e)\nf'<0: x>e\nincreasing: (0;e)\ndecreasing: x>e\n\nmax=e\n    f(e)=1/e\nmin=∅\nf''=(2ln(x)-3)/x^3\ninflections=e^(3/2)\nE(f)=(-inf;1/e]",
+            },
+        },
+        {
+            tag: 'A decimal in place of an exact maximum',
+            ru: 'Округление вместо точной абсциссы максимума',
+            review: 'incorrect',
+            f: { q: "study(ln(x)/x)\nf'=(1-ln(x))/x^2\nmax=2.718281828459045\nmax=e" },
+        },
+        {
+            tag: 'Approaching zero from the wrong side',
+            ru: 'К нулю подошли не с той стороны',
+            review: 'incorrect',
+            f: { q: 'study(ln(x)/x)\nD(f)=x>0\nlim(0-)=-inf\nlim(0+)=-inf' },
+        },
+        {
+            tag: 'A finite limit outside the domain',
+            ru: 'Конечный предел вне области определения',
+            f: { q: "study(x*ln(x))\nD(f)=x>0\nlim(0+)=0\nf'=1+ln(x)\nincreasing: x>1/e\ndecreasing: (0;1/e)\nmax=∅\nmin=1/e\nmin(1/e)=-1/e\nE(f)=[-1/e;inf)" },
+        },
+        {
+            tag: 'A logarithm at an excluded point',
+            ru: 'Логарифм в исключённой точке',
+            review: 'incorrect',
+            f: { q: 'study(x*ln(x))\nlim(0+)=0\nf(0)=0\nf(1)=0' },
+        },
+        {
+            tag: 'A logarithm on a finite domain',
+            ru: 'Исследование логарифма между границами',
+            f: {
+                q: "study(ln(4-x^2))\nD(f)=(-2;2)\npoles={-2;2}\nlim(-2+)=-inf\nlim(2-)=-inf\nf'=-2x/(4-x^2)\nincreasing: (-2;0)\ndecreasing: (0;2)\nmax=0\nmax(0)=ln(4)\nmin=∅\nE(f)=(-inf;ln(4)]",
+            },
+        },
+        {
+            tag: 'A positive log argument is required',
+            ru: 'Аргумент логарифма должен быть положительным',
+            review: 'incorrect',
+            f: { q: 'study(ln(4-x^2))\nD(f)=[-2;2]\nD(f)=(-2;2)' },
+        },
+        {
+            tag: 'Two inflections of a logarithm',
+            ru: 'Два перегиба логарифма',
+            f: {
+                q: "study(ln(1+x^2))\nD(f)=R\nf'=2x/(1+x^2)\nf''=2(1-x^2)/(1+x^2)^2\ninflections={-1;1}\nincreasing: x>0\ndecreasing: x<0\nmax=∅\nmin=0\nE(f)=[0;inf)",
+            },
+        },
+        {
+            tag: 'A negative factor in a derivative',
+            ru: 'Отрицательный множитель в производной',
+            review: 'incorrect',
+            f: { q: 'study(log(1/2,x))\nD(f)=x>0\nincreasing: x>0\ndecreasing: x>0' },
+        },
+        {
+            tag: 'All rising and falling arcs of sine',
+            ru: 'Все промежутки возрастания и убывания синуса',
+            f: {
+                q: "study(sin(x))\nperiod=2pi\nD(f)=R\nf'=cos(x)\nf'(x)=0\n    x=pi/2+pi*k\n\nincreasing: (-pi/2;pi/2)+2pi*k\ndecreasing: (pi/2;3pi/2)+2pi*k\nmax=pi/2+2pi*k\n    max(pi/2)=1\nmin=-pi/2+2pi*k\n    min(-pi/2)=-1\nf''=-sin(x)\ninflections=pi*k\nE(f)=[-1;1]",
+            },
+        },
+        {
+            tag: 'Only one sine maximum was recorded',
+            ru: 'Записан только один максимум синуса',
+            review: 'incorrect',
+            f: { q: 'study(sin(x))\nT=2pi\nmax(pi/2)=1\nmax={pi/2}\nmax=pi/2+2pi*k' },
+        },
+        { tag: 'Half a period is missing', ru: 'Потеряна половина периода', review: 'incorrect', f: { q: 'study(sin(x))\nperiod=pi\nperiod=2pi' } },
+        {
+            tag: 'A closed endpoint on a rising arc',
+            ru: 'Лишняя граница на дуге возрастания',
+            review: 'incorrect',
+            f: { q: "study(sin(x))\nf'=cos(x)\nincreasing: [-pi/2;pi/2)+2pi*k\nincreasing: (-pi/2;pi/2)+2pi*k" },
+        },
+        {
+            tag: 'Extrema at the period boundary',
+            ru: 'Экстремумы на стыке периодов',
+            f: {
+                q: "study(cos(x))\nT=2pi\nD(f)=R\nf'=-sin(x)\nincreasing: (-pi;0)+2pi*k\ndecreasing: (0;pi)+2pi*k\nmax=2pi*k\nmax(0)=1\nmin=pi+2pi*k\ninflections=pi/2+pi*k\nE(f)=[-1;1]",
+            },
+        },
+        {
+            tag: 'A missing family of inflections',
+            ru: 'Пропущено семейство точек перегиба',
+            review: 'incorrect',
+            f: { q: "study(sin(x))\nf''=-sin(x)\ninflections=pi+2pi*k\ninflections=pi*k" },
+        },
+        {
+            tag: 'Tangent on every open branch',
+            ru: 'Тангенс на каждой открытой ветви',
+            f: {
+                q: "study(tan(x))\nT=pi\nD(f)=x!=pi/2+pi*k\npoles=pi/2+pi*k\nf'=1/cos(x)^2\nincreasing: (-pi/2;pi/2)+pi*k\ndecreasing: ∅\nmax=∅\nmin=∅\ninflections=pi*k\nE(f)=R",
+            },
+        },
+        {
+            tag: 'The tangent poles have been restored',
+            ru: 'Полюсы тангенса попали в область определения',
+            review: 'incorrect',
+            f: { q: 'study(tan(x))\nD(f)=R\nD(f)=x!=pi/2+pi*k' },
+        },
+        {
+            tag: 'The period becomes shorter after squaring',
+            ru: 'После возведения в квадрат период уменьшается',
+            f: {
+                q: "study(sin(x)^2)\nT=pi\nD(f)=R\nf'=2sin(x)*cos(x)\nincreasing: (0;pi/2)+pi*k\ndecreasing: (pi/2;pi)+pi*k\nmax=pi/2+pi*k\nmin=pi*k\ninflections=pi/4+pi*k/2\nE(f)=[0;1]",
+            },
+        },
+        {
+            tag: 'A wrong sine maximum in a complete study',
+            ru: 'Ошибка в максимуме при полном исследовании синуса',
+            review: 'incorrect',
+            f: {
+                q: 'study(sin(x))\nD(f)=R\nT=2pi\n    max=pi/2+pi*k\nmin=-pi/2+2pi*k\nincreasing: (-pi/2;pi/2)+2pi*k\ndecreasing: (pi/2;3pi/2)+2pi*k\nE(f)=[-1;1]',
+            },
+        },
+        {
             tag: 'From slope signs to the range',
             ru: 'От знаков производной к области значений',
             f: {
@@ -4337,6 +4500,32 @@ export const EXAMPLES = {
         { tag: 'does not exist', f: { q: '1/x', at: '0' } },
     ],
     study: [
+        { tag: 'Decay and a maximum at one', ru: 'Убывающая экспонента и максимум при единице', f: { q: 'x*e^(-x)' } },
+        { tag: 'A Gaussian curve and its inflections', ru: 'Колокол Гаусса и точки перегиба', f: { q: 'exp(-x^2)' } },
+        { tag: 'Two turning points under exponential decay', ru: 'Два экстремума при показательном убывании', f: { q: 'x^2*exp(-x)' } },
+        { tag: 'Exponential times a quadratic', ru: 'Экспонента, умноженная на квадратный трёхчлен', f: { q: '(x^2-1)*e^x' } },
+        { tag: 'Two exponential rates and one substitution', ru: 'Две экспоненты и одна замена', f: { q: 'e^(2x)-4e^x+3' } },
+        { tag: 'Opposite powers of e', ru: 'Противоположные показатели степени', f: { q: 'e^x+e^(-x)' } },
+        { tag: 'Logistic curve with two asymptotes', ru: 'Логистическая кривая и две асимптоты', f: { q: '1/(1+e^(-x))' } },
+        { tag: 'A pole at a zero of the denominator', ru: 'Полюс в нуле знаменателя', f: { q: '1/(e^x-1)' } },
+        { tag: 'An exponential with base below one', ru: 'Показательная функция с основанием меньше единицы', f: { q: '(1/2)^x+1' } },
+        { tag: 'Where the logarithm grows fastest relative to x', ru: 'Когда отношение логарифма к аргументу максимально', f: { q: 'ln(x)/x' } },
+        { tag: 'A finite limit at the log boundary', ru: 'Конечный предел на границе логарифма', f: { q: 'x*ln(x)' } },
+        { tag: 'A square after a logarithm', ru: 'Возведение логарифма в квадрат', f: { q: '(ln(x))^2' } },
+        { tag: 'Two changes of concavity in a logarithm', ru: 'Логарифм с двумя перегибами', f: { q: 'ln(x^2+1)' } },
+        { tag: 'A logarithm on a bounded interval', ru: 'Логарифм на ограниченном промежутке', f: { q: 'ln(4-x^2)' } },
+        { tag: 'A logarithm on two rays', ru: 'Логарифм на двух лучах', f: { q: 'ln((x-1)/(x+1))' } },
+        { tag: 'The reciprocal of a logarithm', ru: 'Обратная величина логарифма', f: { q: '1/ln(x)' } },
+        { tag: 'A decreasing logarithm', ru: 'Убывающий логарифм', f: { q: 'log(1/2,x)' } },
+        { tag: 'A rising sine arc across zero', ru: 'Возрастание синуса через ноль', f: { q: 'sin(x)' } },
+        { tag: 'A cosine maximum at zero', ru: 'Максимум косинуса в нуле', f: { q: 'cos(x)' } },
+        { tag: 'A shifted cosine with twice the frequency', ru: 'Сдвинутый косинус двойной частоты', f: { q: 'cos(2x+pi/3)' } },
+        { tag: 'A single tangent period', ru: 'Один период тангенса', f: { q: 'tan(x)' } },
+        { tag: 'Cotangent and its poles', ru: 'Котангенс и его полюсы', f: { q: 'cot(x)' } },
+        { tag: 'The period of a squared sine', ru: 'Период квадрата синуса', f: { q: 'sin(x)^2' } },
+        { tag: 'Sum of a sine and a cosine', ru: 'Сумма синуса и косинуса', f: { q: 'cos(x)+sin(x)' } },
+        { tag: 'A product of two waves', ru: 'Произведение синуса и косинуса', f: { q: 'sin(x)*cos(x)' } },
+        { tag: 'A stationary point inside a rising arc', ru: 'Стационарная точка внутри дуги возрастания', f: { q: 'sin(x)^3' } },
         { tag: 'Two turns and an inflection', ru: 'Два экстремума и перегиб', f: { q: 'x^3-3x' } },
         { tag: 'An increasing cubic with a horizontal tangent', ru: 'Возрастающая кубическая функция с горизонтальной касательной', f: { q: 'x^3+2' } },
         { tag: 'A parabola below the axis', ru: 'Парабола ниже оси абсцисс', f: { q: '-2(x+3)^2-1' } },

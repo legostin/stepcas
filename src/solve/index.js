@@ -19,20 +19,23 @@
 // Layout: common (helpers), intervals (IntervalSet), domain (ОДЗ), roots (answers), polynomial, rational, abs,
 // radical, exponential, logarithmic, trig — one method family each; equation (the dispatcher and solveEquation),
 // signs (the method of intervals), inequality, systems.
-export { IntervalSet, intervalEquals, intervalTex, intervalText, parseIntervalSet } from './intervals.js';
+export { endOf, cmpEnd, IntervalSet, intervalEquals, intervalTex, intervalText, parseIntervalSet } from './intervals.js';
 export { checkRoot } from './domain.js';
 export { solveEquation, solveTrig } from './equation.js';
 export { domainSet, solveInequality } from './inequality.js';
 export { solveLinearSystem, solveSystem2, solveSystem3 } from './systems.js';
 export { workLine } from './branches.js';
 export { functionAssertion } from './graphwork.js';
-export { graphProfile, functionProfile } from './graphprofile.js';
+export { graphProfile, functionProfile, countImages, graphDomain } from './graphprofile.js';
 export { parameterProfile } from './paramroots.js';
 export { comparable, unsafe } from './student.js';
 export { radicalSign } from './surd.js';
 export { exactZero } from './common.js';
 export { polynomialSigns, ratParts } from './signs.js';
-export { compareTrigExpressions, openPeriodicDomain } from './arcwork.js';
-export { arcDifference, combineArcs, constantArcs, fullArcs, selectArcs } from './arcs.js';
+export { periodicInequality } from './trigineq.js';
+export { phaseOf, piNode, angle } from './periods.js';
+export { exactPower, logNode } from './exponential.js';
+export { compareArcs, compareTrigExpressions, openPeriodicDomain } from './arcwork.js';
+export { arcs, arcAnswer, asArcs, reduceArcs, arcDifference, combineArcs, constantArcs, fullArcs, selectArcs } from './arcs.js';
 
 export * from './verify.js';

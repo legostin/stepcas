@@ -187,6 +187,7 @@ function fill(fields) {
 
 const studyTerms = {
     study: 'исследовать',
+    period: 'период',
     increasing: 'возрастает',
     decreasing: 'убывает',
     constant: 'постоянна',
@@ -203,7 +204,7 @@ function exampleFields(f, id = state.mode) {
             ...f,
             q: f.q
                 .replace(
-                    /^(\s*)(study|increasing|decreasing|constant|inflections|poles|holes|stationary|zeros|asymptote)(?=\s*[:=(])/gm,
+                    /^(\s*)(study|period|increasing|decreasing|constant|inflections|poles|holes|stationary|zeros|asymptote)(?=\s*[:=(])/gm,
                     (_, space, key) => space + studyTerms[key],
                 )
                 .replaceAll(' or ', ' или ')

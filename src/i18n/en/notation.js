@@ -12,6 +12,7 @@ export default {
     combinedSine: false, // sin x = a: two families, arcsin a + 2πn and π − arcsin a + 2πn
     identity: 'I',
     words: {
+        period: ['period'],
         study: ['study', 'analyze', 'analyse'],
         increasing: ['increasing', 'inc', '↗'],
         decreasing: ['decreasing', 'dec', '↘'],

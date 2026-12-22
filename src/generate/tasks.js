@@ -1397,6 +1397,41 @@ function studyTask(g, level, family) {
             answer: { domain: all, increasing, decreasing, constant: none, maxima: none, minima: none, range, ...extra },
         };
     }
+    if (family === 'exp') {
+        if (level === 1) return task(a + '*exp' + u + '+' + b, all, none, up(b));
+        if (level === 2) return task(a + '*exp(-' + u + '^2)', down(h), up(h), '(0;' + a + ']', { maxima: pt(h) });
+        const x = 'ln(' + a + ')';
+        return task('(exp(x)-' + a + ')^2+' + b, up(x), down(x), above(b), { minima: pt(x) });
+    }
+    if (family === 'log') {
+        if (level === 1) return task(a + '*ln' + u + '+' + b, up(h), none, all, { domain: up(h), poles: pt(h) });
+        if (level === 2) return task(a + '*ln' + u + '^2+' + b, up(h + 1), between(h, h + 1), above(b), { domain: up(h), minima: pt(h + 1) });
+        return task(b + '*ln(' + r + '-' + u + '^2)', between(l, h), between(h, t), '(-inf;' + b + '*ln(' + r + ')]', { domain: between(l, t), maxima: pt(h) });
+    }
+    if (family === 'growth') {
+        if (level === 1) return task(a + '*' + u + '*exp(-' + u + ')', down(h + 1), up(h + 1), '(-inf;' + a + '/e]', { maxima: pt(h + 1) });
+        if (level === 2)
+            return task(a + '*' + u + '^2*exp(-' + u + ')', between(h, h + 2), join(down(h), up(h + 2)), above(0), { minima: pt(h), maxima: pt(h + 2) });
+        const x = h + '+e';
+        return task(a + '*ln' + u + '/' + u, between(h, x), up(x), '(-inf;' + a + '/e]', { domain: up(h), maxima: pt(x) });
+    }
+    if (family === 'period') {
+        const end = (level === 3 ? 'pi' : '2*pi') + '/' + a;
+        const half = 'pi/' + (level === 3 ? 2 * a : a);
+        const domain = '[0;' + end + ')',
+            range = '[' + (b - a) + ';' + (b + a) + ']';
+        const build = (f, inc, dec, heights, extrema) => ({
+            ...task(a + '*' + f + '(' + a + '*x)' + (level === 3 ? '^2' : '') + '+' + b, inc, dec, heights, { domain, ...extrema }),
+            period: end,
+        });
+        if (level === 1) return build('cos', between(half, end), between(0, half), range, { maxima: pt(0), minima: pt(half) });
+        if (level === 2) {
+            const peak = 'pi/' + 2 * a,
+                trough = '3*pi/' + 2 * a;
+            return build('sin', join('[0;' + peak + ')', between(trough, end)), between(peak, trough), range, { maxima: pt(peak), minima: pt(trough) });
+        }
+        return build('sin', between(0, half), between(half, end), '[' + b + ';' + (a + b) + ']', { minima: pt(0), maxima: pt(half) });
+    }
     const vertex = { minima: pt(h) };
     const wells = { minima: pt(l, t), maxima: pt(h) };
     if (family === 'turns') {
@@ -2538,6 +2573,10 @@ const GEN = {
     'study-hole': (g, level) => studyTask(g, level, 'hole'),
     'study-abs': (g, level) => studyTask(g, level, 'abs'),
     'study-root': (g, level) => studyTask(g, level, 'root'),
+    'study-exp': (g, level) => studyTask(g, level, 'exp'),
+    'study-log': (g, level) => studyTask(g, level, 'log'),
+    'study-growth': (g, level) => studyTask(g, level, 'growth'),
+    'study-period': (g, level) => studyTask(g, level, 'period'),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

@@ -4,6 +4,8 @@ import { Poly } from '../../core/poly.js';
 import { trySimplify } from '../../core/safe.js';
 import { IntervalSet, functionProfile, polynomialSigns, radicalSign, ratParts } from '../../solve/index.js';
 
+import { analyticProfile } from './branches.js';
+
 const empty = IntervalSet.empty;
 const union = (sets) => sets.reduce((a, b) => a.union(b), empty());
 const at = (expr, v, x) => trySimplify(substitute(expr, { [v]: x }));
@@ -23,7 +25,11 @@ function variation(g, slope) {
             result[result.length - 1] = IntervalSet.interval(prev.parts[0].lo, interval.parts[0].hi);
         else result.push(interval);
     }
-    return union(result);
+    const set = union(result);
+    const period = g.analytic?.period;
+    if (period && g.domain.contains(num(0)) && touches(result.at(-1)?.parts[0].hi, period) && touches(result[0]?.parts[0].lo, num(0)))
+        return set.union(IntervalSet.point(0));
+    return set;
 }
 
 function rationalSigns({ N, L }, domain) {
@@ -97,12 +103,14 @@ function radicalCharts(g, v) {
     return { values, second: { signs, expressions: [expr] } };
 }
 
-function turns(signs, domain) {
+function turns(signs, domain, period) {
     const changes = [];
     for (const [left, right] of [
         [signs.positive, signs.negative],
         [signs.negative, signs.positive],
     ]) {
+        if (period && domain.contains(0) && left.parts.some((p) => touches(period, p.hi)) && right.parts.some((p) => touches(num(0), p.lo)))
+            changes.push(num(0));
         for (const { hi } of left.parts) if (hi && domain.contains(hi) && right.parts.some((p) => touches(hi, p.lo))) changes.push(hi);
     }
     return IntervalSet.points(changes);
@@ -120,15 +128,19 @@ function breaks(g, v) {
 }
 
 export function studyProfile(node, v) {
-    const profile = functionProfile(node, v);
+    const profile = functionProfile(node, v) ?? analyticProfile(node, v);
     if (!profile) return null;
     const { graph: g, count } = profile;
-    const gaps = breaks(g, v);
+    const gaps = profile.gaps ?? breaks(g, v);
     if (!gaps) return null;
-    const { values, second } = g.radical ? radicalCharts(g, v) : { values: pieceSigns(g, v, false)?.signs, second: pieceSigns(g, v, true) };
+    const { values, second } = g.analytic
+        ? profile
+        : g.radical
+          ? radicalCharts(g, v)
+          : { values: pieceSigns(g, v, false)?.signs, second: pieceSigns(g, v, true) };
     const slopeDomain = union(Object.values(g.signs));
     const extrema = (type) => IntervalSet.points(g.points.filter((p) => p.extremum === type).map((p) => p.at));
-    const inflections = second ? turns(second.signs, slopeDomain) : null;
+    const inflections = second ? turns(second.signs, slopeDomain, gaps.period) : null;
     const range = union([...g.pieces, ...g.points].map((p) => p.image));
     const features = {
         domain: g.domain,

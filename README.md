@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 17 modes and 1458 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 17 modes and 1510 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -115,7 +115,7 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 349 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 361 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
 From a supported equation, inequality, system, derivative, integral, limit or function study, **Try this problem in Check steps** opens a fresh attempt
@@ -436,6 +436,57 @@ if (r.ok) {
     r.range.toText('en');  // "[0, +∞)" because f(-1) = 1
 }
 ```
+
+#### Exponentials, logarithms and periodic functions
+
+For `ln(x)/x`, the maximum is attained at `x=e`. The limit at positive infinity
+is zero, and the graph also passes through zero at `x=1`. A horizontal asymptote
+can be part of the range. [Check each step](https://legostin.github.io/stepcas/#m=check&lang=en&topic=study-growth-3&q=study%28ln%28x%29%2Fx%2C%20x%29%0AD%28f%29%3Dx%3E0%0Alim%280%2B%29%3D-inf%0Alim%28%2Binf%29%3D0%0Apoles%3D0%0A%0Af%27%3D%281-ln%28x%29%29%2Fx%5E2%0Af%27%28x%29%3D0%0A%20%20%20%20x%3De%0Af%27%3E0%3A%20%280%3Be%29%0Af%27%3C0%3A%20x%3Ee%0Aincreasing%3A%20%280%3Be%29%0Adecreasing%3A%20x%3Ee%0A%0Amax%3De%0A%20%20%20%20f%28e%29%3D1%2Fe%0Amin%3D%E2%88%85%0Af%27%27%3D%282ln%28x%29-3%29%2Fx%5E3%0Ainflections%3De%5E%283%2F2%29%0AE%28f%29%3D%28-inf%3B1%2Fe%5D)
+or [проверьте решение по шагам](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=study-growth-3&q=%D0%B8%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%28ln%28x%29%2Fx%2C%20x%29%0AD%28f%29%3Dx%3E0%0Alim%280%2B%29%3D-inf%0Alim%28%2Binf%29%3D0%0A%D0%BF%D0%BE%D0%BB%D1%8E%D1%81%D1%8B%3D0%0A%0Af%27%3D%281-ln%28x%29%29%2Fx%5E2%0Af%27%28x%29%3D0%0A%20%20%20%20x%3De%0Af%27%3E0%3A%20%280%3Be%29%0Af%27%3C0%3A%20x%3Ee%0A%D0%B2%D0%BE%D0%B7%D1%80%D0%B0%D1%81%D1%82%D0%B0%D0%B5%D1%82%3A%20%280%3Be%29%0A%D1%83%D0%B1%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%3A%20x%3Ee%0A%0Amax%3De%0A%20%20%20%20f%28e%29%3D1%2Fe%0Amin%3D%E2%88%85%0Af%27%27%3D%282ln%28x%29-3%29%2Fx%5E3%0A%D0%BF%D0%B5%D1%80%D0%B5%D0%B3%D0%B8%D0%B1%3De%5E%283%2F2%29%0AE%28f%29%3D%28-inf%3B1%2Fe%5D).
+
+```text
+study(ln(x)/x)
+D(f)=x>0
+lim(0+)=-inf
+lim(+inf)=0
+
+f'=(1-ln(x))/x^2
+f'(x)=0
+    1-ln(x)=0
+    ln(x)=1
+    x=e
+
+increasing: (0;e)
+decreasing: x>e
+max=e
+    max(e)=1/e
+min=∅
+E(f)=(-inf;1/e]
+```
+
+For a periodic study the graph counts intersections on one half-open interval
+`[0,T)`. Your summary should cover every period. For example, the maxima of
+sine occur at `pi/2+2pi*k` with integer `k`. The family `pi/2+pi*k` includes
+minima too. [Fix this mistake in the example](https://legostin.github.io/stepcas/#m=check&lang=en&topic=study-period-2&q=study%28sin%28x%29%29%0AD%28f%29%3DR%0AT%3D2pi%0A%20%20%20%20max%3Dpi%2F2%2Bpi*k%0Amin%3D-pi%2F2%2B2pi*k%0Aincreasing%3A%20%28-pi%2F2%3Bpi%2F2%29%2B2pi*k%0Adecreasing%3A%20%28pi%2F2%3B3pi%2F2%29%2B2pi*k%0AE%28f%29%3D%5B-1%3B1%5D)
+or [исправьте ошибку в примере](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=study-period-2&q=%D0%B8%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%28sin%28x%29%29%0AD%28f%29%3DR%0AT%3D2pi%0A%20%20%20%20max%3Dpi%2F2%2Bpi*k%0Amin%3D-pi%2F2%2B2pi*k%0A%D0%B2%D0%BE%D0%B7%D1%80%D0%B0%D1%81%D1%82%D0%B0%D0%B5%D1%82%3A%20%28-pi%2F2%3Bpi%2F2%29%2B2pi*k%0A%D1%83%D0%B1%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%3A%20%28pi%2F2%3B3pi%2F2%29%2B2pi*k%0AE%28f%29%3D%5B-1%3B1%5D).
+
+```text
+исследовать(sin(x))
+период=2pi
+D(f)=R
+f'=cos(x)
+возрастает: (-pi/2;pi/2)+2pi*k
+убывает: (pi/2;3pi/2)+2pi*k
+max=pi/2+2pi*k
+min=-pi/2+2pi*k
+перегибы=pi*k
+E(f)=[-1;1]
+```
+
+Try the [logistic curve](https://legostin.github.io/stepcas/#m=study&lang=en&q=1%2F%281%2Be%5E%28-x%29%29)
+or [график тангенса](https://legostin.github.io/stepcas/#m=study&lang=ru&q=tan%28x%29).
+The exact methods cover selected forms. A missing sign or curvature chart
+is marked as unavailable. For example, `sin(x^2)` still has no exact study.
 
 ### Checking limits
 
@@ -1472,7 +1523,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-There are 136 families of exam-style tasks. The generators construct the expected answers independently
+There are 140 families of exam-style tasks. The generators construct the expected answers independently
 of the solver. The same seed gives the same task with a given generator version.
 
 ```js
@@ -1512,16 +1563,16 @@ with SymPy and flags cases it cannot verify. The benchmark uses numeric toleranc
 including system answers. Separate tests check exact signs, equivalence and case coverage.
 The [report](bench/REPORT.md) measures this corpus only.
 
-The 4908 generated cases include 4896 reproducible tasks and 12 earlier power exercises preserved
+The 5052 generated cases include 5040 reproducible tasks and 12 earlier power exercises preserved
 in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
 writing files. This check is part of `npm run check`.
 
 Run `node bench/prep-verify.mjs && python3 bench/verify.py --op study --all` with SymPy
-to check all 216 generated studies. It preserves the original denominators, solves for
+to check all 360 generated studies. It preserves the original denominators, solves for
 the stationary points on each branch and computes their images with one-sided limits.
-`node --test test/study.test.cjs` checks a separate batch of 216 tasks, including
+`node --test test/study.test.cjs` checks a separate batch of 360 tasks, including
 both localized summaries and deliberately incorrect ranges.
-`node bench/study.mjs` runs 1260 further coefficient combinations, checks 2520 localized
+`node bench/study.mjs` runs 1960 further coefficient combinations, checks 3920 localized
 summaries and probes domain, range and available signs at sample points. The numerical
 probes can expose errors and do not establish exactness.
 
@@ -1662,7 +1713,7 @@ It checks each quadrant separately and excludes the original poles.
 | ОГЭ | 54 | 100% | 0 | 100% |
 | ЕНТ | 67 | 100% | 0 | 100% |
 | First-year course | 190 | 100% | 0 | 100% |
-| Generated | 4908 | 100% | 0 | 100% |
+| Generated | 5052 | 100% | 0 | 100% |
 
 A wrong answer counts against the engine. A refusal only counts as unsolved. Separate tests check
 the printed solutions, including whether the checker accepts the solver's own answers.
@@ -1680,11 +1731,11 @@ starts from the key again and removes one solution. Removing the only solution l
 `∅`. Across 2520 complete and 5040 altered answers, the test checks the verdict, the
 line number of each error and the coordinates reported as lost or added.
 
-On the same 696 synthetic templates with eight choices of constants in two languages,
-[the previous version](https://github.com/legostin/stepcas/commit/0cd00e78826a7092a89d1667374ed7fa1f162509)
-matched 10448 of 11136 submissions. The current checker matches all 11136, grades all 50096 transitions
-as labelled and locates the first error in all 6320 incorrect submissions.
-The 688 additional matches cover function studies, including sign charts, corners, holes and range endpoints.
+On the same 732 synthetic templates with eight choices of constants in two languages,
+[the previous version](https://github.com/legostin/stepcas/commit/80f6ba29a1d9dd99ae86500bc62a95139a5f67d6)
+matched 11136 of 11712 submissions. The current checker matches all 11712, grades all 52592 transitions
+as labelled and locates the first error in all 6672 incorrect submissions.
+The 576 additional matches cover exponential, logarithmic and periodic studies, including limits and excluded endpoints.
 The templates share structure across constants and languages. Classroom accuracy
 and performance relative to other checkers remain unmeasured.
 
@@ -1699,7 +1750,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 5451 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 5595 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 

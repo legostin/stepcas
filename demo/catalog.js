@@ -61,6 +61,10 @@ function indexEntry(mode, example, index) {
         names.push(
             'function study graph range monotonicity extrema derivative исследование функции график область значений монотонность экстремумы производная',
         );
+        if (/(sin|cos|tan|cot)\(/.test(task)) names.push('trigonometry period sine cosine tangent тригонометрия период синус косинус тангенс');
+        if (/(log|ln)\(/.test(task)) names.push('logarithm логарифм');
+        if (/exp\(|e\^/.test(task)) names.push('exponential growth decay экспонента показательная');
+        if (f.q.includes('lim(')) names.push('limit предел');
         if (f.q.includes("f''") || f.q.includes('inflection')) names.push('curvature concavity inflection перегиб выпуклость');
         if (/holes|poles|asymptote/.test(f.q)) names.push('asymptote hole pole асимптота полюс выколотая точка');
     }

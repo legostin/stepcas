@@ -163,6 +163,7 @@ export function runTask(t) {
                     return !r[key] || !set.minus(r[key]).isEmpty() || !r[key].minus(set).isEmpty();
                 })
                 .map(([key]) => key);
+            if (t.period && (!r.period || !E.IntervalSet.point(r.period).equals(E.IntervalSet.point(t.period)))) errors.push('period');
             return {
                 status: errors.length ? 'wrong' : 'correct',
                 got: r.answer.text.en ?? r.answer.text,

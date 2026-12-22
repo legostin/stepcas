@@ -277,7 +277,8 @@ export const taylorPolynomial = solver(taylorPolynomial0, {
 });
 /**
  * Study a real function using exact images of its monotone intervals.
- * @type {(f: Input, v?: string, opts?: Options & {lang?: string}) => Result<'study', {domain:IntervalSet,range:IntervalSet,increasing:IntervalSet,decreasing:IntervalSet,constant:IntervalSet,maxima:IntervalSet,minima:IntervalSet,stationary:IntervalSet,critical:IntervalSet,inflections:IntervalSet|null,derivative:Node|null,secondDerivative:Node|null,holes:IntervalSet,poles:IntervalSet,asymptote:Node|null}>}
+ * With a period, x-sets and level counts use the half-open window [0,T). The range is global.
+ * @type {(f: Input, v?: string, opts?: Options & {lang?: string}) => Result<'study', {period?:Node,window?:IntervalSet,horizontal?:Node[],limits?:{at:Node|'inf'|'-inf',side:'left'|'right',value:Node|'inf'|'-inf'}[],domain:IntervalSet,range:IntervalSet,increasing:IntervalSet,decreasing:IntervalSet,constant:IntervalSet,maxima:IntervalSet,minima:IntervalSet,stationary:IntervalSet,critical:IntervalSet,inflections:IntervalSet|null,derivative:Node|null,secondDerivative:Node|null,holes:IntervalSet,poles:IntervalSet,asymptote:Node|null}>}
  */
 export const studyFunction = solver(studyFunction0, { opts: 2, ok: notUnsupported, kind: () => 'study' });
 /**

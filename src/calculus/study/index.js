@@ -2,26 +2,40 @@
 import { asNode } from '../../core/parse.js';
 import { nodeSize, substitute, rel, num } from '../../core/ast.js';
 import { trySimplify } from '../../core/safe.js';
-import { toTex } from '../../core/print.js';
+import { toText, toTex } from '../../core/print.js';
 import { step } from '../../core/steps.js';
-import { msg, eachLanguage } from '../../i18n/index.js';
-import { intervalTex, intervalText, IntervalSet, solveEquation } from '../../solve/index.js';
+import { msg, eachLanguage, inLanguage } from '../../i18n/index.js';
+import { intervalTex, intervalText, IntervalSet, solveEquation, arcAnswer } from '../../solve/index.js';
 import { checkExpr } from '../display.js';
 import { derivative } from '../derivative/index.js';
 import { studyProfile } from './profile.js';
+import { cycleOf } from './waves.js';
 export { studyWork } from './work.js';
 
 const tell = (key) => msg(`calculus.study.${key}`);
 const tex = (n, l) => toTex(n, { lang: l });
 const lines = (list) => list.filter(Boolean).join(' \\\\ ');
 const arrows = ['\\searrow', '\\rightarrow', '\\nearrow'];
-const signs = (name, s, l) => lines(['positive', 'negative', 'zero'].map((key, i) => name + ['>', '<', '='][i] + '0\\ :\\ ' + intervalTex(s[key], l)));
-const extrema = (p, l) => lines([p.v.toUpperCase() + '_{\\max}=' + intervalTex(p.maxima, l), p.v.toUpperCase() + '_{\\min}=' + intervalTex(p.minima, l)]);
+function format(p, set, l, math = true) {
+    if (!p.period) return math ? intervalTex(set, l) : intervalText(set, l);
+    const a = arcAnswer(cycleOf(set, p.period), p.v);
+    return inLanguage(math ? a.tex : a.text, l).replace(/^[a-z] (?:\\in|∈) /, '');
+}
+const signs = (p, name, s, l) => lines(['positive', 'negative', 'zero'].map((key, i) => name + ['>', '<', '='][i] + '0\\ :\\ ' + format(p, s[key], l)));
+const extrema = (p, l) => lines([p.v.toUpperCase() + '_{\\max}=' + format(p, p.maxima, l), p.v.toUpperCase() + '_{\\min}=' + format(p, p.minima, l)]);
 
 // A simplified derivative may have a larger domain than the original
 // function. Only attach an equation derivation if its entire set agrees.
 export function stationarySteps(graph, v) {
-    if (!graph.signs.zero.isFinite() || graph.signs.zero.isEmpty() || graph.patches.length !== 1 || graph.radical || graph.patches[0].N.degree > 5) return;
+    if (
+        !graph.signs.zero.isFinite() ||
+        graph.signs.zero.isEmpty() ||
+        graph.patches.length !== 1 ||
+        graph.radical ||
+        graph.analytic ||
+        graph.patches[0].N.degree > 5
+    )
+        return;
     try {
         const solved = solveEquation(rel('=', graph.patches[0].derivative, num(0)), v, { steps: true });
         if (solved.kind !== 'roots' || solved.numeric || solved.families?.length || solved.roots.some((t) => t.approxOnly)) return;
@@ -39,21 +53,46 @@ function explain(node, { features: p, graph: g, second }, answer) {
     function push(key, formula, why, sub) {
         result.push(step({ title: tell(key), rule: 'study-' + key, tex: formula && eachLanguage(formula), text: why && tell(why), sub }));
     }
-    push('domain', (l) => lines([f + '=' + tex(node, l), 'D(f)=' + intervalTex(p.domain, l)]), 'restrict');
+    if (p.period) push('period', (l) => lines(['T=' + tex(p.period, l), f + '=f(' + v + '+T)', v + '\\in ' + intervalTex(p.window, l)]), 'repeat');
+    push('domain', (l) => lines([f + '=' + tex(node, l), 'D(f)=' + format(p, p.domain, l)]), g.analytic ? 'original' : 'restrict');
     if (!p.holes.isEmpty())
         push(
             'holes',
             (l) =>
                 lines(
                     p.holes.pointList.map(
-                        ({ node: t }) => '\\lim_{' + v + '\\to ' + tex(t, l) + '}' + f + '=' + tex(trySimplify(substitute(p.expr, { [v]: t })), l),
+                        ({ node: t }) =>
+                            '\\lim_{' + v + '\\to ' + tex(t, l) + '}' + f + '=' + tex(g.analytic?.value?.(t) ?? trySimplify(substitute(p.expr, { [v]: t })), l),
                     ),
                 ),
             'cancel',
         );
-    if (!p.poles.isEmpty()) push('poles', (l) => v + '\\in ' + intervalTex(p.poles, l), 'denominator');
-    if (p.asymptote) push('asymptote', (l) => 'y=' + tex(p.asymptote, l), 'division');
-    if (p.signs) push('values', (l) => signs(f, p.signs, l), 'zeros');
+    if (p.limits) {
+        const bound = (n, l) => (typeof n === 'string' ? (n === 'inf' ? '+' : '-') + '\\infty' : tex(n, l));
+        push(
+            'limits',
+            (l) =>
+                lines(
+                    p.limits.map(
+                        (t) =>
+                            '\\lim_{' +
+                            v +
+                            '\\to ' +
+                            bound(t.at, l) +
+                            (typeof t.at === 'string' ? '' : t.side === 'left' ? '^{-}' : '^{+}') +
+                            '}' +
+                            f +
+                            '=' +
+                            bound(t.value, l),
+                    ),
+                ),
+            'endpoint',
+        );
+    }
+    if (!p.poles.isEmpty()) push('poles', (l) => v + '\\in ' + format(p, p.poles, l), g.analytic ? 'diverges' : 'denominator');
+    if (p.horizontal?.length) push('asymptote', (l) => lines(p.horizontal.map((n) => 'y=' + tex(n, l))), 'horizontal');
+    else if (p.asymptote) push('asymptote', (l) => 'y=' + tex(p.asymptote, l), 'division');
+    if (p.signs) push('values', (l) => signs(p, f, p.signs, l), 'zeros');
     else push('noValues', null, 'limited');
     const formulas = (name, expressions, l) =>
         lines(
@@ -71,19 +110,32 @@ function explain(node, { features: p, graph: g, second }, answer) {
                         g.patches.map((b) => b.derivative),
                         l,
                     ),
-                "D(f')=" + intervalTex(p.slopeDomain, l),
+                "D(f')=" + format(p, p.slopeDomain, l),
             ]),
         onBranches ? 'join' : 'inside',
         sub,
     );
-    push('slopeSigns', (l) => signs("f'", p.derivativeSigns, l), 'chart', stationarySteps(g, v));
+    const a = g.analytic;
+    if (a?.reason)
+        push(
+            'reduction',
+            (l) =>
+                lines([
+                    a.coordinate && a.coordinateName + '=' + tex(a.coordinate, l),
+                    "\\operatorname{sgn} f'=\\operatorname{sgn}\\left(" +
+                        (a.orientation < 0 ? '-\\left(' + tex(a.proof, l) + '\\right)' : tex(a.proof, l)) +
+                        '\\right)',
+                ]),
+            a.reason,
+        );
+    push('slopeSigns', (l) => signs(p, "f'", p.derivativeSigns, l), 'chart', stationarySteps(g, v));
     push(
         'variation',
         (l) =>
             lines([
-                '\\nearrow\\ ' + intervalTex(p.increasing, l),
-                '\\searrow\\ ' + intervalTex(p.decreasing, l),
-                !p.constant.isEmpty() && '\\rightarrow\\ ' + intervalTex(p.constant, l),
+                '\\nearrow\\ ' + format(p, p.increasing, l),
+                '\\searrow\\ ' + format(p, p.decreasing, l),
+                !p.constant.isEmpty() && '\\rightarrow\\ ' + format(p, p.constant, l),
             ]),
         'open',
     );
@@ -92,8 +144,8 @@ function explain(node, { features: p, graph: g, second }, answer) {
     );
     push('extrema', (l) => extrema(p, l), 'strict', heights);
     if (second && !p.slopeDomain.isEmpty()) {
-        push('curvature', (l) => lines([formulas("f''(" + v + ')', second.expressions, l), signs("f''", p.secondSigns, l)]), 'second');
-        push('inflections', (l) => v.toUpperCase() + '_{\\mathrm{infl}}=' + intervalTex(p.inflections, l), 'change');
+        push('curvature', (l) => lines([formulas("f''(" + v + ')', second.expressions, l), signs(p, "f''", p.secondSigns, l)]), 'second');
+        push('inflections', (l) => v.toUpperCase() + '_{\\mathrm{infl}}=' + format(p, p.inflections, l), 'change');
     } else if (!second) push('noCurvature', null, 'limited');
     const images = p.pieces.map((t) =>
         step({
@@ -118,22 +170,24 @@ export function studyFunction(input, v = 'x', opts = {}) {
     const answer = {
         tex: eachLanguage((l) =>
             lines([
-                'D(f)=' + intervalTex(p.domain, l),
-                '\\nearrow\\ ' + intervalTex(p.increasing, l),
-                '\\searrow\\ ' + intervalTex(p.decreasing, l),
-                !p.constant.isEmpty() && '\\rightarrow\\ ' + intervalTex(p.constant, l),
+                p.period && 'T=' + tex(p.period, l),
+                'D(f)=' + format(p, p.domain, l),
+                '\\nearrow\\ ' + format(p, p.increasing, l),
+                '\\searrow\\ ' + format(p, p.decreasing, l),
+                !p.constant.isEmpty() && '\\rightarrow\\ ' + format(p, p.constant, l),
                 extrema(p, l),
                 'E(f)=' + intervalTex(p.range, l),
             ]),
         ),
         text: eachLanguage((l) =>
             [
-                'D(f)=' + intervalText(p.domain, l),
-                '↗ ' + intervalText(p.increasing, l),
-                '↘ ' + intervalText(p.decreasing, l),
-                !p.constant.isEmpty() && '→ ' + intervalText(p.constant, l),
-                v + '_max=' + intervalText(p.maxima, l),
-                v + '_min=' + intervalText(p.minima, l),
+                p.period && 'T=' + toText(p.period, { lang: l }),
+                'D(f)=' + format(p, p.domain, l, false),
+                '↗ ' + format(p, p.increasing, l, false),
+                '↘ ' + format(p, p.decreasing, l, false),
+                !p.constant.isEmpty() && '→ ' + format(p, p.constant, l, false),
+                v + '_max=' + format(p, p.maxima, l, false),
+                v + '_min=' + format(p, p.minima, l, false),
                 'E(f)=' + intervalText(p.range, l),
             ]
                 .filter(Boolean)

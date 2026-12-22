@@ -89,5 +89,7 @@ void exactAngles.contains('pi/2');
 const study = studyFunction('x+1/x','x',{lang:'en'});
 if(study.ok) {
     const derivative:Node|null = study.derivative;
+    const period:Node|undefined=study.period;
+    void [period,study.window?.contains(0),study.limits?.[0]?.side,study.horizontal?.length];
     void [derivative, study.increasing.contains(3), study.range.toText('ru'),study.inflections?.isEmpty()];
 }

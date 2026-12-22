@@ -912,6 +912,10 @@ See [worked examples](../README.md#checking-a-function-study).
 | Strict extrema | `max = ∅`, `min = {0}` | `максимум = ∅`, `минимум = {0}` |
 | Inflections | `inflections = {0}` | `перегибы = {0}` |
 | Breaks | `holes = {1}`, `poles = {2}` | `выколоты = {1}`, `полюсы = {2}` |
+| Period | `period=2pi` or `T=2pi` | `период=2pi` or `T=2pi` |
+| Repeated intervals | `increasing: (-pi/2,pi/2)+2pi*k` | `возрастает: (-pi/2;pi/2)+2pi*k` |
+| Repeated points | `max=pi/2+2pi*k` | `максимум=pi/2+2pi*k` |
+| One-sided limits | `lim(0+)=-inf`, `lim(+inf)=0` | `lim(0+)=-inf`, `lim(+inf)=0` |
 | Rational asymptote at both infinities | `asymptote: y=x+1` | `асимптота: y=x+1` |
 | Range | `E(f) = [0, 1)` | `E(f) = [0; 1)` |
 
@@ -924,8 +928,15 @@ satisfy any global completion requirement.
 Use `f'(x)=0` on its own to start a sign query. Follow with equations,
 inequalities or a set, one per line. Each must have the requested solution set.
 The shorter `f'=0` asserts that the derivative is identically zero.
-Signs of f and f″ use the same syntax. A mismatch returns `lost` and `added`
-sets. If the exact chart is unavailable the claim is unsupported.
+Signs of f and f″ use the same syntax. Ordinary interval mismatches include `lost` and `added` sets when comparable. Periodic mismatches instead report missing or extra families and endpoints. If the exact chart is unavailable the claim is unsupported.
+
+For periodic studies you may give any supported positive period. The period line
+is optional. Give intervals and point sets on the entire real line, with integer
+index `k`. For tangent, `D(f)=x!=pi/2+pi*k` excludes all its poles.
+Point evaluations such as `max(5pi/2)=1` check a single representative.
+For exponential and logarithmic studies, `lim(0+)` refers to the original
+function. The checker handles the boundaries returned in `limits`.
+Check each horizontal asymptote on its own line.
 
 Completion requires D(f), increasing and decreasing intervals, constant intervals
 if present, the sets of both kinds of extrema, and E(f). The order is free.
@@ -1628,10 +1639,21 @@ function in one variable. The result has the following fields.
 - `derivative` and `secondDerivative` are nodes when a single formula is available.
   For piecewise formulas see the steps. `asymptote` is the polynomial quotient for
   a rational function with a nonzero remainder and a quotient of degree at most one,
-  otherwise `null`. This field does not cover separate asymptotes of radical branches.
+  or the single horizontal asymptote in an elementary study. Otherwise it is
+  `null`. This field does not cover separate asymptotes of radical branches.
 - `pieces` hold `region`, `image`, `slope` (−1, 0 or 1) and `flat`.
   `points` hold `at`, `value`, `image` and `extremum`. Each `rootCounts` entry
   assigns a count to a set of horizontal levels, including infinity on flat pieces.
+
+- For a periodic study, `period` is a proven positive period T. It may be a multiple
+  of the least period. `window` is the half-open interval [0,T). Every x-set,
+  point, piece and intersection count refers to that window. The range is global.
+  The rendered answer gives all integer translates. For example, for `sin(x)`
+  the field `maxima` contains π/2, and the answer shows π/2 + 2πk.
+- For logarithmic and exponential studies, `limits` lists `{at, side, value}`.
+  Each endpoint and height is a node or `'inf'` or `'-inf'`. The approach
+  `side` is `'left'` or `'right'`. The array `horizontal` lists distinct finite
+  limiting heights at infinity. It contains 0 and 1 for `1/(1+exp(-x))`.
 
 Supported expressions include rational functions with rational coefficients,
 polynomial absolute-value branches and certain sums of an affine expression and
@@ -1639,6 +1661,14 @@ a square root of a linear or quadratic polynomial, or two such roots with consta
 coefficients. The exact chart method requires supported real factors and comparable
 endpoint values. It can refuse even a low-degree polynomial. There is no numeric
 fallback for grading. The demo samples only the optional drawing.
+
+Further supported forms include rational functions of an exponential or a
+logarithm of an affine argument, some products such as `x*exp(-x)` and
+`ln(x)/x`, logarithms of positive rational expressions and selected polynomial
+combinations of sin and cos at affine angles. Tangent and cotangent require
+certified poles. The period method requires commensurate frequencies and
+an exact sign chart for the derivative. Mixed expressions like `ln(x)+sin(x)`
+and nonlinear angles like `sin(x^2)` are outside these methods.
 
 ### calculus/extrema.js
 
@@ -1800,13 +1830,13 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `lim-cancel`, `lim-root`, `lim-infinity`, `lim-equiv`, `lim-power`, `lim-hopital`,
   `lim-sides`, `lim-squeeze`, `lim-growth` and `lim-series` extend `limit`. Each uses
   `op: 'limit'`, `at`, an optional `side` and `answer.value`.
-- `TASK_KINDS` includes 136 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `TASK_KINDS` includes 140 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, exponential and logarithmic systems,
   fourteen families of three-variable systems (Viète, Newton sums, powers, products, spheres, plane sections,
   denominator restrictions, higher power sums, polynomial identities, coupled products, mixed symmetric equations,
   coefficient signs, symmetric squares and three irrational cubic roots), factoring,
-  reducing fractions, ODEs, geometric series, parameters, limits, derivatives and six families of function studies.
+  reducing fractions, ODEs, geometric series, parameters, limits, derivatives and ten families of function studies.
 - `generateTask(kind, {seed, level})` → `{family, level, seed, op, task, prompt (a message), answer, …}` — built
   backwards from the answer (roots → equation), never through the solver; the same seed gives the same task.
   Level 1: small integers; 2: wider ranges and the usual traps; 3: fractions.

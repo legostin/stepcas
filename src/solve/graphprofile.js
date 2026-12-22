@@ -71,7 +71,7 @@ function absolutePatches(expr, x) {
 
 // Check original denominators before expansion. A numerical zero finder could
 // miss two nearby holes or mark a removable hole as admissible.
-function graphDomain(node, x) {
+export function graphDomain(node, x) {
     let domain = all();
     const failed = nodeSome(node, (n) => {
         const den = n.type === 'div' ? n.den : n.type === 'pow' && numValue(n.exp)?.isNeg() ? n.base : null;
@@ -154,7 +154,7 @@ function limitAt(patch, x, t, side) {
     return d === 0 ? null : valueAt(patch.expr, x, t.node);
 }
 
-function countImages(fixed, images) {
+export function countImages(fixed, images) {
     let count = new Map([[String(fixed), { n: fixed, set: all() }]]);
     for (const { image, flat } of images) {
         const next = new Map();

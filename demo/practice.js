@@ -350,6 +350,18 @@ const choices = [
     ['study-root', 'A square root at the boundary', 'Квадратный корень на границе', 1],
     ['study-root', 'Range of a semicircle', 'Область значений полуокружности', 2],
     ['study-root', 'A height approached at infinity', 'Предельное значение на бесконечности', 3],
+    ['study-exp', 'Exponential with a horizontal asymptote', 'Экспонента с горизонтальной асимптотой', 1],
+    ['study-exp', 'A bell curve centred at a shift', 'Сдвинутый колокол Гаусса', 2],
+    ['study-exp', 'A quadratic in the exponential', 'Квадратный трёхчлен от экспоненты', 3],
+    ['study-log', 'A shifted logarithm and its boundary', 'Сдвинутый логарифм и граница области определения', 1],
+    ['study-log', 'The square of a logarithm', 'Квадрат логарифма', 2],
+    ['study-log', 'A logarithm between two poles', 'Логарифм между двумя асимптотами', 3],
+    ['study-growth', 'A linear factor times exponential decay', 'Линейный множитель и убывающая экспонента', 1],
+    ['study-growth', 'A quadratic factor times exponential decay', 'Квадратичный множитель и убывающая экспонента', 2],
+    ['study-growth', 'A logarithm divided by its argument', 'Логарифм, делённый на свой аргумент', 3],
+    ['study-period', 'A cosine maximum at the period boundary', 'Максимум косинуса на границе периода', 1],
+    ['study-period', 'A rising interval across the period boundary', 'Возрастание синуса через границу периода', 2],
+    ['study-period', 'The shorter period of a squared sine', 'Сокращение периода у квадрата синуса', 3],
 ];
 
 export const TOPICS = choices.map(([family, en, ru, level]) => ({ id: level ? family + '-' + level : family, family, en, ru, level }));

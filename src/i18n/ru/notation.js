@@ -39,6 +39,7 @@ export default {
     },
     // words people type in answers (read in any registered language)
     words: {
+        period: ['период'],
         study: ['исследовать', 'исследование'],
         increasing: ['возрастает', 'возрастание'],
         decreasing: ['убывает', 'убывание'],
