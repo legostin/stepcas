@@ -41,6 +41,10 @@ for (const t of tasks) {
             o.task = x.src;
             o.syms = x.syms;
         }
+        if (t.op === 'limit') {
+            const { value, method } = E.limit(t.task, o.v, t.at, { side: t.side, steps: false });
+            if (value != null && method !== 'numeric') o.computed = typeof value === 'string' ? value : toSympy(value);
+        }
         if (t.op === 'integrate') {
             const candidate = E.integrate(t.task, o.v, { steps: false });
             if (candidate.ok) o.primitive = toSympy(candidate.result);

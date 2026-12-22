@@ -39,6 +39,11 @@ export default {
     },
     // words people type in answers (read in any registered language)
     words: {
+        fromLeft: ['слева'],
+        fromRight: ['справа'],
+        noLimit: ['не существует', 'предела нет'],
+        limitForm: ['вид', 'форма'],
+        hopital: ['лопиталь', 'лопиталя'],
         rootUnit: ['корень', 'корня', 'корней', 'действительный корень', 'действительных корня', 'действительных корней'],
         oneRoot: ['один корень', 'ровно один корень'],
         twoRoots: ['два корня', 'ровно два корня'],

@@ -194,6 +194,10 @@ function exampleFields(f, id = state.mode) {
                 .replaceAll(' and ', ' и ')
                 .replaceAll('let ', 'пусть ')
                 .replaceAll('tangent(', 'касательная(')
+                .replaceAll('does not exist', 'не существует')
+                .replaceAll('left', 'слева')
+                .replaceAll('right', 'справа')
+                .replaceAll('lhopital(', 'лопиталь(')
                 .replaceAll('diverges', 'расходится')
                 .replace(/^([ \t]*)Domain:/gim, '$1ОДЗ:'),
         };
@@ -201,6 +205,10 @@ function exampleFields(f, id = state.mode) {
         return {
             ...f,
             q: f.q
+                .replaceAll('не существует', 'does not exist')
+                .replaceAll('слева', 'left')
+                .replaceAll('справа', 'right')
+                .replaceAll('лопиталь(', 'lhopital(')
                 .replaceAll('расходится', 'diverges')
                 .replaceAll('касательная(', 'tangent(')
                 .replace(/^([ \t]*)ОДЗ[:：]/gim, '$1Domain:'),

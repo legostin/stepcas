@@ -1216,6 +1216,80 @@ function derivativeTask(g, level, which) {
     return at('x*e^(' + poly([a, -a * m]) + ')', m, 1 + a * m);
 }
 
+// Construct the answers from factorisation, growth orders and Taylor
+// coefficients. The input retains removable holes and the direction.
+function limitTask(g, level, kind) {
+    const a = g.int(1, 7),
+        b = g.int(1, 8),
+        k = g.nz(-7, 7),
+        m = g.nz(-7, 7);
+    const angle = kx(a);
+    const task = (expr, value, at = 0, side) => {
+        const target = (at === 'inf' ? '∞' : at === '-inf' ? '−∞' : String(at)) + (side === 'left' ? '⁻' : side === 'right' ? '⁺' : '');
+        return {
+            op: 'limit',
+            task: expr,
+            at: String(at),
+            ...(side ? { side } : {}),
+            answer: { value: String(value) },
+            prompt: msg('generate.tasks.find_limit_as_x', { r: target }),
+        };
+    };
+    const ratio = (p, r) => qs(q(p).div(r));
+    if (kind === 'cancel') {
+        if (level === 1) return task('(' + poly([k, 0, -k * m * m]) + ')/(' + lin(m) + ')', 2 * k * m, m);
+        if (level === 2) return task('(' + poly([k, 0, 0, -k * m ** 3]) + ')/(' + lin(m) + ')', 3 * k * m * m, m);
+        return task('(' + poly(fromRoots([m, m, m + a], k)) + ')/(' + lin(m) + ')^2', -k * a, m);
+    }
+    if (kind === 'root') {
+        if (level === 1) return task('(sqrt(' + poly([k, b * b]) + ')-' + b + ')/x', ratio(k, 2 * b));
+        if (level === 2) return task('(sqrt(' + poly([a, b * b]) + ')-sqrt(' + poly([-a, b * b]) + '))/x', ratio(a, b));
+        return task('sqrt(' + poly([a * a, k, b]) + ')-' + angle, ratio(k, 2 * a), 'inf');
+    }
+    if (kind === 'infinity') {
+        if (level === 1) return task('(' + poly([k, a, m]) + ')/(' + poly([b, 0, -a]) + ')', ratio(k, b), 'inf');
+        if (level === 2) return task('(' + poly([k, m]) + ')/sqrt(' + poly([b * b, 0, a]) + ')', ratio(-k, b), '-inf');
+        return task('(' + poly([k, 0, a, b]) + ')/(' + poly([m, 0, -a]) + ')', k * m > 0 ? '-inf' : 'inf', '-inf');
+    }
+    if (kind === 'equiv') {
+        if (level === 1) return task('sin(' + kx(k) + ')/sin(' + kx(b) + ')', ratio(k, b));
+        if (level === 2) return task('(1-cos(' + angle + '))/(' + kx(b) + '^2)', ratio(a * a, 2 * b));
+        return task('ln(' + poly([k, 1]) + ')/tan(' + kx(b) + ')', ratio(k, b));
+    }
+    if (kind === 'power') {
+        if (level === 1) return task('(1+' + a + '/x)^(' + kx(b) + ')', 'e^' + a * b, 'inf');
+        if (level === 2) return task('(' + poly([k, 1]) + ')^(' + b + '/x)', 'e^(' + k * b + ')');
+        return task('cos(' + angle + ')^(' + b + '/x^2)', 'e^(' + ratio(-b * a * a, 2) + ')');
+    }
+    if (kind === 'hopital') {
+        if (level === 1) return task('(e^(' + kx(k) + ')-1)/sin(' + kx(b) + ')', ratio(k, b));
+        if (level === 2) return task('(e^(' + angle + ')-1-' + angle + ')/(' + kx(b) + '^2)', ratio(a * a, 2 * b));
+        return task('(' + angle + '-sin(' + angle + '))/(' + kx(b) + '^3)', ratio(a ** 3, 6 * b));
+    }
+    if (kind === 'sides') {
+        const side = g.pick(['left', 'right']),
+            sign = side === 'left' ? -1 : 1;
+        if (level === 1) return task(k + '/(' + lin(m) + ')', k * sign > 0 ? 'inf' : '-inf', m, side);
+        const f = k + '*abs(' + lin(m) + ')/(' + lin(m) + ')';
+        return level === 2 ? task(f, k * sign, m, side) : task(f, 'dne', m);
+    }
+    if (kind === 'squeeze') {
+        if (level === 1) return task('(' + lin(m) + ')^2*sin(' + a + '/(' + lin(m) + '))', 0, m);
+        if (level === 2) return task('cos(' + b + '/(' + lin(m) + '))', 'dne', m);
+        return task('(' + kx(k) + '+sin(' + angle + '))/(' + kx(b) + ')', ratio(k, b), 'inf');
+    }
+    if (kind === 'growth') {
+        if (level === 1) return task('x^' + a + '*ln(' + kx(b) + ')', 0, 0, 'right');
+        if (level === 2) return task('x^' + a + '/e^(' + kx(b) + ')', 0, 'inf');
+        return task('(' + angle + ')^(' + kx(b) + ')', 1, 0, 'right');
+    }
+    const t = '(' + angle + ')',
+        den = '(' + kx(b) + '^';
+    if (level === 1) return task('(sin' + t + '-' + angle + '+' + t + '^3/6)/' + den + '5)', ratio(a ** 5, 120 * b));
+    if (level === 2) return task('(1-cos' + t + '-' + t + '^2/2+' + t + '^4/24)/' + den + '6)', ratio(a ** 6, 720 * b));
+    return task('(sin' + t + '-' + angle + '+' + t + '^3/6-' + t + '^5/120)/' + den + '7)', ratio(-(a ** 7), 5040 * b));
+}
+
 // Build both the integrand and a primitive (or two endpoint values)
 // algebraically. No call to the integrator is needed for the answer key.
 function integralTask(g, level, kind) {
@@ -2380,6 +2454,16 @@ const GEN = {
     'int-trig': (g, level) => integralTask(g, level, 'trig'),
     'int-bounds': (g, level) => integralTask(g, level, 'bounds'),
     'int-improper': (g, level) => integralTask(g, level, 'improper'),
+    'lim-cancel': (g, level) => limitTask(g, level, 'cancel'),
+    'lim-root': (g, level) => limitTask(g, level, 'root'),
+    'lim-infinity': (g, level) => limitTask(g, level, 'infinity'),
+    'lim-equiv': (g, level) => limitTask(g, level, 'equiv'),
+    'lim-power': (g, level) => limitTask(g, level, 'power'),
+    'lim-hopital': (g, level) => limitTask(g, level, 'hopital'),
+    'lim-sides': (g, level) => limitTask(g, level, 'sides'),
+    'lim-squeeze': (g, level) => limitTask(g, level, 'squeeze'),
+    'lim-growth': (g, level) => limitTask(g, level, 'growth'),
+    'lim-series': (g, level) => limitTask(g, level, 'series'),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

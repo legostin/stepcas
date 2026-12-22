@@ -1,7 +1,10 @@
 // calculus/limit/limit — the public API limit(): one-sided limits, the domain side, the steps and the check.
 
+import { expansion } from './expansion.js';
+import { localLimit, sameValue } from './local.js';
+import { Q } from '../../core/rational.js';
 import { niceForm } from '../derivative/index.js';
-import { nodeChildren, neg, num, add, mul, div, pow, fn, substitute, freeVars, mapNode, containsVar } from '../../core/ast.js';
+import { sym, nodeChildren, neg, num, add, mul, div, pow, fn, substitute, freeVars, mapNode, containsVar } from '../../core/ast.js';
 import { evaluate } from '../../core/evaluate.js';
 import { MathError } from '../../core/rational.js';
 import { step } from '../../core/steps.js';
@@ -23,7 +26,7 @@ function valueOut(L) {
     return null;
 }
 
-function valueTex(val, L) {
+export function valueTex(val, L) {
     if (val === 'inf') return '+\\infty';
     if (val === '-inf') return '-\\infty';
     if (val === 'dne') return msg('calculus.limit.limit.does_not_exist').in(L);
@@ -163,6 +166,8 @@ export function limit(node, v = 'x', a = 0, opts = {}) {
     const others = freeVars(node).filter((w) => w !== v);
     const side = opts.side ?? 'both';
     let P = makePoint(asNode(a), side);
+    const exact = !others.length ? localLimit(node, v, P) : null;
+    if (exact?.outside) throw new MathError(msg('calculus.limit.limit.absent'), null, null, 'no-approach');
     let f;
     try {
         f = simp(node);
@@ -170,8 +175,9 @@ export function limit(node, v = 'x', a = 0, opts = {}) {
         f = node;
     }
     // x·ln x at 0: the function lives only on one side of the point, so the limit is taken from that side
-    let domainSide = null;
-    if (P.side === 'both' && Number.isFinite(P.x) && !others.length) {
+    let domainSide = exact?.domainSide ?? null;
+    if (domainSide) P = { ...P, side: domainSide };
+    if (!exact && P.side === 'both' && Number.isFinite(P.x) && !others.length) {
         const scale = Math.max(1, Math.abs(P.x));
         const lives = (dir) => [1e-3, 1e-5, 1e-7].some((h) => !Number.isNaN(evalAt(f, v, P.x + dir * h * scale)));
         const l = lives(-1),
@@ -219,7 +225,7 @@ export function limit(node, v = 'x', a = 0, opts = {}) {
         const vl = l.split ? null : l.L;
         const vr = r.split ? null : r.L;
         sidesInfo = { left: valueOut(vl), right: valueOut(vr) };
-        const same = vl && vr && vl.k === vr.k && (vl.k !== 'fin' || Math.abs(vl.x - vr.x) < 1e-12) && (vl.k !== 'inf' || vl.s === vr.s);
+        const same = sameValue(sidesInfo.left, sidesInfo.right);
         if (wantSteps) {
             steps.push(
                 step({
@@ -238,9 +244,7 @@ export function limit(node, v = 'x', a = 0, opts = {}) {
                 }),
             );
         }
-        result = same
-            ? { L: vl, C: l.C, method: l.method }
-            : { L: vl && vr ? DNE : null, C: { log: [], methods: new Set() }, method: 'one-sided', splitDiffer: !!(vl && vr) };
+        result = same ? { L: vl, C: l.C, method: l.method } : { L: same === false ? DNE : null, C: { log: [], methods: new Set() }, method: 'one-sided' };
     }
     let L = result.L;
     let method = result.method;
@@ -282,7 +286,63 @@ export function limit(node, v = 'x', a = 0, opts = {}) {
             }
         }
     }
-    const value = approx !== undefined ? null : valueOut(L);
+    // A finite table can skip a whole neighbourhood of a close pole,
+    // lose a tiny jump or suffer catastrophic cancellation. Prefer the
+    // exact one-sided calculation if the two methods disagree.
+    let value = approx !== undefined ? null : valueOut(L);
+    if (exact && (!L || method === 'numeric' || sameValue(exact.value, value) !== true)) {
+        value = exact.value;
+        approx = undefined;
+        verified = true;
+        method = 'local-expansion';
+        sidesInfo =
+            exact.value === 'dne' && exact.paths.left && exact.paths.right && exact.paths.left.value !== exact.paths.right.value
+                ? { left: exact.paths.left.value, right: exact.paths.right.value }
+                : null;
+        if (wantSteps) {
+            steps.splice(domainSide ? 2 : 1);
+            for (const [side, path] of Object.entries(exact.paths)) {
+                const direction = { ...P, side };
+                const h = sym(v === 'h' ? 't' : 'h');
+                const delta = P.a ? h : div(num(1), h);
+                const shift = P.a ? add(P.a, side === 'left' ? neg(delta) : delta) : P.x < 0 ? neg(delta) : delta;
+                steps.push(
+                    step({
+                        title: msg('calculus.limit.limit.local'),
+                        text: msg('calculus.limit.limit.localReason'),
+                        tex: eachLanguage((l) => v + '=' + calcTex(simp(shift), l) + ',\\quad ' + h.name + '\\to 0^+'),
+                        rule: 'local-expansion',
+                    }),
+                );
+                const parts = node.type === 'div' ? [node.num, node.den] : [node];
+                for (const part of parts) {
+                    const lead = expansion(part, v, direction, true);
+                    if (!lead?.c) continue;
+                    const term = simp(mul(lead.c, pow(h, num(new Q(BigInt(lead.k), 6n)))));
+                    steps.push(
+                        step({
+                            title: msg('calculus.limit.limit.leading'),
+                            tex: eachLanguage((l) => calcTex(part, l) + '\\sim ' + calcTex(term, l)),
+                            rule: 'leading-term',
+                        }),
+                    );
+                }
+                steps.push(
+                    step({
+                        title: msg(
+                            P.a
+                                ? side === 'left'
+                                    ? 'calculus.limit.limit.limit_from_left'
+                                    : 'calculus.limit.limit.limit_from_right'
+                                : 'calculus.limit.limit.takeLocal',
+                        ),
+                        tex: eachLanguage((l) => limTex(direction, v, l) + ' ' + lt(node, l) + ' = ' + valueTex(path.value, l)),
+                        rule: side,
+                    }),
+                );
+            }
+        }
+    }
     if (value === null && approx === undefined) method = null;
     const tex =
         approx !== undefined
@@ -300,7 +360,7 @@ export function limit(node, v = 'x', a = 0, opts = {}) {
                     rule: 'substitution',
                 }),
             );
-        } else if (result.C && result.C.log && !result.split) {
+        } else if (method !== 'local-expansion' && result.C && result.C.log && !result.split) {
             const form = firstForm(f, v, P);
             if (form) {
                 steps.push(
@@ -314,7 +374,7 @@ export function limit(node, v = 'x', a = 0, opts = {}) {
             }
             steps.push(...result.C.log);
         }
-        if (result.splitDiffer || (L && L.k === 'dne')) {
+        if (value === 'dne') {
             steps.push(
                 step({
                     title: msg('calculus.limit.limit.no_limit'),
@@ -325,7 +385,7 @@ export function limit(node, v = 'x', a = 0, opts = {}) {
                 }),
             );
         }
-        if (table.length) steps.push(tableStep(table, v, P, f));
+        if (table.length && method !== 'local-expansion') steps.push(tableStep(table, v, P, f));
         if (approx !== undefined) {
             steps.push(
                 step({

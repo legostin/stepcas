@@ -1175,19 +1175,23 @@ def check(t):
         return ('ok', None) if close(fnum(r), fnum(ev(ans['value']))) else ('MISMATCH', str(r))
     if op == 'limit':
         at = ev(t['at'])
-        d = {'right': '+', 'left': '-'}.get(t.get('side'), '+-')
-        want = ans['value']
-        try:
-            r = limit(ev(t['task']), v, at, d)
-        except ValueError:
-            r = None  # «the limit does not exist since left … and right … differ»
-        if want == 'dne':
-            return ('ok', None) if r is None or r == sp.zoo or isinstance(r, sp.AccumBounds) or r.has(sp.AccumBounds) else ('MISMATCH', str(r))
-        if r is None:
-            return 'MISMATCH', 'does not exist'
-        if want in ('inf', '-inf'):
-            return ('ok', None) if r == (oo if want == 'inf' else -oo) else ('MISMATCH', str(r))
-        return ('ok', None) if close(fnum(r), fnum(ev(want))) else ('MISMATCH', str(r))
+        # Compute the sides separately. A failed symbolic computation is
+        # not evidence of disagreement between the two limits.
+        sides = ['-'] if at == oo else ['+'] if at == -oo else {'left': ['-'], 'right': ['+']}.get(t.get('side'), ['-', '+'])
+        values = [limit(ev(t['task']), v, at, direction) for direction in sides]
+        if any(value.has(sp.Limit, sp.nan) for value in values) or 'computed' not in t:
+            return 'unverified', str(values)[:120]
+        for label, want in [('key', ans['value']), ('solver', t['computed'])]:
+            if want == 'dne':
+                if any(isinstance(value, sp.AccumBounds) for value in values):
+                    continue
+                if len(values) == 2 and values[0] != values[1] and simplify(values[0] - values[1]).is_zero is False:
+                    continue
+                return 'MISMATCH', f'{label}: {values}'
+            expected = oo if want == 'inf' else -oo if want == '-inf' else ev(want)
+            if not all(value == expected or simplify(value - expected) == 0 for value in values):
+                return 'MISMATCH', f'{label}: {values} vs {expected}'
+        return 'ok', None
     if op == 'extremum':
         f = ev(t['task'])
         lo, hi = [ev(s) for s in t['segment']]

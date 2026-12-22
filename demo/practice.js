@@ -254,6 +254,36 @@ const choices = [
     ['param-pair-ray', 'Two roots on a half-line', 'Два радикала на луче', 1],
     ['param-pair-ray', 'A limit that is never attained', 'Предел, который не достигается', 2],
     ['param-pair-ray', 'A minimum and an endpoint', 'Минимум и конец луча', 3],
+    ['lim-cancel', 'Cancel a difference of squares', 'Сокращение разности квадратов', 1],
+    ['lim-cancel', 'Factor a cubic at a root', 'Разложение разности кубов', 2],
+    ['lim-cancel', 'Cancel a repeated factor', 'Сокращение кратного множителя', 3],
+    ['lim-root', 'Multiply by the conjugate', 'Домножение на сопряжённое', 1],
+    ['lim-root', 'Two square roots', 'Разность двух корней', 2],
+    ['lim-root', 'A root minus a linear term at infinity', 'Корень минус линейное выражение на бесконечности', 3],
+    ['lim-infinity', 'Divide by the highest power', 'Деление на старшую степень', 1],
+    ['lim-infinity', 'Square root at negative infinity', 'Корень при минус бесконечности', 2],
+    ['lim-infinity', 'Compare polynomial degrees and signs', 'Сравнение степеней и знаков', 3],
+    ['lim-equiv', 'Sine over sine', 'Синус в числителе и знаменателе', 1],
+    ['lim-equiv', 'A cosine difference', 'Разность единицы и косинуса', 2],
+    ['lim-equiv', 'A logarithm over a tangent', 'Логарифм и тангенс', 3],
+    ['lim-power', 'Exponential limit at infinity', 'Второй замечательный предел', 1],
+    ['lim-power', 'Variable exponent near zero', 'Переменный показатель вблизи нуля', 2],
+    ['lim-power', 'Cosine raised to a divergent power', 'Косинус в бесконечно большой степени', 3],
+    ['lim-hopital', 'Differentiate a quotient of vanishing functions', 'Правило Лопиталя для двух бесконечно малых', 1],
+    ['lim-hopital', 'Two applications of the rule', 'Два применения правила Лопиталя', 2],
+    ['lim-hopital', 'Three derivatives of a sine difference', 'Три производные разности с синусом', 3],
+    ['lim-sides', 'Approach a pole from one side', 'Подход к полюсу с одной стороны', 1],
+    ['lim-sides', 'Absolute value from one side', 'Односторонний предел с модулем', 2],
+    ['lim-sides', 'Compare limits across a jump', 'Сравнение пределов в точке скачка', 3],
+    ['lim-squeeze', 'Bounded sine times a vanishing factor', 'Ограниченный синус и бесконечно малый множитель', 1],
+    ['lim-squeeze', 'Oscillation without decay', 'Незатухающие колебания', 2],
+    ['lim-squeeze', 'A bounded perturbation at infinity', 'Ограниченное слагаемое на бесконечности', 3],
+    ['lim-growth', 'Logarithm versus power at zero', 'Логарифм и степень в нуле', 1],
+    ['lim-growth', 'Power versus exponential growth', 'Степень и экспонента', 2],
+    ['lim-growth', 'A power with base and exponent tending to zero', 'Основание и показатель стремятся к нулю', 3],
+    ['lim-series', 'Fifth-order cancellation', 'Сокращение до пятой степени', 1],
+    ['lim-series', 'Sixth-order cancellation', 'Сокращение до шестой степени', 2],
+    ['lim-series', 'Seventh-order cancellation', 'Сокращение до седьмой степени', 3],
     ['antiderivative', 'Find a primitive', 'Найти первообразную', 1],
     ['antiderivative', 'Differentiate to check a primitive', 'Проверка дифференцированием', 2],
     ['antiderivative', 'Keep the constant of integration', 'Постоянная интегрирования', 3],
@@ -314,6 +344,10 @@ export function workedProblem(check, input) {
     if (first?.kind !== 'start' || first.header || first.index) return null;
     const q = input.split(/\r\n?|\n/)[first.line - 1]?.trim();
     if (!q) return null;
+    if (first.limiting) {
+        const { q, v, at, side } = first.limiting;
+        return { mode: 'limit', fields: { q, v, at, side: side === 'both' ? '' : side } };
+    }
     if (first.integration) {
         const { q, v, lo, hi } = first.integration;
         return { mode: 'integral', fields: lo ? { q, v, a: lo, b: hi } : { q, v } };
@@ -361,6 +395,11 @@ export function systemLines(input) {
 }
 
 export function practiceInput(mode, fields, lang) {
+    if (mode === 'limit') {
+        const at = fields.at?.trim() || '0';
+        const sign = /^(?:[+-]?inf|[+-]?∞)$/i.test(at) ? '' : fields.side === 'left' ? '-' : fields.side === 'right' ? '+' : '';
+        return 'lim(' + fields.q.trim() + ', ' + (fields.v?.trim() || 'x') + ', ' + at + sign + ')';
+    }
     if (mode === 'integral') {
         const v = fields.v?.trim() || 'x',
             a = fields.a?.trim(),

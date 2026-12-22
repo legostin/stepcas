@@ -170,15 +170,18 @@ test('a selected practice topic produces a fresh problem, bilingual guidance and
                 const level = t.level ?? 1 + (Math.floor(seed / MODES.find((m) => m.id === 'check').families.length) % 3);
                 const expected = E.generateTask(t.family, { seed, level });
                 const count = { 3: '=3', 4: '=4', 'no-roots': '=0', 'one-root': '=1', 'two-roots': '=2', 'infinite-roots': '=∞', 'has-roots': '>=1' };
-                const input = ['integral', 'integrate'].includes(expected.op)
-                    ? 'int(' + expected.task + ', x' + (expected.bounds ? ', ' + expected.bounds.join(', ') : '') + ')'
-                    : expected.op === 'diff'
-                      ? derivativeInput(expected, lang)
-                      : expected.op === 'param'
-                        ? expected.task + '; N' + count[expected.want]
-                        : expected.interval
-                          ? expected.task + '; x∈[' + expected.interval.join('; ') + ']'
-                          : expected.task.replace(/;\s*/g, ' and ');
+                const input =
+                    expected.op === 'limit'
+                        ? 'lim(' + expected.task + ', x, ' + expected.at + (expected.side === 'left' ? '-' : expected.side === 'right' ? '+' : '') + ')'
+                        : ['integral', 'integrate'].includes(expected.op)
+                          ? 'int(' + expected.task + ', x' + (expected.bounds ? ', ' + expected.bounds.join(', ') : '') + ')'
+                          : expected.op === 'diff'
+                            ? derivativeInput(expected, lang)
+                            : expected.op === 'param'
+                              ? expected.task + '; N' + count[expected.want]
+                              : expected.interval
+                                ? expected.task + '; x∈[' + expected.interval.join('; ') + ']'
+                                : expected.task.replace(/;\s*/g, ' and ');
                 assert.equal(task.fields.q, input);
                 assert.equal(task.prompt, expected.prompt.in(lang));
                 const view = run('check', task.fields, lang);
@@ -230,11 +233,11 @@ test('the three quadratic practice topics suggest different first moves without 
 
 test('copied answers work verbatim for every solver example linked to practice, in both languages', () => {
     let count = 0;
-    for (const mode of ['system', 'equation', 'inequality', 'parameter', 'derivative', 'integral']) {
+    for (const mode of ['system', 'equation', 'inequality', 'parameter', 'derivative', 'integral', 'limit']) {
         for (const { f } of EXAMPLES[mode])
             for (const lang of ['en', 'ru']) {
                 const r = run(mode, f, lang);
-                if (mode === 'derivative' || mode === 'integral') assert.ok(r.practice, f.q);
+                if (mode === 'derivative' || mode === 'integral' || mode === 'limit') assert.ok(r.practice, f.q);
                 if (!r.practice) continue;
                 count++;
                 const result = run('check', { q: r.practice + '\n' + r.answerText }, lang);
@@ -333,6 +336,47 @@ test('integral examples open the correct worked problem, preserve limits and poi
             assert.equal(/[а-яё]/i.test(r.reason), lang === 'ru');
         }
         assert.ok(!run('integral', { q: 'e^(-x^2)', a: '0', b: '1' }, lang).practice);
+    }
+});
+
+test('limit practice keeps the variable, point and side, including errors inside a branch', () => {
+    const errors = new Map([
+        ['The sign after cancellation', 3],
+        ['A changed approach point', 2],
+        ['The same limit hides a false equality', 3],
+        ['A minus instead of a plus', 3],
+        ['Dropping the absolute value', 2],
+        ['An equivalent is not an identity', 2],
+        ['A missing factor of two', 2],
+        ['A cancellation after a valid equivalent', 4],
+        ['A wrong indeterminate form', 2],
+        ['Check the inner derivative', 3],
+        ['Check the derivative below the bar', 3],
+        ['No indeterminacy here', 2],
+        ['A mistake inside the left branch', 4],
+        ['The sign from the right', 2],
+        ['Using only the value at the point', 4],
+        ['The side changed', 2],
+        ['Oscillation mistaken for zero', 2],
+        ['Nearby sides are still different', 4],
+        ['A seventh-order sign error', 2],
+        ['A tiny error in the final value', 3],
+    ]);
+    const items = EXAMPLES.check.filter(({ f }) => /^lim\(/.test(f.q));
+    assert.ok(items.length >= 48);
+    for (const lang of ['en', 'ru']) {
+        for (const { tag, f } of items) {
+            const view = run('check', f, lang);
+            assert.equal(view.firstIssueLine, errors.get(tag) ?? null, tag);
+            assert.equal(view.complete, !errors.has(tag), tag);
+            assert.equal(view.worked?.mode, 'limit', tag);
+            const worked = run('limit', view.worked.fields, lang);
+            assert.ok(worked.ok, tag);
+            assert.ok(run('check', { q: f.q.split('\n')[0] + '\n' + worked.answerText }, lang).complete, tag);
+        }
+        const start = run('check', { q: '\n  lim(1/t, t, 0-)\n  +inf' }, lang);
+        assert.deepEqual(start.worked.fields, { q: '1/t', v: 't', at: '0', side: 'left' });
+        assert.equal(start.firstIssueLine, 3);
     }
 });
 

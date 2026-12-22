@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 1328 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 1396 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -115,10 +115,10 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 301 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 331 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
-From a supported equation, inequality, system, derivative or integral, **Try this problem in Check steps** opens a fresh attempt
+From a supported equation, inequality, system, derivative, integral or limit, **Try this problem in Check steps** opens a fresh attempt
 in a separate tab.
 
 Open **Examples** to search the library in English or Russian. Try `Eight intersections`,
@@ -379,6 +379,65 @@ Explore [all 48 triples](https://legostin.github.io/stepcas/#m=check&lang=en&top
 For a system linear in `xy`, `xz` and `yz`, the other two signs instead follow from
 the first. See [recover the products](https://legostin.github.io/stepcas/#m=check&lang=en&topic=triple-coupled-system-1&q=xy%2Byz%3D8%20and%20xy%2Bxz%3D5%20and%20xz%2Byz%3D9%0Au%3Dxy%0Av%3Dxz%0Aw%3Dyz%0Au%2Bw%3D8%0Au%2Bv%3D5%0Av%2Bw%3D9%0Axy%3D%288%2B5-9%29%2F2%3D2%0Axz%3D5-2%3D3%0Ayz%3D8-2%3D6%0Ax%5E2%3Du*v%2Fw%3D2*3%2F6%3D1%0Ax%3D%C2%B11%0A%0Ax%3D1%3A%0A%20%20y%3D2%2Fx%3D2%0A%20%20z%3D3%2Fx%3D3%0Ax%3D-1%3A%0A%20%20y%3D2%2Fx%3D-2%0A%20%20z%3D3%2Fx%3D-3) or
 [как восстановить произведения](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=triple-coupled-system-1&q=xy%2Byz%3D8%20%D0%B8%20xy%2Bxz%3D5%20%D0%B8%20xz%2Byz%3D9%0Au%3Dxy%0Av%3Dxz%0Aw%3Dyz%0Au%2Bw%3D8%0Au%2Bv%3D5%0Av%2Bw%3D9%0Axy%3D%288%2B5-9%29%2F2%3D2%0Axz%3D5-2%3D3%0Ayz%3D8-2%3D6%0Ax%5E2%3Du*v%2Fw%3D2*3%2F6%3D1%0Ax%3D%C2%B11%0A%0Ax%3D1%3A%0A%20%20y%3D2%2Fx%3D2%0A%20%20z%3D3%2Fx%3D3%0Ax%3D-1%3A%0A%20%20y%3D2%2Fx%3D-2%0A%20%20z%3D3%2Fx%3D-3).
+
+### Checking limits
+
+Start with `lim(expression, x, point)`. Write `0-` or `0+` to specify a side,
+and `inf` or `-inf` for infinity. Blank lines and indentation are welcome.
+The checker also accepts arrow notation such as `lim(x→2) (x^2-4)/(x-2)`.
+
+[Try a removable discontinuity](https://legostin.github.io/stepcas/#m=check&lang=en&topic=lim-cancel-1&q=lim%28%28x%5E2-4%29%2F%28x-2%29%2C%20x%2C%202%29%0Ax%5E2-4%3D%28x-2%29*%28x%2B2%29%0A%3Dx%2B2%0A%3D4).
+[Пример с сокращением дроби](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=lim-cancel-1&q=lim%28%28x%5E2-4%29%2F%28x-2%29%2C%20x%2C%202%29%0Ax%5E2-4%3D%28x-2%29*%28x%2B2%29%0A%3Dx%2B2%0A%3D4).
+
+```text
+lim((x^2-4)/(x-2), x, 2)
+x^2-4=(x-2)*(x+2)
+=x+2
+=4
+```
+
+A bare expression like `=x+2` has to equal the function near the point.
+A line like `=lim(2x, x, 2)` claims only that the limits agree.
+A line like `sin(x) ~ x` claims that the ratio tends to one.
+An equivalent can be used in a product or quotient. In a difference the leading
+terms can cancel. [Find the mistake](https://legostin.github.io/stepcas/#m=check&lang=en&topic=lim-hopital-3&q=lim%28%28x-sin%28x%29%29%2Fx%5E3%2C%20x%2C%200%29%0A%20%20sin%28x%29%20~%20x%0A%0A%20%20%3Dlim%28%28x-x%29%2Fx%5E3%2C%20x%2C%200%29%0A%3D1%2F6)
+in a derivation that ends with the correct answer.
+
+Use separate blocks to work out the [two directions](https://legostin.github.io/stepcas/#m=check&lang=en&topic=lim-sides-3&q=lim%28abs%28x%29%2Fx%2Cx%2C0%29%0A%0Aleft%3A%0A%20%20abs%28x%29%3D-x%0A%20%20%3D%20-1%0Aright%3A%0A%20%20abs%28x%29%3Dx%0A%20%20%3D%201%0A%0Adoes%20not%20exist).
+Finish with the common value or `does not exist`. The Russian version accepts
+`слева`, `справа` and `не существует`.
+
+```text
+lim(abs(x)/x,x,0)
+
+слева:
+  abs(x)=-x
+  = -1
+справа:
+  abs(x)=x
+  = 1
+
+не существует
+```
+
+[Исправить ошибку в ветке слева](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=lim-sides-3&q=lim%28abs%28x%29%2Fx%2C%20x%2C%200%29%0A%0A%D1%81%D0%BB%D0%B5%D0%B2%D0%B0%3A%0A%20%20%20%20abs%28x%29%3Dx%0A%20%20%20%20L%3D-1%0A%0A%D1%81%D0%BF%D1%80%D0%B0%D0%B2%D0%B0%3A%0A%20%20%20%20abs%28x%29%3Dx%0A%20%20%20%20L%3D1%0A%0A%D0%BD%D0%B5%20%D1%81%D1%83%D1%89%D0%B5%D1%81%D1%82%D0%B2%D1%83%D0%B5%D1%82).
+The checker reports the line in your original text, counting empty lines.
+
+For [L’Hôpital’s rule](https://legostin.github.io/stepcas/#m=check&lang=en&topic=lim-hopital-2&q=lim%28%28e%5Ex-1-x%29%2Fx%5E2%2Cx%2C0%29%0A0%2F0%0Alhopital%28%28e%5Ex-1%29%2F%282x%29%29%0A%5B0%2F0%5D%0Alhopital%28e%5Ex%2F2%29%0A%3D1%2F2), give the full
+quotient of the two derivatives. The checker verifies the form and each
+derivative separately. A form such as `[0/0]` is an intermediate observation.
+
+```text
+lim((e^x-1-x)/x^2,x,0)
+0/0
+lhopital((e^x-1)/(2x))
+[0/0]
+lhopital(e^x/2)
+=1/2
+```
+
+[Два применения правила Лопиталя](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=lim-hopital-2&q=lim%28%28e%5Ex-1-x%29%2Fx%5E2%2Cx%2C0%29%0A0%2F0%0A%D0%BB%D0%BE%D0%BF%D0%B8%D1%82%D0%B0%D0%BB%D1%8C%28%28e%5Ex-1%29%2F%282x%29%29%0A%5B0%2F0%5D%0A%D0%BB%D0%BE%D0%BF%D0%B8%D1%82%D0%B0%D0%BB%D1%8C%28e%5Ex%2F2%29%0A%3D1%2F2).
+See the [API guide](docs/API.md#checking-limits) for supported expressions and limitations.
 
 ### Checking integrals
 
@@ -1356,7 +1415,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-There are 120 families of exam-style tasks. The generators construct the expected answers independently
+There are 130 families of exam-style tasks. The generators construct the expected answers independently
 of the solver. The same seed gives the same task with a given generator version.
 
 ```js
@@ -1396,7 +1455,7 @@ with SymPy and flags cases it cannot verify. The benchmark uses numeric toleranc
 including system answers. Separate tests check exact signs, equivalence and case coverage.
 The [report](bench/REPORT.md) measures this corpus only.
 
-The 4332 generated cases include 4320 reproducible tasks and 12 earlier power exercises preserved
+The 4692 generated cases include 4680 reproducible tasks and 12 earlier power exercises preserved
 in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
 writing files. This check is part of `npm run check`.
 
@@ -1404,6 +1463,14 @@ Run `node bench/prep-verify.mjs && python3 bench/verify.py --op diff --all` to c
 the 320 differentiation answers with SymPy. The 252 new tasks require symbolic agreement.
 Run `node --test test/derivativework.test.cjs` to grade the answer key, the solver's own
 answer and a change of 10⁻²⁵ on all 288 generated differentiation tasks in both languages.
+
+Run `node bench/prep-verify.mjs && python3 bench/verify.py --op limit --all` to
+recompute the 445 limits with SymPy. The verifier computes each required side,
+then compares the results with both the answer key and the StepCAS answer.
+Run `node --test test/limitwork.test.cjs` to check 396 generated limits and 3000
+extra practice draws in both languages. For finite values it adds 10⁻²⁵ to the key
+and checks that the altered answer fails. It tests wrong signs for infinite limits
+and a false finite value when a limit does not exist.
 
 The integrals suite checks 245 antiderivatives by differentiating the solver output in
 SymPy, plus any constructed answer keys. It also recomputes 146 definite integrals.
@@ -1529,7 +1596,7 @@ It checks each quadrant separately and excludes the original poles.
 | ОГЭ | 54 | 100% | 0 | 100% |
 | ЕНТ | 67 | 100% | 0 | 100% |
 | First-year course | 190 | 100% | 0 | 100% |
-| Generated | 3864 | 100% | 0 | 100% |
+| Generated | 4692 | 100% | 0 | 100% |
 
 A wrong answer counts against the engine. A refusal only counts as unsolved. Separate tests check
 the printed solutions, including whether the checker accepts the solver's own answers.
@@ -1547,11 +1614,11 @@ starts from the key again and removes one solution. Removing the only solution l
 `∅`. Across 2520 complete and 5040 altered answers, the test checks the verdict, the
 line number of each error and the coordinates reported as lost or added.
 
-On the same 611 synthetic templates with eight choices of constants in two languages,
-[the previous version](https://github.com/legostin/stepcas/commit/75d91f2bd8b4fb97180613494a62e5183eabce17)
-matched 9104 of 9776 submissions. The current checker matches all 9776, grades all 45824 transitions
-as labelled and locates the first error in all 5472 incorrect submissions.
-The 672 additional matches cover indefinite, definite and improper integrals.
+On the same 653 synthetic templates with eight choices of constants in two languages,
+[the previous version](https://github.com/legostin/stepcas/commit/077c729c1c9ff54aef3f34f4258f2bbd9be17859)
+matched 9776 of 10448 submissions. The current checker matches all 10448, grades all 47424 transitions
+as labelled and locates the first error in all 5824 incorrect submissions.
+The 672 additional matches cover limits, including one-sided calculations and L’Hôpital’s rule.
 The templates share structure across constants and languages. Classroom accuracy
 and performance relative to other checkers remain unmeasured.
 
@@ -1566,7 +1633,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 4875 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 5235 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 

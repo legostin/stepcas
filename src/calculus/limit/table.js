@@ -1,5 +1,8 @@
 // calculus/limit/table — the table of values approaching the point and the numeric cross-check.
 
+import { ratParts } from '../../solve/index.js';
+import { Q } from '../../core/rational.js';
+import { nodeSome, nodeSize } from '../../core/ast.js';
 import { step } from '../../core/steps.js';
 import { HS, atPoint, evalAt } from './common.js';
 import { plainNum } from './forms.js';
@@ -14,11 +17,31 @@ function numPoints(P) {
     return hs.map((h) => (P.side === 'left' ? P.x - h * scale : P.x + h * scale));
 }
 
+// A repeated zero in the denominator magnifies even a single lost
+// digit in an expanded polynomial. Evaluate the unreduced fraction at
+// the decimal sample point with rational arithmetic, then round once.
+function sampleFunction(n, v, P) {
+    if (P.a && nodeSize(n) <= 140 && !nodeSome(n, (t) => t.type === 'fn')) {
+        try {
+            const r = ratParts(n, v);
+            if (r && r.L.degree > 0 && r.L.degree <= 60 && r.N.degree <= 60)
+                return (x) => {
+                    const z = Q.of(String(x)),
+                        d = r.L.evalAt(z);
+                    return d.isZero() ? NaN : r.N.evalAt(z).div(d).toNumber();
+                };
+        } catch {
+            // Keep the ordinary numerical table outside the polynomial budget.
+        }
+    }
+    return (x) => evalAt(n, v, x);
+}
 export function tableFor(n, v, P) {
+    const sample = sampleFunction(n, v, P);
     const sides = P.side === 'both' && Number.isFinite(P.x) ? ['left', 'right'] : [P.side];
     const rows = [];
     for (const side of sides) {
-        for (const x of numPoints({ ...P, side })) rows.push({ x, fx: evalAt(n, v, x), side: Number.isFinite(P.x) ? side : null });
+        for (const x of numPoints({ ...P, side })) rows.push({ x, fx: sample(x), side: Number.isFinite(P.x) ? side : null });
     }
     return rows;
 }

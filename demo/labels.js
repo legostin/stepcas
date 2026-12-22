@@ -52,8 +52,8 @@ export const labelsRu = {
     'no solutions': 'нет решений',
     nonlinear: 'нелинейная',
     'Problem first, then one step per line': 'Сначала условие, затем каждый шаг с новой строки',
-    'For derivatives use f(x)=x². For integrals use int(2x, x) or int(2x, x, 0, 1). Join equations with “and” and cases with “or”. Indent after x=2: or 1). Blank lines are welcome. For one real root, write ax²+2x+1=0; N=1.':
-        'Для производных пишите f(x)=x². Для интегралов — int(2x, x) или int(2x, x, 0, 1). Соединяйте уравнения словом «и», случаи — словом «или». После x=2: или 1) делайте отступы. Можно оставлять пустые строки. Для одного корня пишите ax²+2x+1=0; N=1.',
+    'Use f(x)=x² for derivatives, int(2x, x, 0, 1) for integrals and lim(1/x, x, 0+) for limits. Join equations with “and” and cases with “or”. Indent after x=2: or 1). Blank lines are welcome. For one real root, write ax²+2x+1=0; N=1.':
+        'Для производных пишите f(x)=x², для интегралов int(2x, x, 0, 1), для пределов lim(1/x, x, 0+). Соединяйте уравнения словом «и», случаи — словом «или». После x=2: или 1) делайте отступы. Можно оставлять пустые строки. Для одного корня пишите ax²+2x+1=0; N=1.',
     'two cases': 'два случая',
     'two quadratics': 'два квадратных уравнения',
     'lost pairs': 'потерянные пары',
@@ -236,6 +236,10 @@ export const methodsRu = {
     'second-remarkable': 'второй замечательный предел',
     'factor-cancel': 'сокращение множителей',
     lhopital: 'правило Лопиталя',
+    'leading-terms': 'главные члены',
+    'split-fraction': 'разбиение дроби',
+    'exp-log': 'логарифмирование',
+    'local-expansion': 'разложение в окрестности точки',
     'rational-infinity': 'отношение многочленов',
     'rewrite-fraction': 'преобразование дроби',
     arithmetic: 'арифметика',

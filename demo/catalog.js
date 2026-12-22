@@ -64,6 +64,12 @@ function indexEntry(mode, example, index) {
         if (/df\/d|∂f/.test(f.q)) names.push('partial частная производная');
         if (/u['′]/.test(f.q)) names.push('chain rule inner function цепное правило сложная функция');
     }
+    if (mode.id === 'limit' || (mode.id === 'check' && /^lim\(/.test(task))) {
+        names.push('limit limits calculus предел пределы');
+        if (f.side || /left|right|[0-9][+-]\)/.test(f.q)) names.push('one sided left right слева справа односторонний');
+        if (f.q.includes('lhopital(')) names.push('L’Hôpital lhopital Лопиталь Лопиталя');
+        if (f.q.includes('~')) names.push('equivalents asymptotic эквивалентность эквивалентные');
+    }
     const integrating = mode.id === 'integral' || (mode.id === 'check' && /^(?:int\(|∫)/.test(task));
     if (integrating) {
         names.push('integration antiderivative integral calculus интегрирование интегралы первообразная');

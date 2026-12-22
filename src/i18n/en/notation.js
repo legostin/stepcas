@@ -12,6 +12,11 @@ export default {
     combinedSine: false, // sin x = a: two families, arcsin a + 2πn and π − arcsin a + 2πn
     identity: 'I',
     words: {
+        fromLeft: ['left'],
+        fromRight: ['right'],
+        noLimit: ['dne', 'does not exist'],
+        limitForm: ['form'],
+        hopital: ['lhopital', "l'hopital", 'l’hôpital'],
         rootUnit: ['root', 'roots', 'real root', 'real roots'],
         oneRoot: ['one root', 'one real root', 'exactly one root'],
         twoRoots: ['two roots', 'two real roots', 'exactly two roots'],

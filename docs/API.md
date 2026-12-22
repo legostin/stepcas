@@ -894,6 +894,35 @@ string or an array of strings and AST nodes. The first nonblank line is the prob
 but count toward the one-based line numbers. Options include `v` (otherwise inferred), `lang` for parsing and
 `steps: false` to omit the display steps. Use `localize(result, lang)` to render messages.
 
+<a id="checking-limits"></a>
+**Checking limits** uses the same `checkSolution` and `checkStep` interface.
+See the [bilingual examples](../README.md#checking-limits).
+
+- Start with `lim(f, x, a)` or `lim(x→a) f`. The point can be a real constant,
+  `inf` or `-inf`. Append `-` or `+` to a finite point for a direction.
+  For example, `lim(1/x, x, 0-)` has answer `-inf`. With no suffix, the checker
+  considers all sides that are present in the real domain. If a requested
+  direction is absent, the result is `unsupported` with code `lim-absent`.
+- Write `[0/0]`, `[inf/inf]`, `[inf-inf]`, `[0*inf]`, `[1^inf]`, `[0^0]` or
+  `[inf^0]` to identify the current form. These leave `complete: false`.
+  For a quotient of type 0/0 or ∞/∞ write `lhopital(u'/v')` or `лопиталь(u'/v')`
+  with the actual derivative expressions. Include a denominator of 1 explicitly.
+  Wrong derivatives yield `lim-numerator` or `lim-denominator`.
+- Use `f=g` for a supporting identity, `=g` to simplify the current expression
+  near the point, and `f ~ g` for a ratio tending to one. An explicit
+  `=lim(g, x, a)` can change the function while preserving the limit on every
+  required side. The checker distinguishes `lim-identityError`, `lim-equivalentError`
+  and `lim-rewriteError`. A later correct value does not erase an earlier error.
+- Write `left=-1` and `right=1` or indent calculations under `left:` and
+  `right:` (Russian `слева:` and `справа:`). A check inside a block includes
+  `caseLine`. End each block with its value. Give the overall answer on an
+  unindented line as a constant, signed infinity or `dne`. The spellings
+  `does not exist` and `не существует` also work. A leading `L=` is optional.
+- The supported class consists of single-variable real expressions with an
+  exact local expansion or a recognised growth or oscillation rule. The checker
+  can return `unsupported` for high-order cancellations, nested oscillations,
+  parameters or unproved identities. Matching numerical samples never earn credit.
+
 <a id="checking-integrals"></a>
 **Checking integrals** accepts text input to `checkSolution` and `checkStep`.
 The [examples](../README.md#checking-integrals) use the same notation as the demo.
@@ -1504,8 +1533,11 @@ exact.
   dominant term out; 0·∞ → a quotient; 1^∞ — second remarkable limit `e^{lim (u−1)·v}`; 0⁰, ∞⁰ —
   `e^{lim v ln u}`. |u| and sgn u at u = 0 are unfolded by side. A two-sided limit whose sides differ
   is computed side by side (`sides`) → `'dne'`. The table has 6 points per side (x = a ± 10⁻ᵏ or
-  ±10ᵏ); the answer is cross-checked against the numbers (a contradiction discards the symbolic
-  answer). When no method works: `value: null`, `approx: number`, `tex` with `≈`.
+  ±10ᵏ). On supported inputs, an exact local calculation takes precedence over
+  the table. The method `local-expansion` shows the leading terms on the required
+  sides when rounding or cancellation defeats the other methods. A point with no
+  real approach from the requested side gives `no-approach`. Numerical fallback
+  can return `value: null`, `approx: number` and `tex` with `≈`.
 - **`taylorPolynomial(f, v, a, n ≤ 20, {steps})`** → `{poly (ascending powers of v − a), coeffs
   (exact nodes f⁽ᵏ⁾(a)/k!, limits at removable points: sin x/x), terms, polyCanonical, tex, steps}`.
   **`taylorRemainderBound(f, v, a, n, x)`** → `{bound, M, tex}` (Lagrange form, M sampled on [a, x]).
@@ -1696,7 +1728,10 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `int-sub`, `int-parts`, `int-rational`, `int-trig`, `int-bounds` and `int-improper`
   extend `antiderivative` and `definite-integral`. The tasks use `op: 'integrate'` with
   `answer.expr` (a single primitive) or `op: 'integral'` with `bounds` and `answer.value`.
-- `TASK_KINDS` includes 120 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `lim-cancel`, `lim-root`, `lim-infinity`, `lim-equiv`, `lim-power`, `lim-hopital`,
+  `lim-sides`, `lim-squeeze`, `lim-growth` and `lim-series` extend `limit`. Each uses
+  `op: 'limit'`, `at`, an optional `side` and `answer.value`.
+- `TASK_KINDS` includes 130 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, exponential and logarithmic systems,
   fourteen families of three-variable systems (Viète, Newton sums, powers, products, spheres, plane sections,

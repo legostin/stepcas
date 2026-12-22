@@ -27,6 +27,7 @@ export { solveLinearSystem, solveSystem2, solveSystem3 } from './systems.js';
 export { graphProfile } from './graphprofile.js';
 export { parameterProfile } from './paramroots.js';
 export { comparable, unsafe } from './student.js';
+export { radicalSign } from './surd.js';
 export { exactZero } from './common.js';
 export { ratParts } from './signs.js';
 export { compareTrigExpressions, openPeriodicDomain } from './arcwork.js';

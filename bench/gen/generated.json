@@ -84866,5 +84866,4733 @@
   "answer": {
    "value": "-1"
   }
+ },
+ {
+  "id": "gen-lim-cancel-1-01",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 1,
+  "seed": 121100,
+  "op": "limit",
+  "task": "(-2x^2 + 18)/(x - 3)",
+  "at": "3",
+  "answer": {
+   "value": "-12"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-1-02",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 1,
+  "seed": 121101,
+  "op": "limit",
+  "task": "(6x^2 - 6)/(x - 1)",
+  "at": "1",
+  "answer": {
+   "value": "12"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-1-03",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 1,
+  "seed": 121102,
+  "op": "limit",
+  "task": "(-5x^2 + 180)/(x + 6)",
+  "at": "-6",
+  "answer": {
+   "value": "60"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-1-04",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 1,
+  "seed": 121103,
+  "op": "limit",
+  "task": "(-3x^2 + 75)/(x + 5)",
+  "at": "-5",
+  "answer": {
+   "value": "30"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-1-05",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 1,
+  "seed": 121104,
+  "op": "limit",
+  "task": "(7x^2 - 175)/(x - 5)",
+  "at": "5",
+  "answer": {
+   "value": "70"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-1-06",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 1,
+  "seed": 121105,
+  "op": "limit",
+  "task": "(-6x^2 + 96)/(x - 4)",
+  "at": "4",
+  "answer": {
+   "value": "-48"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-1-07",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 1,
+  "seed": 121106,
+  "op": "limit",
+  "task": "(5x^2 - 245)/(x - 7)",
+  "at": "7",
+  "answer": {
+   "value": "70"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-1-08",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 1,
+  "seed": 121107,
+  "op": "limit",
+  "task": "(5x^2 - 80)/(x - 4)",
+  "at": "4",
+  "answer": {
+   "value": "40"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-1-09",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 1,
+  "seed": 121108,
+  "op": "limit",
+  "task": "(2x^2 - 18)/(x + 3)",
+  "at": "-3",
+  "answer": {
+   "value": "-12"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-1-10",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 1,
+  "seed": 121109,
+  "op": "limit",
+  "task": "(4x^2 - 36)/(x + 3)",
+  "at": "-3",
+  "answer": {
+   "value": "-24"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-1-11",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 1,
+  "seed": 121112,
+  "op": "limit",
+  "task": "(2x^2 - 32)/(x - 4)",
+  "at": "4",
+  "answer": {
+   "value": "16"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-1-12",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 1,
+  "seed": 121113,
+  "op": "limit",
+  "task": "(-7x^2 + 28)/(x - 2)",
+  "at": "2",
+  "answer": {
+   "value": "-28"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-2-01",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 2,
+  "seed": 121200,
+  "op": "limit",
+  "task": "(7x^3 + 56)/(x + 2)",
+  "at": "-2",
+  "answer": {
+   "value": "84"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-2-02",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 2,
+  "seed": 121201,
+  "op": "limit",
+  "task": "(7x^3 - 875)/(x - 5)",
+  "at": "5",
+  "answer": {
+   "value": "525"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-2-03",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 2,
+  "seed": 121202,
+  "op": "limit",
+  "task": "(x^3 + 125)/(x + 5)",
+  "at": "-5",
+  "answer": {
+   "value": "75"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-2-04",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 2,
+  "seed": 121203,
+  "op": "limit",
+  "task": "(3x^3 - 192)/(x - 4)",
+  "at": "4",
+  "answer": {
+   "value": "144"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-2-05",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 2,
+  "seed": 121204,
+  "op": "limit",
+  "task": "(4x^3 - 864)/(x - 6)",
+  "at": "6",
+  "answer": {
+   "value": "432"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-2-06",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 2,
+  "seed": 121205,
+  "op": "limit",
+  "task": "(-7x^3 - 2401)/(x + 7)",
+  "at": "-7",
+  "answer": {
+   "value": "-1029"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-2-07",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 2,
+  "seed": 121206,
+  "op": "limit",
+  "task": "(7x^3 + 7)/(x + 1)",
+  "at": "-1",
+  "answer": {
+   "value": "21"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-2-08",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 2,
+  "seed": 121207,
+  "op": "limit",
+  "task": "(-4x^3 + 256)/(x - 4)",
+  "at": "4",
+  "answer": {
+   "value": "-192"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-2-09",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 2,
+  "seed": 121208,
+  "op": "limit",
+  "task": "(5x^3 - 135)/(x - 3)",
+  "at": "3",
+  "answer": {
+   "value": "135"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-2-10",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 2,
+  "seed": 121209,
+  "op": "limit",
+  "task": "(7x^3 - 7)/(x - 1)",
+  "at": "1",
+  "answer": {
+   "value": "21"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-2-11",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 2,
+  "seed": 121210,
+  "op": "limit",
+  "task": "(6x^3 - 2058)/(x - 7)",
+  "at": "7",
+  "answer": {
+   "value": "882"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-2-12",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 2,
+  "seed": 121211,
+  "op": "limit",
+  "task": "(6x^3 - 162)/(x - 3)",
+  "at": "3",
+  "answer": {
+   "value": "162"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-3-01",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 3,
+  "seed": 121300,
+  "op": "limit",
+  "task": "(-x^3 + 13x^2 - 51x + 63)/(x - 3)^2",
+  "at": "3",
+  "answer": {
+   "value": "4"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-3-02",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 3,
+  "seed": 121301,
+  "op": "limit",
+  "task": "(-5x^3 + 70x^2 - 320x + 480)/(x - 4)^2",
+  "at": "4",
+  "answer": {
+   "value": "10"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-3-03",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 3,
+  "seed": 121302,
+  "op": "limit",
+  "task": "(-5x^3 + 125x^2 - 1015x + 2695)/(x - 7)^2",
+  "at": "7",
+  "answer": {
+   "value": "20"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-3-04",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 3,
+  "seed": 121303,
+  "op": "limit",
+  "task": "(6x^3 + 6x^2 - 6x - 6)/(x + 1)^2",
+  "at": "-1",
+  "answer": {
+   "value": "-12"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-3-05",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 3,
+  "seed": 121304,
+  "op": "limit",
+  "task": "(7x^3 + 28x^2 - 21x - 126)/(x + 3)^2",
+  "at": "-3",
+  "answer": {
+   "value": "-35"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-3-06",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 3,
+  "seed": 121305,
+  "op": "limit",
+  "task": "(4x^3 - 4x^2 - 64x - 80)/(x + 2)^2",
+  "at": "-2",
+  "answer": {
+   "value": "-28"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-3-07",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 3,
+  "seed": 121306,
+  "op": "limit",
+  "task": "(-3x^3 + 30x^2 - 99x + 108)/(x - 3)^2",
+  "at": "3",
+  "answer": {
+   "value": "3"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-3-08",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 3,
+  "seed": 121307,
+  "op": "limit",
+  "task": "(-x^3 - x^2 + x + 1)/(x + 1)^2",
+  "at": "-1",
+  "answer": {
+   "value": "2"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-3-09",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 3,
+  "seed": 121308,
+  "op": "limit",
+  "task": "(4x^3 + 56x^2 + 260x + 400)/(x + 5)^2",
+  "at": "-5",
+  "answer": {
+   "value": "-4"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-3-10",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 3,
+  "seed": 121309,
+  "op": "limit",
+  "task": "(-3x^3 + 15x^2 - 21x + 9)/(x - 1)^2",
+  "at": "1",
+  "answer": {
+   "value": "6"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-3-11",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 3,
+  "seed": 121310,
+  "op": "limit",
+  "task": "(-4x^3 - 76x^2 - 476x - 980)/(x + 7)^2",
+  "at": "-7",
+  "answer": {
+   "value": "8"
+  }
+ },
+ {
+  "id": "gen-lim-cancel-3-12",
+  "source": "generated",
+  "topic": "lim-cancel",
+  "level": 3,
+  "seed": 121312,
+  "op": "limit",
+  "task": "(-2x^3 - 12x^2 + 64)/(x + 4)^2",
+  "at": "-4",
+  "answer": {
+   "value": "12"
+  }
+ },
+ {
+  "id": "gen-lim-root-1-01",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 1,
+  "seed": 122100,
+  "op": "limit",
+  "task": "(sqrt(-7x + 1)-1)/x",
+  "at": "0",
+  "answer": {
+   "value": "-7/2"
+  }
+ },
+ {
+  "id": "gen-lim-root-1-02",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 1,
+  "seed": 122101,
+  "op": "limit",
+  "task": "(sqrt(5x + 49)-7)/x",
+  "at": "0",
+  "answer": {
+   "value": "5/14"
+  }
+ },
+ {
+  "id": "gen-lim-root-1-03",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 1,
+  "seed": 122102,
+  "op": "limit",
+  "task": "(sqrt(6x + 36)-6)/x",
+  "at": "0",
+  "answer": {
+   "value": "1/2"
+  }
+ },
+ {
+  "id": "gen-lim-root-1-04",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 1,
+  "seed": 122103,
+  "op": "limit",
+  "task": "(sqrt(-4x + 64)-8)/x",
+  "at": "0",
+  "answer": {
+   "value": "-1/4"
+  }
+ },
+ {
+  "id": "gen-lim-root-1-05",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 1,
+  "seed": 122104,
+  "op": "limit",
+  "task": "(sqrt(-7x + 9)-3)/x",
+  "at": "0",
+  "answer": {
+   "value": "-7/6"
+  }
+ },
+ {
+  "id": "gen-lim-root-1-06",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 1,
+  "seed": 122105,
+  "op": "limit",
+  "task": "(sqrt(x + 16)-4)/x",
+  "at": "0",
+  "answer": {
+   "value": "1/8"
+  }
+ },
+ {
+  "id": "gen-lim-root-1-07",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 1,
+  "seed": 122106,
+  "op": "limit",
+  "task": "(sqrt(4x + 64)-8)/x",
+  "at": "0",
+  "answer": {
+   "value": "1/4"
+  }
+ },
+ {
+  "id": "gen-lim-root-1-08",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 1,
+  "seed": 122107,
+  "op": "limit",
+  "task": "(sqrt(x + 4)-2)/x",
+  "at": "0",
+  "answer": {
+   "value": "1/4"
+  }
+ },
+ {
+  "id": "gen-lim-root-1-09",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 1,
+  "seed": 122108,
+  "op": "limit",
+  "task": "(sqrt(-6x + 1)-1)/x",
+  "at": "0",
+  "answer": {
+   "value": "-3"
+  }
+ },
+ {
+  "id": "gen-lim-root-1-10",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 1,
+  "seed": 122109,
+  "op": "limit",
+  "task": "(sqrt(4x + 25)-5)/x",
+  "at": "0",
+  "answer": {
+   "value": "2/5"
+  }
+ },
+ {
+  "id": "gen-lim-root-1-11",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 1,
+  "seed": 122110,
+  "op": "limit",
+  "task": "(sqrt(-6x + 16)-4)/x",
+  "at": "0",
+  "answer": {
+   "value": "-3/4"
+  }
+ },
+ {
+  "id": "gen-lim-root-1-12",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 1,
+  "seed": 122111,
+  "op": "limit",
+  "task": "(sqrt(-3x + 1)-1)/x",
+  "at": "0",
+  "answer": {
+   "value": "-3/2"
+  }
+ },
+ {
+  "id": "gen-lim-root-2-01",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 2,
+  "seed": 122200,
+  "op": "limit",
+  "task": "(sqrt(2x + 25)-sqrt(-2x + 25))/x",
+  "at": "0",
+  "answer": {
+   "value": "2/5"
+  }
+ },
+ {
+  "id": "gen-lim-root-2-02",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 2,
+  "seed": 122201,
+  "op": "limit",
+  "task": "(sqrt(3x + 9)-sqrt(-3x + 9))/x",
+  "at": "0",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-root-2-03",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 2,
+  "seed": 122202,
+  "op": "limit",
+  "task": "(sqrt(5x + 16)-sqrt(-5x + 16))/x",
+  "at": "0",
+  "answer": {
+   "value": "5/4"
+  }
+ },
+ {
+  "id": "gen-lim-root-2-04",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 2,
+  "seed": 122203,
+  "op": "limit",
+  "task": "(sqrt(x + 9)-sqrt(-x + 9))/x",
+  "at": "0",
+  "answer": {
+   "value": "1/3"
+  }
+ },
+ {
+  "id": "gen-lim-root-2-05",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 2,
+  "seed": 122204,
+  "op": "limit",
+  "task": "(sqrt(5x + 25)-sqrt(-5x + 25))/x",
+  "at": "0",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-root-2-06",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 2,
+  "seed": 122205,
+  "op": "limit",
+  "task": "(sqrt(5x + 9)-sqrt(-5x + 9))/x",
+  "at": "0",
+  "answer": {
+   "value": "5/3"
+  }
+ },
+ {
+  "id": "gen-lim-root-2-07",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 2,
+  "seed": 122206,
+  "op": "limit",
+  "task": "(sqrt(3x + 1)-sqrt(-3x + 1))/x",
+  "at": "0",
+  "answer": {
+   "value": "3"
+  }
+ },
+ {
+  "id": "gen-lim-root-2-08",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 2,
+  "seed": 122207,
+  "op": "limit",
+  "task": "(sqrt(5x + 36)-sqrt(-5x + 36))/x",
+  "at": "0",
+  "answer": {
+   "value": "5/6"
+  }
+ },
+ {
+  "id": "gen-lim-root-2-09",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 2,
+  "seed": 122208,
+  "op": "limit",
+  "task": "(sqrt(7x + 1)-sqrt(-7x + 1))/x",
+  "at": "0",
+  "answer": {
+   "value": "7"
+  }
+ },
+ {
+  "id": "gen-lim-root-2-10",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 2,
+  "seed": 122209,
+  "op": "limit",
+  "task": "(sqrt(5x + 49)-sqrt(-5x + 49))/x",
+  "at": "0",
+  "answer": {
+   "value": "5/7"
+  }
+ },
+ {
+  "id": "gen-lim-root-2-11",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 2,
+  "seed": 122210,
+  "op": "limit",
+  "task": "(sqrt(4x + 25)-sqrt(-4x + 25))/x",
+  "at": "0",
+  "answer": {
+   "value": "4/5"
+  }
+ },
+ {
+  "id": "gen-lim-root-2-12",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 2,
+  "seed": 122213,
+  "op": "limit",
+  "task": "(sqrt(4x + 49)-sqrt(-4x + 49))/x",
+  "at": "0",
+  "answer": {
+   "value": "4/7"
+  }
+ },
+ {
+  "id": "gen-lim-root-3-01",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 3,
+  "seed": 122300,
+  "op": "limit",
+  "task": "sqrt(49x^2 - 4x + 5)-7x",
+  "at": "inf",
+  "answer": {
+   "value": "-2/7"
+  }
+ },
+ {
+  "id": "gen-lim-root-3-02",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 3,
+  "seed": 122301,
+  "op": "limit",
+  "task": "sqrt(25x^2 + 6x + 4)-5x",
+  "at": "inf",
+  "answer": {
+   "value": "3/5"
+  }
+ },
+ {
+  "id": "gen-lim-root-3-03",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 3,
+  "seed": 122302,
+  "op": "limit",
+  "task": "sqrt(x^2 + 5x + 3)-x",
+  "at": "inf",
+  "answer": {
+   "value": "5/2"
+  }
+ },
+ {
+  "id": "gen-lim-root-3-04",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 3,
+  "seed": 122303,
+  "op": "limit",
+  "task": "sqrt(25x^2 + 3x + 2)-5x",
+  "at": "inf",
+  "answer": {
+   "value": "3/10"
+  }
+ },
+ {
+  "id": "gen-lim-root-3-05",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 3,
+  "seed": 122304,
+  "op": "limit",
+  "task": "sqrt(9x^2 + 7x + 7)-3x",
+  "at": "inf",
+  "answer": {
+   "value": "7/6"
+  }
+ },
+ {
+  "id": "gen-lim-root-3-06",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 3,
+  "seed": 122305,
+  "op": "limit",
+  "task": "sqrt(36x^2 - x + 4)-6x",
+  "at": "inf",
+  "answer": {
+   "value": "-1/12"
+  }
+ },
+ {
+  "id": "gen-lim-root-3-07",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 3,
+  "seed": 122306,
+  "op": "limit",
+  "task": "sqrt(x^2 - x + 1)-x",
+  "at": "inf",
+  "answer": {
+   "value": "-1/2"
+  }
+ },
+ {
+  "id": "gen-lim-root-3-08",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 3,
+  "seed": 122307,
+  "op": "limit",
+  "task": "sqrt(25x^2 - 7x + 8)-5x",
+  "at": "inf",
+  "answer": {
+   "value": "-7/10"
+  }
+ },
+ {
+  "id": "gen-lim-root-3-09",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 3,
+  "seed": 122308,
+  "op": "limit",
+  "task": "sqrt(x^2 + 6x + 2)-x",
+  "at": "inf",
+  "answer": {
+   "value": "3"
+  }
+ },
+ {
+  "id": "gen-lim-root-3-10",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 3,
+  "seed": 122309,
+  "op": "limit",
+  "task": "sqrt(25x^2 + 3x + 5)-5x",
+  "at": "inf",
+  "answer": {
+   "value": "3/10"
+  }
+ },
+ {
+  "id": "gen-lim-root-3-11",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 3,
+  "seed": 122310,
+  "op": "limit",
+  "task": "sqrt(16x^2 - 3x + 5)-4x",
+  "at": "inf",
+  "answer": {
+   "value": "-3/8"
+  }
+ },
+ {
+  "id": "gen-lim-root-3-12",
+  "source": "generated",
+  "topic": "lim-root",
+  "level": 3,
+  "seed": 122311,
+  "op": "limit",
+  "task": "sqrt(9x^2 + 4x + 2)-3x",
+  "at": "inf",
+  "answer": {
+   "value": "2/3"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-1-01",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 1,
+  "seed": 123100,
+  "op": "limit",
+  "task": "(5x^2 + 5x + 2)/(4x^2 - 5)",
+  "at": "inf",
+  "answer": {
+   "value": "5/4"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-1-02",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 1,
+  "seed": 123101,
+  "op": "limit",
+  "task": "(-x^2 + 7x + 7)/(3x^2 - 7)",
+  "at": "inf",
+  "answer": {
+   "value": "-1/3"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-1-03",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 1,
+  "seed": 123102,
+  "op": "limit",
+  "task": "(2x^2 + 2x + 2)/(x^2 - 2)",
+  "at": "inf",
+  "answer": {
+   "value": "2"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-1-04",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 1,
+  "seed": 123103,
+  "op": "limit",
+  "task": "(-x^2 + 7x + 7)/(5x^2 - 7)",
+  "at": "inf",
+  "answer": {
+   "value": "-1/5"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-1-05",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 1,
+  "seed": 123104,
+  "op": "limit",
+  "task": "(-6x^2 + 6x - 5)/(2x^2 - 6)",
+  "at": "inf",
+  "answer": {
+   "value": "-3"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-1-06",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 1,
+  "seed": 123105,
+  "op": "limit",
+  "task": "(4x^2 + 5x - 7)/(4x^2 - 5)",
+  "at": "inf",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-1-07",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 1,
+  "seed": 123106,
+  "op": "limit",
+  "task": "(4x^2 + 5x + 2)/(7x^2 - 5)",
+  "at": "inf",
+  "answer": {
+   "value": "4/7"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-1-08",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 1,
+  "seed": 123107,
+  "op": "limit",
+  "task": "(6x^2 + 6x + 4)/(x^2 - 6)",
+  "at": "inf",
+  "answer": {
+   "value": "6"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-1-09",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 1,
+  "seed": 123108,
+  "op": "limit",
+  "task": "(2x^2 + 7x - 4)/(8x^2 - 7)",
+  "at": "inf",
+  "answer": {
+   "value": "1/4"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-1-10",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 1,
+  "seed": 123109,
+  "op": "limit",
+  "task": "(5x^2 + 2x - 1)/(4x^2 - 2)",
+  "at": "inf",
+  "answer": {
+   "value": "5/4"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-1-11",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 1,
+  "seed": 123110,
+  "op": "limit",
+  "task": "(7x^2 + 5x + 1)/(7x^2 - 5)",
+  "at": "inf",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-1-12",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 1,
+  "seed": 123111,
+  "op": "limit",
+  "task": "(-x^2 + 4x + 5)/(2x^2 - 4)",
+  "at": "inf",
+  "answer": {
+   "value": "-1/2"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-2-01",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 2,
+  "seed": 123200,
+  "op": "limit",
+  "task": "(7x - 4)/sqrt(x^2 + 1)",
+  "at": "-inf",
+  "answer": {
+   "value": "-7"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-2-02",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 2,
+  "seed": 123201,
+  "op": "limit",
+  "task": "(5x - 2)/sqrt(49x^2 + 7)",
+  "at": "-inf",
+  "answer": {
+   "value": "-5/7"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-2-03",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 2,
+  "seed": 123202,
+  "op": "limit",
+  "task": "(3x + 6)/sqrt(49x^2 + 4)",
+  "at": "-inf",
+  "answer": {
+   "value": "-3/7"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-2-04",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 2,
+  "seed": 123203,
+  "op": "limit",
+  "task": "(-3x - 6)/sqrt(49x^2 + 7)",
+  "at": "-inf",
+  "answer": {
+   "value": "3/7"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-2-05",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 2,
+  "seed": 123204,
+  "op": "limit",
+  "task": "(5x + 6)/sqrt(36x^2 + 1)",
+  "at": "-inf",
+  "answer": {
+   "value": "-5/6"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-2-06",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 2,
+  "seed": 123205,
+  "op": "limit",
+  "task": "(-4x - 6)/sqrt(36x^2 + 5)",
+  "at": "-inf",
+  "answer": {
+   "value": "2/3"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-2-07",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 2,
+  "seed": 123206,
+  "op": "limit",
+  "task": "(3x + 1)/sqrt(36x^2 + 2)",
+  "at": "-inf",
+  "answer": {
+   "value": "-1/2"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-2-08",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 2,
+  "seed": 123207,
+  "op": "limit",
+  "task": "(7x - 1)/sqrt(64x^2 + 2)",
+  "at": "-inf",
+  "answer": {
+   "value": "-7/8"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-2-09",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 2,
+  "seed": 123208,
+  "op": "limit",
+  "task": "(3x + 5)/sqrt(36x^2 + 7)",
+  "at": "-inf",
+  "answer": {
+   "value": "-1/2"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-2-10",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 2,
+  "seed": 123209,
+  "op": "limit",
+  "task": "(5x - 5)/sqrt(64x^2 + 5)",
+  "at": "-inf",
+  "answer": {
+   "value": "-5/8"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-2-11",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 2,
+  "seed": 123210,
+  "op": "limit",
+  "task": "(-4x - 6)/sqrt(36x^2 + 4)",
+  "at": "-inf",
+  "answer": {
+   "value": "2/3"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-2-12",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 2,
+  "seed": 123211,
+  "op": "limit",
+  "task": "(-7x + 3)/sqrt(49x^2 + 6)",
+  "at": "-inf",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-3-01",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 3,
+  "seed": 123300,
+  "op": "limit",
+  "task": "(4x^3 + 4x + 1)/(5x^2 - 4)",
+  "at": "-inf",
+  "answer": {
+   "value": "-inf"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-3-02",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 3,
+  "seed": 123301,
+  "op": "limit",
+  "task": "(-5x^3 + x + 2)/(-2x^2 - 1)",
+  "at": "-inf",
+  "answer": {
+   "value": "-inf"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-3-03",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 3,
+  "seed": 123302,
+  "op": "limit",
+  "task": "(-6x^3 + 6x + 4)/(3x^2 - 6)",
+  "at": "-inf",
+  "answer": {
+   "value": "inf"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-3-04",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 3,
+  "seed": 123303,
+  "op": "limit",
+  "task": "(4x^3 + 3x + 3)/(-5x^2 - 3)",
+  "at": "-inf",
+  "answer": {
+   "value": "inf"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-3-05",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 3,
+  "seed": 123304,
+  "op": "limit",
+  "task": "(-x^3 + 7x + 7)/(-4x^2 - 7)",
+  "at": "-inf",
+  "answer": {
+   "value": "-inf"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-3-06",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 3,
+  "seed": 123305,
+  "op": "limit",
+  "task": "(4x^3 + 5x + 3)/(3x^2 - 5)",
+  "at": "-inf",
+  "answer": {
+   "value": "-inf"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-3-07",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 3,
+  "seed": 123306,
+  "op": "limit",
+  "task": "(-x^3 + x + 3)/(-6x^2 - 1)",
+  "at": "-inf",
+  "answer": {
+   "value": "-inf"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-3-08",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 3,
+  "seed": 123307,
+  "op": "limit",
+  "task": "(x^3 + 5x + 4)/(5x^2 - 5)",
+  "at": "-inf",
+  "answer": {
+   "value": "-inf"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-3-09",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 3,
+  "seed": 123308,
+  "op": "limit",
+  "task": "(5x^3 + x + 7)/(-6x^2 - 1)",
+  "at": "-inf",
+  "answer": {
+   "value": "inf"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-3-10",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 3,
+  "seed": 123309,
+  "op": "limit",
+  "task": "(5x^3 + x + 2)/(-2x^2 - 1)",
+  "at": "-inf",
+  "answer": {
+   "value": "inf"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-3-11",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 3,
+  "seed": 123310,
+  "op": "limit",
+  "task": "(-2x^3 + 6x + 2)/(-7x^2 - 6)",
+  "at": "-inf",
+  "answer": {
+   "value": "-inf"
+  }
+ },
+ {
+  "id": "gen-lim-infinity-3-12",
+  "source": "generated",
+  "topic": "lim-infinity",
+  "level": 3,
+  "seed": 123311,
+  "op": "limit",
+  "task": "(-4x^3 + 4x + 4)/(-3x^2 - 4)",
+  "at": "-inf",
+  "answer": {
+   "value": "-inf"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-1-01",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 1,
+  "seed": 124100,
+  "op": "limit",
+  "task": "sin(-4x)/sin(x)",
+  "at": "0",
+  "answer": {
+   "value": "-4"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-1-02",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 1,
+  "seed": 124101,
+  "op": "limit",
+  "task": "sin(-5x)/sin(x)",
+  "at": "0",
+  "answer": {
+   "value": "-5"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-1-03",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 1,
+  "seed": 124102,
+  "op": "limit",
+  "task": "sin(-x)/sin(7x)",
+  "at": "0",
+  "answer": {
+   "value": "-1/7"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-1-04",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 1,
+  "seed": 124103,
+  "op": "limit",
+  "task": "sin(6x)/sin(x)",
+  "at": "0",
+  "answer": {
+   "value": "6"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-1-05",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 1,
+  "seed": 124104,
+  "op": "limit",
+  "task": "sin(4x)/sin(3x)",
+  "at": "0",
+  "answer": {
+   "value": "4/3"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-1-06",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 1,
+  "seed": 124105,
+  "op": "limit",
+  "task": "sin(6x)/sin(8x)",
+  "at": "0",
+  "answer": {
+   "value": "3/4"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-1-07",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 1,
+  "seed": 124106,
+  "op": "limit",
+  "task": "sin(x)/sin(2x)",
+  "at": "0",
+  "answer": {
+   "value": "1/2"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-1-08",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 1,
+  "seed": 124107,
+  "op": "limit",
+  "task": "sin(-2x)/sin(8x)",
+  "at": "0",
+  "answer": {
+   "value": "-1/4"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-1-09",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 1,
+  "seed": 124108,
+  "op": "limit",
+  "task": "sin(2x)/sin(4x)",
+  "at": "0",
+  "answer": {
+   "value": "1/2"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-1-10",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 1,
+  "seed": 124109,
+  "op": "limit",
+  "task": "sin(x)/sin(4x)",
+  "at": "0",
+  "answer": {
+   "value": "1/4"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-1-11",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 1,
+  "seed": 124110,
+  "op": "limit",
+  "task": "sin(-6x)/sin(x)",
+  "at": "0",
+  "answer": {
+   "value": "-6"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-1-12",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 1,
+  "seed": 124111,
+  "op": "limit",
+  "task": "sin(5x)/sin(x)",
+  "at": "0",
+  "answer": {
+   "value": "5"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-2-01",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 2,
+  "seed": 124200,
+  "op": "limit",
+  "task": "(1-cos(6x))/(5x^2)",
+  "at": "0",
+  "answer": {
+   "value": "18/5"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-2-02",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 2,
+  "seed": 124201,
+  "op": "limit",
+  "task": "(1-cos(x))/(5x^2)",
+  "at": "0",
+  "answer": {
+   "value": "1/10"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-2-03",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 2,
+  "seed": 124202,
+  "op": "limit",
+  "task": "(1-cos(5x))/(x^2)",
+  "at": "0",
+  "answer": {
+   "value": "25/2"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-2-04",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 2,
+  "seed": 124203,
+  "op": "limit",
+  "task": "(1-cos(7x))/(4x^2)",
+  "at": "0",
+  "answer": {
+   "value": "49/8"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-2-05",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 2,
+  "seed": 124204,
+  "op": "limit",
+  "task": "(1-cos(6x))/(2x^2)",
+  "at": "0",
+  "answer": {
+   "value": "9"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-2-06",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 2,
+  "seed": 124205,
+  "op": "limit",
+  "task": "(1-cos(x))/(3x^2)",
+  "at": "0",
+  "answer": {
+   "value": "1/6"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-2-07",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 2,
+  "seed": 124206,
+  "op": "limit",
+  "task": "(1-cos(x))/(6x^2)",
+  "at": "0",
+  "answer": {
+   "value": "1/12"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-2-08",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 2,
+  "seed": 124207,
+  "op": "limit",
+  "task": "(1-cos(5x))/(2x^2)",
+  "at": "0",
+  "answer": {
+   "value": "25/4"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-2-09",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 2,
+  "seed": 124208,
+  "op": "limit",
+  "task": "(1-cos(3x))/(8x^2)",
+  "at": "0",
+  "answer": {
+   "value": "9/16"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-2-10",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 2,
+  "seed": 124209,
+  "op": "limit",
+  "task": "(1-cos(2x))/(4x^2)",
+  "at": "0",
+  "answer": {
+   "value": "1/2"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-2-11",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 2,
+  "seed": 124210,
+  "op": "limit",
+  "task": "(1-cos(7x))/(3x^2)",
+  "at": "0",
+  "answer": {
+   "value": "49/6"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-2-12",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 2,
+  "seed": 124211,
+  "op": "limit",
+  "task": "(1-cos(x))/(x^2)",
+  "at": "0",
+  "answer": {
+   "value": "1/2"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-3-01",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 3,
+  "seed": 124300,
+  "op": "limit",
+  "task": "ln(5x + 1)/tan(2x)",
+  "at": "0",
+  "answer": {
+   "value": "5/2"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-3-02",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 3,
+  "seed": 124301,
+  "op": "limit",
+  "task": "ln(-4x + 1)/tan(7x)",
+  "at": "0",
+  "answer": {
+   "value": "-4/7"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-3-03",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 3,
+  "seed": 124302,
+  "op": "limit",
+  "task": "ln(2x + 1)/tan(4x)",
+  "at": "0",
+  "answer": {
+   "value": "1/2"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-3-04",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 3,
+  "seed": 124304,
+  "op": "limit",
+  "task": "ln(-6x + 1)/tan(8x)",
+  "at": "0",
+  "answer": {
+   "value": "-3/4"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-3-05",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 3,
+  "seed": 124305,
+  "op": "limit",
+  "task": "ln(-x + 1)/tan(x)",
+  "at": "0",
+  "answer": {
+   "value": "-1"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-3-06",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 3,
+  "seed": 124306,
+  "op": "limit",
+  "task": "ln(x + 1)/tan(3x)",
+  "at": "0",
+  "answer": {
+   "value": "1/3"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-3-07",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 3,
+  "seed": 124307,
+  "op": "limit",
+  "task": "ln(5x + 1)/tan(4x)",
+  "at": "0",
+  "answer": {
+   "value": "5/4"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-3-08",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 3,
+  "seed": 124308,
+  "op": "limit",
+  "task": "ln(-3x + 1)/tan(6x)",
+  "at": "0",
+  "answer": {
+   "value": "-1/2"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-3-09",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 3,
+  "seed": 124309,
+  "op": "limit",
+  "task": "ln(7x + 1)/tan(3x)",
+  "at": "0",
+  "answer": {
+   "value": "7/3"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-3-10",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 3,
+  "seed": 124310,
+  "op": "limit",
+  "task": "ln(-2x + 1)/tan(6x)",
+  "at": "0",
+  "answer": {
+   "value": "-1/3"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-3-11",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 3,
+  "seed": 124311,
+  "op": "limit",
+  "task": "ln(7x + 1)/tan(2x)",
+  "at": "0",
+  "answer": {
+   "value": "7/2"
+  }
+ },
+ {
+  "id": "gen-lim-equiv-3-12",
+  "source": "generated",
+  "topic": "lim-equiv",
+  "level": 3,
+  "seed": 124312,
+  "op": "limit",
+  "task": "ln(-4x + 1)/tan(5x)",
+  "at": "0",
+  "answer": {
+   "value": "-4/5"
+  }
+ },
+ {
+  "id": "gen-lim-power-1-01",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 1,
+  "seed": 125100,
+  "op": "limit",
+  "task": "(1+4/x)^(7x)",
+  "at": "inf",
+  "answer": {
+   "value": "e^28"
+  }
+ },
+ {
+  "id": "gen-lim-power-1-02",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 1,
+  "seed": 125101,
+  "op": "limit",
+  "task": "(1+1/x)^(x)",
+  "at": "inf",
+  "answer": {
+   "value": "e^1"
+  }
+ },
+ {
+  "id": "gen-lim-power-1-03",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 1,
+  "seed": 125102,
+  "op": "limit",
+  "task": "(1+2/x)^(4x)",
+  "at": "inf",
+  "answer": {
+   "value": "e^8"
+  }
+ },
+ {
+  "id": "gen-lim-power-1-04",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 1,
+  "seed": 125103,
+  "op": "limit",
+  "task": "(1+4/x)^(3x)",
+  "at": "inf",
+  "answer": {
+   "value": "e^12"
+  }
+ },
+ {
+  "id": "gen-lim-power-1-05",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 1,
+  "seed": 125104,
+  "op": "limit",
+  "task": "(1+5/x)^(6x)",
+  "at": "inf",
+  "answer": {
+   "value": "e^30"
+  }
+ },
+ {
+  "id": "gen-lim-power-1-06",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 1,
+  "seed": 125105,
+  "op": "limit",
+  "task": "(1+7/x)^(3x)",
+  "at": "inf",
+  "answer": {
+   "value": "e^21"
+  }
+ },
+ {
+  "id": "gen-lim-power-1-07",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 1,
+  "seed": 125107,
+  "op": "limit",
+  "task": "(1+2/x)^(6x)",
+  "at": "inf",
+  "answer": {
+   "value": "e^12"
+  }
+ },
+ {
+  "id": "gen-lim-power-1-08",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 1,
+  "seed": 125108,
+  "op": "limit",
+  "task": "(1+7/x)^(4x)",
+  "at": "inf",
+  "answer": {
+   "value": "e^28"
+  }
+ },
+ {
+  "id": "gen-lim-power-1-09",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 1,
+  "seed": 125109,
+  "op": "limit",
+  "task": "(1+7/x)^(2x)",
+  "at": "inf",
+  "answer": {
+   "value": "e^14"
+  }
+ },
+ {
+  "id": "gen-lim-power-1-10",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 1,
+  "seed": 125110,
+  "op": "limit",
+  "task": "(1+3/x)^(8x)",
+  "at": "inf",
+  "answer": {
+   "value": "e^24"
+  }
+ },
+ {
+  "id": "gen-lim-power-1-11",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 1,
+  "seed": 125111,
+  "op": "limit",
+  "task": "(1+6/x)^(8x)",
+  "at": "inf",
+  "answer": {
+   "value": "e^48"
+  }
+ },
+ {
+  "id": "gen-lim-power-1-12",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 1,
+  "seed": 125112,
+  "op": "limit",
+  "task": "(1+1/x)^(5x)",
+  "at": "inf",
+  "answer": {
+   "value": "e^5"
+  }
+ },
+ {
+  "id": "gen-lim-power-2-01",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 2,
+  "seed": 125200,
+  "op": "limit",
+  "task": "(7x + 1)^(4/x)",
+  "at": "0",
+  "answer": {
+   "value": "e^(28)"
+  }
+ },
+ {
+  "id": "gen-lim-power-2-02",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 2,
+  "seed": 125201,
+  "op": "limit",
+  "task": "(-x + 1)^(2/x)",
+  "at": "0",
+  "answer": {
+   "value": "e^(-2)"
+  }
+ },
+ {
+  "id": "gen-lim-power-2-03",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 2,
+  "seed": 125202,
+  "op": "limit",
+  "task": "(4x + 1)^(7/x)",
+  "at": "0",
+  "answer": {
+   "value": "e^(28)"
+  }
+ },
+ {
+  "id": "gen-lim-power-2-04",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 2,
+  "seed": 125203,
+  "op": "limit",
+  "task": "(5x + 1)^(1/x)",
+  "at": "0",
+  "answer": {
+   "value": "e^(5)"
+  }
+ },
+ {
+  "id": "gen-lim-power-2-05",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 2,
+  "seed": 125204,
+  "op": "limit",
+  "task": "(4x + 1)^(3/x)",
+  "at": "0",
+  "answer": {
+   "value": "e^(12)"
+  }
+ },
+ {
+  "id": "gen-lim-power-2-06",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 2,
+  "seed": 125205,
+  "op": "limit",
+  "task": "(3x + 1)^(4/x)",
+  "at": "0",
+  "answer": {
+   "value": "e^(12)"
+  }
+ },
+ {
+  "id": "gen-lim-power-2-07",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 2,
+  "seed": 125206,
+  "op": "limit",
+  "task": "(-x + 1)^(7/x)",
+  "at": "0",
+  "answer": {
+   "value": "e^(-7)"
+  }
+ },
+ {
+  "id": "gen-lim-power-2-08",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 2,
+  "seed": 125207,
+  "op": "limit",
+  "task": "(-4x + 1)^(7/x)",
+  "at": "0",
+  "answer": {
+   "value": "e^(-28)"
+  }
+ },
+ {
+  "id": "gen-lim-power-2-09",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 2,
+  "seed": 125208,
+  "op": "limit",
+  "task": "(x + 1)^(8/x)",
+  "at": "0",
+  "answer": {
+   "value": "e^(8)"
+  }
+ },
+ {
+  "id": "gen-lim-power-2-10",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 2,
+  "seed": 125209,
+  "op": "limit",
+  "task": "(5x + 1)^(5/x)",
+  "at": "0",
+  "answer": {
+   "value": "e^(25)"
+  }
+ },
+ {
+  "id": "gen-lim-power-2-11",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 2,
+  "seed": 125210,
+  "op": "limit",
+  "task": "(7x + 1)^(1/x)",
+  "at": "0",
+  "answer": {
+   "value": "e^(7)"
+  }
+ },
+ {
+  "id": "gen-lim-power-2-12",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 2,
+  "seed": 125211,
+  "op": "limit",
+  "task": "(3x + 1)^(2/x)",
+  "at": "0",
+  "answer": {
+   "value": "e^(6)"
+  }
+ },
+ {
+  "id": "gen-lim-power-3-01",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 3,
+  "seed": 125300,
+  "op": "limit",
+  "task": "cos(6x)^(1/x^2)",
+  "at": "0",
+  "answer": {
+   "value": "e^(-18)"
+  }
+ },
+ {
+  "id": "gen-lim-power-3-02",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 3,
+  "seed": 125301,
+  "op": "limit",
+  "task": "cos(3x)^(4/x^2)",
+  "at": "0",
+  "answer": {
+   "value": "e^(-18)"
+  }
+ },
+ {
+  "id": "gen-lim-power-3-03",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 3,
+  "seed": 125302,
+  "op": "limit",
+  "task": "cos(4x)^(7/x^2)",
+  "at": "0",
+  "answer": {
+   "value": "e^(-56)"
+  }
+ },
+ {
+  "id": "gen-lim-power-3-04",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 3,
+  "seed": 125303,
+  "op": "limit",
+  "task": "cos(2x)^(1/x^2)",
+  "at": "0",
+  "answer": {
+   "value": "e^(-2)"
+  }
+ },
+ {
+  "id": "gen-lim-power-3-05",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 3,
+  "seed": 125304,
+  "op": "limit",
+  "task": "cos(5x)^(8/x^2)",
+  "at": "0",
+  "answer": {
+   "value": "e^(-100)"
+  }
+ },
+ {
+  "id": "gen-lim-power-3-06",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 3,
+  "seed": 125306,
+  "op": "limit",
+  "task": "cos(2x)^(3/x^2)",
+  "at": "0",
+  "answer": {
+   "value": "e^(-6)"
+  }
+ },
+ {
+  "id": "gen-lim-power-3-07",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 3,
+  "seed": 125308,
+  "op": "limit",
+  "task": "cos(5x)^(4/x^2)",
+  "at": "0",
+  "answer": {
+   "value": "e^(-50)"
+  }
+ },
+ {
+  "id": "gen-lim-power-3-08",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 3,
+  "seed": 125310,
+  "op": "limit",
+  "task": "cos(2x)^(6/x^2)",
+  "at": "0",
+  "answer": {
+   "value": "e^(-12)"
+  }
+ },
+ {
+  "id": "gen-lim-power-3-09",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 3,
+  "seed": 125311,
+  "op": "limit",
+  "task": "cos(6x)^(3/x^2)",
+  "at": "0",
+  "answer": {
+   "value": "e^(-54)"
+  }
+ },
+ {
+  "id": "gen-lim-power-3-10",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 3,
+  "seed": 125312,
+  "op": "limit",
+  "task": "cos(4x)^(8/x^2)",
+  "at": "0",
+  "answer": {
+   "value": "e^(-64)"
+  }
+ },
+ {
+  "id": "gen-lim-power-3-11",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 3,
+  "seed": 125313,
+  "op": "limit",
+  "task": "cos(2x)^(7/x^2)",
+  "at": "0",
+  "answer": {
+   "value": "e^(-14)"
+  }
+ },
+ {
+  "id": "gen-lim-power-3-12",
+  "source": "generated",
+  "topic": "lim-power",
+  "level": 3,
+  "seed": 125314,
+  "op": "limit",
+  "task": "cos(5x)^(6/x^2)",
+  "at": "0",
+  "answer": {
+   "value": "e^(-75)"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-1-01",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 1,
+  "seed": 126100,
+  "op": "limit",
+  "task": "(e^(-7x)-1)/sin(6x)",
+  "at": "0",
+  "answer": {
+   "value": "-7/6"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-1-02",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 1,
+  "seed": 126101,
+  "op": "limit",
+  "task": "(e^(3x)-1)/sin(8x)",
+  "at": "0",
+  "answer": {
+   "value": "3/8"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-1-03",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 1,
+  "seed": 126102,
+  "op": "limit",
+  "task": "(e^(7x)-1)/sin(x)",
+  "at": "0",
+  "answer": {
+   "value": "7"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-1-04",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 1,
+  "seed": 126103,
+  "op": "limit",
+  "task": "(e^(-x)-1)/sin(5x)",
+  "at": "0",
+  "answer": {
+   "value": "-1/5"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-1-05",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 1,
+  "seed": 126104,
+  "op": "limit",
+  "task": "(e^(-7x)-1)/sin(2x)",
+  "at": "0",
+  "answer": {
+   "value": "-7/2"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-1-06",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 1,
+  "seed": 126105,
+  "op": "limit",
+  "task": "(e^(-4x)-1)/sin(7x)",
+  "at": "0",
+  "answer": {
+   "value": "-4/7"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-1-07",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 1,
+  "seed": 126106,
+  "op": "limit",
+  "task": "(e^(-7x)-1)/sin(8x)",
+  "at": "0",
+  "answer": {
+   "value": "-7/8"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-1-08",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 1,
+  "seed": 126107,
+  "op": "limit",
+  "task": "(e^(4x)-1)/sin(x)",
+  "at": "0",
+  "answer": {
+   "value": "4"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-1-09",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 1,
+  "seed": 126109,
+  "op": "limit",
+  "task": "(e^(6x)-1)/sin(6x)",
+  "at": "0",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-1-10",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 1,
+  "seed": 126110,
+  "op": "limit",
+  "task": "(e^(-3x)-1)/sin(x)",
+  "at": "0",
+  "answer": {
+   "value": "-3"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-1-11",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 1,
+  "seed": 126111,
+  "op": "limit",
+  "task": "(e^(-5x)-1)/sin(5x)",
+  "at": "0",
+  "answer": {
+   "value": "-1"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-1-12",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 1,
+  "seed": 126112,
+  "op": "limit",
+  "task": "(e^(3x)-1)/sin(x)",
+  "at": "0",
+  "answer": {
+   "value": "3"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-2-01",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 2,
+  "seed": 126200,
+  "op": "limit",
+  "task": "(e^(x)-1-x)/(8x^2)",
+  "at": "0",
+  "answer": {
+   "value": "1/16"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-2-02",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 2,
+  "seed": 126201,
+  "op": "limit",
+  "task": "(e^(4x)-1-4x)/(2x^2)",
+  "at": "0",
+  "answer": {
+   "value": "4"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-2-03",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 2,
+  "seed": 126202,
+  "op": "limit",
+  "task": "(e^(x)-1-x)/(7x^2)",
+  "at": "0",
+  "answer": {
+   "value": "1/14"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-2-04",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 2,
+  "seed": 126203,
+  "op": "limit",
+  "task": "(e^(6x)-1-6x)/(x^2)",
+  "at": "0",
+  "answer": {
+   "value": "18"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-2-05",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 2,
+  "seed": 126204,
+  "op": "limit",
+  "task": "(e^(2x)-1-2x)/(x^2)",
+  "at": "0",
+  "answer": {
+   "value": "2"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-2-06",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 2,
+  "seed": 126205,
+  "op": "limit",
+  "task": "(e^(6x)-1-6x)/(5x^2)",
+  "at": "0",
+  "answer": {
+   "value": "18/5"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-2-07",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 2,
+  "seed": 126206,
+  "op": "limit",
+  "task": "(e^(3x)-1-3x)/(8x^2)",
+  "at": "0",
+  "answer": {
+   "value": "9/16"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-2-08",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 2,
+  "seed": 126207,
+  "op": "limit",
+  "task": "(e^(7x)-1-7x)/(7x^2)",
+  "at": "0",
+  "answer": {
+   "value": "7/2"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-2-09",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 2,
+  "seed": 126208,
+  "op": "limit",
+  "task": "(e^(4x)-1-4x)/(6x^2)",
+  "at": "0",
+  "answer": {
+   "value": "4/3"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-2-10",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 2,
+  "seed": 126209,
+  "op": "limit",
+  "task": "(e^(4x)-1-4x)/(5x^2)",
+  "at": "0",
+  "answer": {
+   "value": "8/5"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-2-11",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 2,
+  "seed": 126210,
+  "op": "limit",
+  "task": "(e^(2x)-1-2x)/(2x^2)",
+  "at": "0",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-2-12",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 2,
+  "seed": 126215,
+  "op": "limit",
+  "task": "(e^(3x)-1-3x)/(4x^2)",
+  "at": "0",
+  "answer": {
+   "value": "9/8"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-3-01",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 3,
+  "seed": 126300,
+  "op": "limit",
+  "task": "(4x-sin(4x))/(6x^3)",
+  "at": "0",
+  "answer": {
+   "value": "16/9"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-3-02",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 3,
+  "seed": 126301,
+  "op": "limit",
+  "task": "(7x-sin(7x))/(7x^3)",
+  "at": "0",
+  "answer": {
+   "value": "49/6"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-3-03",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 3,
+  "seed": 126302,
+  "op": "limit",
+  "task": "(7x-sin(7x))/(x^3)",
+  "at": "0",
+  "answer": {
+   "value": "343/6"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-3-04",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 3,
+  "seed": 126303,
+  "op": "limit",
+  "task": "(4x-sin(4x))/(3x^3)",
+  "at": "0",
+  "answer": {
+   "value": "32/9"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-3-05",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 3,
+  "seed": 126305,
+  "op": "limit",
+  "task": "(5x-sin(5x))/(7x^3)",
+  "at": "0",
+  "answer": {
+   "value": "125/42"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-3-06",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 3,
+  "seed": 126306,
+  "op": "limit",
+  "task": "(4x-sin(4x))/(2x^3)",
+  "at": "0",
+  "answer": {
+   "value": "16/3"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-3-07",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 3,
+  "seed": 126307,
+  "op": "limit",
+  "task": "(5x-sin(5x))/(x^3)",
+  "at": "0",
+  "answer": {
+   "value": "125/6"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-3-08",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 3,
+  "seed": 126308,
+  "op": "limit",
+  "task": "(x-sin(x))/(2x^3)",
+  "at": "0",
+  "answer": {
+   "value": "1/12"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-3-09",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 3,
+  "seed": 126309,
+  "op": "limit",
+  "task": "(3x-sin(3x))/(4x^3)",
+  "at": "0",
+  "answer": {
+   "value": "9/8"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-3-10",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 3,
+  "seed": 126310,
+  "op": "limit",
+  "task": "(x-sin(x))/(4x^3)",
+  "at": "0",
+  "answer": {
+   "value": "1/24"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-3-11",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 3,
+  "seed": 126311,
+  "op": "limit",
+  "task": "(5x-sin(5x))/(3x^3)",
+  "at": "0",
+  "answer": {
+   "value": "125/18"
+  }
+ },
+ {
+  "id": "gen-lim-hopital-3-12",
+  "source": "generated",
+  "topic": "lim-hopital",
+  "level": 3,
+  "seed": 126312,
+  "op": "limit",
+  "task": "(6x-sin(6x))/(8x^3)",
+  "at": "0",
+  "answer": {
+   "value": "9/2"
+  }
+ },
+ {
+  "id": "gen-lim-sides-1-01",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 1,
+  "seed": 127100,
+  "op": "limit",
+  "task": "-3/(x - 2)",
+  "at": "2",
+  "side": "left",
+  "answer": {
+   "value": "inf"
+  }
+ },
+ {
+  "id": "gen-lim-sides-1-02",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 1,
+  "seed": 127101,
+  "op": "limit",
+  "task": "2/(x + 5)",
+  "at": "-5",
+  "side": "left",
+  "answer": {
+   "value": "-inf"
+  }
+ },
+ {
+  "id": "gen-lim-sides-1-03",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 1,
+  "seed": 127102,
+  "op": "limit",
+  "task": "7/(x + 4)",
+  "at": "-4",
+  "side": "left",
+  "answer": {
+   "value": "-inf"
+  }
+ },
+ {
+  "id": "gen-lim-sides-1-04",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 1,
+  "seed": 127103,
+  "op": "limit",
+  "task": "-1/(x + 1)",
+  "at": "-1",
+  "side": "right",
+  "answer": {
+   "value": "-inf"
+  }
+ },
+ {
+  "id": "gen-lim-sides-1-05",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 1,
+  "seed": 127104,
+  "op": "limit",
+  "task": "4/(x + 2)",
+  "at": "-2",
+  "side": "right",
+  "answer": {
+   "value": "inf"
+  }
+ },
+ {
+  "id": "gen-lim-sides-1-06",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 1,
+  "seed": 127105,
+  "op": "limit",
+  "task": "-4/(x + 6)",
+  "at": "-6",
+  "side": "right",
+  "answer": {
+   "value": "-inf"
+  }
+ },
+ {
+  "id": "gen-lim-sides-1-07",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 1,
+  "seed": 127107,
+  "op": "limit",
+  "task": "2/(x + 6)",
+  "at": "-6",
+  "side": "right",
+  "answer": {
+   "value": "inf"
+  }
+ },
+ {
+  "id": "gen-lim-sides-1-08",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 1,
+  "seed": 127108,
+  "op": "limit",
+  "task": "6/(x + 5)",
+  "at": "-5",
+  "side": "right",
+  "answer": {
+   "value": "inf"
+  }
+ },
+ {
+  "id": "gen-lim-sides-1-09",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 1,
+  "seed": 127109,
+  "op": "limit",
+  "task": "-5/(x + 4)",
+  "at": "-4",
+  "side": "right",
+  "answer": {
+   "value": "-inf"
+  }
+ },
+ {
+  "id": "gen-lim-sides-1-10",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 1,
+  "seed": 127110,
+  "op": "limit",
+  "task": "5/(x + 5)",
+  "at": "-5",
+  "side": "right",
+  "answer": {
+   "value": "inf"
+  }
+ },
+ {
+  "id": "gen-lim-sides-1-11",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 1,
+  "seed": 127111,
+  "op": "limit",
+  "task": "-1/(x + 7)",
+  "at": "-7",
+  "side": "right",
+  "answer": {
+   "value": "-inf"
+  }
+ },
+ {
+  "id": "gen-lim-sides-1-12",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 1,
+  "seed": 127112,
+  "op": "limit",
+  "task": "6/(x + 7)",
+  "at": "-7",
+  "side": "left",
+  "answer": {
+   "value": "-inf"
+  }
+ },
+ {
+  "id": "gen-lim-sides-2-01",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 2,
+  "seed": 127200,
+  "op": "limit",
+  "task": "1*abs(x + 2)/(x + 2)",
+  "at": "-2",
+  "side": "left",
+  "answer": {
+   "value": "-1"
+  }
+ },
+ {
+  "id": "gen-lim-sides-2-02",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 2,
+  "seed": 127201,
+  "op": "limit",
+  "task": "-5*abs(x - 7)/(x - 7)",
+  "at": "7",
+  "side": "right",
+  "answer": {
+   "value": "-5"
+  }
+ },
+ {
+  "id": "gen-lim-sides-2-03",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 2,
+  "seed": 127202,
+  "op": "limit",
+  "task": "4*abs(x - 1)/(x - 1)",
+  "at": "1",
+  "side": "left",
+  "answer": {
+   "value": "-4"
+  }
+ },
+ {
+  "id": "gen-lim-sides-2-04",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 2,
+  "seed": 127203,
+  "op": "limit",
+  "task": "-2*abs(x - 5)/(x - 5)",
+  "at": "5",
+  "side": "left",
+  "answer": {
+   "value": "2"
+  }
+ },
+ {
+  "id": "gen-lim-sides-2-05",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 2,
+  "seed": 127205,
+  "op": "limit",
+  "task": "4*abs(x - 4)/(x - 4)",
+  "at": "4",
+  "side": "right",
+  "answer": {
+   "value": "4"
+  }
+ },
+ {
+  "id": "gen-lim-sides-2-06",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 2,
+  "seed": 127206,
+  "op": "limit",
+  "task": "1*abs(x - 1)/(x - 1)",
+  "at": "1",
+  "side": "left",
+  "answer": {
+   "value": "-1"
+  }
+ },
+ {
+  "id": "gen-lim-sides-2-07",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 2,
+  "seed": 127207,
+  "op": "limit",
+  "task": "-1*abs(x - 6)/(x - 6)",
+  "at": "6",
+  "side": "left",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-sides-2-08",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 2,
+  "seed": 127208,
+  "op": "limit",
+  "task": "1*abs(x - 3)/(x - 3)",
+  "at": "3",
+  "side": "left",
+  "answer": {
+   "value": "-1"
+  }
+ },
+ {
+  "id": "gen-lim-sides-2-09",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 2,
+  "seed": 127209,
+  "op": "limit",
+  "task": "-1*abs(x + 5)/(x + 5)",
+  "at": "-5",
+  "side": "left",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-sides-2-10",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 2,
+  "seed": 127211,
+  "op": "limit",
+  "task": "4*abs(x + 3)/(x + 3)",
+  "at": "-3",
+  "side": "right",
+  "answer": {
+   "value": "4"
+  }
+ },
+ {
+  "id": "gen-lim-sides-2-11",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 2,
+  "seed": 127212,
+  "op": "limit",
+  "task": "3*abs(x + 2)/(x + 2)",
+  "at": "-2",
+  "side": "left",
+  "answer": {
+   "value": "-3"
+  }
+ },
+ {
+  "id": "gen-lim-sides-2-12",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 2,
+  "seed": 127213,
+  "op": "limit",
+  "task": "-7*abs(x + 4)/(x + 4)",
+  "at": "-4",
+  "side": "right",
+  "answer": {
+   "value": "-7"
+  }
+ },
+ {
+  "id": "gen-lim-sides-3-01",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 3,
+  "seed": 127300,
+  "op": "limit",
+  "task": "1*abs(x + 1)/(x + 1)",
+  "at": "-1",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-sides-3-02",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 3,
+  "seed": 127301,
+  "op": "limit",
+  "task": "-6*abs(x + 2)/(x + 2)",
+  "at": "-2",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-sides-3-03",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 3,
+  "seed": 127302,
+  "op": "limit",
+  "task": "1*abs(x + 3)/(x + 3)",
+  "at": "-3",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-sides-3-04",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 3,
+  "seed": 127303,
+  "op": "limit",
+  "task": "3*abs(x + 2)/(x + 2)",
+  "at": "-2",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-sides-3-05",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 3,
+  "seed": 127304,
+  "op": "limit",
+  "task": "-5*abs(x + 1)/(x + 1)",
+  "at": "-1",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-sides-3-06",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 3,
+  "seed": 127305,
+  "op": "limit",
+  "task": "6*abs(x - 5)/(x - 5)",
+  "at": "5",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-sides-3-07",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 3,
+  "seed": 127306,
+  "op": "limit",
+  "task": "4*abs(x + 4)/(x + 4)",
+  "at": "-4",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-sides-3-08",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 3,
+  "seed": 127307,
+  "op": "limit",
+  "task": "-1*abs(x + 5)/(x + 5)",
+  "at": "-5",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-sides-3-09",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 3,
+  "seed": 127308,
+  "op": "limit",
+  "task": "2*abs(x - 4)/(x - 4)",
+  "at": "4",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-sides-3-10",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 3,
+  "seed": 127309,
+  "op": "limit",
+  "task": "-3*abs(x - 7)/(x - 7)",
+  "at": "7",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-sides-3-11",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 3,
+  "seed": 127310,
+  "op": "limit",
+  "task": "4*abs(x - 6)/(x - 6)",
+  "at": "6",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-sides-3-12",
+  "source": "generated",
+  "topic": "lim-sides",
+  "level": 3,
+  "seed": 127311,
+  "op": "limit",
+  "task": "-6*abs(x - 5)/(x - 5)",
+  "at": "5",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-1-01",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 1,
+  "seed": 128100,
+  "op": "limit",
+  "task": "(x - 6)^2*sin(7/(x - 6))",
+  "at": "6",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-1-02",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 1,
+  "seed": 128101,
+  "op": "limit",
+  "task": "(x - 1)^2*sin(5/(x - 1))",
+  "at": "1",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-1-03",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 1,
+  "seed": 128102,
+  "op": "limit",
+  "task": "(x - 3)^2*sin(5/(x - 3))",
+  "at": "3",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-1-04",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 1,
+  "seed": 128103,
+  "op": "limit",
+  "task": "(x - 2)^2*sin(1/(x - 2))",
+  "at": "2",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-1-05",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 1,
+  "seed": 128104,
+  "op": "limit",
+  "task": "(x + 6)^2*sin(2/(x + 6))",
+  "at": "-6",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-1-06",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 1,
+  "seed": 128105,
+  "op": "limit",
+  "task": "(x - 3)^2*sin(2/(x - 3))",
+  "at": "3",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-1-07",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 1,
+  "seed": 128106,
+  "op": "limit",
+  "task": "(x - 3)^2*sin(1/(x - 3))",
+  "at": "3",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-1-08",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 1,
+  "seed": 128107,
+  "op": "limit",
+  "task": "(x + 4)^2*sin(7/(x + 4))",
+  "at": "-4",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-1-09",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 1,
+  "seed": 128108,
+  "op": "limit",
+  "task": "(x - 4)^2*sin(3/(x - 4))",
+  "at": "4",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-1-10",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 1,
+  "seed": 128109,
+  "op": "limit",
+  "task": "(x + 2)^2*sin(3/(x + 2))",
+  "at": "-2",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-1-11",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 1,
+  "seed": 128110,
+  "op": "limit",
+  "task": "(x + 3)^2*sin(4/(x + 3))",
+  "at": "-3",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-1-12",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 1,
+  "seed": 128111,
+  "op": "limit",
+  "task": "(x - 3)^2*sin(7/(x - 3))",
+  "at": "3",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-2-01",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 2,
+  "seed": 128200,
+  "op": "limit",
+  "task": "cos(6/(x - 1))",
+  "at": "1",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-2-02",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 2,
+  "seed": 128201,
+  "op": "limit",
+  "task": "cos(1/(x - 1))",
+  "at": "1",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-2-03",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 2,
+  "seed": 128202,
+  "op": "limit",
+  "task": "cos(6/(x + 3))",
+  "at": "-3",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-2-04",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 2,
+  "seed": 128203,
+  "op": "limit",
+  "task": "cos(3/(x + 2))",
+  "at": "-2",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-2-05",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 2,
+  "seed": 128204,
+  "op": "limit",
+  "task": "cos(7/(x - 7))",
+  "at": "7",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-2-06",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 2,
+  "seed": 128205,
+  "op": "limit",
+  "task": "cos(7/(x + 1))",
+  "at": "-1",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-2-07",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 2,
+  "seed": 128206,
+  "op": "limit",
+  "task": "cos(6/(x - 2))",
+  "at": "2",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-2-08",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 2,
+  "seed": 128207,
+  "op": "limit",
+  "task": "cos(1/(x - 4))",
+  "at": "4",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-2-09",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 2,
+  "seed": 128208,
+  "op": "limit",
+  "task": "cos(5/(x + 2))",
+  "at": "-2",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-2-10",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 2,
+  "seed": 128209,
+  "op": "limit",
+  "task": "cos(4/(x - 1))",
+  "at": "1",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-2-11",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 2,
+  "seed": 128210,
+  "op": "limit",
+  "task": "cos(7/(x + 2))",
+  "at": "-2",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-2-12",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 2,
+  "seed": 128211,
+  "op": "limit",
+  "task": "cos(1/(x - 6))",
+  "at": "6",
+  "answer": {
+   "value": "dne"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-3-01",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 3,
+  "seed": 128300,
+  "op": "limit",
+  "task": "(7x+sin(7x))/(x)",
+  "at": "inf",
+  "answer": {
+   "value": "7"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-3-02",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 3,
+  "seed": 128301,
+  "op": "limit",
+  "task": "(-3x+sin(7x))/(6x)",
+  "at": "inf",
+  "answer": {
+   "value": "-1/2"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-3-03",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 3,
+  "seed": 128302,
+  "op": "limit",
+  "task": "(-4x+sin(5x))/(8x)",
+  "at": "inf",
+  "answer": {
+   "value": "-1/2"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-3-04",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 3,
+  "seed": 128303,
+  "op": "limit",
+  "task": "(-6x+sin(2x))/(x)",
+  "at": "inf",
+  "answer": {
+   "value": "-6"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-3-05",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 3,
+  "seed": 128304,
+  "op": "limit",
+  "task": "(-x+sin(4x))/(7x)",
+  "at": "inf",
+  "answer": {
+   "value": "-1/7"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-3-06",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 3,
+  "seed": 128305,
+  "op": "limit",
+  "task": "(2x+sin(3x))/(3x)",
+  "at": "inf",
+  "answer": {
+   "value": "2/3"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-3-07",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 3,
+  "seed": 128306,
+  "op": "limit",
+  "task": "(5x+sin(x))/(3x)",
+  "at": "inf",
+  "answer": {
+   "value": "5/3"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-3-08",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 3,
+  "seed": 128307,
+  "op": "limit",
+  "task": "(-2x+sin(x))/(x)",
+  "at": "inf",
+  "answer": {
+   "value": "-2"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-3-09",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 3,
+  "seed": 128308,
+  "op": "limit",
+  "task": "(6x+sin(x))/(2x)",
+  "at": "inf",
+  "answer": {
+   "value": "3"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-3-10",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 3,
+  "seed": 128309,
+  "op": "limit",
+  "task": "(-x+sin(7x))/(2x)",
+  "at": "inf",
+  "answer": {
+   "value": "-1/2"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-3-11",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 3,
+  "seed": 128310,
+  "op": "limit",
+  "task": "(x+sin(6x))/(6x)",
+  "at": "inf",
+  "answer": {
+   "value": "1/6"
+  }
+ },
+ {
+  "id": "gen-lim-squeeze-3-12",
+  "source": "generated",
+  "topic": "lim-squeeze",
+  "level": 3,
+  "seed": 128311,
+  "op": "limit",
+  "task": "(-3x+sin(3x))/(2x)",
+  "at": "inf",
+  "answer": {
+   "value": "-3/2"
+  }
+ },
+ {
+  "id": "gen-lim-growth-1-01",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 1,
+  "seed": 129100,
+  "op": "limit",
+  "task": "x^5*ln(x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-1-02",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 1,
+  "seed": 129101,
+  "op": "limit",
+  "task": "x^4*ln(3x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-1-03",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 1,
+  "seed": 129103,
+  "op": "limit",
+  "task": "x^6*ln(6x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-1-04",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 1,
+  "seed": 129104,
+  "op": "limit",
+  "task": "x^7*ln(x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-1-05",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 1,
+  "seed": 129105,
+  "op": "limit",
+  "task": "x^2*ln(3x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-1-06",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 1,
+  "seed": 129106,
+  "op": "limit",
+  "task": "x^1*ln(8x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-1-07",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 1,
+  "seed": 129107,
+  "op": "limit",
+  "task": "x^7*ln(5x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-1-08",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 1,
+  "seed": 129108,
+  "op": "limit",
+  "task": "x^1*ln(7x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-1-09",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 1,
+  "seed": 129109,
+  "op": "limit",
+  "task": "x^2*ln(6x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-1-10",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 1,
+  "seed": 129110,
+  "op": "limit",
+  "task": "x^2*ln(5x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-1-11",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 1,
+  "seed": 129111,
+  "op": "limit",
+  "task": "x^6*ln(5x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-1-12",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 1,
+  "seed": 129112,
+  "op": "limit",
+  "task": "x^5*ln(2x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-2-01",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 2,
+  "seed": 129200,
+  "op": "limit",
+  "task": "x^6/e^(6x)",
+  "at": "inf",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-2-02",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 2,
+  "seed": 129201,
+  "op": "limit",
+  "task": "x^1/e^(7x)",
+  "at": "inf",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-2-03",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 2,
+  "seed": 129202,
+  "op": "limit",
+  "task": "x^2/e^(3x)",
+  "at": "inf",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-2-04",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 2,
+  "seed": 129203,
+  "op": "limit",
+  "task": "x^3/e^(3x)",
+  "at": "inf",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-2-05",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 2,
+  "seed": 129204,
+  "op": "limit",
+  "task": "x^3/e^(x)",
+  "at": "inf",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-2-06",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 2,
+  "seed": 129205,
+  "op": "limit",
+  "task": "x^6/e^(4x)",
+  "at": "inf",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-2-07",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 2,
+  "seed": 129206,
+  "op": "limit",
+  "task": "x^5/e^(3x)",
+  "at": "inf",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-2-08",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 2,
+  "seed": 129207,
+  "op": "limit",
+  "task": "x^6/e^(7x)",
+  "at": "inf",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-2-09",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 2,
+  "seed": 129208,
+  "op": "limit",
+  "task": "x^4/e^(x)",
+  "at": "inf",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-2-10",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 2,
+  "seed": 129209,
+  "op": "limit",
+  "task": "x^3/e^(2x)",
+  "at": "inf",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-2-11",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 2,
+  "seed": 129210,
+  "op": "limit",
+  "task": "x^1/e^(x)",
+  "at": "inf",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-2-12",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 2,
+  "seed": 129211,
+  "op": "limit",
+  "task": "x^2/e^(8x)",
+  "at": "inf",
+  "answer": {
+   "value": "0"
+  }
+ },
+ {
+  "id": "gen-lim-growth-3-01",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 3,
+  "seed": 129300,
+  "op": "limit",
+  "task": "(x)^(x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-growth-3-02",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 3,
+  "seed": 129301,
+  "op": "limit",
+  "task": "(2x)^(6x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-growth-3-03",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 3,
+  "seed": 129302,
+  "op": "limit",
+  "task": "(6x)^(4x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-growth-3-04",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 3,
+  "seed": 129303,
+  "op": "limit",
+  "task": "(2x)^(x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-growth-3-05",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 3,
+  "seed": 129304,
+  "op": "limit",
+  "task": "(7x)^(6x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-growth-3-06",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 3,
+  "seed": 129305,
+  "op": "limit",
+  "task": "(4x)^(7x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-growth-3-07",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 3,
+  "seed": 129306,
+  "op": "limit",
+  "task": "(2x)^(2x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-growth-3-08",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 3,
+  "seed": 129307,
+  "op": "limit",
+  "task": "(2x)^(4x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-growth-3-09",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 3,
+  "seed": 129308,
+  "op": "limit",
+  "task": "(5x)^(x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-growth-3-10",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 3,
+  "seed": 129309,
+  "op": "limit",
+  "task": "(5x)^(6x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-growth-3-11",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 3,
+  "seed": 129311,
+  "op": "limit",
+  "task": "(3x)^(4x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-growth-3-12",
+  "source": "generated",
+  "topic": "lim-growth",
+  "level": 3,
+  "seed": 129312,
+  "op": "limit",
+  "task": "(5x)^(4x)",
+  "at": "0",
+  "side": "right",
+  "answer": {
+   "value": "1"
+  }
+ },
+ {
+  "id": "gen-lim-series-1-01",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 1,
+  "seed": 130100,
+  "op": "limit",
+  "task": "(sin(5x)-5x+(5x)^3/6)/(4x^5)",
+  "at": "0",
+  "answer": {
+   "value": "625/96"
+  }
+ },
+ {
+  "id": "gen-lim-series-1-02",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 1,
+  "seed": 130101,
+  "op": "limit",
+  "task": "(sin(4x)-4x+(4x)^3/6)/(6x^5)",
+  "at": "0",
+  "answer": {
+   "value": "64/45"
+  }
+ },
+ {
+  "id": "gen-lim-series-1-03",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 1,
+  "seed": 130102,
+  "op": "limit",
+  "task": "(sin(x)-x+(x)^3/6)/(x^5)",
+  "at": "0",
+  "answer": {
+   "value": "1/120"
+  }
+ },
+ {
+  "id": "gen-lim-series-1-04",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 1,
+  "seed": 130103,
+  "op": "limit",
+  "task": "(sin(3x)-3x+(3x)^3/6)/(3x^5)",
+  "at": "0",
+  "answer": {
+   "value": "27/40"
+  }
+ },
+ {
+  "id": "gen-lim-series-1-05",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 1,
+  "seed": 130104,
+  "op": "limit",
+  "task": "(sin(3x)-3x+(3x)^3/6)/(x^5)",
+  "at": "0",
+  "answer": {
+   "value": "81/40"
+  }
+ },
+ {
+  "id": "gen-lim-series-1-06",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 1,
+  "seed": 130105,
+  "op": "limit",
+  "task": "(sin(7x)-7x+(7x)^3/6)/(3x^5)",
+  "at": "0",
+  "answer": {
+   "value": "16807/360"
+  }
+ },
+ {
+  "id": "gen-lim-series-1-07",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 1,
+  "seed": 130106,
+  "op": "limit",
+  "task": "(sin(x)-x+(x)^3/6)/(7x^5)",
+  "at": "0",
+  "answer": {
+   "value": "1/840"
+  }
+ },
+ {
+  "id": "gen-lim-series-1-08",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 1,
+  "seed": 130107,
+  "op": "limit",
+  "task": "(sin(6x)-6x+(6x)^3/6)/(3x^5)",
+  "at": "0",
+  "answer": {
+   "value": "108/5"
+  }
+ },
+ {
+  "id": "gen-lim-series-1-09",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 1,
+  "seed": 130108,
+  "op": "limit",
+  "task": "(sin(4x)-4x+(4x)^3/6)/(2x^5)",
+  "at": "0",
+  "answer": {
+   "value": "64/15"
+  }
+ },
+ {
+  "id": "gen-lim-series-1-10",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 1,
+  "seed": 130109,
+  "op": "limit",
+  "task": "(sin(7x)-7x+(7x)^3/6)/(7x^5)",
+  "at": "0",
+  "answer": {
+   "value": "2401/120"
+  }
+ },
+ {
+  "id": "gen-lim-series-1-11",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 1,
+  "seed": 130110,
+  "op": "limit",
+  "task": "(sin(3x)-3x+(3x)^3/6)/(5x^5)",
+  "at": "0",
+  "answer": {
+   "value": "81/200"
+  }
+ },
+ {
+  "id": "gen-lim-series-1-12",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 1,
+  "seed": 130111,
+  "op": "limit",
+  "task": "(sin(6x)-6x+(6x)^3/6)/(2x^5)",
+  "at": "0",
+  "answer": {
+   "value": "162/5"
+  }
+ },
+ {
+  "id": "gen-lim-series-2-01",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 2,
+  "seed": 130200,
+  "op": "limit",
+  "task": "(1-cos(5x)-(5x)^2/2+(5x)^4/24)/(6x^6)",
+  "at": "0",
+  "answer": {
+   "value": "3125/864"
+  }
+ },
+ {
+  "id": "gen-lim-series-2-02",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 2,
+  "seed": 130201,
+  "op": "limit",
+  "task": "(1-cos(6x)-(6x)^2/2+(6x)^4/24)/(5x^6)",
+  "at": "0",
+  "answer": {
+   "value": "324/25"
+  }
+ },
+ {
+  "id": "gen-lim-series-2-03",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 2,
+  "seed": 130202,
+  "op": "limit",
+  "task": "(1-cos(5x)-(5x)^2/2+(5x)^4/24)/(8x^6)",
+  "at": "0",
+  "answer": {
+   "value": "3125/1152"
+  }
+ },
+ {
+  "id": "gen-lim-series-2-04",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 2,
+  "seed": 130203,
+  "op": "limit",
+  "task": "(1-cos(3x)-(3x)^2/2+(3x)^4/24)/(8x^6)",
+  "at": "0",
+  "answer": {
+   "value": "81/640"
+  }
+ },
+ {
+  "id": "gen-lim-series-2-05",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 2,
+  "seed": 130204,
+  "op": "limit",
+  "task": "(1-cos(7x)-(7x)^2/2+(7x)^4/24)/(8x^6)",
+  "at": "0",
+  "answer": {
+   "value": "117649/5760"
+  }
+ },
+ {
+  "id": "gen-lim-series-2-06",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 2,
+  "seed": 130205,
+  "op": "limit",
+  "task": "(1-cos(x)-(x)^2/2+(x)^4/24)/(2x^6)",
+  "at": "0",
+  "answer": {
+   "value": "1/1440"
+  }
+ },
+ {
+  "id": "gen-lim-series-2-07",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 2,
+  "seed": 130207,
+  "op": "limit",
+  "task": "(1-cos(6x)-(6x)^2/2+(6x)^4/24)/(6x^6)",
+  "at": "0",
+  "answer": {
+   "value": "54/5"
+  }
+ },
+ {
+  "id": "gen-lim-series-2-08",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 2,
+  "seed": 130208,
+  "op": "limit",
+  "task": "(1-cos(4x)-(4x)^2/2+(4x)^4/24)/(5x^6)",
+  "at": "0",
+  "answer": {
+   "value": "256/225"
+  }
+ },
+ {
+  "id": "gen-lim-series-2-09",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 2,
+  "seed": 130209,
+  "op": "limit",
+  "task": "(1-cos(4x)-(4x)^2/2+(4x)^4/24)/(7x^6)",
+  "at": "0",
+  "answer": {
+   "value": "256/315"
+  }
+ },
+ {
+  "id": "gen-lim-series-2-10",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 2,
+  "seed": 130212,
+  "op": "limit",
+  "task": "(1-cos(2x)-(2x)^2/2+(2x)^4/24)/(3x^6)",
+  "at": "0",
+  "answer": {
+   "value": "4/135"
+  }
+ },
+ {
+  "id": "gen-lim-series-2-11",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 2,
+  "seed": 130213,
+  "op": "limit",
+  "task": "(1-cos(3x)-(3x)^2/2+(3x)^4/24)/(4x^6)",
+  "at": "0",
+  "answer": {
+   "value": "81/320"
+  }
+ },
+ {
+  "id": "gen-lim-series-2-12",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 2,
+  "seed": 130214,
+  "op": "limit",
+  "task": "(1-cos(7x)-(7x)^2/2+(7x)^4/24)/(7x^6)",
+  "at": "0",
+  "answer": {
+   "value": "16807/720"
+  }
+ },
+ {
+  "id": "gen-lim-series-3-01",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 3,
+  "seed": 130300,
+  "op": "limit",
+  "task": "(sin(5x)-5x+(5x)^3/6-(5x)^5/120)/(7x^7)",
+  "at": "0",
+  "answer": {
+   "value": "-15625/7056"
+  }
+ },
+ {
+  "id": "gen-lim-series-3-02",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 3,
+  "seed": 130301,
+  "op": "limit",
+  "task": "(sin(7x)-7x+(7x)^3/6-(7x)^5/120)/(x^7)",
+  "at": "0",
+  "answer": {
+   "value": "-117649/720"
+  }
+ },
+ {
+  "id": "gen-lim-series-3-03",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 3,
+  "seed": 130302,
+  "op": "limit",
+  "task": "(sin(6x)-6x+(6x)^3/6-(6x)^5/120)/(7x^7)",
+  "at": "0",
+  "answer": {
+   "value": "-1944/245"
+  }
+ },
+ {
+  "id": "gen-lim-series-3-04",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 3,
+  "seed": 130303,
+  "op": "limit",
+  "task": "(sin(2x)-2x+(2x)^3/6-(2x)^5/120)/(3x^7)",
+  "at": "0",
+  "answer": {
+   "value": "-8/945"
+  }
+ },
+ {
+  "id": "gen-lim-series-3-05",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 3,
+  "seed": 130304,
+  "op": "limit",
+  "task": "(sin(3x)-3x+(3x)^3/6-(3x)^5/120)/(5x^7)",
+  "at": "0",
+  "answer": {
+   "value": "-243/2800"
+  }
+ },
+ {
+  "id": "gen-lim-series-3-06",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 3,
+  "seed": 130305,
+  "op": "limit",
+  "task": "(sin(5x)-5x+(5x)^3/6-(5x)^5/120)/(6x^7)",
+  "at": "0",
+  "answer": {
+   "value": "-15625/6048"
+  }
+ },
+ {
+  "id": "gen-lim-series-3-07",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 3,
+  "seed": 130306,
+  "op": "limit",
+  "task": "(sin(2x)-2x+(2x)^3/6-(2x)^5/120)/(7x^7)",
+  "at": "0",
+  "answer": {
+   "value": "-8/2205"
+  }
+ },
+ {
+  "id": "gen-lim-series-3-08",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 3,
+  "seed": 130308,
+  "op": "limit",
+  "task": "(sin(2x)-2x+(2x)^3/6-(2x)^5/120)/(6x^7)",
+  "at": "0",
+  "answer": {
+   "value": "-4/945"
+  }
+ },
+ {
+  "id": "gen-lim-series-3-09",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 3,
+  "seed": 130309,
+  "op": "limit",
+  "task": "(sin(3x)-3x+(3x)^3/6-(3x)^5/120)/(3x^7)",
+  "at": "0",
+  "answer": {
+   "value": "-81/560"
+  }
+ },
+ {
+  "id": "gen-lim-series-3-10",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 3,
+  "seed": 130310,
+  "op": "limit",
+  "task": "(sin(4x)-4x+(4x)^3/6-(4x)^5/120)/(x^7)",
+  "at": "0",
+  "answer": {
+   "value": "-1024/315"
+  }
+ },
+ {
+  "id": "gen-lim-series-3-11",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 3,
+  "seed": 130311,
+  "op": "limit",
+  "task": "(sin(4x)-4x+(4x)^3/6-(4x)^5/120)/(4x^7)",
+  "at": "0",
+  "answer": {
+   "value": "-256/315"
+  }
+ },
+ {
+  "id": "gen-lim-series-3-12",
+  "source": "generated",
+  "topic": "lim-series",
+  "level": 3,
+  "seed": 130312,
+  "op": "limit",
+  "task": "(sin(7x)-7x+(7x)^3/6-(7x)^5/120)/(7x^7)",
+  "at": "0",
+  "answer": {
+   "value": "-16807/720"
+  }
  }
 ]

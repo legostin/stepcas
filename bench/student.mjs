@@ -246,8 +246,85 @@ function submissions(a, lang) {
     cubicSubmissions(a, or, and, add);
     derivativeSubmissions(a, lang, add);
     integralSubmissions(a, lang, add);
+    limitSubmissions(a, lang, add);
     add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=pi/4', kind: 'unsupported' });
     return tasks;
+}
+
+// Compare each claimed identity, direction and derivative to labels
+// derived by hand. The final answer can be right after a wrong step.
+function limitSubmissions(a, lang, add) {
+    const record = (topic, expected, problem, ...rows) => add(topic, expected, problem, ...rows.map((r) => (typeof r === 'string' ? pass(r) : r)));
+    const left = lang === 'ru' ? 'слева' : 'left',
+        right = lang === 'ru' ? 'справа' : 'right',
+        dne = lang === 'ru' ? 'не существует' : 'does not exist',
+        rule = lang === 'ru' ? 'лопиталь' : 'lhopital';
+    const sq = a * a,
+        hole = 'lim((x^2-' + sq + ')/(x-' + a + '), x, ' + a + ')',
+        factor = 'x^2-' + sq + '=(x-' + a + ')*(x+' + a + ')';
+    const reduced = '=x+' + a,
+        result = 'L=' + 2 * a;
+    const removal = 'Limits at removable holes';
+    record(removal, 'finished', hole, '[0/0]', factor, reduced, result);
+    record(removal, 'progress', hole, '[0/0]', factor, reduced);
+    record(removal, 'finished', hole, '=lim(x+' + a + ', x, ' + a + ')=' + a + '+' + a + '=' + 2 * a);
+    record(removal, 'incorrect', hole, wrong('=x-' + a), result);
+    record(removal, 'incorrect', hole, reduced, wrong('=2x'), result);
+    record(removal, 'incorrect', hole, wrong('=lim(x+' + a + ', x, -' + a + ')'), result);
+    record(removal, 'incorrect', hole, wrong('[inf/inf]'), result);
+    record(removal, 'incorrect', hole, wrong(result + '+1/10^25'));
+    const trig = 'lim(sin(' + a + 'x)/x,x,0)',
+        eq = 'sin(' + a + 'x) ~ ' + a + 'x',
+        eqTopic = 'Asymptotic equivalents';
+    record(eqTopic, 'finished', trig, eq, '=lim(' + a + 'x/x,x,0)', '=' + a);
+    record(eqTopic, 'progress', trig, eq);
+    record(eqTopic, 'incorrect', trig, wrong('sin(' + a + 'x)=' + a + 'x'), '=' + a);
+    record(eqTopic, 'incorrect', trig, wrong('sin(' + a + 'x) ~ x'), '=' + a);
+    record(eqTopic, 'incorrect', trig, eq, wrong('=lim(x/x,x,0)'), '=' + a);
+    const third = 'lim((' + a + 'x-sin(' + a + 'x))/x^3,x,0)';
+    record(eqTopic, 'incorrect', third, eq, wrong('=lim(0/x^3,x,0)'), '=' + a ** 3 + '/6');
+    record(eqTopic, 'finished', third, a + 'x-sin(' + a + 'x) ~ (' + a + 'x)^3/6', '=' + a ** 3 + '/6');
+    const exp = 'lim((e^(' + a + 'x)-1)/x, x, 0)',
+        hop = 'L’Hôpital’s rule',
+        derivative = rule + '(' + a + '*e^(' + a + 'x)/1)';
+    record(hop, 'finished', exp, '[0/0]', derivative, '=' + a);
+    record(hop, 'progress', exp, derivative);
+    record(hop, 'incorrect', exp, '[0/0]', wrong(rule + '(e^(' + a + 'x)/1)'), '=' + a);
+    record(hop, 'incorrect', exp, wrong(rule + '(' + a + '*e^(' + a + 'x)/' + a + ')'), '=' + a);
+    record(hop, 'incorrect', 'lim((x+' + a + ')/(x+1), x, 0)', wrong(rule + '(1/1)'), '=' + a);
+    const second = 'lim((1-cos(' + a + 'x))/x^2, x, 0)',
+        d1 = rule + '(' + a + '*sin(' + a + 'x)/(2x))';
+    record(hop, 'finished', second, d1, '[0/0]', rule + '(' + sq + '*cos(' + a + 'x)/2)', '=' + sq + '/2');
+    record(hop, 'incorrect', second, d1, wrong(rule + '(' + a + '*cos(' + a + 'x)/2)'), '=' + sq + '/2');
+    const side = 'One-sided calculations',
+        pole = 'lim(1/(x-' + a + '), x, ' + a + ')';
+    record(side, 'progress', pole, left + '=-inf', right + '=inf');
+    record(side, 'finished', pole, left + '=-inf', right + '=inf', dne);
+    record(side, 'incorrect', pole, wrong(left + '=inf'), right + '=inf', dne);
+    record(side, 'incorrect', pole, left + '=-inf', right + '=inf', wrong('L=0'));
+    record(side, 'finished', 'lim(1/(x-' + a + '), x, ' + a + '-)', '-∞');
+    record(side, 'incorrect', 'lim(1/(x-' + a + '), x, ' + a + '+)', wrong('-∞'));
+    record(side, 'finished', 'lim(floor(x), x, ' + a + ')', left + '=' + (a - 1), right + '=' + a, dne);
+    const abs = 'lim(' + a + '*abs(x)/x,x,0)',
+        A = left + ':',
+        B = right + ':';
+    record(side, 'finished', abs, A, '   abs(x)=-x', '   L=-' + a, B, '   abs(x)=x', '   L=' + a, dne);
+    record(side, 'incorrect', abs, A, wrong('   abs(x)=x'), '   L=-' + a, B, '   L=' + a, dne);
+    record(side, 'incorrect', abs, wrong('=lim(' + a + ',x,0+)'), dne);
+    const growth = 'Growth and oscillation';
+    record(growth, 'finished', 'lim(x^' + a + '*ln(x),x,0+)', '[0*inf]', '=0');
+    record(growth, 'incorrect', 'lim(sin(' + a + '/x),x,0)', wrong('L=0'));
+    record(growth, 'finished', 'lim(x*sin(' + a + '/x),x,0)', 'L=0');
+    record(growth, 'finished', 'lim((1+' + a + '/x)^x,x,inf)', '[1^inf]', '=e^' + a);
+    record(growth, 'incorrect', 'lim((1+' + a + '/x)^x,x,inf)', '[1^inf]', wrong('=e^' + a + '+1/10^25'));
+    const precision = 'Limits beyond machine precision';
+    const tiny = 'lim(' + a + '*sgn(x)/10^25,x,0)',
+        hi = 'lim((sin(x)-x+x^3/6-x^5/120)/(' + a + 'x^7), x, 0)';
+    record(precision, 'finished', tiny, left + '=-' + a + '/10^25', right + '=' + a + '/10^25', dne);
+    record(precision, 'incorrect', tiny, wrong('L=0'));
+    record(precision, 'finished', hi, 'sin(x)-x+x^3/6-x^5/120 ~ -x^7/5040', '=-1/' + 5040 * a);
+    record(precision, 'incorrect', hi, wrong('sin(x)-x+x^3/6-x^5/120 ~ x^7/5040'), '=-1/' + 5040 * a);
+    record(precision, 'finished', 'lim(1/(x-' + a + '-1/10^25), x, ' + a + ')', 'L=-10^25');
 }
 
 // Labels here follow the differentiation rules and endpoint arithmetic,

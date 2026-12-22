@@ -1094,6 +1094,17 @@ test(`limits: ${LIMITS.length} classic problems, each checked against the number
     }
 });
 
+test('classic limit answers can be submitted in either language with their original direction', () => {
+    for (const [f, a, key, side] of LIMITS) {
+        const input = 'lim(' + f + ', x, ' + a + (side === 'left' ? '-' : side === 'right' ? '+' : '') + ')\n';
+        const r = E.limit(f, 'x', a, { side });
+        for (const lang of ['en', 'ru'])
+            for (const answer of [key, E.localize(r, lang).answer.text]) {
+                assert.equal(E.checkSolution(input + answer, { lang }).complete, true, lang + ' ' + input + answer);
+            }
+    }
+});
+
 test('limit steps: the method is named, the form is identified, the table is attached', () => {
     const cases = [
         ['(x^2-1)/(x-1)', '1', 'factor-cancel', '0/0'],

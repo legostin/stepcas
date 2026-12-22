@@ -434,6 +434,15 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   functions and supported trigonometric identities. An exact counterexample can disprove a claim.
   Agreement at a finite collection of points never establishes an identity. The checker tracks
   verified definitions separately from the target so an unevaluated rule can still need work.
+  For limits, `calculus/limit/expansion.js` takes each real direction separately.
+  It uses a positive parameter h with distance h⁶ or reciprocal distance h⁶ at
+  infinity. Integer powers of h can then represent square and cube roots.
+  Truncated series retain the first unknown order. If all known terms disappear,
+  this only proves a bound on the remainder. `local.js` combines those results
+  with growth and squeeze rules. `claims.js` distinguishes identities from
+  equivalent functions, changes inside an explicit limit and applications of
+  L’Hôpital’s rule. `work.js` isolates the two directions in separate blocks.
+  The solver can fall back on the numerical table. The checker cannot.
   For integration, `calculus/integral/notation.js` separates ordinary expressions,
   an arbitrary constant and linear combinations of unevaluated integrals. `claims.js`
   checks original domains, applies the chain rule to transformed integrals and verifies
