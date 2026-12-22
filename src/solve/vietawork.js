@@ -3,7 +3,7 @@
 import { add, freeVars, list, mul, neg, nodeSize, num, pow, rel, substitute, sym } from '../core/ast.js';
 import { collectTerms } from '../core/expand.js';
 import { parse } from '../core/parse.js';
-import { msg, wordsPattern } from '../i18n/index.js';
+import { joined, msg, wordsPattern } from '../i18n/index.js';
 import { expd, simpOr, texB } from './common.js';
 import { includesPair } from './pairs.js';
 import { expandNames } from './student.js';
@@ -66,21 +66,38 @@ function gradeQuadratic(n, name, info) {
     return { kind: 'correct', code: 'vieta-quadratic', feedback: msg('solve.systems.vietaQuadratic'), discriminant };
 }
 
+// Keep the first failing comparison, even if the chain ends in the
+// correct number. Only render it once a root assignment is unambiguous.
 export function checkChain(items, ops, constants) {
     for (const [i, op] of ops.entries()) {
-        const sign = radicalSign(substitute(delta(items[i], items[i + 1]), constants));
-        if (sign === null) return null;
-        if (!{ '=': sign === 0, '<': sign < 0, '>': sign > 0, '<=': sign <= 0, '>=': sign >= 0, '!=': sign !== 0 }[op]) return false;
+        const left = items[i],
+            right = items[i + 1];
+        const sign = radicalSign(substitute(delta(left, right), constants));
+        if (sign === null) return { ok: null };
+        if ({ '=': sign === 0, '<': sign < 0, '>': sign > 0, '<=': sign <= 0, '>=': sign >= 0, '!=': sign !== 0 }[op]) continue;
+        return {
+            ok: false,
+            index: i,
+            explain(hint) {
+                const value = (n) => simpOr(substitute(n, constants));
+                const detail = msg('solve.quadraticWork.comparison', {
+                    claim: texB(rel(op, left, right)),
+                    actual: texB(rel(sign === 0 ? '=' : sign < 0 ? '<' : '>', value(left), value(right))),
+                });
+                return joined([detail, hint]);
+            },
+        };
     }
-    return true;
+    return { ok: true };
 }
 
 function gradeDiscriminant(n, expected) {
     const items = n.type === 'chain' ? n.items : n.type === 'rel' ? [n.lhs, n.rhs] : [];
     if (items[0]?.type !== 'sym' || items[0].name !== 'D' || items.slice(1).some((i) => freeVars(i).length)) return null;
-    const ok = checkChain(items, n.ops ?? [n.op], { D: expected });
-    if (ok === null) return null;
-    if (!ok) return { kind: 'incorrect', code: 'vieta-discriminant', feedback: msg('solve.systems.vietaWrongD', { expected: texB(expected) }) };
+    const check = checkChain(items, n.ops ?? [n.op], { D: expected });
+    if (check.ok === null) return null;
+    if (!check.ok)
+        return { kind: 'incorrect', code: 'vieta-discriminant', feedback: check.explain(msg('solve.systems.vietaWrongD', { expected: texB(expected) })) };
     return { kind: 'correct', code: 'vieta-discriminant', feedback: msg('solve.systems.vietaD') };
 }
 
@@ -99,9 +116,13 @@ function indexedRoots(rows, active, expected) {
         const tests = expected.map((v) => radicalSign(delta(v, value)));
         if (!tests.includes(0)) return tests.includes(null) ? null : fail();
         const root = expected[tests.indexOf(0)];
-        const ok = checkChain(items, n.ops ?? [n.op], { [key]: root });
-        if (ok === null) return null;
-        if (!ok || (assigned[key] && !equal(assigned[key], root))) return fail();
+        const check = checkChain(items, n.ops ?? [n.op], { [key]: root });
+        if (check.ok === null) return null;
+        if (!check.ok) {
+            const result = fail();
+            return { ...result, feedback: check.explain(result.feedback) };
+        }
+        if (assigned[key] && !equal(assigned[key], root)) return fail();
         assigned[key] = root;
     }
     const finished = keys.every((k) => assigned[k]);
@@ -180,15 +201,15 @@ export function exclusionLine(item, previous, ctx) {
         const first = sides[0];
         const values = { ...constants, D: previous.auxiliary?.discriminant ?? candidate.discriminant };
         if (first?.type === 'sym' && Object.hasOwn(values, first.name)) {
-            const ok = checkChain(sides, ops, values);
-            if (ok === null) return unknown();
-            if (!ok)
+            const check = checkChain(sides, ops, values);
+            if (check.ok === null) return unknown();
+            if (!check.ok)
                 return {
                     row: { ...previous, written, formula: texB(written) },
                     result: {
                         kind: 'incorrect',
                         code: 'vieta-candidate',
-                        feedback: msg('solve.systems.vietaCandidateError', { expected: texB(rel('=', first, values[first.name])) }),
+                        feedback: check.explain(msg('solve.systems.vietaCandidateError', { expected: texB(rel('=', first, values[first.name])) })),
                     },
                 };
             return {

@@ -264,7 +264,10 @@ was undefined. See [потеря ограничения](https://legostin.github
 [a counterexample to a wrong double-angle formula](https://legostin.github.io/stepcas/#m=check&lang=en&q=sin%282x%29%0Asin%28x%29cos%28x%29).
 
 **Checking the discriminant.** You can show the intermediate arithmetic. If you change `25-24`
-to `25-22`, the checker flags line 3 even when the last two lines give the right roots.
+to `25-22`, the checker flags line 3 and shows where the two sides disagree. In that step
+`b^2-4ac` evaluates to 1 and `25-22` evaluates to 3. The correct roots on the last two lines
+cannot hide the earlier mistake. See [a wrong subtraction](https://legostin.github.io/stepcas/#m=check&lang=en&topic=quad-work-eq-2&q=x%5E2-5x%2B6%3D0%0Aa%3D1%2C%20b%3D-5%2C%20c%3D6%0AD%3Db%5E2-4ac%3D25-22%3D1%3E0%0Ax_1%3D%28-b-sqrt%28D%29%29%2F%282a%29%3D2%0Ax_2%3D%28-b%2Bsqrt%28D%29%29%2F%282a%29%3D3)
+or [ошибку внутри строки](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=quad-work-eq-2&q=x%5E2-5x%2B6%3D0%0Aa%3D1%2C%20b%3D-5%2C%20c%3D6%0AD%3Db%5E2-4ac%3D25-22%3D1%3E0%0Ax_1%3D%28-b-sqrt%28D%29%29%2F%282a%29%3D2%0Ax_2%3D%28-b%2Bsqrt%28D%29%29%2F%282a%29%3D3).
 
 ```text
 x^2-5x+6=0
@@ -1109,7 +1112,9 @@ languages. Running `node bench/quadratic.mjs /path/to/previous/checkout` on comm
 with the same input gives 168 exact and 48 approximate answers. For a separate SymPy check, run
 `node bench/prep-verify.mjs && python3 bench/verify.py --prefix gen-quad- --all`.
 This includes 36 older tasks. Run `node --test test/quadraticwork.test.cjs` for a wider
-sweep of 2160 combinations of seed, family and difficulty.
+sweep of 2160 combinations of seed, family and difficulty. The same file tests 2400 reciprocal
+inequalities at 65 points each using direct polynomial evaluation with exactly representable
+inputs. Sampling checks the signs at those points only.
 
 For the 216 generated systems with higher powers and Viète’s formulas, run
 `node bench/prep-verify.mjs && python3 bench/verify.py --prefix gen-vieta- --all`.

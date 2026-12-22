@@ -1091,7 +1091,9 @@ The resulting `v` is the parameter being solved for. The first step's
 - For a quadratic in one real variable, show the signed coefficients on a line such as
   `a=1, b=-5, c=6`. These are the coefficients of the current left side minus the right side.
   Uppercase `A`, `B`, `C` work too. You can use `D`, `Δ`, `Delta` or `D/4`, and check chains such
-  as `D=b^2-4ac=25-24=1>0`. Each comparison must hold. Use `S` and `P` or `x_1+x_2` and
+  as `D=b^2-4ac=25-24=1>0`. Each comparison must hold. On a mismatch, `checks[i].feedback`
+  can show the failing comparison and the values of both sides. For a proposed root with no
+  fixed index order, it can show the nonzero value obtained by substitution. Use `S` and `P` or `x_1+x_2` and
   `x_1*x_2` to check Viète’s formulas. A shorthand cannot override a variable in the original task.
 - Give the roots in either order, for example `x_1=(-b-sqrt(D))/(2a)=2` and `x₂=3` on separate
   lines, or `x_{1,2}=(5±sqrt(D))/2` on one line. An ordinary equation requires all distinct

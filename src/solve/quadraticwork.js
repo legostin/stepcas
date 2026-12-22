@@ -1,10 +1,10 @@
 // solve/quadraticwork — coefficients, discriminants and named roots are
 // calculations about a relation. Keep the relation and all its restrictions
 // until the student actually gives a new equation, case or answer.
-import { add, div, freeVars, list, mul, neg, nodeSize, rel, substitute, sym } from '../core/ast.js';
+import { add, div, freeVars, list, mul, neg, nodeSize, pow, rel, substitute, sym } from '../core/ast.js';
 import { collectTerms } from '../core/expand.js';
 import { parse } from '../core/parse.js';
-import { msg, wordsPattern } from '../i18n/index.js';
+import { joined, msg, wordsPattern } from '../i18n/index.js';
 import { N0, simpOr, texB } from './common.js';
 import { radicalSign } from './surd.js';
 import { polynomialEquation } from './systemdomain.js';
@@ -81,6 +81,31 @@ function boundary(n, q) {
     return compute({ ...q, ...co, constants: {}, assigned: {}, boundary: true });
 }
 
+function explainRootError(error, q, items, known, orders, checks, both) {
+    // The longest valid prefix may pin down the order. If both orders
+    // fail at the same point, only show values independent of that choice.
+    const best = checks.filter((c) => checks.every((other) => c.index >= other.index));
+    if (!best.length) return error;
+    if (best.length === 1) return { ...error, feedback: best[0].explain(error.feedback) };
+    if (both) {
+        const value = (n, i) => substitute(n, { ...known, ...orders[i] });
+        const i = best[0].index;
+        const invariant = items.slice(i, i + 2).every((n) => equal(value(n, 0), value(n, 1)));
+        return invariant ? { ...error, feedback: best[0].explain(error.feedback) } : error;
+    }
+
+    // Test a proposed root by substitution without assigning either index.
+    if (freeVars(items[1]).some((k) => q.keys.includes(k))) return error;
+    const candidate = simpOr(substitute(items[1], known));
+    const remainder = simpOr(add(mul(q.a, pow(candidate, 2)), mul(q.b, candidate), q.c));
+    if (!radicalSign(remainder)) return error;
+    const detail = msg('solve.quadraticWork.residual', {
+        trial: texB(rel('=', sym(q.v), candidate)),
+        remainder: texB(rel('!=', remainder, N0)),
+    });
+    return { ...error, feedback: joined([detail, error.feedback]) };
+}
+
 function checkClaim(n, q, scope) {
     const items = n.type === 'chain' ? n.items : n.type === 'rel' ? [n.lhs, n.rhs] : [];
     const ops = n.ops ?? [n.op];
@@ -107,13 +132,15 @@ function checkClaim(n, q, scope) {
         // is true in both orders, so it cannot give either index a value.
         const orders = q.roots.map((r, i) => ({ [q.keys[0]]: r, [q.keys[1]]: q.roots[q.roots.length - 1 - i] }));
         const valid = orders.filter((order) => Object.keys(q.assigned).every((k) => equal(q.assigned[k], order[k])));
-        const tests = valid.map((order) => checkChain(items, ops, { ...known, ...order }));
+        const checks = valid.map((order) => checkChain(items, ops, { ...known, ...order }));
+        const tests = checks.map((c) => c.ok);
         if (!tests.includes(true)) {
             if (tests.includes(null)) return uncertain();
-            return failure(both ? 'wrong-vieta' : 'wrong-indexed-root', both ? 'wrongVieta' : 'wrongRoot', {
+            const error = failure(both ? 'wrong-vieta' : 'wrong-indexed-root', both ? 'wrongVieta' : 'wrongRoot', {
                 sum: texB(expected.S),
                 product: texB(expected.P),
             });
+            return explainRootError(error, q, items, known, valid, checks, both);
         }
         if (both && !tests.every(Boolean)) return uncertain();
         if (both) return success('quadratic-vieta', 'vieta');
@@ -127,15 +154,17 @@ function checkClaim(n, q, scope) {
     if (!delta && ops.some((op) => op !== '=')) return null;
     if (items.slice(1).some((i) => freeVars(i).includes(field))) return uncertain();
     const value = expected[field];
-    const ok = checkChain(items, ops, { ...known, [field]: value });
-    if (ok === null) return uncertain();
+    const check = checkChain(items, ops, { ...known, [field]: value });
+    if (check.ok === null) return uncertain();
     const kind = delta ? 'discriminant' : ['S', 'P'].includes(field) ? 'vieta' : 'coefficient';
-    if (!ok)
-        return failure('wrong-' + kind, kind === 'discriminant' ? 'wrongD' : kind === 'vieta' ? 'wrongVieta' : 'wrongCoefficient', {
+    if (!check.ok) {
+        const error = failure('wrong-' + kind, kind === 'discriminant' ? 'wrongD' : kind === 'vieta' ? 'wrongVieta' : 'wrongCoefficient', {
             value: texB(rel('=', sym(field), value)),
             sum: texB(expected.S),
             product: texB(expected.P),
         });
+        return { ...error, feedback: check.explain(error.feedback) };
+    }
     if (ops[0] === '=') q.constants[field] = value;
     return success('quadratic-' + kind, delta ? (q.sign < 0 ? 'negative' : q.sign ? 'positive' : 'double') : kind);
 }

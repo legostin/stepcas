@@ -43,6 +43,25 @@ test('read the current signed coefficients, check every calculation, and keep th
     issue('x^2-5x+6=0\nD=1+1/1000000000000000', 2, 'wrong-discriminant');
     assert.notEqual(grade('x^2-5x+6=0\nD=1/0').valid, true);
 });
+test('feedback identifies the failed comparison inside the line without assuming an order for unnamed roots', () => {
+    for (const lang of ['ru', 'en']) {
+        const err = (s) => grade('x^2-5x+6=0\n' + s, lang).checks.find((c) => c.kind === 'incorrect').feedback;
+        const inner = err('D=b^2-4ac=25-22=1>0\nx_1=2\nx_2=3');
+        assert.ok(inner.includes('b^{2} - 4ac = 25 - 22') && inner.includes('$1 < 3$'), inner);
+        assert.equal(inner.includes('22 = 1'), false);
+        assert.ok(inner.includes(lang === 'ru' ? 'обеих частей' : 'both sides'));
+        assert.ok(err('D=25-24=1<0').includes('$1 > 0$'));
+        assert.ok(err('b=5').includes('$-5 < 5$'));
+        assert.ok(err('x_1+x_2=5=6').includes('$5 < 6$'));
+        assert.ok(err('x_1=(5-1)/2=3').includes('$2 < 3$'));
+        assert.ok(err('x_2=(5+1)/2=2').includes('$3 > 2$'));
+        assert.ok(err('x_1=4').includes('$2 \\ne 0$'));
+        assert.ok(err('x_1=2\nx_2=2').includes('$3 > 2$'));
+        const system = grade('x+y=5 and xy=6\nt^2-5t+6=0\nD=25-22=1', lang);
+        assert.ok(system.checks.at(-1).feedback.includes('$1 < 3$'));
+    }
+});
+
 test('a repeated root counts once, arbitrary ordering is legal, and algebraic values are exact', () => {
     const task = 'x^2-5x+6=0\n';
     for (const s of ['x₂=2, x₁=3', 'x_1+x_2=-b/a=5\nx_1x_2=6\nx_1=2\nx_2=3', 'D=1\nx=(5±sqrt(D))/2\nx=2, 3']) assert.ok(grade(task + s).complete, s);
@@ -166,6 +185,31 @@ test('sign changes follow multiplicities and poles, including an isolated zero a
         if (input.endsWith('16>=0')) assert.ok(r.set.contains(2) && !r.set.contains(1));
     }
 });
+test('reciprocal inequalities agree with evaluation on a grid of exactly representable inputs', () => {
+    // Dyadic coefficients and quarter-integer samples keep every intermediate
+    // value exact in binary. This includes negative k, empty sets and repeated roots.
+    for (const k of [-6, -4, -2, -1, 0.5, 1.5, 2, 3, 4, 6])
+        for (const a of [-2, 1, 4])
+            for (const b of [-7, -4, -1, 2, 5])
+                for (const c of [-12, -4, 0, 1, 3, 7, 12, 26]) {
+                    const coefficients = [a, b, c, k * b, a * k * k];
+                    const polynomial = coefficients
+                        .map((v, i) => v + '*x^' + (4 - i))
+                        .join('+')
+                        .replaceAll('+-', '-');
+                    for (const op of ['>', '<=']) {
+                        const task = polynomial + op + '0';
+                        const result = E.solveInequality(task, 'x', { steps: false });
+                        assert.ok(result.ok && !result.approx, task);
+                        for (let i = -32; i <= 32; i++) {
+                            const x = i / 4;
+                            const y = coefficients.reduce((v, c) => v * x + c, 0);
+                            assert.equal(result.set.contains(x), op === '>' ? y > 0 : y <= 0, task + ' at ' + x);
+                        }
+                    }
+                }
+});
+
 test('an English list of radical roots enclosed in individual brackets is distinct from an interval', () => {
     const input = '(sqrt(3)-sqrt(2))x^2+2x-1=0';
     const result = E.localize(E.solveEquation(input), 'en');
