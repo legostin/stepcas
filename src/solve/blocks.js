@@ -6,6 +6,7 @@ import { mergeCases, workLine } from './branches.js';
 import { equalAtPair } from './pairs.js';
 import { showPairs } from './systemcheck.js';
 import { intervalTex } from './intervals.js';
+import { orderInput, varyingPower } from './logorder.js';
 import { variableSquareRoot } from './radicalorder.js';
 import { comparable } from './student.js';
 
@@ -64,12 +65,12 @@ function isCase(item) {
 // may use that restriction, but an explicit answer must include it.
 const domainPrefix = new RegExp('^\\s*(?:' + wordsPattern('domain') + ')\\s*[:：]\\s*', 'i');
 function domainLine(item, previous, scope, ctx) {
-    if (!scope.rootDomain || scope.depth || item.header || typeof item.value !== 'string') return null;
+    if (!scope.problemDomain || scope.depth || item.header || typeof item.value !== 'string') return null;
     const prefix = domainPrefix.exec(item.value);
     if (!prefix) return null;
     const claim = workLine(item.value.slice(prefix[0].length), { ...ctx, afterRelation: true });
     if (claim.kind) return { row: claim, result: { ...claim, pos: claim.pos == null ? undefined : claim.pos + prefix[0].length } };
-    const expected = scope.rootDomain;
+    const expected = scope.problemDomain;
     if (!claim.set || !comparable(expected, claim.set)) return { row: claim, result: unknown() };
     const lost = expected.minus(claim.set),
         added = claim.set.minus(expected);
@@ -80,7 +81,7 @@ function domainLine(item, previous, scope, ctx) {
         : {
               kind: 'incorrect',
               code: 'wrong-domain',
-              feedback: msg('solve.student.domainCorrection', { expected: (l) => ctx.v + ' \\in ' + intervalTex(expected, l) }),
+              feedback: msg(scope.correction, { expected: (l) => ctx.v + ' \\in ' + intervalTex(expected, l) }),
               lost,
               added,
           };
@@ -125,8 +126,8 @@ export function readWork(items, ctx, compare) {
             const parsed = read(item, base, { names: scope.names, selecting: !!base.system?.pairs });
             // A sign case (x<0, x>=0, ...) is a hypothesis, not an answer.
             // Compare every child on this part of the original domain.
-            const limit = scope.region ?? scope.rootDomain;
-            const hypothesis = scope.rootDomain && parsed.set && !parsed.kind && comparable(parsed.set, limit) && comparable(parsed.set, base.set);
+            const limit = scope.region ?? scope.problemDomain;
+            const hypothesis = scope.problemDomain && parsed.set && !parsed.kind && comparable(parsed.set, limit) && comparable(parsed.set, base.set);
             const region = hypothesis ? limit.intersect(parsed.set) : undefined;
             const selected = hypothesis
                 ? { ...restrict(base, region), formula: parsed.formula, written: parsed.node, caseAssumption: true }
@@ -145,7 +146,7 @@ export function readWork(items, ctx, compare) {
             const head = emit(item, { ...parsed, ...selected }, base, scope, result);
             lastHeader = entries.at(-1);
             const inner = {
-                rootDomain: scope.rootDomain,
+                problemDomain: scope.problemDomain,
                 region,
                 names: scope.names,
                 depth: scope.depth + 1,
@@ -208,8 +209,19 @@ export function readWork(items, ctx, compare) {
                 continue;
             }
             const row = read(item, previous, scope);
-            if (!previous && row.set && row.domain && row.main?.type === 'rel' && row.main.op !== '=' && variableSquareRoot(row.main, ctx.v)) {
-                scope = { ...scope, rootDomain: row.domain };
+            if (
+                !previous &&
+                row.set &&
+                row.domain &&
+                row.main?.type === 'rel' &&
+                (orderInput(row.main, ctx.v) || (row.main.op !== '=' && variableSquareRoot(row.main, ctx.v)))
+            ) {
+                const correction = varyingPower(row.main, ctx.v)
+                    ? 'solve.student.powerDomainCorrection'
+                    : orderInput(row.main, ctx.v)
+                      ? 'solve.student.logDomainCorrection'
+                      : 'solve.student.domainCorrection';
+                scope = { ...scope, problemDomain: row.domain, correction };
             }
             previous = emit(item, row, previous, scope);
             if (item.children.length) previous = visit(item.children, previous, { ...scope, part: row.part ?? scope.part, depth: scope.depth + 1 });

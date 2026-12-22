@@ -678,6 +678,33 @@ exclude their zeros. Irrational numeric bounds are decimals with `approx: true`.
 `signChart = {points: [{x, tex, kind: 'zero' | 'pole', included, mult, approx}], signs: ['+', '-', …]}`
 (signs.length = points.length + 1) — what the «метод интервалов» widget draws.
 
+**Variable bases.** For a positive base `b(x)` the real-valued methods in
+`solveEquation` and `solveInequality` compare powers with the same base,
+compare logarithms with the same base, or switch to natural logarithms.
+The original domain in `odz.set` excludes one for a logarithm. A base of
+one can satisfy an equality of powers even with unequal exponents.
+Results use the existing `logarithmic` and `exponential` types.
+
+- `base-domain` records `data.domain` before simplification. Each
+  `base-restriction` contains a `condition` and its `set`.
+- `base-cases` separates `base-decreasing`, `base-one` and `base-increasing`.
+  The nonempty regions each store `{test, region, condition, set}`.
+- `base-log-rewrite` and `base-factorization` expose the common fraction.
+  The `base-signs` step gives a rational `condition` with the same truth
+  value on the domain. Its children pair each logarithmic `form` with a
+  `result` of equal sign. These replacements apply to whole factors.
+- For `log_x(2)+log_2(x)>=3`, `base-substitution` introduces `t=log_2(x)`.
+  The `base-coordinate` step contains `{condition, values}` in that variable.
+  The inverse in `base-inverse` maps the endpoints to powers of 2. The last
+  `base-intersection` retains the original domain.
+
+The sign reduction supports rational base and argument expressions, products,
+quotients and some homogeneous polynomials in two logarithms. The exact inverse
+substitution requires an increasing affine argument and a constant base greater
+than one. Size and degree limits apply. General transcendental comparisons
+such as `x^x>3` are outside this method. Equations may fall back to numerical
+search, which cannot certify a student's answer.
+
 For radical inequalities such as `x*sqrt(x+1)>=2x`, the sign method returns
 `type: 'radical'`, `approx: false` and the original real domain in `odz.set`. The
 `radical-domain` step exposes `data.domain`. A `radical-compare` step stores the transformed
@@ -792,6 +819,13 @@ radical inequalities requiring unsupported polynomial factors and nonlinear syst
 string or an array of strings and AST nodes. The first nonblank line is the problem. Blank lines are ignored
 but count toward the one-based line numbers. Options include `v` (otherwise inferred), `lang` for parsing and
 `steps: false` to omit the display steps. Use `localize(result, lang)` to render messages.
+
+For **variable bases**, a domain line can precede the calculation in an equation
+or inequality. For example, write `Domain: x>0 and x!=1` or `ОДЗ: x>0 и x!=1` for
+`log_x(4)<=2`. The cases `0<x<1:` and `x>1:` each scope their indented steps.
+`base-direction` reports the interval where the comparison went the wrong way.
+For `x^x=x^2`, leaving out just the solution at base one gives `lost-base-one`.
+See the [two cases in full](../README.md#when-the-base-depends-on-x).
 
 For **radical inequalities**, an optional top-level line such as `Domain: x>=0 and x!=4`
 or `ОДЗ: x>=0 и x!=4` is checked against the domain of the original problem. A match
@@ -1421,7 +1455,10 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `root-ineq-sign`, `root-ineq-pair`, `root-ineq-product`, `root-ineq-fraction` and
   `root-ineq-nested` each provide three levels of radical inequalities. They cover
   sign changes, two roots, variable factors, poles and nested domains.
-- `TASK_KINDS` includes 65 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `base-log`, `base-compare`, `base-inverse`, `base-power`, `base-exponent`
+  and `base-surd` provide three levels each of logarithmic or exponential
+  inequalities. `base-equation` covers equality of powers and logarithmic substitutions.
+- `TASK_KINDS` includes 72 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.

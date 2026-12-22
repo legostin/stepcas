@@ -545,6 +545,68 @@ function rootInequality(g, level, kind) {
     return task('sqrt(' + u + ' - ' + 2 * r + root + ' + ' + r * r + ') > ' + p, iv(h, h + (r - p) ** 2, true), iv(h + (r + p) ** 2, null));
 }
 
+// Set u = x-h. The sign of log(u) changes at u=1. When both
+// logarithms occur, use t=log_p(u) to prescribe the endpoints.
+function baseTask(g, level, kind) {
+    const h = g.int(-9, 9),
+        p = g.int(3, 7),
+        r = p + g.int(1, 4);
+    const u = '(' + lin(h) + ')',
+        v = '(' + lin(h - p) + ')';
+    const L = 'log_' + u,
+        P = 'log_' + p + u,
+        R = L + '(' + p + ')';
+    const shift = (a, b = 1) => q(a).div(q(b)).add(q(h));
+    const power = u + '^(' + P + ')',
+        reciprocal = L + '(' + p * p + ') + log_' + p * p + u;
+    const inequality = (task, ...parts) => ({ op: 'ineq', task, answer: { set: setText(parts) }, prompt: msg('generate.tasks.solve_inequality') });
+    const equation = (task, ...roots) => ({ op: 'solve', task, answer: { roots: roots.map(qs) }, prompt: SOLVE });
+    const below = iv(h, h + 1);
+    if (kind === 'log') {
+        if (level === 1) return inequality(L + '(' + p * p + ') <= 2', below, iv(h + p, null, true));
+        if (level === 2) return inequality(R + ' >= -1', iv(h, shift(1, p), false, true), iv(h + 1, null));
+        // u² - u - p(p-1) = (u-p)(u+p-1).
+        return inequality(L + '(' + lin(h - p * (p - 1)) + ') > 2', iv(h + 1, h + p));
+    }
+    if (kind === 'compare') {
+        if (level === 1) return inequality(L + v + ' > ' + L + '(2' + u + ')', iv(h + 1, h + p));
+        if (level === 2) return inequality(L + '(' + poly([-1, h + p]) + ') <= ' + L + u, below, iv(shift(p, 2), h + p, true));
+        // The first base is larger than the second. With positive
+        // numerator this wins only when the smaller base is below one.
+        return inequality(R + ' > log_(' + lin(h + p) + ')(' + p + ')', iv(h + p, h + p + 1));
+    }
+    if (kind === 'inverse') {
+        if (level === 1) return inequality('(' + R + ' - 1) / (' + R + ' + 1) > 0', iv(shift(1, p), h + 1), iv(h + 1, h + p));
+        if (level === 2) return inequality(R + ' + ' + P + ' > 2', iv(h + 1, h + p), iv(h + p, null));
+        return inequality(reciprocal + ' >= 5/2', iv(h + 1, h + p, false, true), iv(h + p ** 4, null, true));
+    }
+    if (kind === 'power') {
+        if (level === 1) return inequality(u + '^(' + lin(h + p) + ') >= 1', iv(h, h + 1, false, true), iv(h + p, null, true));
+        if (level === 2) return inequality(u + '^(' + u + '^2) < ' + u + '^(' + (p + r) + u + ' - ' + p * r + ')', below, iv(h + p, h + r));
+        return inequality('(' + u + '^2 + 1)^' + u + ' > ' + (p * p + 1) + '^' + u, iv(h - p, h), iv(h + p, null));
+    }
+    if (kind === 'surd') {
+        // t²=2 or t²±3t+1=0. Negative t reverses the order when
+        // clearing the denominator in t+1/t.
+        const b = g.pick([2, 3, 5, 7]);
+        const at = (e) => (h ? h + ' + ' : '') + b + '^(' + e + ')';
+        const sum = L + '(' + b + ') + log_' + b + u;
+        if (level === 1) return inequality(u + '^(log_' + b + u + ') <= ' + b * b, '[' + at('-sqrt(2)') + '; ' + at('sqrt(2)') + ']');
+        if (level === 2) return inequality(sum + ' >= 3', '(' + (h + 1) + '; ' + at('(3-sqrt(5))/2') + ']', '[' + at('(3+sqrt(5))/2') + '; +inf)');
+        return inequality(sum + ' <= -3', '(' + h + '; ' + at('(-3-sqrt(5))/2') + ']', '[' + at('(-3+sqrt(5))/2') + '; ' + (h + 1) + ')');
+    }
+    // With t=log_p u the differences become t²-4, (t+1)(t-2)
+    // and (t-1)(t-2), respectively.
+    if (kind === 'exponent') {
+        if (level === 1) return inequality(power + ' < ' + p ** 4, iv(shift(1, p * p), h + p * p));
+        if (level === 2) return inequality(power + ' >= ' + p * p + u, iv(h, shift(1, p), false, true), iv(h + p * p, null, true));
+        return inequality(power + ' <= ' + u + '^3 / ' + p * p, iv(h + p, h + p * p, true, true));
+    }
+    if (level === 1) return equation(u + '^(' + lin(h + p) + ') = 1', h + 1, h + p);
+    if (level === 2) return equation(reciprocal + ' = 5/2', h + p, h + p ** 4);
+    return equation(power + ' = ' + p * p + u, shift(1, p), h + p * p);
+}
+
 const GEN = {
     'linear-eq'(g, level) {
         const r = level >= 3 ? q(g.nz(-9, 9)).div(q(g.pick([2, 3, 4, 5]))) : q(g.int(-9, 9));
@@ -1574,6 +1636,13 @@ const GEN = {
     'root-ineq-product': (g, level) => rootInequality(g, level, 'product'),
     'root-ineq-fraction': (g, level) => rootInequality(g, level, 'fraction'),
     'root-ineq-nested': (g, level) => rootInequality(g, level, 'nested'),
+    'base-log': (g, level) => baseTask(g, level, 'log'),
+    'base-compare': (g, level) => baseTask(g, level, 'compare'),
+    'base-inverse': (g, level) => baseTask(g, level, 'inverse'),
+    'base-power': (g, level) => baseTask(g, level, 'power'),
+    'base-exponent': (g, level) => baseTask(g, level, 'exponent'),
+    'base-equation': (g, level) => baseTask(g, level, 'equation'),
+    'base-surd': (g, level) => baseTask(g, level, 'surd'),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

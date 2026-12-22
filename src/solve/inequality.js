@@ -30,6 +30,7 @@ import { OP_OF, collectConds, condTex, odzInfo } from './domain.js';
 import { pickVar, solveCore, solveEquation } from './equation.js';
 import { analyzeExp, baseInfo, baseNode, exactPower, logNode, logNodeB, sameBase } from './exponential.js';
 import { IntervalSet, cmpEnd, endOf, intervalTex, intervalText, relToSet } from './intervals.js';
+import { logOrder, orderDomain } from './logorder.js';
 import { analyzeLog } from './logarithmic.js';
 import { polyTex, quadSolve, solveAnyPoly } from './polynomial.js';
 import { radicalDomain, radicalOrder } from './radicalorder.js';
@@ -883,7 +884,7 @@ function domainOf(node, v, ctx = { v, domain: 'real', depth: 0 }) {
 /** The set where a function of one variable is defined (null when it cannot be found exactly). */
 export function domainSet(input, v = 'x') {
     const node = typeof input === 'string' ? parse(input) : input;
-    return radicalDomain(node, v) ?? domainOf(node, v)?.D ?? null;
+    return orderDomain(node, v) ?? radicalDomain(node, v) ?? domainOf(node, v)?.D ?? null;
 }
 
 /**
@@ -1046,7 +1047,8 @@ export function solveInequality(input, v = 'x', opts = {}) {
     const others = freeVars(node).filter((x) => x !== v);
     if (others.length) return out({ reason: msg('solve.inequality.besides_there_are_other_letters_inequalities', { v, p: others.join(', ') }) });
     const ctx = { v, domain: 'real', depth: 0 };
-    const exact = radicalOrder(node, v, withSteps, (n) => ineqCore(n.lhs, n.op, n.rhs, ctx));
+    const rational = (n, name = v) => ineqCore(n.lhs, n.op, n.rhs, { ...ctx, v: name });
+    const exact = logOrder(node, v, withSteps, rational) ?? radicalOrder(node, v, withSteps, rational);
     if (exact) return out(exact);
     if (node.op === '!=') {
         const r = solveEquation(rel('=', node.lhs, node.rhs), v, { steps: true });

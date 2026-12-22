@@ -443,6 +443,93 @@ def trig_inequality_check(t, rel, var, ans):
     return 'ok', None
 
 
+def base_order_check(task, var, ans):
+    """Recompute the generated families by monotonicity and a real substitution."""
+    # Keep log(u,u) unevaluated until both domain restrictions are known.
+    blog = sp.Function('BaseLog', real=True)
+    expr = eval(task['task'], dict(NS, log=blog))
+    cmp = expr.func
+    left, right = expr.lhs, expr.rhs
+    logs = expr.atoms(blog)
+    powers = [p for p in expr.atoms(sp.Pow) if p.exp.has(var)]
+
+    def solve(rel, z=var):
+        if rel == S.true:
+            return S.Reals
+        if rel == S.false:
+            return EmptySet
+        if isinstance(rel, sp.Equality):
+            return solveset(rel, z, S.Reals)
+        return sp.solvers.inequalities.reduce_rational_inequalities([[rel]], z, relational=False)
+
+    domain = S.Reals
+    for arg, base in (f.args for f in logs):
+        domain &= solve(arg > 0) & solve(base > 0) & solve(Ne(base, 1))
+    for p in powers:
+        domain &= solve(p.base > 0)
+
+    def by_order(base, first, second):
+        return ((solve(base > 1) & solve(cmp(first, second))) |
+                (solve(base < 1) & solve(cmp(second, first))) |
+                (solve(Eq(base, 1)) & solve(cmp(1, 1))))
+
+    if left.func == blog and (right.func == blog or not right.has(var)):
+        arg, base = left.args
+        if right.func != blog or right.args[1] == base:
+            threshold = base**right if right.func != blog else right.args[0]
+            actual = by_order(base, arg, threshold)
+        else:
+            other, b = right.args
+            if other != arg or not (arg > 1) or cmp != sp.StrictGreaterThan:
+                return 'unverified', 'different argument or comparison'
+            # For fixed argument > 1, log_b(arg) is decreasing separately
+            # on (0,1) and (1,infinity). Across one, compare the signs.
+            both = (solve(base > 1) & solve(b > 1)) | (solve(base < 1) & solve(b < 1))
+            actual = (both & solve(base < b)) | (solve(base > 1) & solve(b < 1))
+    elif not logs and left in powers:
+        if right == 1 or (right in powers and right.base == left.base):
+            actual = by_order(left.base, left.exp, 0 if right == 1 else right.exp)
+        elif right in powers and right.exp == left.exp:
+            actual = by_order(left.exp+1, left.base, right.base)
+        else:
+            return 'unverified', 'unrecognized powers'
+    else:
+        # Invert u = b**t with u = x-h. This is increasing, so every
+        # interval and point can be mapped back with the same endpoints.
+        args = {f.args if f.args[0].has(var) else f.args[::-1] for f in logs}
+        if len(args) != 1:
+            return 'unverified', 'no common substitution'
+        u, base = args.pop()
+        h = simplify(var-u)
+        if h.has(var) or base.has(var) or not (base > 1):
+            return 'unverified', 'no affine shift or increasing base'
+        z = sp.Dummy('z', real=True)
+        replace = {f: z if f.args[0] == u else 1/z for f in logs}
+        def transformed(side):
+            value = side.xreplace(replace).subs(var, h + base**z)
+            if not powers:
+                return value
+            value = sp.factor(value)
+            if value.is_positive is not True:
+                raise ValueError('positive side required')
+            return simplify(sp.expand_log(log(value), force=True)/log(base))
+        values = solve(cmp(transformed(left), transformed(right)), z)
+        def back(a):
+            if isinstance(a, Union):
+                return Union(*(back(part) for part in a.args))
+            if isinstance(a, Interval):
+                return Interval(h+base**a.start, h+base**a.end, a.left_open, a.right_open)
+            if a == EmptySet or isinstance(a, FiniteSet):
+                return FiniteSet(*(h+base**v for v in a))
+            raise ValueError('non-explicit solution set')
+        actual = back(values)
+    actual &= domain
+    expected = parse_set(ans['set']) if 'set' in ans else FiniteSet(*(ev(r) for r in ans['roots']))
+    if actual.symmetric_difference(expected) != EmptySet:
+        return 'MISMATCH', f'computed {actual}'
+    return 'ok', None
+
+
 def radical_inequality_check(rel, var, key):
     """Certify every boundary and open cell using the original real expressions."""
     delta = rel.lhs - rel.rhs
@@ -749,6 +836,8 @@ def check(t):
     ans = t.get('answer', {})
     v = Symbol(t.get('v', 'x'), real=True)
     NS[t.get('v', 'x')] = v
+    if t['id'].startswith('gen-base-'):
+        return base_order_check(t, v, ans)
     if t['id'].startswith('gen-phase-trig-'):
         return phase_check(t, ev(t['task']), v, ans)
     if t['id'].startswith('gen-abs-trig-'):

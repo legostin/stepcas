@@ -112,6 +112,17 @@ export default {
         missing: 'Another case is needed for $%{where}$. Include those values when combining the answers.',
     },
     student: {
+        baseOneLost: 'At $%{lost}$ the base equals one. Both powers are one, even if the exponents differ. Keep this case.',
+        decreasingBase: 'For $%{where}$ the base lies between zero and one. The function decreases, so reverse the comparison there.',
+        increasingBase: 'For $%{where}$ the base is greater than one. The function increases, so preserve the comparison there.',
+        powerOrderHint:
+            'For a variable exponent take a positive base. Compare it with one and keep the case of equality. You can also take logarithms if both sides are positive.',
+        logOrderHint:
+            'Require positive arguments and positive bases different from one. Below one the logarithm decreases. For different bases try the change-of-base formula.',
+        logDenHint: 'Keep the original denominator nonzero. A logarithm vanishes when its argument is one. Use a common base before comparing signs.',
+        logDomainCorrection:
+            'Check each argument and denominator. Each logarithm needs a positive base different from one. The original domain is $%{expected}$.',
+        powerDomainCorrection: 'Require a positive base for a variable exponent. One is allowed as a power base. The original domain is $%{expected}$.',
         domainAccepted: 'The domain is correct. Keep this restriction in each case.',
         domainCorrection: 'Check every radicand and denominator before canceling. The original domain is $%{expected}$.',
         rootOrderHint: 'Find the common domain. Separate the cases where the sides have different signs before squaring.',
@@ -311,6 +322,8 @@ export default {
         domain_admissible_values: 'The domain (admissible values)',
     },
     equation: {
+        uncertainOrder: 'The substitution check disagrees with the sign analysis. No verified answer is available.',
+        certifiedOrder: 'This value lies in the original domain and gives equality in the exact sign comparison.',
         i_cannot_solve_this_kind_of: 'I cannot solve this kind of equation.',
         equality_seems_to_hold_on_whole: 'The equality seems to hold on whole intervals; this equation is not solved exactly here.',
         no_exact_method_applies_here_so: 'No exact method applies here, so we look for the roots numerically',
@@ -491,6 +504,36 @@ export default {
     },
 
     inequality: {
+        powerPositive: 'A positive base raised to a real power stays positive. The other side is nonpositive throughout the domain.',
+        solveEquality: 'Solve the resulting equation',
+        logRatio: 'Use one logarithm as a new variable',
+        solveCoordinate: 'Solve for the new variable',
+        undoCoordinate: 'Map each endpoint back to the original variable',
+        increasingCoordinate: 'The exponential base is greater than one. Map endpoints in the same order and preserve the open or closed ends.',
+        baseFactorization: 'Factor the numerator and denominator',
+        baseCondition: 'Check a restriction from the original problem',
+        baseDomain: 'Find the domain before any cancellation',
+        baseIntersect: 'Keep the solutions in the original domain',
+        baseOne: 'The base equals one',
+        baseBelow: 'The base lies between zero and one',
+        baseAbove: 'The base is greater than one',
+        equalPowers: 'Both powers equal one. Check whether the comparison holds.',
+        oneToOne: 'The function is strictly monotone here. Equal outputs require equal inputs.',
+        baseReverse: 'The function decreases here. Reverse the order and intersect with this case.',
+        baseKeep: 'The function increases here. Keep the order and intersect with this case.',
+        compareBase: 'Compare the base with one',
+        logCases:
+            'A logarithm needs a positive base other than one. To compare with a number, write that number as a logarithm with the same base. Clear any fractional exponent by raising the positive arguments to the same positive integer power.',
+        powerCases: 'For a positive base other than one compare the exponents. Check the base one separately if it occurs.',
+        powerLog: 'Take natural logarithms of both sides',
+        positiveLogs: 'Both sides are positive on this domain. The natural logarithm is increasing, so it preserves the order. Bring the terms to one side.',
+        commonLog: 'Rewrite the logarithms in a common base',
+        changeBase: 'Use $\\log_b u=\\ln u/\\ln b$ and bring the terms to one side. Keep every restriction on the original bases and arguments.',
+        signMethod: 'Replace each factor by an expression of the same sign',
+        signPrinciple:
+            'For positive inputs the sign of a difference of logarithms is the sign of the difference of their arguments. A quotient with nonzero denominator has the sign of the product.',
+        logFactor: 'Compare the positive arguments',
+        solveSign: 'Solve the resulting rational comparison',
         rootDomain: 'Find the common domain before simplifying',
         rootRestriction: 'Require a nonnegative radicand',
         denRestriction: 'Exclude zeros of the denominator',

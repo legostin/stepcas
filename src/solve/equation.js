@@ -13,11 +13,12 @@ import { N0, approxNode, approxOf, close, exactZero, tex } from './common.js';
 import { checkRel, collectConds, condTex, filterFamilies, odzInfo } from './domain.js';
 import { solveExponential } from './exponential.js';
 import { IntervalSet, intervalTex } from './intervals.js';
+import { logOrder } from './logorder.js';
 import { solveCommonExp, solveLogarithmic, solveTakeLog } from './logarithmic.js';
 import { productSplit, solveLinearSchool, solvePolyEquation } from './polynomial.js';
 import { hasRadical, solveRadical } from './radical.js';
 import { solveNodePoly, solveRational } from './rational.js';
-import { answerOf, hasI, rootsOnInterval, rootsTex, sameRoot, toIntervalOpt } from './roots.js';
+import { answerOf, mkRoot, hasI, rootsOnInterval, rootsTex, sameRoot, toIntervalOpt } from './roots.js';
 import { TRIG_FN, trigCore } from './trig.js';
 import { familiesToRoots, familyTex, mergeFamilies } from './families.js';
 import { msg, notation, eachLanguage, inLanguage } from '../i18n/index.js';
@@ -256,7 +257,15 @@ export function solveEquation(input, v = 'x', opts = {}) {
     const steps = [];
     const conds = collectConds(node, v);
     let odz = null;
-    if (conds.length) {
+    const rational = (n, name = v) => {
+        const r = solveCore(n.lhs, n.rhs, { ...ctx, v: name, rejected: [] });
+        if (r.numeric || r.kind !== 'roots' || r.roots.some((t) => t.approxOnly || typeof t.approx !== 'number')) return null;
+        return { set: IntervalSet.points(r.roots.map((t) => t.node)), steps: r.steps };
+    };
+    const order = ctx.domain === 'real' ? logOrder(node, v, withSteps, rational) : null;
+    if (order) {
+        odz = { ...order.odz, conds };
+    } else if (conds.length) {
         odz = odzInfo(conds, v);
         steps.push(odz.step);
         if (odz.set && odz.set.isEmpty()) {
@@ -269,7 +278,17 @@ export function solveEquation(input, v = 'x', opts = {}) {
     if (red) steps.push(red);
     let core;
     try {
-        core = solveCore(node.lhs, node.rhs, ctx);
+        if (order) {
+            const { set, type, steps } = order;
+            const kind = set.isEmpty() ? 'none' : set.isFinite() ? 'roots' : set.equals(odz.set) ? 'all' : 'set';
+            core = {
+                type,
+                kind,
+                steps,
+                roots: kind === 'roots' ? set.pointList.map((p) => mkRoot(p.node)) : [],
+                set: kind === 'all' || kind === 'set' ? set : undefined,
+            };
+        } else core = solveCore(node.lhs, node.rhs, ctx);
     } catch (e) {
         if (!(e instanceof MathError)) throw e;
         core = UNSUP(e.msg);
@@ -325,7 +344,15 @@ export function solveEquation(input, v = 'x', opts = {}) {
         const sub = [];
         for (const r of core.roots) {
             const complex = typeof r.approx !== 'number' || (!r.approxOnly && !!r.node && hasI(r.node)) || (ctx.domain === 'complex' && hasI(node));
-            const ch = checkRel(node, v, r, { conds: complex ? [] : conds, complex });
+            let ch = checkRel(node, v, r, { conds: complex ? [] : conds, complex });
+            if (order && !ch.ok && ch.reason === 'undefined' && order.odz.set.contains(r.node)) {
+                // Large equal powers may both overflow. The comparison
+                // has already been proved on the exact real domain.
+                const text = msg('solve.equation.certifiedOrder');
+                const value = eachLanguage((l) => v + ' = ' + tex(r.node, l));
+                ch = { ok: true, text, tex: value, steps: [step({ rule: 'base-root', title: text, tex: value })] };
+            }
+            if (order && !ch.ok) return finish(UNSUP(msg('solve.equation.uncertainOrder')), v, withSteps);
             res.check.push({ root: r.node, approx: r.approx, ok: ch.ok, reason: ch.reason, tex: ch.tex, text: ch.text });
             sub.push(...ch.steps);
             if (ch.ok) kept.push(r);

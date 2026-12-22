@@ -186,7 +186,16 @@ function fill(fields) {
 // ---------------------------------------------------------------- examples
 
 function exampleFields(f, id = state.mode) {
-    if (id === 'check' && state.lang === 'ru') return { ...f, q: f.q.replaceAll(' or ', ' или ').replaceAll(' and ', ' и ').replaceAll('let ', 'пусть ') };
+    if (id === 'check' && state.lang === 'ru')
+        return {
+            ...f,
+            q: f.q
+                .replaceAll(' or ', ' или ')
+                .replaceAll(' and ', ' и ')
+                .replaceAll('let ', 'пусть ')
+                .replace(/^([ \t]*)Domain:/gim, '$1ОДЗ:'),
+        };
+    if (id === 'check') return { ...f, q: f.q.replace(/^([ \t]*)ОДЗ[:：]/gim, '$1Domain:') };
     return { ...f };
 }
 

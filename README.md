@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 723 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 800 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -115,7 +115,7 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 127 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 148 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
 From a supported equation, inequality or system, **Try this problem in Check steps** opens a fresh attempt
@@ -474,6 +474,37 @@ You can write `Domain:` or `ОДЗ:` before the cases. The checker keeps that re
 the intermediate calculations. Include it in the final interval too. Blank lines are fine.
 For example, changing `<=` to `>=` in the first block above flags line 5, even with the right
 answer on the last line.
+
+### When the base depends on x
+
+For `log_x(4)<=2` the base must be positive and different from one. If the
+base is below one, increasing the argument makes the logarithm smaller.
+This reverses the order when you compare the arguments.
+
+```text
+log_x(4)<=2
+Domain: x>0 and x!=1
+
+0<x<1:
+  4>=x^2
+  0<x<1
+x>1:
+  4<=x^2
+  x>=2
+
+(0;1) U [2;+inf)
+```
+
+[Check this example](https://legostin.github.io/stepcas/#m=check&lang=en&topic=base-log-1&q=log_x%284%29%3C%3D2%0ADomain%3A%20x%3E0%20and%20x!%3D1%0A%0A0%3Cx%3C1%3A%0A%20%204%3E%3Dx%5E2%0A%20%200%3Cx%3C1%0Ax%3E1%3A%0A%20%204%3C%3Dx%5E2%0A%20%20x%3E%3D2%0A%0A%280%3B1%29%20U%20%5B2%3B%2Binf%29).
+Changing the sign on line 5 gives targeted feedback on the decreasing logarithm.
+For [a power with the same base on both sides](https://legostin.github.io/stepcas/#m=equation&lang=en&q=x%5Ex%3Dx%5E2),
+the base **can** equal one. Equating the exponents alone would miss that solution.
+
+With different bases, try a substitution. In
+[the reciprocal logarithm example](https://legostin.github.io/stepcas/#m=check&lang=en&topic=base-surd-2&q=log_x%282%29%2Blog_2%28x%29%3E%3D3%0ADomain%3A%20x%3E0%20and%20x!%3D1%0At%3Dlog_2%28x%29%0At%2B1%2Ft%3E%3D3%0A%28t%5E2-3t%2B1%29%2Ft%3E%3D0%0A0%3Ct%3C%3D%283-sqrt%285%29%29%2F2%20or%20t%3E%3D%283%2Bsqrt%285%29%29%2F2%0A%281%3B2%5E%28%283-sqrt%285%29%29%2F2%29%5D%20U%20%5B2%5E%28%283%2Bsqrt%285%29%29%2F2%29%3B%2Binf%29),
+`t=log_2(x)` changes the inequality to `t+1/t>=3`.
+Here `t=0` is excluded, and multiplying by `t` requires a sign check.
+The final endpoints are exact powers of two with irrational exponents.
 
 ### Checking a parameter problem
 
@@ -856,7 +887,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-There are 65 families of exam-style tasks. The generators construct the expected answers independently
+There are 72 families of exam-style tasks. The generators construct the expected answers independently
 of the solver. The same seed gives the same task with a given generator version.
 
 ```js
@@ -896,7 +927,7 @@ with SymPy and flags cases it cannot verify. The benchmark uses numeric toleranc
 including system answers. Separate tests check exact signs, equivalence and case coverage.
 The [report](bench/REPORT.md) measures this corpus only.
 
-The 2352 generated cases include 2340 reproducible tasks and 12 earlier power exercises preserved
+The 2604 generated cases include 2592 reproducible tasks and 12 earlier power exercises preserved
 in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
 writing files. This check is part of `npm run check`.
 
@@ -916,6 +947,12 @@ For rational equations it counts distinct roots by Sturm sequences at each bound
 For the 216 problems with one square root and 108 with two, it also splits where any domain
 or sign condition changes, solves the squared equation and filters every distinct candidate.
 The verifier compares the entire parameter set.
+
+To verify the 252 generated equations and inequalities with variable bases, run
+`node bench/prep-verify.mjs && python3 bench/verify.py --prefix gen-base- --all`.
+SymPy splits comparisons into monotone cases or changes variables to a logarithm.
+It solves the resulting rational relations and checks the full sets, including all
+open and closed endpoints, against the generated keys.
 
 For the 180 generated radical inequalities run
 `node bench/prep-verify.mjs && python3 bench/verify.py --prefix gen-root-ineq- --all`.
@@ -944,7 +981,7 @@ It checks each quadrant separately and excludes the original poles.
 | ОГЭ | 54 | 100% | 0 | 100% |
 | ЕНТ | 67 | 100% | 0 | 100% |
 | First-year course | 190 | 100% | 0 | 100% |
-| Generated | 2352 | 100% | 0 | 100% |
+| Generated | 2604 | 100% | 0 | 100% |
 
 A wrong answer counts against the engine. A refusal only counts as unsolved. Separate tests check
 the printed solutions, including whether the checker accepts the solver's own answers.
@@ -956,10 +993,10 @@ The suite checks each transition, the first issue line and whether a derivation 
 It includes a wrong intermediate step followed by the right answer, a missing case and a squaring
 step that needs a later check. The expected verdicts are specified independently of the solver.
 
-On the same 260 synthetic templates with eight choices of constants in two languages,
-[the previous version](https://github.com/legostin/stepcas/commit/638fb92753a913828af0887fb72b449a25fc1f85)
-matched 3712 of 4160 submissions. With support for radical inequalities, the checker matches all 4160,
-grades all 18608 transitions as labelled and locates the first error in all 2272 incorrect
+On the same 295 synthetic templates with eight choices of constants in two languages,
+[the previous version](https://github.com/legostin/stepcas/commit/250de49f688be8968f5a725461c1c99d000861c5)
+matched 4160 of 4720 submissions. With support for variable bases, the checker matches all 4720,
+grades all 21376 transitions as labelled and locates the first error in all 2592 incorrect
 submissions. The templates share structure across constants and languages. Classroom accuracy
 and performance relative to other checkers remain unmeasured.
 
@@ -974,7 +1011,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 2895 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 3147 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 

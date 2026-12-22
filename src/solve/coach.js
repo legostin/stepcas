@@ -9,6 +9,7 @@ import { symbolicTurn } from './turns.js';
 import { angle } from './periods.js';
 import { trigAtom } from './trigexact.js';
 import { harmonicForm } from './trigphase.js';
+import { orderInput, varyingPower, varyingLog } from './logorder.js';
 import { variableSquareRoot } from './radicalorder.js';
 import { radicalSign } from './surd.js';
 import { hasVariableDenominator, isGuard, squareCondition } from './systemdomain.js';
@@ -88,6 +89,10 @@ function suggest(n) {
     if (n.type === 'chain') return msg('solve.student.hint.chain');
     if (n.type !== 'rel') return msg('solve.student.hint.answer');
     const eq = n.op === '=';
+    const v = freeVars(n)[0];
+    if (varyingPower(n, v)) return msg('solve.student.powerOrderHint');
+    if (varyingLog(n, v)) return msg('solve.student.logOrderHint');
+    if (orderInput(n, v)) return msg('solve.student.logDenHint');
     if (!eq && variableSquareRoot(n, freeVars(n)[0])) return msg('solve.student.rootOrderHint');
     if (eq && ((product(n.lhs) && numValue(n.rhs)?.isZero()) || (product(n.rhs) && numValue(n.lhs)?.isZero()))) return msg('solve.student.hint.product');
     if (nodeSome(n, (x) => x.type === 'div' && !constant(x.den))) return msg('solve.student.hint.denominator');
@@ -215,7 +220,7 @@ function trigHint(row) {
 export function nextHint(row, pending) {
     if (pending) return msg(row.system ? 'solve.student.hint.verifyPairs' : 'solve.student.hint.verify');
     if (row.limited && isolated(row.node)) return msg('solve.student.intersectDomain');
-    if (row.domainClaim) return msg('solve.student.rootOrderHint');
+    if (row.domainClaim) return suggest(row.main);
     if (row.definition?.lhs.name === 'R') return msg('solve.trigIneq.phaseHint');
     if (row.definition?.lhs.type === 'fn') return msg('solve.trigIneq.coordinate');
     if (row.definition) return msg('solve.student.hint.rewrite', { name: texB(row.definition.lhs) });

@@ -36698,5 +36698,3137 @@
   "answer": {
    "set": "[9; 13) U (109; +inf)"
   }
+ },
+ {
+  "id": "gen-base-log-1-01",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 1,
+  "seed": 66100,
+  "op": "ineq",
+  "task": "log_(x - 3)(9) <= 2",
+  "answer": {
+   "set": "(3; 4) U [6; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-1-02",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 1,
+  "seed": 66101,
+  "op": "ineq",
+  "task": "log_(x - 5)(16) <= 2",
+  "answer": {
+   "set": "(5; 6) U [9; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-1-03",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 1,
+  "seed": 66102,
+  "op": "ineq",
+  "task": "log_(x + 4)(16) <= 2",
+  "answer": {
+   "set": "(-4; -3) U [0; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-1-04",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 1,
+  "seed": 66103,
+  "op": "ineq",
+  "task": "log_(x + 2)(49) <= 2",
+  "answer": {
+   "set": "(-2; -1) U [5; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-1-05",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 1,
+  "seed": 66104,
+  "op": "ineq",
+  "task": "log_(x - 5)(25) <= 2",
+  "answer": {
+   "set": "(5; 6) U [10; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-1-06",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 1,
+  "seed": 66105,
+  "op": "ineq",
+  "task": "log_(x - 4)(49) <= 2",
+  "answer": {
+   "set": "(4; 5) U [11; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-1-07",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 1,
+  "seed": 66106,
+  "op": "ineq",
+  "task": "log_(x + 3)(36) <= 2",
+  "answer": {
+   "set": "(-3; -2) U [3; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-1-08",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 1,
+  "seed": 66107,
+  "op": "ineq",
+  "task": "log_(x - 4)(25) <= 2",
+  "answer": {
+   "set": "(4; 5) U [9; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-1-09",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 1,
+  "seed": 66109,
+  "op": "ineq",
+  "task": "log_(x + 9)(25) <= 2",
+  "answer": {
+   "set": "(-9; -8) U [-4; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-1-10",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 1,
+  "seed": 66110,
+  "op": "ineq",
+  "task": "log_(x + 4)(49) <= 2",
+  "answer": {
+   "set": "(-4; -3) U [3; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-1-11",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 1,
+  "seed": 66111,
+  "op": "ineq",
+  "task": "log_(x - 1)(36) <= 2",
+  "answer": {
+   "set": "(1; 2) U [7; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-1-12",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 1,
+  "seed": 66112,
+  "op": "ineq",
+  "task": "log_(x - 2)(9) <= 2",
+  "answer": {
+   "set": "(2; 3) U [5; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-2-01",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 2,
+  "seed": 66200,
+  "op": "ineq",
+  "task": "log_(x + 8)(7) >= -1",
+  "answer": {
+   "set": "(-8; -55/7] U (-7; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-2-02",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 2,
+  "seed": 66201,
+  "op": "ineq",
+  "task": "log_(x - 3)(6) >= -1",
+  "answer": {
+   "set": "(3; 19/6] U (4; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-2-03",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 2,
+  "seed": 66202,
+  "op": "ineq",
+  "task": "log_(x + 5)(3) >= -1",
+  "answer": {
+   "set": "(-5; -14/3] U (-4; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-2-04",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 2,
+  "seed": 66203,
+  "op": "ineq",
+  "task": "log_(x - 9)(3) >= -1",
+  "answer": {
+   "set": "(9; 28/3] U (10; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-2-05",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 2,
+  "seed": 66205,
+  "op": "ineq",
+  "task": "log_(x - 8)(3) >= -1",
+  "answer": {
+   "set": "(8; 25/3] U (9; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-2-06",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 2,
+  "seed": 66206,
+  "op": "ineq",
+  "task": "log_(x - 2)(4) >= -1",
+  "answer": {
+   "set": "(2; 9/4] U (3; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-2-07",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 2,
+  "seed": 66207,
+  "op": "ineq",
+  "task": "log_(x - 2)(3) >= -1",
+  "answer": {
+   "set": "(2; 7/3] U (3; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-2-08",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 2,
+  "seed": 66208,
+  "op": "ineq",
+  "task": "log_(x + 9)(7) >= -1",
+  "answer": {
+   "set": "(-9; -62/7] U (-8; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-2-09",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 2,
+  "seed": 66209,
+  "op": "ineq",
+  "task": "log_(x - 3)(7) >= -1",
+  "answer": {
+   "set": "(3; 22/7] U (4; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-2-10",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 2,
+  "seed": 66210,
+  "op": "ineq",
+  "task": "log_(x + 9)(3) >= -1",
+  "answer": {
+   "set": "(-9; -26/3] U (-8; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-2-11",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 2,
+  "seed": 66212,
+  "op": "ineq",
+  "task": "log_(x - 5)(4) >= -1",
+  "answer": {
+   "set": "(5; 21/4] U (6; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-2-12",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 2,
+  "seed": 66213,
+  "op": "ineq",
+  "task": "log_(x - 3)(5) >= -1",
+  "answer": {
+   "set": "(3; 16/5] U (4; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-log-3-01",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 3,
+  "seed": 66300,
+  "op": "ineq",
+  "task": "log_(x - 5)(x + 25) > 2",
+  "answer": {
+   "set": "(6; 11)"
+  }
+ },
+ {
+  "id": "gen-base-log-3-02",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 3,
+  "seed": 66301,
+  "op": "ineq",
+  "task": "log_(x - 4)(x + 16) > 2",
+  "answer": {
+   "set": "(5; 9)"
+  }
+ },
+ {
+  "id": "gen-base-log-3-03",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 3,
+  "seed": 66302,
+  "op": "ineq",
+  "task": "log_(x + 7)(x + 19) > 2",
+  "answer": {
+   "set": "(-6; -3)"
+  }
+ },
+ {
+  "id": "gen-base-log-3-04",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 3,
+  "seed": 66303,
+  "op": "ineq",
+  "task": "log_(x + 7)(x + 27) > 2",
+  "answer": {
+   "set": "(-6; -2)"
+  }
+ },
+ {
+  "id": "gen-base-log-3-05",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 3,
+  "seed": 66304,
+  "op": "ineq",
+  "task": "log_(x + 4)(x + 16) > 2",
+  "answer": {
+   "set": "(-3; 0)"
+  }
+ },
+ {
+  "id": "gen-base-log-3-06",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 3,
+  "seed": 66305,
+  "op": "ineq",
+  "task": "log_(x + 2)(x + 32) > 2",
+  "answer": {
+   "set": "(-1; 4)"
+  }
+ },
+ {
+  "id": "gen-base-log-3-07",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 3,
+  "seed": 66306,
+  "op": "ineq",
+  "task": "log_(x + 6)(x + 36) > 2",
+  "answer": {
+   "set": "(-5; 0)"
+  }
+ },
+ {
+  "id": "gen-base-log-3-08",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 3,
+  "seed": 66307,
+  "op": "ineq",
+  "task": "log_(x + 5)(x + 11) > 2",
+  "answer": {
+   "set": "(-4; -2)"
+  }
+ },
+ {
+  "id": "gen-base-log-3-09",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 3,
+  "seed": 66308,
+  "op": "ineq",
+  "task": "log_(x - 4)(x + 38) > 2",
+  "answer": {
+   "set": "(5; 11)"
+  }
+ },
+ {
+  "id": "gen-base-log-3-10",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 3,
+  "seed": 66309,
+  "op": "ineq",
+  "task": "log_(x - 7)(x + 5) > 2",
+  "answer": {
+   "set": "(8; 11)"
+  }
+ },
+ {
+  "id": "gen-base-log-3-11",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 3,
+  "seed": 66310,
+  "op": "ineq",
+  "task": "log_(x - 1)(x + 5) > 2",
+  "answer": {
+   "set": "(2; 4)"
+  }
+ },
+ {
+  "id": "gen-base-log-3-12",
+  "source": "generated",
+  "topic": "base-log",
+  "level": 3,
+  "seed": 66311,
+  "op": "ineq",
+  "task": "log_(x + 7)(x + 37) > 2",
+  "answer": {
+   "set": "(-6; -1)"
+  }
+ },
+ {
+  "id": "gen-base-compare-1-01",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 1,
+  "seed": 67100,
+  "op": "ineq",
+  "task": "log_(x + 9)(x + 15) > log_(x + 9)(2(x + 9))",
+  "answer": {
+   "set": "(-8; -3)"
+  }
+ },
+ {
+  "id": "gen-base-compare-1-02",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 1,
+  "seed": 67101,
+  "op": "ineq",
+  "task": "log_(x + 3)(x + 9) > log_(x + 3)(2(x + 3))",
+  "answer": {
+   "set": "(-2; 3)"
+  }
+ },
+ {
+  "id": "gen-base-compare-1-03",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 1,
+  "seed": 67102,
+  "op": "ineq",
+  "task": "log_(x - 6)(x - 3) > log_(x - 6)(2(x - 6))",
+  "answer": {
+   "set": "(7; 9)"
+  }
+ },
+ {
+  "id": "gen-base-compare-1-04",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 1,
+  "seed": 67103,
+  "op": "ineq",
+  "task": "log_(x + 5)(x + 12) > log_(x + 5)(2(x + 5))",
+  "answer": {
+   "set": "(-4; 2)"
+  }
+ },
+ {
+  "id": "gen-base-compare-1-05",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 1,
+  "seed": 67104,
+  "op": "ineq",
+  "task": "log_(x - 5)(x - 1) > log_(x - 5)(2(x - 5))",
+  "answer": {
+   "set": "(6; 9)"
+  }
+ },
+ {
+  "id": "gen-base-compare-1-06",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 1,
+  "seed": 67105,
+  "op": "ineq",
+  "task": "log_(x + 7)(x + 10) > log_(x + 7)(2(x + 7))",
+  "answer": {
+   "set": "(-6; -4)"
+  }
+ },
+ {
+  "id": "gen-base-compare-1-07",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 1,
+  "seed": 67106,
+  "op": "ineq",
+  "task": "log_(x - 8)(x - 2) > log_(x - 8)(2(x - 8))",
+  "answer": {
+   "set": "(9; 14)"
+  }
+ },
+ {
+  "id": "gen-base-compare-1-08",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 1,
+  "seed": 67107,
+  "op": "ineq",
+  "task": "log_(x - 4)(x + 3) > log_(x - 4)(2(x - 4))",
+  "answer": {
+   "set": "(5; 11)"
+  }
+ },
+ {
+  "id": "gen-base-compare-1-09",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 1,
+  "seed": 67108,
+  "op": "ineq",
+  "task": "log_(x - 3)(x) > log_(x - 3)(2(x - 3))",
+  "answer": {
+   "set": "(4; 6)"
+  }
+ },
+ {
+  "id": "gen-base-compare-1-10",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 1,
+  "seed": 67109,
+  "op": "ineq",
+  "task": "log_(x + 3)(x + 10) > log_(x + 3)(2(x + 3))",
+  "answer": {
+   "set": "(-2; 4)"
+  }
+ },
+ {
+  "id": "gen-base-compare-1-11",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 1,
+  "seed": 67111,
+  "op": "ineq",
+  "task": "log_(x + 2)(x + 6) > log_(x + 2)(2(x + 2))",
+  "answer": {
+   "set": "(-1; 2)"
+  }
+ },
+ {
+  "id": "gen-base-compare-1-12",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 1,
+  "seed": 67113,
+  "op": "ineq",
+  "task": "log_(x + 1)(x + 7) > log_(x + 1)(2(x + 1))",
+  "answer": {
+   "set": "(0; 5)"
+  }
+ },
+ {
+  "id": "gen-base-compare-2-01",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 2,
+  "seed": 67200,
+  "op": "ineq",
+  "task": "log_(x - 4)(-x + 10) <= log_(x - 4)(x - 4)",
+  "answer": {
+   "set": "(4; 5) U [7; 10)"
+  }
+ },
+ {
+  "id": "gen-base-compare-2-02",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 2,
+  "seed": 67201,
+  "op": "ineq",
+  "task": "log_(x + 3)(-x + 2) <= log_(x + 3)(x + 3)",
+  "answer": {
+   "set": "(-3; -2) U [-1/2; 2)"
+  }
+ },
+ {
+  "id": "gen-base-compare-2-03",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 2,
+  "seed": 67202,
+  "op": "ineq",
+  "task": "log_(x - 9)(-x + 12) <= log_(x - 9)(x - 9)",
+  "answer": {
+   "set": "(9; 10) U [21/2; 12)"
+  }
+ },
+ {
+  "id": "gen-base-compare-2-04",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 2,
+  "seed": 67203,
+  "op": "ineq",
+  "task": "log_(x + 3)(-x) <= log_(x + 3)(x + 3)",
+  "answer": {
+   "set": "(-3; -2) U [-3/2; 0)"
+  }
+ },
+ {
+  "id": "gen-base-compare-2-05",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 2,
+  "seed": 67204,
+  "op": "ineq",
+  "task": "log_(x + 2)(-x + 3) <= log_(x + 2)(x + 2)",
+  "answer": {
+   "set": "(-2; -1) U [1/2; 3)"
+  }
+ },
+ {
+  "id": "gen-base-compare-2-06",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 2,
+  "seed": 67205,
+  "op": "ineq",
+  "task": "log_(x + 4)(-x + 1) <= log_(x + 4)(x + 4)",
+  "answer": {
+   "set": "(-4; -3) U [-3/2; 1)"
+  }
+ },
+ {
+  "id": "gen-base-compare-2-07",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 2,
+  "seed": 67206,
+  "op": "ineq",
+  "task": "log_(x + 8)(-x - 4) <= log_(x + 8)(x + 8)",
+  "answer": {
+   "set": "(-8; -7) U [-6; -4)"
+  }
+ },
+ {
+  "id": "gen-base-compare-2-08",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 2,
+  "seed": 67207,
+  "op": "ineq",
+  "task": "log_(x + 3)(-x + 3) <= log_(x + 3)(x + 3)",
+  "answer": {
+   "set": "(-3; -2) U [0; 3)"
+  }
+ },
+ {
+  "id": "gen-base-compare-2-09",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 2,
+  "seed": 67208,
+  "op": "ineq",
+  "task": "log_(x - 9)(-x + 13) <= log_(x - 9)(x - 9)",
+  "answer": {
+   "set": "(9; 10) U [11; 13)"
+  }
+ },
+ {
+  "id": "gen-base-compare-2-10",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 2,
+  "seed": 67209,
+  "op": "ineq",
+  "task": "log_(x + 8)(-x - 3) <= log_(x + 8)(x + 8)",
+  "answer": {
+   "set": "(-8; -7) U [-11/2; -3)"
+  }
+ },
+ {
+  "id": "gen-base-compare-2-11",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 2,
+  "seed": 67210,
+  "op": "ineq",
+  "task": "log_(x - 7)(-x + 11) <= log_(x - 7)(x - 7)",
+  "answer": {
+   "set": "(7; 8) U [9; 11)"
+  }
+ },
+ {
+  "id": "gen-base-compare-2-12",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 2,
+  "seed": 67211,
+  "op": "ineq",
+  "task": "log_(x + 5)(-x - 2) <= log_(x + 5)(x + 5)",
+  "answer": {
+   "set": "(-5; -4) U [-7/2; -2)"
+  }
+ },
+ {
+  "id": "gen-base-compare-3-01",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 3,
+  "seed": 67300,
+  "op": "ineq",
+  "task": "log_(x + 4)(7) > log_(x - 3)(7)",
+  "answer": {
+   "set": "(3; 4)"
+  }
+ },
+ {
+  "id": "gen-base-compare-3-02",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 3,
+  "seed": 67301,
+  "op": "ineq",
+  "task": "log_(x - 6)(7) > log_(x - 13)(7)",
+  "answer": {
+   "set": "(13; 14)"
+  }
+ },
+ {
+  "id": "gen-base-compare-3-03",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 3,
+  "seed": 67302,
+  "op": "ineq",
+  "task": "log_(x + 4)(5) > log_(x - 1)(5)",
+  "answer": {
+   "set": "(1; 2)"
+  }
+ },
+ {
+  "id": "gen-base-compare-3-04",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 3,
+  "seed": 67304,
+  "op": "ineq",
+  "task": "log_(x - 4)(3) > log_(x - 7)(3)",
+  "answer": {
+   "set": "(7; 8)"
+  }
+ },
+ {
+  "id": "gen-base-compare-3-05",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 3,
+  "seed": 67305,
+  "op": "ineq",
+  "task": "log_(x - 9)(4) > log_(x - 13)(4)",
+  "answer": {
+   "set": "(13; 14)"
+  }
+ },
+ {
+  "id": "gen-base-compare-3-06",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 3,
+  "seed": 67306,
+  "op": "ineq",
+  "task": "log_(x - 6)(5) > log_(x - 11)(5)",
+  "answer": {
+   "set": "(11; 12)"
+  }
+ },
+ {
+  "id": "gen-base-compare-3-07",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 3,
+  "seed": 67307,
+  "op": "ineq",
+  "task": "log_(x - 5)(6) > log_(x - 11)(6)",
+  "answer": {
+   "set": "(11; 12)"
+  }
+ },
+ {
+  "id": "gen-base-compare-3-08",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 3,
+  "seed": 67308,
+  "op": "ineq",
+  "task": "log_(x + 4)(3) > log_(x + 1)(3)",
+  "answer": {
+   "set": "(-1; 0)"
+  }
+ },
+ {
+  "id": "gen-base-compare-3-09",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 3,
+  "seed": 67309,
+  "op": "ineq",
+  "task": "log_(x - 1)(5) > log_(x - 6)(5)",
+  "answer": {
+   "set": "(6; 7)"
+  }
+ },
+ {
+  "id": "gen-base-compare-3-10",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 3,
+  "seed": 67310,
+  "op": "ineq",
+  "task": "log_(x - 8)(5) > log_(x - 13)(5)",
+  "answer": {
+   "set": "(13; 14)"
+  }
+ },
+ {
+  "id": "gen-base-compare-3-11",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 3,
+  "seed": 67312,
+  "op": "ineq",
+  "task": "log_(x - 4)(6) > log_(x - 10)(6)",
+  "answer": {
+   "set": "(10; 11)"
+  }
+ },
+ {
+  "id": "gen-base-compare-3-12",
+  "source": "generated",
+  "topic": "base-compare",
+  "level": 3,
+  "seed": 67313,
+  "op": "ineq",
+  "task": "log_(x + 8)(7) > log_(x + 1)(7)",
+  "answer": {
+   "set": "(-1; 0)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-1-01",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 1,
+  "seed": 68100,
+  "op": "ineq",
+  "task": "(log_(x - 7)(6) - 1) / (log_(x - 7)(6) + 1) > 0",
+  "answer": {
+   "set": "(43/6; 8) U (8; 13)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-1-02",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 1,
+  "seed": 68101,
+  "op": "ineq",
+  "task": "(log_(x - 5)(7) - 1) / (log_(x - 5)(7) + 1) > 0",
+  "answer": {
+   "set": "(36/7; 6) U (6; 12)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-1-03",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 1,
+  "seed": 68102,
+  "op": "ineq",
+  "task": "(log_(x - 2)(3) - 1) / (log_(x - 2)(3) + 1) > 0",
+  "answer": {
+   "set": "(7/3; 3) U (3; 5)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-1-04",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 1,
+  "seed": 68103,
+  "op": "ineq",
+  "task": "(log_(x + 3)(7) - 1) / (log_(x + 3)(7) + 1) > 0",
+  "answer": {
+   "set": "(-20/7; -2) U (-2; 4)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-1-05",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 1,
+  "seed": 68104,
+  "op": "ineq",
+  "task": "(log_(x - 3)(5) - 1) / (log_(x - 3)(5) + 1) > 0",
+  "answer": {
+   "set": "(16/5; 4) U (4; 8)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-1-06",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 1,
+  "seed": 68105,
+  "op": "ineq",
+  "task": "(log_(x - 6)(6) - 1) / (log_(x - 6)(6) + 1) > 0",
+  "answer": {
+   "set": "(37/6; 7) U (7; 12)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-1-07",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 1,
+  "seed": 68106,
+  "op": "ineq",
+  "task": "(log_(x + 5)(6) - 1) / (log_(x + 5)(6) + 1) > 0",
+  "answer": {
+   "set": "(-29/6; -4) U (-4; 1)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-1-08",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 1,
+  "seed": 68107,
+  "op": "ineq",
+  "task": "(log_(x + 8)(3) - 1) / (log_(x + 8)(3) + 1) > 0",
+  "answer": {
+   "set": "(-23/3; -7) U (-7; -5)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-1-09",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 1,
+  "seed": 68108,
+  "op": "ineq",
+  "task": "(log_(x + 9)(4) - 1) / (log_(x + 9)(4) + 1) > 0",
+  "answer": {
+   "set": "(-35/4; -8) U (-8; -5)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-1-10",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 1,
+  "seed": 68109,
+  "op": "ineq",
+  "task": "(log_(x + 4)(4) - 1) / (log_(x + 4)(4) + 1) > 0",
+  "answer": {
+   "set": "(-15/4; -3) U (-3; 0)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-1-11",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 1,
+  "seed": 68110,
+  "op": "ineq",
+  "task": "(log_(x + 7)(4) - 1) / (log_(x + 7)(4) + 1) > 0",
+  "answer": {
+   "set": "(-27/4; -6) U (-6; -3)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-1-12",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 1,
+  "seed": 68113,
+  "op": "ineq",
+  "task": "(log_(x + 7)(6) - 1) / (log_(x + 7)(6) + 1) > 0",
+  "answer": {
+   "set": "(-41/6; -6) U (-6; -1)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-2-01",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 2,
+  "seed": 68200,
+  "op": "ineq",
+  "task": "log_(x - 9)(4) + log_4(x - 9) > 2",
+  "answer": {
+   "set": "(10; 13) U (13; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-2-02",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 2,
+  "seed": 68201,
+  "op": "ineq",
+  "task": "log_(x + 5)(7) + log_7(x + 5) > 2",
+  "answer": {
+   "set": "(-4; 2) U (2; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-2-03",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 2,
+  "seed": 68202,
+  "op": "ineq",
+  "task": "log_(x + 7)(6) + log_6(x + 7) > 2",
+  "answer": {
+   "set": "(-6; -1) U (-1; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-2-04",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 2,
+  "seed": 68203,
+  "op": "ineq",
+  "task": "log_(x + 5)(3) + log_3(x + 5) > 2",
+  "answer": {
+   "set": "(-4; -2) U (-2; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-2-05",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 2,
+  "seed": 68204,
+  "op": "ineq",
+  "task": "log_(x + 1)(6) + log_6(x + 1) > 2",
+  "answer": {
+   "set": "(0; 5) U (5; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-2-06",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 2,
+  "seed": 68205,
+  "op": "ineq",
+  "task": "log_(x + 7)(4) + log_4(x + 7) > 2",
+  "answer": {
+   "set": "(-6; -3) U (-3; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-2-07",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 2,
+  "seed": 68206,
+  "op": "ineq",
+  "task": "log_(x + 3)(6) + log_6(x + 3) > 2",
+  "answer": {
+   "set": "(-2; 3) U (3; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-2-08",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 2,
+  "seed": 68207,
+  "op": "ineq",
+  "task": "log_(x - 3)(4) + log_4(x - 3) > 2",
+  "answer": {
+   "set": "(4; 7) U (7; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-2-09",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 2,
+  "seed": 68208,
+  "op": "ineq",
+  "task": "log_(x - 6)(3) + log_3(x - 6) > 2",
+  "answer": {
+   "set": "(7; 9) U (9; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-2-10",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 2,
+  "seed": 68209,
+  "op": "ineq",
+  "task": "log_(x + 2)(5) + log_5(x + 2) > 2",
+  "answer": {
+   "set": "(-1; 3) U (3; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-2-11",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 2,
+  "seed": 68210,
+  "op": "ineq",
+  "task": "log_(x + 2)(4) + log_4(x + 2) > 2",
+  "answer": {
+   "set": "(-1; 2) U (2; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-2-12",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 2,
+  "seed": 68211,
+  "op": "ineq",
+  "task": "log_(x - 2)(6) + log_6(x - 2) > 2",
+  "answer": {
+   "set": "(3; 8) U (8; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-3-01",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 3,
+  "seed": 68300,
+  "op": "ineq",
+  "task": "log_(x + 2)(49) + log_49(x + 2) >= 5/2",
+  "answer": {
+   "set": "(-1; 5] U [2399; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-3-02",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 3,
+  "seed": 68301,
+  "op": "ineq",
+  "task": "log_(x - 2)(36) + log_36(x - 2) >= 5/2",
+  "answer": {
+   "set": "(3; 8] U [1298; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-3-03",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 3,
+  "seed": 68302,
+  "op": "ineq",
+  "task": "log_(x - 1)(49) + log_49(x - 1) >= 5/2",
+  "answer": {
+   "set": "(2; 8] U [2402; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-3-04",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 3,
+  "seed": 68303,
+  "op": "ineq",
+  "task": "log_(x + 1)(36) + log_36(x + 1) >= 5/2",
+  "answer": {
+   "set": "(0; 5] U [1295; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-3-05",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 3,
+  "seed": 68304,
+  "op": "ineq",
+  "task": "log_(x - 4)(49) + log_49(x - 4) >= 5/2",
+  "answer": {
+   "set": "(5; 11] U [2405; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-3-06",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 3,
+  "seed": 68305,
+  "op": "ineq",
+  "task": "log_(x - 7)(16) + log_16(x - 7) >= 5/2",
+  "answer": {
+   "set": "(8; 11] U [263; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-3-07",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 3,
+  "seed": 68306,
+  "op": "ineq",
+  "task": "log_(x + 5)(49) + log_49(x + 5) >= 5/2",
+  "answer": {
+   "set": "(-4; 2] U [2396; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-3-08",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 3,
+  "seed": 68307,
+  "op": "ineq",
+  "task": "log_(x + 4)(16) + log_16(x + 4) >= 5/2",
+  "answer": {
+   "set": "(-3; 0] U [252; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-3-09",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 3,
+  "seed": 68308,
+  "op": "ineq",
+  "task": "log_(x + 4)(9) + log_9(x + 4) >= 5/2",
+  "answer": {
+   "set": "(-3; -1] U [77; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-3-10",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 3,
+  "seed": 68309,
+  "op": "ineq",
+  "task": "log_(x - 9)(49) + log_49(x - 9) >= 5/2",
+  "answer": {
+   "set": "(10; 16] U [2410; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-3-11",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 3,
+  "seed": 68310,
+  "op": "ineq",
+  "task": "log_(x - 2)(16) + log_16(x - 2) >= 5/2",
+  "answer": {
+   "set": "(3; 6] U [258; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-inverse-3-12",
+  "source": "generated",
+  "topic": "base-inverse",
+  "level": 3,
+  "seed": 68311,
+  "op": "ineq",
+  "task": "log_(x - 2)(49) + log_49(x - 2) >= 5/2",
+  "answer": {
+   "set": "(3; 9] U [2403; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-1-01",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 1,
+  "seed": 69100,
+  "op": "ineq",
+  "task": "(x + 1)^(x - 4) >= 1",
+  "answer": {
+   "set": "(-1; 0] U [4; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-1-02",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 1,
+  "seed": 69101,
+  "op": "ineq",
+  "task": "(x + 5)^(x - 1) >= 1",
+  "answer": {
+   "set": "(-5; -4] U [1; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-1-03",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 1,
+  "seed": 69102,
+  "op": "ineq",
+  "task": "(x + 4)^(x - 1) >= 1",
+  "answer": {
+   "set": "(-4; -3] U [1; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-1-04",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 1,
+  "seed": 69103,
+  "op": "ineq",
+  "task": "(x - 2)^(x - 5) >= 1",
+  "answer": {
+   "set": "(2; 3] U [5; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-1-05",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 1,
+  "seed": 69104,
+  "op": "ineq",
+  "task": "(x - 8)^(x - 13) >= 1",
+  "answer": {
+   "set": "(8; 9] U [13; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-1-06",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 1,
+  "seed": 69105,
+  "op": "ineq",
+  "task": "(x - 2)^(x - 6) >= 1",
+  "answer": {
+   "set": "(2; 3] U [6; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-1-07",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 1,
+  "seed": 69106,
+  "op": "ineq",
+  "task": "(x - 3)^(x - 6) >= 1",
+  "answer": {
+   "set": "(3; 4] U [6; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-1-08",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 1,
+  "seed": 69107,
+  "op": "ineq",
+  "task": "(x - 9)^(x - 12) >= 1",
+  "answer": {
+   "set": "(9; 10] U [12; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-1-09",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 1,
+  "seed": 69108,
+  "op": "ineq",
+  "task": "(x + 1)^(x - 2) >= 1",
+  "answer": {
+   "set": "(-1; 0] U [2; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-1-10",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 1,
+  "seed": 69109,
+  "op": "ineq",
+  "task": "(x + 5)^(x + 1) >= 1",
+  "answer": {
+   "set": "(-5; -4] U [-1; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-1-11",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 1,
+  "seed": 69110,
+  "op": "ineq",
+  "task": "(x - 1)^(x - 5) >= 1",
+  "answer": {
+   "set": "(1; 2] U [5; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-1-12",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 1,
+  "seed": 69111,
+  "op": "ineq",
+  "task": "(x + 2)^(x - 4) >= 1",
+  "answer": {
+   "set": "(-2; -1] U [4; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-2-01",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 2,
+  "seed": 69200,
+  "op": "ineq",
+  "task": "(x + 8)^((x + 8)^2) < (x + 8)^(11(x + 8) - 30)",
+  "answer": {
+   "set": "(-8; -7) U (-3; -2)"
+  }
+ },
+ {
+  "id": "gen-base-power-2-02",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 2,
+  "seed": 69201,
+  "op": "ineq",
+  "task": "(x + 4)^((x + 4)^2) < (x + 4)^(14(x + 4) - 45)",
+  "answer": {
+   "set": "(-4; -3) U (1; 5)"
+  }
+ },
+ {
+  "id": "gen-base-power-2-03",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 2,
+  "seed": 69202,
+  "op": "ineq",
+  "task": "(x - 2)^((x - 2)^2) < (x - 2)^(9(x - 2) - 18)",
+  "answer": {
+   "set": "(2; 3) U (5; 8)"
+  }
+ },
+ {
+  "id": "gen-base-power-2-04",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 2,
+  "seed": 69203,
+  "op": "ineq",
+  "task": "(x + 5)^((x + 5)^2) < (x + 5)^(13(x + 5) - 40)",
+  "answer": {
+   "set": "(-5; -4) U (0; 3)"
+  }
+ },
+ {
+  "id": "gen-base-power-2-05",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 2,
+  "seed": 69204,
+  "op": "ineq",
+  "task": "(x - 6)^((x - 6)^2) < (x - 6)^(13(x - 6) - 42)",
+  "answer": {
+   "set": "(6; 7) U (12; 13)"
+  }
+ },
+ {
+  "id": "gen-base-power-2-06",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 2,
+  "seed": 69205,
+  "op": "ineq",
+  "task": "(x + 1)^((x + 1)^2) < (x + 1)^(12(x + 1) - 32)",
+  "answer": {
+   "set": "(-1; 0) U (3; 7)"
+  }
+ },
+ {
+  "id": "gen-base-power-2-07",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 2,
+  "seed": 69206,
+  "op": "ineq",
+  "task": "(x + 8)^((x + 8)^2) < (x + 8)^(16(x + 8) - 63)",
+  "answer": {
+   "set": "(-8; -7) U (-1; 1)"
+  }
+ },
+ {
+  "id": "gen-base-power-2-08",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 2,
+  "seed": 69207,
+  "op": "ineq",
+  "task": "(x)^((x)^2) < (x)^(10(x) - 24)",
+  "answer": {
+   "set": "(0; 1) U (4; 6)"
+  }
+ },
+ {
+  "id": "gen-base-power-2-09",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 2,
+  "seed": 69208,
+  "op": "ineq",
+  "task": "(x + 1)^((x + 1)^2) < (x + 1)^(18(x + 1) - 77)",
+  "answer": {
+   "set": "(-1; 0) U (6; 10)"
+  }
+ },
+ {
+  "id": "gen-base-power-2-10",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 2,
+  "seed": 69209,
+  "op": "ineq",
+  "task": "(x - 1)^((x - 1)^2) < (x - 1)^(15(x - 1) - 56)",
+  "answer": {
+   "set": "(1; 2) U (8; 9)"
+  }
+ },
+ {
+  "id": "gen-base-power-2-11",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 2,
+  "seed": 69210,
+  "op": "ineq",
+  "task": "(x + 5)^((x + 5)^2) < (x + 5)^(11(x + 5) - 28)",
+  "answer": {
+   "set": "(-5; -4) U (-1; 2)"
+  }
+ },
+ {
+  "id": "gen-base-power-2-12",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 2,
+  "seed": 69211,
+  "op": "ineq",
+  "task": "(x - 4)^((x - 4)^2) < (x - 4)^(12(x - 4) - 32)",
+  "answer": {
+   "set": "(4; 5) U (8; 12)"
+  }
+ },
+ {
+  "id": "gen-base-power-3-01",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 3,
+  "seed": 69300,
+  "op": "ineq",
+  "task": "((x + 2)^2 + 1)^(x + 2) > 26^(x + 2)",
+  "answer": {
+   "set": "(-7; -2) U (3; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-3-02",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 3,
+  "seed": 69301,
+  "op": "ineq",
+  "task": "((x - 9)^2 + 1)^(x - 9) > 37^(x - 9)",
+  "answer": {
+   "set": "(3; 9) U (15; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-3-03",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 3,
+  "seed": 69302,
+  "op": "ineq",
+  "task": "((x + 8)^2 + 1)^(x + 8) > 50^(x + 8)",
+  "answer": {
+   "set": "(-15; -8) U (-1; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-3-04",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 3,
+  "seed": 69303,
+  "op": "ineq",
+  "task": "((x - 5)^2 + 1)^(x - 5) > 26^(x - 5)",
+  "answer": {
+   "set": "(0; 5) U (10; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-3-05",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 3,
+  "seed": 69304,
+  "op": "ineq",
+  "task": "((x + 9)^2 + 1)^(x + 9) > 26^(x + 9)",
+  "answer": {
+   "set": "(-14; -9) U (-4; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-3-06",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 3,
+  "seed": 69305,
+  "op": "ineq",
+  "task": "((x - 7)^2 + 1)^(x - 7) > 10^(x - 7)",
+  "answer": {
+   "set": "(4; 7) U (10; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-3-07",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 3,
+  "seed": 69306,
+  "op": "ineq",
+  "task": "((x - 3)^2 + 1)^(x - 3) > 26^(x - 3)",
+  "answer": {
+   "set": "(-2; 3) U (8; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-3-08",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 3,
+  "seed": 69307,
+  "op": "ineq",
+  "task": "((x + 9)^2 + 1)^(x + 9) > 37^(x + 9)",
+  "answer": {
+   "set": "(-15; -9) U (-3; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-3-09",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 3,
+  "seed": 69308,
+  "op": "ineq",
+  "task": "((x - 3)^2 + 1)^(x - 3) > 17^(x - 3)",
+  "answer": {
+   "set": "(-1; 3) U (7; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-3-10",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 3,
+  "seed": 69309,
+  "op": "ineq",
+  "task": "((x)^2 + 1)^(x) > 10^(x)",
+  "answer": {
+   "set": "(-3; 0) U (3; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-3-11",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 3,
+  "seed": 69310,
+  "op": "ineq",
+  "task": "((x - 8)^2 + 1)^(x - 8) > 50^(x - 8)",
+  "answer": {
+   "set": "(1; 8) U (15; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-power-3-12",
+  "source": "generated",
+  "topic": "base-power",
+  "level": 3,
+  "seed": 69311,
+  "op": "ineq",
+  "task": "((x - 6)^2 + 1)^(x - 6) > 26^(x - 6)",
+  "answer": {
+   "set": "(1; 6) U (11; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-1-01",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 1,
+  "seed": 70100,
+  "op": "ineq",
+  "task": "(x - 4)^(log_6(x - 4)) < 1296",
+  "answer": {
+   "set": "(145/36; 40)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-1-02",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 1,
+  "seed": 70101,
+  "op": "ineq",
+  "task": "(x - 8)^(log_6(x - 8)) < 1296",
+  "answer": {
+   "set": "(289/36; 44)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-1-03",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 1,
+  "seed": 70102,
+  "op": "ineq",
+  "task": "(x - 9)^(log_5(x - 9)) < 625",
+  "answer": {
+   "set": "(226/25; 34)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-1-04",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 1,
+  "seed": 70103,
+  "op": "ineq",
+  "task": "(x)^(log_7(x)) < 2401",
+  "answer": {
+   "set": "(1/49; 49)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-1-05",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 1,
+  "seed": 70104,
+  "op": "ineq",
+  "task": "(x)^(log_3(x)) < 81",
+  "answer": {
+   "set": "(1/9; 9)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-1-06",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 1,
+  "seed": 70105,
+  "op": "ineq",
+  "task": "(x - 1)^(log_3(x - 1)) < 81",
+  "answer": {
+   "set": "(10/9; 10)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-1-07",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 1,
+  "seed": 70106,
+  "op": "ineq",
+  "task": "(x - 7)^(log_4(x - 7)) < 256",
+  "answer": {
+   "set": "(113/16; 23)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-1-08",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 1,
+  "seed": 70107,
+  "op": "ineq",
+  "task": "(x - 1)^(log_6(x - 1)) < 1296",
+  "answer": {
+   "set": "(37/36; 37)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-1-09",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 1,
+  "seed": 70108,
+  "op": "ineq",
+  "task": "(x + 1)^(log_6(x + 1)) < 1296",
+  "answer": {
+   "set": "(-35/36; 35)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-1-10",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 1,
+  "seed": 70111,
+  "op": "ineq",
+  "task": "(x - 3)^(log_6(x - 3)) < 1296",
+  "answer": {
+   "set": "(109/36; 39)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-1-11",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 1,
+  "seed": 70112,
+  "op": "ineq",
+  "task": "(x + 3)^(log_7(x + 3)) < 2401",
+  "answer": {
+   "set": "(-146/49; 46)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-1-12",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 1,
+  "seed": 70113,
+  "op": "ineq",
+  "task": "(x - 2)^(log_7(x - 2)) < 2401",
+  "answer": {
+   "set": "(99/49; 51)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-2-01",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 2,
+  "seed": 70200,
+  "op": "ineq",
+  "task": "(x - 3)^(log_7(x - 3)) >= 49(x - 3)",
+  "answer": {
+   "set": "(3; 22/7] U [52; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-2-02",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 2,
+  "seed": 70201,
+  "op": "ineq",
+  "task": "(x + 7)^(log_5(x + 7)) >= 25(x + 7)",
+  "answer": {
+   "set": "(-7; -34/5] U [18; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-2-03",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 2,
+  "seed": 70202,
+  "op": "ineq",
+  "task": "(x - 5)^(log_4(x - 5)) >= 16(x - 5)",
+  "answer": {
+   "set": "(5; 21/4] U [21; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-2-04",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 2,
+  "seed": 70203,
+  "op": "ineq",
+  "task": "(x - 7)^(log_3(x - 7)) >= 9(x - 7)",
+  "answer": {
+   "set": "(7; 22/3] U [16; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-2-05",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 2,
+  "seed": 70204,
+  "op": "ineq",
+  "task": "(x - 9)^(log_3(x - 9)) >= 9(x - 9)",
+  "answer": {
+   "set": "(9; 28/3] U [18; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-2-06",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 2,
+  "seed": 70206,
+  "op": "ineq",
+  "task": "(x + 8)^(log_7(x + 8)) >= 49(x + 8)",
+  "answer": {
+   "set": "(-8; -55/7] U [41; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-2-07",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 2,
+  "seed": 70207,
+  "op": "ineq",
+  "task": "(x + 5)^(log_5(x + 5)) >= 25(x + 5)",
+  "answer": {
+   "set": "(-5; -24/5] U [20; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-2-08",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 2,
+  "seed": 70208,
+  "op": "ineq",
+  "task": "(x - 2)^(log_3(x - 2)) >= 9(x - 2)",
+  "answer": {
+   "set": "(2; 7/3] U [11; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-2-09",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 2,
+  "seed": 70209,
+  "op": "ineq",
+  "task": "(x - 3)^(log_5(x - 3)) >= 25(x - 3)",
+  "answer": {
+   "set": "(3; 16/5] U [28; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-2-10",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 2,
+  "seed": 70210,
+  "op": "ineq",
+  "task": "(x + 3)^(log_5(x + 3)) >= 25(x + 3)",
+  "answer": {
+   "set": "(-3; -14/5] U [22; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-2-11",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 2,
+  "seed": 70211,
+  "op": "ineq",
+  "task": "(x - 6)^(log_7(x - 6)) >= 49(x - 6)",
+  "answer": {
+   "set": "(6; 43/7] U [55; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-2-12",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 2,
+  "seed": 70212,
+  "op": "ineq",
+  "task": "(x + 2)^(log_7(x + 2)) >= 49(x + 2)",
+  "answer": {
+   "set": "(-2; -13/7] U [47; +inf)"
+  }
+ },
+ {
+  "id": "gen-base-exponent-3-01",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 3,
+  "seed": 70300,
+  "op": "ineq",
+  "task": "(x + 3)^(log_6(x + 3)) <= (x + 3)^3 / 36",
+  "answer": {
+   "set": "[3; 33]"
+  }
+ },
+ {
+  "id": "gen-base-exponent-3-02",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 3,
+  "seed": 70301,
+  "op": "ineq",
+  "task": "(x + 5)^(log_3(x + 5)) <= (x + 5)^3 / 9",
+  "answer": {
+   "set": "[-2; 4]"
+  }
+ },
+ {
+  "id": "gen-base-exponent-3-03",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 3,
+  "seed": 70302,
+  "op": "ineq",
+  "task": "(x - 5)^(log_5(x - 5)) <= (x - 5)^3 / 25",
+  "answer": {
+   "set": "[10; 30]"
+  }
+ },
+ {
+  "id": "gen-base-exponent-3-04",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 3,
+  "seed": 70303,
+  "op": "ineq",
+  "task": "(x - 9)^(log_4(x - 9)) <= (x - 9)^3 / 16",
+  "answer": {
+   "set": "[13; 25]"
+  }
+ },
+ {
+  "id": "gen-base-exponent-3-05",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 3,
+  "seed": 70304,
+  "op": "ineq",
+  "task": "(x - 5)^(log_4(x - 5)) <= (x - 5)^3 / 16",
+  "answer": {
+   "set": "[9; 21]"
+  }
+ },
+ {
+  "id": "gen-base-exponent-3-06",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 3,
+  "seed": 70306,
+  "op": "ineq",
+  "task": "(x - 9)^(log_3(x - 9)) <= (x - 9)^3 / 9",
+  "answer": {
+   "set": "[12; 18]"
+  }
+ },
+ {
+  "id": "gen-base-exponent-3-07",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 3,
+  "seed": 70307,
+  "op": "ineq",
+  "task": "(x - 1)^(log_5(x - 1)) <= (x - 1)^3 / 25",
+  "answer": {
+   "set": "[6; 26]"
+  }
+ },
+ {
+  "id": "gen-base-exponent-3-08",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 3,
+  "seed": 70308,
+  "op": "ineq",
+  "task": "(x - 2)^(log_5(x - 2)) <= (x - 2)^3 / 25",
+  "answer": {
+   "set": "[7; 27]"
+  }
+ },
+ {
+  "id": "gen-base-exponent-3-09",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 3,
+  "seed": 70309,
+  "op": "ineq",
+  "task": "(x)^(log_3(x)) <= (x)^3 / 9",
+  "answer": {
+   "set": "[3; 9]"
+  }
+ },
+ {
+  "id": "gen-base-exponent-3-10",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 3,
+  "seed": 70311,
+  "op": "ineq",
+  "task": "(x + 4)^(log_7(x + 4)) <= (x + 4)^3 / 49",
+  "answer": {
+   "set": "[3; 45]"
+  }
+ },
+ {
+  "id": "gen-base-exponent-3-11",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 3,
+  "seed": 70313,
+  "op": "ineq",
+  "task": "(x - 5)^(log_7(x - 5)) <= (x - 5)^3 / 49",
+  "answer": {
+   "set": "[12; 54]"
+  }
+ },
+ {
+  "id": "gen-base-exponent-3-12",
+  "source": "generated",
+  "topic": "base-exponent",
+  "level": 3,
+  "seed": 70314,
+  "op": "ineq",
+  "task": "(x + 7)^(log_7(x + 7)) <= (x + 7)^3 / 49",
+  "answer": {
+   "set": "[0; 42]"
+  }
+ },
+ {
+  "id": "gen-base-equation-1-01",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 1,
+  "seed": 71100,
+  "op": "solve",
+  "task": "(x - 8)^(x - 13) = 1",
+  "answer": {
+   "roots": [
+    "9",
+    "13"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-1-02",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 1,
+  "seed": 71101,
+  "op": "solve",
+  "task": "(x - 3)^(x - 7) = 1",
+  "answer": {
+   "roots": [
+    "4",
+    "7"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-1-03",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 1,
+  "seed": 71102,
+  "op": "solve",
+  "task": "(x + 6)^(x - 1) = 1",
+  "answer": {
+   "roots": [
+    "-5",
+    "1"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-1-04",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 1,
+  "seed": 71103,
+  "op": "solve",
+  "task": "(x)^(x - 5) = 1",
+  "answer": {
+   "roots": [
+    "1",
+    "5"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-1-05",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 1,
+  "seed": 71104,
+  "op": "solve",
+  "task": "(x + 7)^(x + 2) = 1",
+  "answer": {
+   "roots": [
+    "-6",
+    "-2"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-1-06",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 1,
+  "seed": 71105,
+  "op": "solve",
+  "task": "(x + 1)^(x - 6) = 1",
+  "answer": {
+   "roots": [
+    "0",
+    "6"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-1-07",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 1,
+  "seed": 71106,
+  "op": "solve",
+  "task": "(x + 2)^(x - 2) = 1",
+  "answer": {
+   "roots": [
+    "-1",
+    "2"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-1-08",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 1,
+  "seed": 71107,
+  "op": "solve",
+  "task": "(x - 7)^(x - 11) = 1",
+  "answer": {
+   "roots": [
+    "8",
+    "11"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-1-09",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 1,
+  "seed": 71108,
+  "op": "solve",
+  "task": "(x - 5)^(x - 9) = 1",
+  "answer": {
+   "roots": [
+    "6",
+    "9"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-1-10",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 1,
+  "seed": 71109,
+  "op": "solve",
+  "task": "(x - 6)^(x - 9) = 1",
+  "answer": {
+   "roots": [
+    "7",
+    "9"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-1-11",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 1,
+  "seed": 71110,
+  "op": "solve",
+  "task": "(x + 8)^(x + 4) = 1",
+  "answer": {
+   "roots": [
+    "-7",
+    "-4"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-1-12",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 1,
+  "seed": 71111,
+  "op": "solve",
+  "task": "(x - 1)^(x - 5) = 1",
+  "answer": {
+   "roots": [
+    "2",
+    "5"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-2-01",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 2,
+  "seed": 71200,
+  "op": "solve",
+  "task": "log_(x - 2)(36) + log_36(x - 2) = 5/2",
+  "answer": {
+   "roots": [
+    "8",
+    "1298"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-2-02",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 2,
+  "seed": 71201,
+  "op": "solve",
+  "task": "log_(x + 2)(9) + log_9(x + 2) = 5/2",
+  "answer": {
+   "roots": [
+    "1",
+    "79"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-2-03",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 2,
+  "seed": 71202,
+  "op": "solve",
+  "task": "log_(x)(9) + log_9(x) = 5/2",
+  "answer": {
+   "roots": [
+    "3",
+    "81"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-2-04",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 2,
+  "seed": 71203,
+  "op": "solve",
+  "task": "log_(x + 1)(49) + log_49(x + 1) = 5/2",
+  "answer": {
+   "roots": [
+    "6",
+    "2400"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-2-05",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 2,
+  "seed": 71204,
+  "op": "solve",
+  "task": "log_(x + 1)(9) + log_9(x + 1) = 5/2",
+  "answer": {
+   "roots": [
+    "2",
+    "80"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-2-06",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 2,
+  "seed": 71205,
+  "op": "solve",
+  "task": "log_(x + 8)(49) + log_49(x + 8) = 5/2",
+  "answer": {
+   "roots": [
+    "-1",
+    "2393"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-2-07",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 2,
+  "seed": 71206,
+  "op": "solve",
+  "task": "log_(x)(36) + log_36(x) = 5/2",
+  "answer": {
+   "roots": [
+    "6",
+    "1296"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-2-08",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 2,
+  "seed": 71207,
+  "op": "solve",
+  "task": "log_(x + 4)(49) + log_49(x + 4) = 5/2",
+  "answer": {
+   "roots": [
+    "3",
+    "2397"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-2-09",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 2,
+  "seed": 71208,
+  "op": "solve",
+  "task": "log_(x - 8)(9) + log_9(x - 8) = 5/2",
+  "answer": {
+   "roots": [
+    "11",
+    "89"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-2-10",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 2,
+  "seed": 71210,
+  "op": "solve",
+  "task": "log_(x - 9)(9) + log_9(x - 9) = 5/2",
+  "answer": {
+   "roots": [
+    "12",
+    "90"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-2-11",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 2,
+  "seed": 71211,
+  "op": "solve",
+  "task": "log_(x + 6)(16) + log_16(x + 6) = 5/2",
+  "answer": {
+   "roots": [
+    "-2",
+    "250"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-2-12",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 2,
+  "seed": 71212,
+  "op": "solve",
+  "task": "log_(x - 4)(16) + log_16(x - 4) = 5/2",
+  "answer": {
+   "roots": [
+    "8",
+    "260"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-3-01",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 3,
+  "seed": 71300,
+  "op": "solve",
+  "task": "(x - 9)^(log_6(x - 9)) = 36(x - 9)",
+  "answer": {
+   "roots": [
+    "55/6",
+    "45"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-3-02",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 3,
+  "seed": 71301,
+  "op": "solve",
+  "task": "(x + 8)^(log_6(x + 8)) = 36(x + 8)",
+  "answer": {
+   "roots": [
+    "-47/6",
+    "28"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-3-03",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 3,
+  "seed": 71302,
+  "op": "solve",
+  "task": "(x + 5)^(log_6(x + 5)) = 36(x + 5)",
+  "answer": {
+   "roots": [
+    "-29/6",
+    "31"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-3-04",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 3,
+  "seed": 71303,
+  "op": "solve",
+  "task": "(x + 3)^(log_3(x + 3)) = 9(x + 3)",
+  "answer": {
+   "roots": [
+    "-8/3",
+    "6"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-3-05",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 3,
+  "seed": 71304,
+  "op": "solve",
+  "task": "(x - 3)^(log_5(x - 3)) = 25(x - 3)",
+  "answer": {
+   "roots": [
+    "16/5",
+    "28"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-3-06",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 3,
+  "seed": 71305,
+  "op": "solve",
+  "task": "(x - 8)^(log_7(x - 8)) = 49(x - 8)",
+  "answer": {
+   "roots": [
+    "57/7",
+    "57"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-3-07",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 3,
+  "seed": 71306,
+  "op": "solve",
+  "task": "(x + 6)^(log_4(x + 6)) = 16(x + 6)",
+  "answer": {
+   "roots": [
+    "-23/4",
+    "10"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-3-08",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 3,
+  "seed": 71307,
+  "op": "solve",
+  "task": "(x + 6)^(log_5(x + 6)) = 25(x + 6)",
+  "answer": {
+   "roots": [
+    "-29/5",
+    "19"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-3-09",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 3,
+  "seed": 71308,
+  "op": "solve",
+  "task": "(x - 6)^(log_4(x - 6)) = 16(x - 6)",
+  "answer": {
+   "roots": [
+    "25/4",
+    "22"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-3-10",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 3,
+  "seed": 71309,
+  "op": "solve",
+  "task": "(x - 8)^(log_6(x - 8)) = 36(x - 8)",
+  "answer": {
+   "roots": [
+    "49/6",
+    "44"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-3-11",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 3,
+  "seed": 71310,
+  "op": "solve",
+  "task": "(x + 4)^(log_5(x + 4)) = 25(x + 4)",
+  "answer": {
+   "roots": [
+    "-19/5",
+    "21"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-equation-3-12",
+  "source": "generated",
+  "topic": "base-equation",
+  "level": 3,
+  "seed": 71311,
+  "op": "solve",
+  "task": "(x - 7)^(log_7(x - 7)) = 49(x - 7)",
+  "answer": {
+   "roots": [
+    "50/7",
+    "56"
+   ]
+  }
+ },
+ {
+  "id": "gen-base-surd-1-01",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 1,
+  "seed": 72100,
+  "op": "ineq",
+  "task": "(x - 6)^(log_7(x - 6)) <= 49",
+  "answer": {
+   "set": "[6 + 7^(-sqrt(2)); 6 + 7^(sqrt(2))]"
+  }
+ },
+ {
+  "id": "gen-base-surd-1-02",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 1,
+  "seed": 72101,
+  "op": "ineq",
+  "task": "(x - 1)^(log_5(x - 1)) <= 25",
+  "answer": {
+   "set": "[1 + 5^(-sqrt(2)); 1 + 5^(sqrt(2))]"
+  }
+ },
+ {
+  "id": "gen-base-surd-1-03",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 1,
+  "seed": 72102,
+  "op": "ineq",
+  "task": "(x + 9)^(log_3(x + 9)) <= 9",
+  "answer": {
+   "set": "[-9 + 3^(-sqrt(2)); -9 + 3^(sqrt(2))]"
+  }
+ },
+ {
+  "id": "gen-base-surd-1-04",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 1,
+  "seed": 72103,
+  "op": "ineq",
+  "task": "(x + 1)^(log_5(x + 1)) <= 25",
+  "answer": {
+   "set": "[-1 + 5^(-sqrt(2)); -1 + 5^(sqrt(2))]"
+  }
+ },
+ {
+  "id": "gen-base-surd-1-05",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 1,
+  "seed": 72104,
+  "op": "ineq",
+  "task": "(x + 8)^(log_3(x + 8)) <= 9",
+  "answer": {
+   "set": "[-8 + 3^(-sqrt(2)); -8 + 3^(sqrt(2))]"
+  }
+ },
+ {
+  "id": "gen-base-surd-1-06",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 1,
+  "seed": 72105,
+  "op": "ineq",
+  "task": "(x)^(log_2(x)) <= 4",
+  "answer": {
+   "set": "[2^(-sqrt(2)); 2^(sqrt(2))]"
+  }
+ },
+ {
+  "id": "gen-base-surd-1-07",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 1,
+  "seed": 72106,
+  "op": "ineq",
+  "task": "(x - 1)^(log_2(x - 1)) <= 4",
+  "answer": {
+   "set": "[1 + 2^(-sqrt(2)); 1 + 2^(sqrt(2))]"
+  }
+ },
+ {
+  "id": "gen-base-surd-1-08",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 1,
+  "seed": 72107,
+  "op": "ineq",
+  "task": "(x + 2)^(log_3(x + 2)) <= 9",
+  "answer": {
+   "set": "[-2 + 3^(-sqrt(2)); -2 + 3^(sqrt(2))]"
+  }
+ },
+ {
+  "id": "gen-base-surd-1-09",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 1,
+  "seed": 72108,
+  "op": "ineq",
+  "task": "(x - 8)^(log_7(x - 8)) <= 49",
+  "answer": {
+   "set": "[8 + 7^(-sqrt(2)); 8 + 7^(sqrt(2))]"
+  }
+ },
+ {
+  "id": "gen-base-surd-1-10",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 1,
+  "seed": 72109,
+  "op": "ineq",
+  "task": "(x - 2)^(log_7(x - 2)) <= 49",
+  "answer": {
+   "set": "[2 + 7^(-sqrt(2)); 2 + 7^(sqrt(2))]"
+  }
+ },
+ {
+  "id": "gen-base-surd-1-11",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 1,
+  "seed": 72110,
+  "op": "ineq",
+  "task": "(x + 6)^(log_7(x + 6)) <= 49",
+  "answer": {
+   "set": "[-6 + 7^(-sqrt(2)); -6 + 7^(sqrt(2))]"
+  }
+ },
+ {
+  "id": "gen-base-surd-1-12",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 1,
+  "seed": 72111,
+  "op": "ineq",
+  "task": "(x - 6)^(log_5(x - 6)) <= 25",
+  "answer": {
+   "set": "[6 + 5^(-sqrt(2)); 6 + 5^(sqrt(2))]"
+  }
+ },
+ {
+  "id": "gen-base-surd-2-01",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 2,
+  "seed": 72200,
+  "op": "ineq",
+  "task": "log_(x - 4)(5) + log_5(x - 4) >= 3",
+  "answer": {
+   "set": "(5; 4 + 5^((3-sqrt(5))/2)] U [4 + 5^((3+sqrt(5))/2); +inf)"
+  }
+ },
+ {
+  "id": "gen-base-surd-2-02",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 2,
+  "seed": 72201,
+  "op": "ineq",
+  "task": "log_(x + 9)(5) + log_5(x + 9) >= 3",
+  "answer": {
+   "set": "(-8; -9 + 5^((3-sqrt(5))/2)] U [-9 + 5^((3+sqrt(5))/2); +inf)"
+  }
+ },
+ {
+  "id": "gen-base-surd-2-03",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 2,
+  "seed": 72202,
+  "op": "ineq",
+  "task": "log_(x + 4)(3) + log_3(x + 4) >= 3",
+  "answer": {
+   "set": "(-3; -4 + 3^((3-sqrt(5))/2)] U [-4 + 3^((3+sqrt(5))/2); +inf)"
+  }
+ },
+ {
+  "id": "gen-base-surd-2-04",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 2,
+  "seed": 72203,
+  "op": "ineq",
+  "task": "log_(x - 3)(2) + log_2(x - 3) >= 3",
+  "answer": {
+   "set": "(4; 3 + 2^((3-sqrt(5))/2)] U [3 + 2^((3+sqrt(5))/2); +inf)"
+  }
+ },
+ {
+  "id": "gen-base-surd-2-05",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 2,
+  "seed": 72204,
+  "op": "ineq",
+  "task": "log_(x + 2)(3) + log_3(x + 2) >= 3",
+  "answer": {
+   "set": "(-1; -2 + 3^((3-sqrt(5))/2)] U [-2 + 3^((3+sqrt(5))/2); +inf)"
+  }
+ },
+ {
+  "id": "gen-base-surd-2-06",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 2,
+  "seed": 72205,
+  "op": "ineq",
+  "task": "log_(x + 8)(5) + log_5(x + 8) >= 3",
+  "answer": {
+   "set": "(-7; -8 + 5^((3-sqrt(5))/2)] U [-8 + 5^((3+sqrt(5))/2); +inf)"
+  }
+ },
+ {
+  "id": "gen-base-surd-2-07",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 2,
+  "seed": 72206,
+  "op": "ineq",
+  "task": "log_(x)(2) + log_2(x) >= 3",
+  "answer": {
+   "set": "(1; 2^((3-sqrt(5))/2)] U [2^((3+sqrt(5))/2); +inf)"
+  }
+ },
+ {
+  "id": "gen-base-surd-2-08",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 2,
+  "seed": 72207,
+  "op": "ineq",
+  "task": "log_(x - 7)(3) + log_3(x - 7) >= 3",
+  "answer": {
+   "set": "(8; 7 + 3^((3-sqrt(5))/2)] U [7 + 3^((3+sqrt(5))/2); +inf)"
+  }
+ },
+ {
+  "id": "gen-base-surd-2-09",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 2,
+  "seed": 72208,
+  "op": "ineq",
+  "task": "log_(x - 1)(3) + log_3(x - 1) >= 3",
+  "answer": {
+   "set": "(2; 1 + 3^((3-sqrt(5))/2)] U [1 + 3^((3+sqrt(5))/2); +inf)"
+  }
+ },
+ {
+  "id": "gen-base-surd-2-10",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 2,
+  "seed": 72210,
+  "op": "ineq",
+  "task": "log_(x - 5)(7) + log_7(x - 5) >= 3",
+  "answer": {
+   "set": "(6; 5 + 7^((3-sqrt(5))/2)] U [5 + 7^((3+sqrt(5))/2); +inf)"
+  }
+ },
+ {
+  "id": "gen-base-surd-2-11",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 2,
+  "seed": 72211,
+  "op": "ineq",
+  "task": "log_(x + 5)(2) + log_2(x + 5) >= 3",
+  "answer": {
+   "set": "(-4; -5 + 2^((3-sqrt(5))/2)] U [-5 + 2^((3+sqrt(5))/2); +inf)"
+  }
+ },
+ {
+  "id": "gen-base-surd-2-12",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 2,
+  "seed": 72213,
+  "op": "ineq",
+  "task": "log_(x + 3)(5) + log_5(x + 3) >= 3",
+  "answer": {
+   "set": "(-2; -3 + 5^((3-sqrt(5))/2)] U [-3 + 5^((3+sqrt(5))/2); +inf)"
+  }
+ },
+ {
+  "id": "gen-base-surd-3-01",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 3,
+  "seed": 72300,
+  "op": "ineq",
+  "task": "log_(x)(7) + log_7(x) <= -3",
+  "answer": {
+   "set": "(0; 7^((-3-sqrt(5))/2)] U [7^((-3+sqrt(5))/2); 1)"
+  }
+ },
+ {
+  "id": "gen-base-surd-3-02",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 3,
+  "seed": 72301,
+  "op": "ineq",
+  "task": "log_(x + 6)(3) + log_3(x + 6) <= -3",
+  "answer": {
+   "set": "(-6; -6 + 3^((-3-sqrt(5))/2)] U [-6 + 3^((-3+sqrt(5))/2); -5)"
+  }
+ },
+ {
+  "id": "gen-base-surd-3-03",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 3,
+  "seed": 72302,
+  "op": "ineq",
+  "task": "log_(x - 4)(7) + log_7(x - 4) <= -3",
+  "answer": {
+   "set": "(4; 4 + 7^((-3-sqrt(5))/2)] U [4 + 7^((-3+sqrt(5))/2); 5)"
+  }
+ },
+ {
+  "id": "gen-base-surd-3-04",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 3,
+  "seed": 72303,
+  "op": "ineq",
+  "task": "log_(x - 5)(7) + log_7(x - 5) <= -3",
+  "answer": {
+   "set": "(5; 5 + 7^((-3-sqrt(5))/2)] U [5 + 7^((-3+sqrt(5))/2); 6)"
+  }
+ },
+ {
+  "id": "gen-base-surd-3-05",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 3,
+  "seed": 72304,
+  "op": "ineq",
+  "task": "log_(x - 1)(5) + log_5(x - 1) <= -3",
+  "answer": {
+   "set": "(1; 1 + 5^((-3-sqrt(5))/2)] U [1 + 5^((-3+sqrt(5))/2); 2)"
+  }
+ },
+ {
+  "id": "gen-base-surd-3-06",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 3,
+  "seed": 72305,
+  "op": "ineq",
+  "task": "log_(x - 8)(7) + log_7(x - 8) <= -3",
+  "answer": {
+   "set": "(8; 8 + 7^((-3-sqrt(5))/2)] U [8 + 7^((-3+sqrt(5))/2); 9)"
+  }
+ },
+ {
+  "id": "gen-base-surd-3-07",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 3,
+  "seed": 72306,
+  "op": "ineq",
+  "task": "log_(x - 5)(5) + log_5(x - 5) <= -3",
+  "answer": {
+   "set": "(5; 5 + 5^((-3-sqrt(5))/2)] U [5 + 5^((-3+sqrt(5))/2); 6)"
+  }
+ },
+ {
+  "id": "gen-base-surd-3-08",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 3,
+  "seed": 72307,
+  "op": "ineq",
+  "task": "log_(x - 7)(2) + log_2(x - 7) <= -3",
+  "answer": {
+   "set": "(7; 7 + 2^((-3-sqrt(5))/2)] U [7 + 2^((-3+sqrt(5))/2); 8)"
+  }
+ },
+ {
+  "id": "gen-base-surd-3-09",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 3,
+  "seed": 72308,
+  "op": "ineq",
+  "task": "log_(x + 4)(5) + log_5(x + 4) <= -3",
+  "answer": {
+   "set": "(-4; -4 + 5^((-3-sqrt(5))/2)] U [-4 + 5^((-3+sqrt(5))/2); -3)"
+  }
+ },
+ {
+  "id": "gen-base-surd-3-10",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 3,
+  "seed": 72309,
+  "op": "ineq",
+  "task": "log_(x + 1)(3) + log_3(x + 1) <= -3",
+  "answer": {
+   "set": "(-1; -1 + 3^((-3-sqrt(5))/2)] U [-1 + 3^((-3+sqrt(5))/2); 0)"
+  }
+ },
+ {
+  "id": "gen-base-surd-3-11",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 3,
+  "seed": 72310,
+  "op": "ineq",
+  "task": "log_(x + 6)(5) + log_5(x + 6) <= -3",
+  "answer": {
+   "set": "(-6; -6 + 5^((-3-sqrt(5))/2)] U [-6 + 5^((-3+sqrt(5))/2); -5)"
+  }
+ },
+ {
+  "id": "gen-base-surd-3-12",
+  "source": "generated",
+  "topic": "base-surd",
+  "level": 3,
+  "seed": 72311,
+  "op": "ineq",
+  "task": "log_(x - 7)(3) + log_3(x - 7) <= -3",
+  "answer": {
+   "set": "(7; 7 + 3^((-3-sqrt(5))/2)] U [7 + 3^((-3+sqrt(5))/2); 8)"
+  }
  }
 ]

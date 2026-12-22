@@ -238,6 +238,7 @@ function submissions(a, lang) {
     innerParameterSubmissions(a, or, add);
     rootPairSubmissions(a, or, add);
     radicalOrderSubmissions(a, lang, or, and, add);
+    baseOrderSubmissions(a, lang, or, and, add);
     add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=pi/4', kind: 'unsupported' });
     return tasks;
 }
@@ -656,6 +657,83 @@ function radicalOrderSubmissions(k, lang, or, and, add) {
     add(nested, 'incorrect', n, ...substitution, wrong('0<t<=' + (2 * k + 1)), wrong(back.text));
     add(nested, 'incorrect', n, ...substitution, range, wrong('[' + lower + ';' + upper + ']'));
     add(nested, 'incorrect', n, wrong(domain + 'x>=' + lower));
+}
+
+function baseOrderSubmissions(k, lang, or, and, add) {
+    const d = lang === 'ru' ? 'ОДЗ: ' : 'Domain: ';
+    const domain = pass(d + 'x>0 ' + and + ' x!=1');
+    const log = 'Logarithm base below one',
+        L = 'log_x(' + k * k + ')<=2';
+    const below = [pass('0<x<1:'), pass('  ' + k * k + '>=x^2'), pass('  0<x<1')];
+    const above = [pass('x>1:'), pass('  ' + k * k + '<=x^2'), pass('  x>=' + k)];
+    const end = pass('(0;1) U [' + k + ';+inf)');
+    add(log, 'finished', L, domain, ...below, ...above, end);
+    add(log, 'finished', L, domain, pass('(x-1)(' + k * k + '-x^2)<=0'), end);
+    add(log, 'progress', L, domain);
+    add(log, 'incorrect', L, wrong(d + 'x>0'), end);
+    add(log, 'incorrect', L, domain, below[0], wrong('  ' + k * k + '<=x^2'), ...above);
+    add(log, 'incorrect', L, domain, ...below, above[0], wrong('  ' + k * k + '>=x^2'));
+    add(log, 'conditional', L, domain, pending('x>1:'), ...above.slice(1), end);
+    add(log, 'incorrect', L, domain, ...below, ...above, wrong('(0;1] U [' + k + ';+inf)'));
+
+    const compare = 'Different logarithm bases',
+        C = 'log_x(' + k + ')>log_(x-1)(' + k + ')';
+    const both = pass(d + 'x>1 ' + and + ' x!=2');
+    const common = pass('ln(' + k + ')/ln(x)>ln(' + k + ')/ln(x-1)');
+    const diff = pass('(ln(x-1)-ln(x))/(ln(x)ln(x-1))>0');
+    const interval = pass('1<x<2');
+    add(compare, 'finished', C, both, common, diff, pass('(x-1)(x-2)<0'), interval);
+    add(compare, 'progress', C, both, common);
+    add(compare, 'incorrect', C, wrong(d + 'x>1'));
+    add(compare, 'incorrect', C, both, common, wrong('(ln(x)-ln(x-1))/(ln(x)ln(x-1))>0'));
+    add(compare, 'incorrect', C, both, common, diff, wrong('(x-1)(x-2)>0'));
+    add(compare, 'incorrect', C, both, common, diff, wrong('[1;2)'));
+
+    const inv = 'Reciprocal logarithms',
+        I = 'log_x(' + k + ')+log_' + k + '(x)>=2';
+    const sub = pass('t=log_' + k + '(x)'),
+        rewrite = pass('1/t+t>=2');
+    const square = pass('(t-1)^2/t>=0'),
+        positive = pass('t>0'),
+        answer = pass('x>1');
+    add(inv, 'finished', I, domain, sub, rewrite, square, positive, answer);
+    add(inv, 'finished', I, domain, sub, rewrite, pass('t(t-1)^2>=0'), positive, answer);
+    add(inv, 'progress', I, domain, sub, rewrite, square);
+    add(inv, 'incorrect', I, domain, sub, wrong('2t>=2'));
+    add(inv, 'incorrect', I, domain, sub, rewrite, wrong('t^2+1>=2t'));
+    add(inv, 'incorrect', I, domain, sub, rewrite, square, wrong('t=1'));
+    add(inv, 'incorrect', I, domain, sub, rewrite, square, positive, wrong('(0;1)'));
+
+    const powers = 'Variable power base',
+        P = 'x^(x-' + k + ')>=1',
+        dp = pass(d + 'x>0');
+    const left = [below[0], pass('  x-' + k + '<=0'), below[2]],
+        one = [pass('x=1:'), pass('  x=1')];
+    const right = [above[0], pass('  x-' + k + '>=0'), above[2]];
+    const union = pass('(0;1] U [' + k + ';+inf)');
+    add(powers, 'finished', P, dp, ...left, ...one, ...right, union);
+    add(powers, 'finished', P, dp, pass('(x-1)(x-' + k + ')>=0'), union);
+    add(powers, 'incorrect', P, wrong(domain.text));
+    add(powers, 'conditional', P, dp, ...left, pending('x>1:'), ...right.slice(1), union);
+    add(powers, 'incorrect', P, dp, left[0], wrong('  x-' + k + '>=0'), ...one, ...right);
+    add(powers, 'incorrect', P, dp, ...left, ...one, ...right, wrong(end.text));
+    const eq = 'x^x=x^' + k,
+        eqEnd = pass('x=1 ' + or + ' x=' + k);
+    add(powers, 'finished', eq, dp, pass('(x-' + k + ')ln(x)=0'), pass('(x-' + k + ')(x-1)=0'), eqEnd);
+    add(powers, 'incorrect', eq, dp, wrong('x=' + k), wrong(eqEnd.text));
+
+    const logPower = 'Logarithmic exponents',
+        A = 'x^log_' + k + '(x)>=' + k * k + 'x';
+    const start = [dp, sub, pass('t^2>=2+t'), pass('(t-2)(t+1)>=0')];
+    const roots = pass('t<=-1 ' + or + ' t>=2'),
+        rays = pass('x<=1/' + k + ' ' + or + ' x>=' + k * k);
+    const result = pass('(0;1/' + k + '] U [' + k * k + ';+inf)');
+    add(logPower, 'finished', A, ...start, roots, rays, result);
+    add(logPower, 'progress', A, ...start, roots, rays);
+    add(logPower, 'incorrect', A, dp, sub, wrong('t^2>=2t'));
+    add(logPower, 'incorrect', A, ...start, wrong('-1<=t<=2'));
+    add(logPower, 'incorrect', A, ...start, roots, wrong('x<=' + k + ' ' + or + ' x>=' + k * k));
+    add(logPower, 'incorrect', A, ...start, roots, rays, wrong('[0;1/' + k + '] U [' + k * k + ';+inf)'));
 }
 
 const outcomes = {

@@ -247,6 +247,17 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   square roots and compares opposite signs by reducing to earlier radicals. Over-budget comparisons
   give no verdict. `solve/elimination.js` explains each branch of the substitution and
   displays the rejected candidates. The system solver and checker share this exact analysis.
+  `solve/logorder.js` records restrictions on bases, arguments and denominators
+  before cancellation. Both real equation and inequality solvers use it. For
+  matching bases it compares with one and partitions the original domain. For
+  other comparisons it uses symbols for natural logarithms of positive quantities.
+  A homogeneous polynomial in two logarithms can be factored over the rationals
+  without dividing by either logarithm. Each linear form has the sign of a
+  difference of products. On the original domain the sign of a quotient is
+  the sign of the product of its numerator and denominator. If a quadratic
+  factor has irrational roots, the inverse of an increasing logarithm can
+  map the entire set back to the original variable. The student checker uses
+  the same domains and reports a missing unit base separately from a reversal.
   `solve/radicalorder.js` records each radicand and denominator before any cancellation.
   It introduces symbols for square roots from the inside out. For the last symbol it
   reduces the numerator to A + B√F, then compares B√F with −A. Opposite signs settle

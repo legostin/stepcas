@@ -2,7 +2,7 @@
 
 Run `npm run bench:student` to grade the suite. Regenerate this file with `npm run bench:student -- --write`.
 
-The suite uses 260 hand-labelled templates, eight choices of constants per template and both English and Russian input.
+The suite uses 295 hand-labelled templates, eight choices of constants per template and both English and Russian input.
 These are synthetic submissions. Translations and parameter variations share mathematical structure.
 The results measure regression coverage on these examples. They do not estimate accuracy on classroom work.
 
@@ -67,8 +67,13 @@ The results measure regression coverage on these examples. They do not estimate 
 | Compare two radicals | 96/96 | 96/96 | 272/272 | 32/32 |
 | Radical denominator | 64/64 | 64/64 | 320/320 | 48/48 |
 | Nested radical inequalities | 64/64 | 64/64 | 304/304 | 48/48 |
+| Logarithm base below one | 128/128 | 128/128 | 624/624 | 64/64 |
+| Different logarithm bases | 96/96 | 96/96 | 304/304 | 64/64 |
+| Reciprocal logarithms | 112/112 | 112/112 | 544/544 | 64/64 |
+| Variable power base | 128/128 | 128/128 | 752/752 | 64/64 |
+| Logarithmic exponents | 96/96 | 96/96 | 544/544 | 64/64 |
 | Unsupported work | 16/16 | 16/16 | 16/16 | — |
-| **Total** | 4160/4160 | 4160/4160 | 18608/18608 | 2272/2272 |
+| **Total** | 4720/4720 | 4720/4720 | 21376/21376 | 2592/2592 |
 
 - A full match requires every step, the final verdict and the first issue line to agree with the labels.
 - The final verdict includes validity and whether the solution is complete. A valid intermediate result can still need work.

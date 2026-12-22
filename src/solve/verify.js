@@ -5,6 +5,7 @@ import { step } from '../core/steps.js';
 import { eachLanguage, msg } from '../i18n/index.js';
 import { exactZero, simp, tex, texB } from './common.js';
 import { IntervalSet, intervalTex } from './intervals.js';
+import { baseComparison } from './logorder.js';
 import { ratParts } from './signs.js';
 import { comparable, solutions } from './student.js';
 import { compareArcs, compareTrigExpressions } from './arcwork.js';
@@ -119,6 +120,27 @@ function relations(a, b, v, required) {
     const added = b.set.minus(a.set);
     const p = { lost: show(lost, v), added: show(added, v) };
     const changes = { lost, added };
+    if (!required && single(a.main) && (!lost.isEmpty() || !added.isEmpty())) {
+        const pair = baseComparison(a.main, v);
+        if (pair && !pair.log && !lost.isEmpty() && added.isEmpty()) {
+            const atOne = solutions(rel('=', pair.base, num(1)), v);
+            if (atOne && comparable(lost, atOne) && lost.minus(atOne).isEmpty()) return fail('lost-base-one', msg('solve.student.baseOneLost', p), changes);
+        }
+        if (pair && reverse[pair.cmp] && single(b.main) && reverse[b.main.op] && b.node === b.main) {
+            const { base, left, right, cmp } = pair;
+            const forward = equal(diff(left, right), diff(b.main.lhs, b.main.rhs));
+            const backward = equal(diff(left, right), diff(b.main.rhs, b.main.lhs));
+            if ((forward || backward) && cmp.length === b.main.op.length) {
+                const increasing = forward ? cmp === b.main.op : cmp !== b.main.op;
+                const wrong = solutions(rel(increasing ? '<' : '>', base, num(1)), v);
+                const affected = lost.union(added).intersect(a.domain);
+                if (wrong && comparable(wrong, affected) && !affected.intersect(wrong).isEmpty()) {
+                    const where = show(affected.intersect(wrong), v);
+                    return fail('base-direction', msg(increasing ? 'solve.student.decreasingBase' : 'solve.student.increasingBase', { where }), changes);
+                }
+            }
+        }
+    }
     if (!lost.isEmpty()) {
         if (squaredOrder(a.main, b.main)) return fail('unsafe-square', msg('solve.student.lostBySquare', p), changes);
         if (single(a.main) && reverse[a.main.op] && single(b.main) && reverse[b.main.op] && b.node === b.main && !required) {
