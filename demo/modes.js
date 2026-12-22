@@ -44,6 +44,8 @@ export const MODES = [
         families: [
             'linear-eq',
             'quadratic-eq',
+            'cubic-cardano-eq',
+            'cubic-angle-eq',
             'quad-work-eq',
             'quad-surd-eq',
             'quad-reciprocal-eq',
@@ -80,6 +82,7 @@ export const MODES = [
         families: [
             'linear-ineq',
             'quad-ineq',
+            'cubic-ineq',
             'quad-work-ineq',
             'quad-reciprocal-ineq',
             'quad-inverse-ineq',
@@ -150,6 +153,8 @@ export const MODES = [
             'triple-spheres-system',
             'triple-plane-system',
             'triple-domain-system',
+            'cubic-system',
+            'triple-cubic-system',
             'triple-high-system',
             'triple-identities-system',
             'triple-coupled-system',

@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 1144 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 1204 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -115,7 +115,7 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 238 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 253 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
 From a supported equation, inequality or system, **Try this problem in Check steps** opens a fresh attempt
@@ -380,7 +380,70 @@ For a system linear in `xy`, `xz` and `yz`, the other two signs instead follow f
 the first. See [recover the products](https://legostin.github.io/stepcas/#m=check&lang=en&topic=triple-coupled-system-1&q=xy%2Byz%3D8%20and%20xy%2Bxz%3D5%20and%20xz%2Byz%3D9%0Au%3Dxy%0Av%3Dxz%0Aw%3Dyz%0Au%2Bw%3D8%0Au%2Bv%3D5%0Av%2Bw%3D9%0Axy%3D%288%2B5-9%29%2F2%3D2%0Axz%3D5-2%3D3%0Ayz%3D8-2%3D6%0Ax%5E2%3Du*v%2Fw%3D2*3%2F6%3D1%0Ax%3D%C2%B11%0A%0Ax%3D1%3A%0A%20%20y%3D2%2Fx%3D2%0A%20%20z%3D3%2Fx%3D3%0Ax%3D-1%3A%0A%20%20y%3D2%2Fx%3D-2%0A%20%20z%3D3%2Fx%3D-3) or
 [как восстановить произведения](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=triple-coupled-system-1&q=xy%2Byz%3D8%20%D0%B8%20xy%2Bxz%3D5%20%D0%B8%20xz%2Byz%3D9%0Au%3Dxy%0Av%3Dxz%0Aw%3Dyz%0Au%2Bw%3D8%0Au%2Bv%3D5%0Av%2Bw%3D9%0Axy%3D%288%2B5-9%29%2F2%3D2%0Axz%3D5-2%3D3%0Ayz%3D8-2%3D6%0Ax%5E2%3Du*v%2Fw%3D2*3%2F6%3D1%0Ax%3D%C2%B11%0A%0Ax%3D1%3A%0A%20%20y%3D2%2Fx%3D2%0A%20%20z%3D3%2Fx%3D3%0Ax%3D-1%3A%0A%20%20y%3D2%2Fx%3D-2%0A%20%20z%3D3%2Fx%3D-3).
 
-**Checking the discriminant.** You can show the intermediate arithmetic. If you change `25-24`
+### Exact real roots of a cubic
+
+In `x^3-3x^2+1=0`, set `x=t+1`. The quadratic term disappears and the new
+equation is `t^3-3t-1=0`. Putting `t=2cos(phi)` gives `cos(3phi)=1/2`.
+One angle gives one root. Shifting it by a third of a turn in each direction
+gives the other two. Each original root is one greater than the corresponding
+root of the reduced equation.
+
+```text
+x^3-3x^2+1=0
+s=1
+x=t+s
+t^3-3t-1=0
+p=-3, q=-1
+D=81
+h=1
+t=2h*cos(phi)
+2h^3(4cos(phi)^3-3cos(phi))=-q
+k=cos(3phi)=-q/(2h^3)=1/2
+theta=pi/9
+x_1=s+2cos(theta)
+x_2=s+2cos(theta+2pi/3)
+x_3=s+2cos(theta-2pi/3)
+```
+
+Try [the full calculation](https://legostin.github.io/stepcas/#m=check&lang=en&topic=cubic-angle-eq-2&q=x%5E3-3x%5E2%2B1%3D0%0As%3D1%0Ax%3Dt%2Bs%0At%5E3-3t-1%3D0%0Ap%3D-3%2C%20q%3D-1%0AD%3D81%0Ah%3D1%0At%3D2h*cos%28phi%29%0A2h%5E3%284cos%28phi%29%5E3-3cos%28phi%29%29%3D-q%0Ak%3Dcos%283phi%29%3D-q%2F%282h%5E3%29%3D1%2F2%0Atheta%3Dpi%2F9%0Ax_1%3Ds%2B2cos%28theta%29%0Ax_2%3Ds%2B2cos%28theta%2B2pi%2F3%29%0Ax_3%3Ds%2B2cos%28theta-2pi%2F3%29) and [расчёт через тройной угол](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=cubic-angle-eq-2&q=x%5E3-3x%5E2%2B1%3D0%0As%3D1%0Ax%3Dt%2Bs%0At%5E3-3t-1%3D0%0Ap%3D-3%2C%20q%3D-1%0AD%3D81%0Ah%3D1%0At%3D2h*cos%28phi%29%0A2h%5E3%284cos%28phi%29%5E3-3cos%28phi%29%29%3D-q%0Ak%3Dcos%283phi%29%3D-q%2F%282h%5E3%29%3D1%2F2%0Atheta%3Dpi%2F9%0Ax_1%3Ds%2B2cos%28theta%29%0Ax_2%3Ds%2B2cos%28theta%2B2pi%2F3%29%0Ax_3%3Ds%2B2cos%28theta-2pi%2F3%29).
+If you prefer separate indices, write `t_1`, `t_2`, `t_3` first, then
+`x_1=s+t_1`, `x_2=s+t_2`, `x_3=s+t_3`. See
+[both sets of indices](https://legostin.github.io/stepcas/#m=check&lang=en&topic=cubic-angle-eq-2&q=x%5E3-3x%5E2%2B1%3D0%0As%3D1%0Ax%3Dt%2Bs%0At%5E3-3t-1%3D0%0At_1%3D2cos%28pi%2F9%29%2C%20t_2%3D-2cos%282pi%2F9%29%2C%20t_3%3D-2cos%284pi%2F9%29%0Ax_1%3Ds%2Bt_1%0Ax_2%3Ds%2Bt_2%0Ax_3%3Ds%2Bt_3) and [индексы до и после замены](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=cubic-angle-eq-2&q=x%5E3-3x%5E2%2B1%3D0%0As%3D1%0Ax%3Dt%2Bs%0At%5E3-3t-1%3D0%0At_1%3D2cos%28pi%2F9%29%2C%20t_2%3D-2cos%282pi%2F9%29%2C%20t_3%3D-2cos%284pi%2F9%29%0Ax_1%3Ds%2Bt_1%0Ax_2%3Ds%2Bt_2%0Ax_3%3Ds%2Bt_3).
+
+When the monic cubic has negative discriminant there is only one real root.
+For Cardano’s formula use `R=-D/108`. The product of the two real cube roots
+must be `-p/3`. Either order works.
+
+```text
+x^3-3x=4
+p=-3, q=-4
+t^3+p*t+q=0
+D=-324<0
+R=(q/2)^2+(p/3)^3=3
+t=u+v
+u*v=-p/3
+u^3+v^3=-q
+u^3*v^3=(-p/3)^3
+u^3=-q/2+sqrt(R)
+v^3=-q/2-sqrt(R)
+u=cbrt(-q/2+sqrt(R))=cbrt(2+sqrt(3))
+v=cbrt(-q/2-sqrt(R))
+x=u+v
+```
+
+In [this incorrect attempt](https://legostin.github.io/stepcas/#m=check&lang=en&topic=cubic-cardano-eq-1&q=x%5E3-3x%3D4%0Ap%3D-3%2C%20q%3D-4%0At%5E3%2Bp*t%2Bq%3D0%0AD%3D-324%3C0%0AR%3D%28q%2F2%29%5E2%2B%28p%2F3%29%5E3%3D3%0At%3Du%2Bv%0Au*v%3Dp%2F3%0Au%5E3%2Bv%5E3%3D-q%0Au%5E3*v%5E3%3D%28-p%2F3%29%5E3%0Au%5E3%3D-q%2F2%2Bsqrt%28R%29%0Av%5E3%3D-q%2F2-sqrt%28R%29%0Au%3Dcbrt%28-q%2F2%2Bsqrt%28R%29%29%3Dcbrt%282%2Bsqrt%283%29%29%0Av%3Dcbrt%28-q%2F2-sqrt%28R%29%29%0Ax%3Du%2Bv) and [примере с ошибкой](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=cubic-cardano-eq-1&q=x%5E3-3x%3D4%0Ap%3D-3%2C%20q%3D-4%0At%5E3%2Bp*t%2Bq%3D0%0AD%3D-324%3C0%0AR%3D%28q%2F2%29%5E2%2B%28p%2F3%29%5E3%3D3%0At%3Du%2Bv%0Au*v%3Dp%2F3%0Au%5E3%2Bv%5E3%3D-q%0Au%5E3*v%5E3%3D%28-p%2F3%29%5E3%0Au%5E3%3D-q%2F2%2Bsqrt%28R%29%0Av%5E3%3D-q%2F2-sqrt%28R%29%0Au%3Dcbrt%28-q%2F2%2Bsqrt%28R%29%29%3Dcbrt%282%2Bsqrt%283%29%29%0Av%3Dcbrt%28-q%2F2-sqrt%28R%29%29%0Ax%3Du%2Bv) the product on
+line 7 has the wrong sign. Change it to `u*v=-p/3` and check again. The checker
+also tests each equality inside a chain and rejects a repeated root when the
+discriminant is nonzero.
+
+For a three-variable problem, keep the indices of the auxiliary cubic separate
+from the final coordinates. In [the six orders](https://legostin.github.io/stepcas/#m=check&lang=en&topic=triple-cubic-system-2&q=x%2By%2Bz%3D3%20and%20xy%2Bxz%2Byz%3D0%20and%20xyz%3D-1%0At%5E3-3t%5E2%2B1%3D0%0As%3D1%0At%3Dr%2Bs%0Ar%5E3-3r-1%3D0%0Ar_1%3D2cos%28pi%2F9%29%0Ar_2%3D-2cos%282pi%2F9%29%0Ar_3%3D-2cos%284pi%2F9%29%0At_1%3Ds%2Br_1%2C%20t_2%3Ds%2Br_2%2C%20t_3%3Ds%2Br_3%0Ax%3Dt_1%3A%0A%20%20%28t_2%3Bt_3%29%20or%20%28t_3%3Bt_2%29%0A%0Ax%3Dt_2%3A%0A%20%20%28t_1%3Bt_3%29%20or%20%28t_3%3Bt_1%29%0A%0Ax%3Dt_3%3A%0A%20%20%28t_1%3Bt_2%29%20or%20%28t_2%3Bt_1%29) and [шести перестановках](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=triple-cubic-system-2&q=x%2By%2Bz%3D3%20%D0%B8%20xy%2Bxz%2Byz%3D0%20%D0%B8%20xyz%3D-1%0At%5E3-3t%5E2%2B1%3D0%0As%3D1%0At%3Dr%2Bs%0Ar%5E3-3r-1%3D0%0Ar_1%3D2cos%28pi%2F9%29%0Ar_2%3D-2cos%282pi%2F9%29%0Ar_3%3D-2cos%284pi%2F9%29%0At_1%3Ds%2Br_1%2C%20t_2%3Ds%2Br_2%2C%20t_3%3Ds%2Br_3%0Ax%3Dt_1%3A%0A%20%20%28t_2%3Bt_3%29%20%D0%B8%D0%BB%D0%B8%20%28t_3%3Bt_2%29%0A%0Ax%3Dt_2%3A%0A%20%20%28t_1%3Bt_3%29%20%D0%B8%D0%BB%D0%B8%20%28t_3%3Bt_1%29%0A%0Ax%3Dt_3%3A%0A%20%20%28t_1%3Bt_2%29%20%D0%B8%D0%BB%D0%B8%20%28t_2%3Bt_1%29)
+the shift `t=r+s` is followed by three cases `x=t_1:`, `x=t_2:` and `x=t_3:`.
+Each case must give both remaining orders of `y` and `z`.
+
+### Checking the quadratic discriminant
+
+You can show the intermediate arithmetic. If you change `25-24`
 to `25-22`, the checker flags line 3 and shows where the two sides disagree. In that step
 `b^2-4ac` evaluates to 1 and `25-22` evaluates to 3. The correct roots on the last two lines
 cannot hide the earlier mistake. See [a wrong subtraction](https://legostin.github.io/stepcas/#m=check&lang=en&topic=quad-work-eq-2&q=x%5E2-5x%2B6%3D0%0Aa%3D1%2C%20b%3D-5%2C%20c%3D6%0AD%3Db%5E2-4ac%3D25-22%3D1%3E0%0Ax_1%3D%28-b-sqrt%28D%29%29%2F%282a%29%3D2%0Ax_2%3D%28-b%2Bsqrt%28D%29%29%2F%282a%29%3D3)
@@ -1172,7 +1235,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-There are 102 families of exam-style tasks. The generators construct the expected answers independently
+There are 107 families of exam-style tasks. The generators construct the expected answers independently
 of the solver. The same seed gives the same task with a given generator version.
 
 ```js
@@ -1212,7 +1275,7 @@ with SymPy and flags cases it cannot verify. The benchmark uses numeric toleranc
 including system answers. Separate tests check exact signs, equivalence and case coverage.
 The [report](bench/REPORT.md) measures this corpus only.
 
-The 3684 generated cases include 3672 reproducible tasks and 12 earlier power exercises preserved
+The 3864 generated cases include 3852 reproducible tasks and 12 earlier power exercises preserved
 in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
 writing files. This check is part of `npm run check`.
 
@@ -1226,15 +1289,31 @@ SymPy derives inverse maps from the first equation, solves the polynomial system
 and checks every pair against the original equations. Run `node --test test/coordinates.test.cjs`
 to check 1800 additional seed and level combinations in both languages.
 
-To recompute the 468 generated three-variable systems, run
+To recompute the 504 generated three-variable systems, run
 `node bench/prep-verify.mjs && python3 bench/verify.py --prefix gen-triple- --all`.
 SymPy solves the polynomial systems independently. An extra equation rules out poles in
 rational systems. For the higher powers and sign cases, the verifier reduces the squared
 product of pairwise differences modulo the original equations using a Gröbner basis.
 A negative value rules out a real triple. The verifier checks the remaining points by
-exact substitution. Run `node --test test/triples.test.cjs` to test 2340 combinations of family,
+exact substitution. Run `node --test test/triples.test.cjs` to test 2520 combinations of family,
 level and seed, including exact substitution and copying answers back into the checker in
 both languages.
+
+The 180 cubic tasks include 72 equations, 36 inequalities and 72 systems.
+The previous version at `1955caf` returned approximate answers for the first 108 tasks
+and declined all 72 systems. The current version gives exact real answers on all 180.
+Run `node --test test/cubic.test.cjs` for a separate sweep of 2922 irreducible cubics,
+including a check by exact substitution. Recompute the generated keys with SymPy using
+
+```sh
+node bench/prep-verify.mjs
+python3 bench/verify.py --prefix gen-cubic- --all
+python3 bench/verify.py --prefix gen-triple-cubic- --all
+```
+
+The verifier checks minimal polynomials or triple-angle identities and counts real
+roots. For the triples it compares the Gröbner basis of the input with the basis
+obtained from the coefficients of the projection polynomial.
 
 Run `node bench/quadratic.mjs` for 216 generated equations and inequalities from six families.
 All 216 answers match the exact roots or interval endpoints and pass the checker in both
@@ -1302,7 +1381,7 @@ It checks each quadrant separately and excludes the original poles.
 | ОГЭ | 54 | 100% | 0 | 100% |
 | ЕНТ | 67 | 100% | 0 | 100% |
 | First-year course | 190 | 100% | 0 | 100% |
-| Generated | 3684 | 100% | 0 | 100% |
+| Generated | 3864 | 100% | 0 | 100% |
 
 A wrong answer counts against the engine. A refusal only counts as unsolved. Separate tests check
 the printed solutions, including whether the checker accepts the solver's own answers.
@@ -1314,16 +1393,16 @@ The suite checks each transition, the first issue line and whether a derivation 
 It includes a wrong intermediate step followed by the right answer, a missing case and a squaring
 step that needs a later check. The expected verdicts are specified independently of the solver.
 
-Run `node --test test/systemanswers.test.cjs` for a separate test of the 1188 generated
+Run `node --test test/systemanswers.test.cjs` for a separate test of the 1260 generated
 systems. It submits each answer key in English and Russian, adds an extra point, then
 starts from the key again and removes one solution. Removing the only solution leaves
-`∅`. Across 2376 complete and 4752 altered answers, the test checks the verdict, the
+`∅`. Across 2520 complete and 5040 altered answers, the test checks the verdict, the
 line number of each error and the coordinates reported as lost or added.
 
-On the same 489 synthetic templates with eight choices of constants in two languages,
-[the previous version](https://github.com/legostin/stepcas/commit/30b3c7456afa2a60d0e3018d7d30adf2db568f87)
-matched 7136 of 7824 submissions. The current checker matches all 7824, grades all 36848 transitions
-as labelled and locates the first error in all 4320 incorrect submissions.
+On the same 527 synthetic templates with eight choices of constants in two languages,
+[the previous version](https://github.com/legostin/stepcas/commit/1955caf0db35b2ea88513f019e8c96a81f5017f3)
+matched 7824 of 8432 submissions. The current checker matches all 8432, grades all 42048 transitions
+as labelled and locates the first error in all 4736 incorrect submissions.
 The templates share structure across constants and languages. Classroom accuracy
 and performance relative to other checkers remain unmeasured.
 
@@ -1338,7 +1417,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 4227 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 4407 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 

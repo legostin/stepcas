@@ -614,7 +614,14 @@ Classes and methods (steps say what we do and why):
   fraction cancelled), incomplete forms without D, Vieta check for rational roots, complex aside;
 - degree ≥ 3: xᵏ out of brackets, xⁿ = c, trinomials t = xᵐ (biquadratic), reciprocal quartics
   (t = x + 1/x), grouping, rational root theorem (candidate list) + Horner tables, factoring into
-  quadratics, then numeric roots with a note on Cardano / Ferrari / Abel–Ruffini; multiplicities;
+  quadratics, and multiplicities. For a remaining cubic over the rationals in the real domain,
+  the shift `x=t+s` gives `t^3+p*t+q=0`. The sign of `D=-4p^3-27q^2` selects Cardano's
+  real cube roots for one real root or the cosine of a triple angle for three distinct
+  real roots. Repeated roots are handled by factoring. The rules are `cubic-reduce`,
+  `cubic-discriminant`, `cubic-cardano` or `cubic-cosine` and `cubic-phases`, then
+  `cubic-restore`. Complex-domain requests with a nonreal conjugate pair and factors
+  beyond the exact methods can still give `numeric: true`. A numeric approximation
+  alone cannot certify a step.
 - for real equations and inequalities of the form `a*x^4+b*x^3+c*x^2+k*b*x+a*k^2` compared with zero,
   the solver can use `t=x+k/x` for nonzero `a`, `b` and `k`. This includes fractional and negative
   `k`. Dividing by `x^2` gives `a*t^2+b*t+c-2*a*k=0` for the zeros. For each real `t`, the inverse
@@ -856,7 +863,7 @@ A nonlinear result identifies its reduction in `method`.
   counts repeated roots and all distinct orders. For squares, a negative root rules out
   the entire order and a zero root gives only one sign.
   The extended reduction accepts at most 64 monomials per input row of total degree up to
-  eight. It requires at most eight rational coefficient tuples, exact factorisation for
+  eight. It requires at most eight rational coefficient tuples, certified roots for
   each real cubic and at most 48 distinct triples before domain filtering.
 - `products` derives a square from the three nonzero pairwise products. The other signs
   then follow from the first coordinate. Exactly one zero product gives a contradiction.
@@ -870,7 +877,7 @@ A nonlinear result identifies its reduction in `method`.
 
 The solver retains nonzero denominators and checks candidate triples in the input equations.
 It returns `unsupported` if the reductions cannot establish a complete exact finite set,
-including some cubics with three irrational real roots. Use `solveLinearSystem` for a
+including reductions beyond the exact comparison budget. Use `solveLinearSystem` for a
 parametric linear answer. The demo selects the three-variable solver in automatic mode.
 
 **Refusals** (`ok: false`, `kind: 'unsupported'` with a reason): letters besides the unknown (parameters),
@@ -1218,6 +1225,15 @@ The resulting `v` is the parameter being solved for. The first step's
   `x+y=5 and xy=6`, the edit `2) x=2 or x=3` keeps the first equation in force. An equivalent full line is
   `x+y=5 and (x=2 or x=3)`. Finish with `(x=2 and y=3) or (x=3 and y=2)`. In a line of complete cases
   `1)` now replaces the entire first case. Each case must preserve its own solutions.
+- For a cubic with a single unknown, write `s` for the shift, `x=t+s`, then the reduced
+  equation in `t`. Give `p` and `q` for the linear and constant terms after making it monic.
+  `D` or `Δ` refers to the monic discriminant. `D_0` refers to the original polynomial as written.
+  `R=-D/108` is Cardano's radicand. For `R>0`, use `t=u+v`, `u*v=-p/3` and `u^3+v^3=-q`.
+  Either cube root can be assigned first. For `R<0`, write `h=sqrt(-p/3)`, `t=2h*cos(phi)`,
+  `k=cos(3phi)=-q/(2h^3)`, `theta=acos(k)/3`. The angle is the principal one.
+  For distinct roots use `t_1`, `t_2`, `t_3`, then `x_1`, `x_2`, `x_3` after adding the shift.
+  Assigning every original root can finish the equation. In an inequality the interval
+  answer is still required. In an auxiliary cubic in `t` use `r` for the shifted variable.
 - In a symmetric system, `p_1` through `p_8` denote power sums of the cubic roots.
   In the square reduction, for example, `p_3=x^6+y^6+z^6`. A calculated equality such as
   `p_4=S*p_3-P*p_2+Q*p_1` is checked at the admissible values of the coefficients.
@@ -1241,7 +1257,7 @@ The resulting `v` is the parameter being solved for. The first step's
   The checker eliminates the parameters by exact
   row reduction and compares the entire solution space. A smaller dimension gives `missing-parameters`.
   Nonlinear maps and restricted parameter domains are outside this check.
-- Direct elimination supports polynomials of degree at most four that split into linear or quadratic factors
+- Direct elimination supports cubic projections and polynomials of degree at most four that split into linear or quadratic factors
   over the rationals, and biquadratics via the substitution `t=x^2`. A single projection can suffice
   when substitution leaves a linear or quadratic equation for each value. For example, after
   `x^2+y^2=1 and y=x^2`, use `1) y+y^2=1` or `1) x^4+x^2=1`. Each candidate is checked against
@@ -1249,7 +1265,7 @@ The resulting `v` is the parameter being solved for. The first step's
 - When direct elimination fails, the solver tries substitutions of the form `u=(x-h)^d` and
   `v=(y-k)^e` on one or both axes. The centers are rational and the powers can be 2, 4 or 8.
   An unshifted axis also permits powers 3, 5 and 7 when all its exponents are multiples of the power
-  and the reduced values have exact rational roots.
+  and the reduced values have exact rational roots. Degree three also admits certified real cube roots.
   The search accepts at most 256 syntax nodes, total degree 16 and 64 monomials per polynomial,
   with at most 16 pairs in the reduced system. These are search limits. The reduced equations
   must still admit an exact solution. Negative values of even powers are discarded, zero gives
@@ -1556,6 +1572,8 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
   combines the two inverse maps. Each family has three levels.
 - `generateTask('absolute-system', {level, seed})` starts with a shifted absolute value, then uses two
   absolute values giving four sign choices, then a circle with eight intersections.
+- `cubic-cardano-eq`, `cubic-angle-eq`, `cubic-ineq`, `cubic-system` and `triple-cubic-system`
+  cover one and three real roots, sign charts, line intersections and all six orders of three roots.
 - `quad-work-eq`, `quad-surd-eq` and `quad-work-ineq` provide practice with discriminants, roots with
   radicals and interval selection. `quad-reciprocal-eq` and `quad-reciprocal-ineq` use fourth-degree
   polynomials with the substitution `t=x+k/x`. `quad-inverse-ineq` includes the pole at zero.
@@ -1609,12 +1627,12 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `base-log`, `base-compare`, `base-inverse`, `base-power`, `base-exponent`
   and `base-surd` provide three levels each of logarithmic or exponential
   inequalities. `base-equation` covers equality of powers and logarithmic substitutions.
-- `TASK_KINDS` includes 102 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `TASK_KINDS` includes 107 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, exponential and logarithmic systems,
-  thirteen families of three-variable systems (Viète, Newton sums, powers, products, spheres, plane sections,
+  fourteen families of three-variable systems (Viète, Newton sums, powers, products, spheres, plane sections,
   denominator restrictions, higher power sums, polynomial identities, coupled products, mixed symmetric equations,
-  coefficient signs and symmetric squares), factoring,
+  coefficient signs, symmetric squares and three irrational cubic roots), factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.
 - `generateTask(kind, {seed, level})` → `{family, level, seed, op, task, prompt (a message), answer, …}` — built
   backwards from the answer (roots → equation), never through the solver; the same seed gives the same task.

@@ -976,11 +976,87 @@ def exact_quadratic_practice(t, v, ans):
     return 'ok', None
 
 
+def exact_cubic_practice(t, ans):
+    """Certify the keys in the original variables, without using the engine's roots."""
+    from itertools import permutations
+
+    def real(src):
+        return eval(src, dict(NS, root=sp.real_root, cbrt=lambda value: sp.real_root(value, 3)))
+
+    def is_root(value):
+        if value.is_real is not True:
+            return False
+        cosines = value.atoms(cos, sin)
+        if not cosines:
+            return polynomial.rem(sp.Poly(sp.minimal_polynomial(value, x), x)).is_zero
+        if len(cosines) != 1:
+            return False
+        # A triple-angle identity can be certified without approximating the angle.
+        atom, = cosines
+        u = sp.Dummy('u')
+        r = value.xreplace({atom: u})
+        triple = (4*u**3 - 3*u - cos(3*atom.args[0]) if atom.func == cos
+                  else 3*u - 4*u**3 - sin(3*atom.args[0]))
+        return sp.rem(polynomial.as_expr().subs(x, r).expand(), triple, u) == 0
+
+    def complete(roots):
+        if len(roots) != polynomial.count_roots(-oo, oo) or not all(map(is_root, roots)):
+            return False
+        return all((b-a).is_positive for a, b in zip(roots, roots[1:]))
+
+    def check_key():
+        nonlocal polynomial
+        if t['op'] == 'system':
+            rows = [real(q) for q in t['task']]
+            polys = [r.lhs-r.rhs for r in rows]
+            points = [tuple(map(real, point)) for point in ans['solutions']]
+            if len(rows) == 2:
+                if rows[0].lhs != y or rows[1].lhs != y:
+                    return False
+                polynomial = sp.Poly(rows[1].rhs-rows[0].rhs, x).monic()
+                return complete([a for a, b in points]) and all(rows[0].rhs.subs(x, a) == b for a, b in points)
+            # Check ideal equality in both directions. Once the original equations
+            # fix the three elementary symmetric polynomials, all orders are valid.
+            basis = sp.groebner(polys, z, y, x, order='lex', domain=sp.QQ)
+            polynomial = sp.Poly(basis[-1], x).monic()
+            a, b, c = polynomial.all_coeffs()[1:]
+            target = sp.groebner([x+y+z+a, x*y+x*z+y*z-b, x*y*z+c], z, y, x, order='lex', domain=sp.QQ)
+            return (basis == target and complete(points[0]) and len(points) == 6
+                    and set(points) == set(permutations(points[0])))
+        relation = real(t['task'])
+        polynomial = sp.Poly(relation.lhs-relation.rhs, x).monic()
+        if t['op'] == 'solve':
+            return complete(list(map(real, ans['roots'])))
+        intervals, ends = [], []
+        for part in ans['set'].split(' U '):
+            l, h = part[1:-1].split('; ')
+            a = -oo if l == '-inf' else real(prep(l))
+            b = oo if h == '+inf' else real(prep(h))
+            ends.extend(x for x in (a, b) if x.is_finite)
+            intervals.append((a, b, part[0] == '[', part[-1] == ']'))
+        if not complete(ends):
+            return False
+        # The roots are simple. Test an interior point in every interval and
+        # handle the endpoints separately for non-strict comparisons.
+        closed = relation.rel_op in ('<=', '>=')
+        expected = []
+        for a, b in zip([-oo] + ends, ends + [oo]):
+            sample = sp.floor(b)-1 if a == -oo else sp.ceiling(a)+1 if b == oo else (a+b)/2
+            if relation.subs(x, sample):
+                expected.append((a, b, closed and a != -oo, closed and b != oo))
+        return intervals == expected
+
+    polynomial = None
+    return ('ok', None) if check_key() else ('MISMATCH', 'cubic practice key')
+
+
 def check(t):
     op = t['op']
     ans = t.get('answer', {})
     v = Symbol(t.get('v', 'x'), real=True)
     NS[t.get('v', 'x')] = v
+    if t['id'].startswith(('gen-cubic-', 'gen-triple-cubic-')):
+        return exact_cubic_practice(t, ans)
     if t['id'].startswith(('gen-quad-work-', 'gen-quad-surd-', 'gen-quad-inverse-', 'gen-quad-reciprocal-')):
         return exact_quadratic_practice(t, v, ans)
     if t['id'].startswith('gen-base-'):

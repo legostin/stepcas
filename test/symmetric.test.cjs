@@ -68,8 +68,18 @@ test('odd powers invert once with sign, even powers keep both signs', () => {
     solve('x^7+y^5=115;x^7-y^5=-371', ['-2,3']);
     solve('x^3+y^3=8;x^3-y^3=-8', ['0,2']);
     solve('x^3+y^3=9/8;x^3-y^3=-7/8', ['1/2,1']);
-    for (const q of ['x^7-y^7=115;xy=2', 'x^3+y^3=35;x^2*y^2=36', 'x^3+y^3=3;x^3-y^3=1', 'x^3+y^3=8;2x^3+2y^3=16'])
-        assert.equal(E.solveSystem2(q).kind, 'unsupported', q);
+    const cubes = E.solveSystem2('x^3+y^3=3;x^3-y^3=1');
+    assert.equal(cubes.solutions.length, 1);
+    assert.equal(E.checkSolution('x^3+y^3=3 and x^3-y^3=1\n(cbrt(2);1)').complete, true);
+    const powers = 'x^3+y^3=35;x^2*y^2=36';
+    const result = E.solveSystem2(powers);
+    assert.equal(result.solutions.length, 4);
+    for (const lang of ['en', 'ru']) {
+        const q = powers.replace(';', lang === 'ru' ? ' и ' : ' and ');
+        assert.equal(E.checkSolution(q + '\n' + E.localize(result, lang).answer.text, { lang }).complete, true);
+        assert.equal(E.checkSolution(q + '\n(2;3), (3;2)', { lang }).checks[0].lostPairs.length, 2);
+    }
+    for (const q of ['x^7-y^7=115;xy=2', 'x^3+y^3=8;2x^3+2y^3=16']) assert.equal(E.solveSystem2(q).kind, 'unsupported', q);
 });
 
 const indexed = 'x+y=5 and xy=6\nt^2-5t+6=0\nD=25-24=1>0\nt_1=(5-sqrt(D))/2=2\nt_2=(5+sqrt(D))/2=3\n(t_1;t_2) or (t_2;t_1)';

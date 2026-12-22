@@ -208,7 +208,7 @@ test('a derived square admits both signs and nested arithmetic uses only the fix
     }
 });
 test('underdetermined, out-of-scope and malformed inputs never produce a guessed list', () => {
-    for (const task of ['x+y=1;xy=0', 'x=1;y+z=1;y+z=1', 'x^2=1;x=1;y+z=2', 'x+y+z=0;xy+xz+yz=-3;xyz=1', 'x^2+y^2+z^2=1;sin(x)=y;y=z'])
+    for (const task of ['x+y=1;xy=0', 'x=1;y+z=1;y+z=1', 'x^2=1;x=1;y+z=2', 'x+y+z=0;xy+xz+yz=-3;x^9+y^9+z^9=1', 'x^2+y^2+z^2=1;sin(x)=y;y=z'])
         assert.equal(E.solveSystem3(task).kind, 'unsupported', task);
     assert.equal(E.solveSystem3('x+y=; y+z=2;z+x=3').kind, 'invalid');
     assert.equal(E.solveSystem3(ordered, ['x', 'x', 'z']).kind, 'unsupported');
@@ -266,9 +266,11 @@ test('higher symmetric reductions consider every cubic, remove nonreal branches 
     assert.equal(sixth.steps.filter((s) => s.rule === 'triple-nonreal').length, 1);
     // 1, 2, 8 is one order, but another cubic has three irrational real
     // roots. A partial list would certify an incomplete answer.
-    const unresolved = '(x+y+z)^2=121;xy+xz+yz=26;xyz=16';
-    assert.equal(E.solveSystem3(unresolved).kind, 'unsupported');
-    assert.notEqual(review(question(unresolved) + '\n(1,2,8)').valid, true);
+    const twoCubics = '(x+y+z)^2=121;xy+xz+yz=26;xyz=16';
+    certify(twoCubics, E.solveSystem3(twoCubics), 12);
+    const order = 'x+y+z=0;xy+xz+yz=-3;xyz=1';
+    certify(order, E.solveSystem3(order), 6);
+    assert.notEqual(review(question(twoCubics) + '\n(1,2,8)').valid, true);
 });
 test('Newton identities, sign branches and product arithmetic stay local and report the first changed line', () => {
     const sixth =
@@ -325,9 +327,9 @@ test('indexed coefficients distinguish the quadratic discriminant from each cubi
         assert.equal(review(prefix + 'p_1=6', lang).kind, 'incorrect');
     }
 });
-test('all thirteen practice families have exact complete keys and copyable answers in both languages across 2340 combinations', () => {
+test('all fourteen practice families have exact complete keys and copyable answers in both languages across 2520 combinations', () => {
     const families = E.TASK_KINDS.filter((s) => s.startsWith('triple-'));
-    assert.equal(families.length, 13);
+    assert.equal(families.length, 14);
     for (const family of families)
         for (const level of [1, 2, 3])
             for (let seed = 1; seed <= 60; seed++) {

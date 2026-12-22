@@ -1,5 +1,6 @@
 // solve/polynomial — linear, quadratic and higher-degree equations, school style; «a product equals zero».
 
+import { cubicSteps, realCubic } from './cubic.js';
 import { reciprocalPolynomial } from './reciprocal.js';
 import { radicalSign } from './surd.js';
 import { Q, rootExtract, bigGcd, bigLcm } from '../core/rational.js';
@@ -746,6 +747,14 @@ function highSolve(P, ctx) {
             steps.push(partStep(eqTex(f.poly), sub, v));
         }
         return { roots, cplx, steps, numeric };
+    }
+    if (restP.degree === 3 && (ctx.domain !== 'complex' || restP.discriminant().isPos())) {
+        const result = realCubic(restP);
+        if (result) {
+            roots.push(...result.roots);
+            steps.push(...cubicSteps(result, v));
+            return { roots, cplx, steps, numeric };
+        }
     }
     const n = numericRoots(restP, ctx);
     roots.push(...n.roots);

@@ -1,5 +1,5 @@
 // solve/powerpairs — reduce repeated powers and recover each real preimage.
-import { add, freeVars, mul, neg, nodeSize, num, numValue, pow, rel, substitute, sym } from '../core/ast.js';
+import { add, fn, freeVars, mul, neg, nodeSize, num, numValue, pow, rel, substitute, sym } from '../core/ast.js';
 import { collectTerms } from '../core/expand.js';
 import { N0, N1, simpOr, sq } from './common.js';
 import { analyzePairs, distinctPairs, equalAtPair } from './pairs.js';
@@ -120,7 +120,8 @@ export function restore(axis, value) {
     if (axis.degree === 1) return [value];
     if (axis.degree % 2) {
         const q = numValue(value)?.exactRoot(axis.degree);
-        return q ? [num(q)] : null;
+        if (q) return [num(q)];
+        return axis.degree === 3 && radicalSign(value) !== null ? [fn('root', value, num(3))] : null;
     }
     const sign = radicalSign(value);
     if (sign === null) return null;

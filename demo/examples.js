@@ -2,6 +2,18 @@
 // and expects an answer with steps, so an example that stops working fails the build.
 export const EXAMPLES = {
     equation: [
+        { tag: 'Three cosines for one cubic', ru: 'Три косинуса для кубического уравнения', f: { q: 'x^3-3x=1' } },
+        { tag: 'Cardano and a pair of cube roots', ru: 'Два кубических корня по формуле Кардано', f: { q: 'x^3-3x=4' } },
+        { tag: 'Cardano with a negative radicand', ru: 'Формула Кардано с отрицательным подкоренным выражением', f: { q: 'x^3+x+1=0' } },
+        { tag: 'A cubic after a shift by one', ru: 'Сдвиг на единицу в кубическом уравнении', f: { q: 'x^3-3x^2+1=0' } },
+        { tag: 'Triple angle with a nonstandard cosine', ru: 'Тройной угол с нетабличным косинусом', f: { q: '3x^3-9x=2' } },
+        { tag: 'Scale and shift a cubic', ru: 'Сдвиг и масштаб в кубическом уравнении', f: { q: 'x^3+11x^2+26x-16=0' } },
+        { tag: 'Reflected triple angle', ru: 'Отражённый тройной угол', f: { q: 'x^3-3x=-1' } },
+        { tag: 'Cardano after dividing by two', ru: 'Формула Кардано после деления на два', f: { q: '2x^3-6x^2+8x+2=0' } },
+        { tag: 'A cubic with a square root of three', ru: 'Кубическое уравнение с корнем из трёх', f: { q: 'x^3-9x=9' } },
+        { tag: 'Cardano and the plastic number', ru: 'Формула Кардано и пластическое число', f: { q: 'x^3=x+1' } },
+        { tag: 'One linear factor and three cosines', ru: 'Один линейный множитель и три косинуса', f: { q: '(x-2)(x^3-3x-1)=0' } },
+        { tag: 'An excluded root on a cubic', ru: 'Исключённый корень кубического уравнения', f: { q: '(x^3-3x-1)/(x^3-3x-1)=0' } },
         { tag: 'Two inverse quadratics and one empty branch', ru: 'Две обратные замены и одна пустая ветвь', f: { q: 'x^4-5x^3+7x^2-10x+4=0' } },
         { tag: 'A reciprocal quartic with four roots', ru: 'Возвратное уравнение с четырьмя корнями', f: { q: 'x^4-8x^3+19x^2-16x+4=0' } },
         { tag: 'Two opposite powers with coefficient two', ru: 'Противоположные степени с коэффициентом два', f: { q: '(x+2/x)^2-5(x+2/x)+3=0' } },
@@ -99,6 +111,228 @@ export const EXAMPLES = {
         { tag: 'complex roots', f: { q: 'x^3 = 1', complex: true } },
     ],
     check: [
+        {
+            tag: 'A cubic from the shift to the last angle',
+            ru: 'Кубическое уравнение от сдвига до последнего угла',
+            f: {
+                q: 'x^3-3x^2+1=0\ns=1\nx=t+s\nt^3-3t-1=0\np=-3, q=-1\nD=81\nh=1\nt=2h*cos(phi)\n2h^3(4cos(phi)^3-3cos(phi))=-q\nk=cos(3phi)=-q/(2h^3)=1/2\ntheta=pi/9\nx_1=s+2cos(theta)\nx_2=s+2cos(theta+2pi/3)\nx_3=s+2cos(theta-2pi/3)',
+            },
+        },
+        {
+            tag: 'From two cubes to Cardano’s formula',
+            ru: 'От двух кубов к формуле Кардано',
+            f: {
+                q: 'x^3-3x=4\np=-3, q=-4\nt^3+p*t+q=0\nD=-324<0\nR=(q/2)^2+(p/3)^3=3\nt=u+v\nu*v=-p/3\nu^3+v^3=-q\nu^3*v^3=(-p/3)^3\nu^3=-q/2+sqrt(R)\nv^3=-q/2-sqrt(R)\nu=cbrt(-q/2+sqrt(R))=cbrt(2+sqrt(3))\nv=cbrt(-q/2-sqrt(R))\nx=u+v',
+            },
+        },
+        {
+            tag: 'A change of variable in the wrong direction',
+            ru: 'Неверное направление замены',
+            review: 'incorrect',
+            f: {
+                q: 'x^3-3x^2+1=0\ns=1\nx=t-s\nt^3-3t-1=0\np=-3, q=-1\nD=81\nh=1\nt=2h*cos(phi)\n2h^3(4cos(phi)^3-3cos(phi))=-q\nk=cos(3phi)=-q/(2h^3)=1/2\ntheta=pi/9\nx_1=s+2cos(theta)\nx_2=s+2cos(theta+2pi/3)\nx_3=s+2cos(theta-2pi/3)',
+            },
+        },
+        {
+            tag: 'A sign after removing the square term',
+            ru: 'Ошибка знака после устранения квадратного члена',
+            review: 'incorrect',
+            f: {
+                q: 'x^3-3x^2+1=0\ns=1\nx=t+s\nt^3+3t-1=0\np=-3, q=-1\nD=81\nh=1\nt=2h*cos(phi)\n2h^3(4cos(phi)^3-3cos(phi))=-q\nk=cos(3phi)=-q/(2h^3)=1/2\ntheta=pi/9\nx_1=s+2cos(theta)\nx_2=s+2cos(theta+2pi/3)\nx_3=s+2cos(theta-2pi/3)',
+            },
+        },
+        {
+            tag: 'A missing coefficient of the triple angle',
+            ru: 'Потерянный коэффициент в тройном угле',
+            review: 'incorrect',
+            f: {
+                q: 'x^3-3x^2+1=0\ns=1\nx=t+s\nt^3-3t-1=0\np=-3, q=-1\nD=81\nh=1\nt=2h*cos(phi)\n2h^3(3cos(phi)^3-3cos(phi))=-q\nk=cos(3phi)=-q/(2h^3)=1/2\ntheta=pi/9\nx_1=s+2cos(theta)\nx_2=s+2cos(theta+2pi/3)\nx_3=s+2cos(theta-2pi/3)',
+            },
+        },
+        {
+            tag: 'A double angle in place of the triple angle',
+            ru: 'Двойной угол вместо тройного',
+            review: 'incorrect',
+            f: {
+                q: 'x^3-3x^2+1=0\ns=1\nx=t+s\nt^3-3t-1=0\np=-3, q=-1\nD=81\nh=1\nt=2h*cos(phi)\n2h^3(4cos(phi)^3-3cos(phi))=-q\nk=cos(2phi)=-q/(2h^3)=1/2\ntheta=pi/9\nx_1=s+2cos(theta)\nx_2=s+2cos(theta+2pi/3)\nx_3=s+2cos(theta-2pi/3)',
+            },
+        },
+        {
+            tag: 'The wrong product in Cardano’s formula',
+            ru: 'Неверное произведение в формуле Кардано',
+            review: 'incorrect',
+            f: {
+                q: 'x^3-3x=4\np=-3, q=-4\nt^3+p*t+q=0\nD=-324<0\nR=(q/2)^2+(p/3)^3=3\nt=u+v\nu*v=p/3\nu^3+v^3=-q\nu^3*v^3=(-p/3)^3\nu^3=-q/2+sqrt(R)\nv^3=-q/2-sqrt(R)\nu=cbrt(-q/2+sqrt(R))=cbrt(2+sqrt(3))\nv=cbrt(-q/2-sqrt(R))\nx=u+v',
+            },
+        },
+        {
+            tag: 'The same radicand twice in Cardano’s formula',
+            ru: 'Дважды одно подкоренное выражение в формуле Кардано',
+            review: 'incorrect',
+            f: {
+                q: 'x^3-3x=4\np=-3, q=-4\nt^3+p*t+q=0\nD=-324<0\nR=(q/2)^2+(p/3)^3=3\nt=u+v\nu*v=-p/3\nu^3+v^3=-q\nu^3*v^3=(-p/3)^3\nu^3=-q/2+sqrt(R)\nv^3=-q/2+sqrt(R)\nu=cbrt(-q/2+sqrt(R))=cbrt(2+sqrt(3))\nv=cbrt(-q/2-sqrt(R))\nx=u+v',
+            },
+        },
+        {
+            tag: 'Before and after making a cubic monic',
+            ru: 'Дискриминанты до и после нормировки кубического уравнения',
+            f: {
+                q: '2x^3-6x=2\nD_0=1296\ns=0\np=-3, q=-1\nD=-4p^3-27q^2=81>0\nR=-D/108=-3/4\nh=sqrt(-p/3)=1\nk=-q/(2h^3)=1/2\ntheta=acos(k)/3=pi/9\nx_1=2h*cos(theta)\nx_2=2h*cos(theta+2pi/3)\nx_3=2h*cos(theta-2pi/3)',
+            },
+        },
+        {
+            tag: 'Recover both points after a fixed first root',
+            ru: 'Две точки для каждого фиксированного корня',
+            f: {
+                q: 'x+y+z=3 and xy+xz+yz=0 and xyz=-1\nt^3-3t^2+1=0\ns=1\nt=r+s\nr^3-3r-1=0\nr_1=2cos(pi/9)\nr_2=-2cos(2pi/9)\nr_3=-2cos(4pi/9)\nt_1=s+r_1, t_2=s+r_2, t_3=s+r_3\nx=t_1:\n  (t_2;t_3) or (t_3;t_2)\n\nx=t_2:\n  (t_1;t_3) or (t_3;t_1)\n\nx=t_3:\n  (t_1;t_2) or (t_2;t_1)',
+            },
+        },
+        {
+            tag: 'Find all three angles of a cubic',
+            ru: 'Находим все три угла в кубическом уравнении',
+            f: {
+                q: 'x^3-3x=1\ns=0\np=-3, q=-1\nD=-4p^3-27q^2=81>0\nR=-D/108=-3/4\nh=sqrt(-p/3)=1\nk=-q/(2h^3)=1/2\ntheta=acos(k)/3=pi/9\nx_1=2h*cos(theta)\nx_2=2h*cos(theta+2pi/3)\nx_3=2h*cos(theta-2pi/3)',
+            },
+        },
+        {
+            tag: 'Cardano step by step',
+            ru: 'Формула Кардано по шагам',
+            f: { q: 'x^3-3x=4\np=-3, q=-4\nD=-324<0\nR=(q/2)^2+(p/3)^3=3\nu=cbrt(-q/2+sqrt(R))=cbrt(2+sqrt(3))\nv=cbrt(-q/2-sqrt(R))\nx=u+v' },
+        },
+        {
+            tag: 'A cubic shift and three indexed roots',
+            ru: 'Сдвиг и три корня с индексами',
+            f: { q: 'x^3-3x^2+1=0\ns=1\np=-3, q=-1\nD=81\nh=1\nk=1/2\ntheta=pi/9\nx_1=s+2cos(theta)\nx_2=s+2cos(theta+2pi/3)\nx_3=s+2cos(theta-2pi/3)' },
+        },
+        {
+            tag: 'Three cubic boundaries and two intervals',
+            ru: 'Три границы кубического неравенства и два промежутка',
+            f: { q: 'x^3-3x>1\np=-3, q=-1\nD=81\ntheta=pi/9\nx_1=-2cos(2pi/9), x_2=-2cos(4pi/9), x_3=2cos(pi/9)\n(x_1;x_2) U (x_3;+inf)' },
+        },
+        {
+            tag: 'From three cosines to six orders',
+            ru: 'От трёх косинусов к шести перестановкам',
+            f: {
+                q: 'x+y+z=0 and xy+xz+yz=-3 and xyz=1\nt^3-3t-1=0\np=-3, q=-1\nD=-4p^3-27q^2=81\nh=1\nk=1/2\ntheta=acos(k)/3=pi/9\nt_1=2cos(theta)\nt_2=2cos(theta+2pi/3)\nt_3=2cos(theta-2pi/3)\n(t_1,t_2,t_3) or (t_1,t_3,t_2) or (t_2,t_1,t_3) or (t_2,t_3,t_1) or (t_3,t_1,t_2) or (t_3,t_2,t_1)',
+            },
+        },
+        {
+            tag: 'Cardano with opposite signs',
+            ru: 'Разные знаки в формуле Кардано',
+            f: { q: 'x^3+3x=6\np=3, q=-6\nD=-1080\nR=-D/108=10\nu=cbrt(3+sqrt(10))\nw=cbrt(3-sqrt(10))\nx=u+w' },
+        },
+        {
+            tag: 'A negative cube root after shifting',
+            ru: 'Отрицательный кубический корень после сдвига',
+            f: { q: 'x^3-3x^2+6x-10=0\ns=1\np=3, q=-6\nR=10\nu=cbrt(3-sqrt(R))\nv=cbrt(3+sqrt(R))\nx=s+u+v' },
+        },
+        {
+            tag: 'The principal third of an inverse angle',
+            ru: 'Треть главного значения арккосинуса',
+            f: {
+                q: '3x^3-9x=2\ns=0\np=-3, q=-2/3\nD=-4p^3-27q^2=96>0\nR=-D/108=-8/9\nh=sqrt(-p/3)=1\nk=-q/(2h^3)=1/3\ntheta=acos(k)/3\nx_1=2h*cos(theta)\nx_2=2h*cos(theta+2pi/3)\nx_3=2h*cos(theta-2pi/3)',
+            },
+        },
+        {
+            tag: 'Separate indices before and after a cubic shift',
+            ru: 'Отдельные индексы до и после сдвига',
+            f: { q: 'x^3-3x^2+1=0\ns=1\nx=t+s\nt^3-3t-1=0\nt_1=2cos(pi/9), t_2=-2cos(2pi/9), t_3=-2cos(4pi/9)\nx_1=s+t_1\nx_2=s+t_2\nx_3=s+t_3' },
+        },
+        {
+            tag: 'Three intersections by substitution',
+            ru: 'Три пересечения после подстановки',
+            f: { q: 'y=x^3 and y=3x+1\n1) x^3=3x+1\n(-2cos(2pi/9);1-6cos(2pi/9)) or (-2cos(4pi/9);1-6cos(4pi/9)) or (2cos(pi/9);1+6cos(pi/9))' },
+        },
+        { tag: 'One cube root and an integer', ru: 'Один кубический корень и целое число', f: { q: 'x^3+y^3=3 and x^3-y^3=1\n(cbrt(2);1)' } },
+        {
+            tag: 'Two Cardano terms in reverse order',
+            ru: 'Слагаемые формулы Кардано в обратном порядке',
+            f: { q: 'x^3-3x=4\np=-3, q=-4\nD=-324<0\nR=(q/2)^2+(p/3)^3=3\nv=cbrt(-q/2+sqrt(R))=cbrt(2+sqrt(3))\nu=cbrt(-q/2-sqrt(R))\nx=v+u' },
+        },
+        {
+            tag: 'A wrong principal angle',
+            ru: 'Ошибка при выборе главного угла',
+            review: 'incorrect',
+            f: {
+                q: 'x^3-3x=1\ns=0\np=-3, q=-1\nD=-4p^3-27q^2=81>0\nR=-D/108=-3/4\nh=sqrt(-p/3)=1\nk=-q/(2h^3)=1/2\ntheta=acos(k)/3=pi/8\nx_1=2h*cos(theta)\nx_2=2h*cos(theta+2pi/3)\nx_3=2h*cos(theta-2pi/3)',
+            },
+        },
+        {
+            tag: 'The sign inside the second cube root',
+            ru: 'Ошибка знака во втором кубическом корне',
+            review: 'incorrect',
+            f: { q: 'x^3-3x=4\np=-3, q=-4\nD=-324<0\nR=(q/2)^2+(p/3)^3=3\nu=cbrt(-q/2+sqrt(R))=cbrt(2+sqrt(3))\nv=cbrt(-q/2+sqrt(R))\nx=u+v' },
+        },
+        {
+            tag: 'The same cosine under two indices',
+            ru: 'Один косинус под двумя индексами',
+            review: 'incorrect',
+            f: {
+                q: 'x^3-3x=1\ns=0\np=-3, q=-1\nD=-4p^3-27q^2=81>0\nR=-D/108=-3/4\nh=sqrt(-p/3)=1\nk=-q/(2h^3)=1/2\ntheta=acos(k)/3=pi/9\nx_1=2h*cos(theta)\nx_2=2h*cos(theta+2pi/3)\nx_3=2h*cos(theta+2pi/3)',
+            },
+        },
+        {
+            tag: 'A correct sign but the wrong cubic discriminant',
+            ru: 'Знак верный, дискриминант кубического уравнения неверен',
+            review: 'incorrect',
+            f: {
+                q: 'x^3-3x=1\ns=0\np=-3, q=-1\nD=-4p^3-27q^2=82>0\nR=-D/108=-3/4\nh=sqrt(-p/3)=1\nk=-q/(2h^3)=1/2\ntheta=acos(k)/3=pi/9\nx_1=2h*cos(theta)\nx_2=2h*cos(theta+2pi/3)\nx_3=2h*cos(theta-2pi/3)',
+            },
+        },
+        {
+            tag: 'A shift in the wrong direction',
+            ru: 'Сдвиг в неверную сторону',
+            review: 'incorrect',
+            f: { q: 'x^3-3x^2+1=0\ns=-1\np=-3, q=-1\nD=81\nh=1\nk=1/2\ntheta=pi/9\nx_1=s+2cos(theta)\nx_2=s+2cos(theta+2pi/3)\nx_3=s+2cos(theta-2pi/3)' },
+        },
+        {
+            tag: 'A cubic root changed beyond display precision',
+            ru: 'Ошибка за пределами точности экрана',
+            review: 'incorrect',
+            f: {
+                q: 'x^3-3x=1\ns=0\np=-3, q=-1\nD=-4p^3-27q^2=81>0\nR=-D/108=-3/4\nh=sqrt(-p/3)=1\nk=-q/(2h^3)=1/2\ntheta=acos(k)/3=pi/9\nx_1=2h*cos(theta)\nx_2=2h*cos(theta+2pi/3)+1/10^25\nx_3=2h*cos(theta-2pi/3)',
+            },
+        },
+        {
+            tag: 'The third real root is missing',
+            ru: 'Потерян третий действительный корень',
+            review: 'incorrect',
+            f: { q: 'x^3-3x=1\nx=2cos(pi/9) or x=-2cos(2pi/9)' },
+        },
+        {
+            tag: 'An endpoint belongs to the wrong interval',
+            ru: 'Включили лишнюю границу',
+            review: 'incorrect',
+            f: { q: 'x^3-3x>1\np=-3, q=-1\nD=81\ntheta=pi/9\nx_1=-2cos(2pi/9), x_2=-2cos(4pi/9), x_3=2cos(pi/9)\n[x_1;x_2) U (x_3;+inf)' },
+        },
+        {
+            tag: 'Five of six orders',
+            ru: 'Пять перестановок из шести',
+            review: 'incorrect',
+            f: {
+                q: 'x+y+z=0 and xy+xz+yz=-3 and xyz=1\nt^3-3t-1=0\np=-3, q=-1\nD=-4p^3-27q^2=81\nh=1\nk=1/2\ntheta=acos(k)/3=pi/9\nt_1=2cos(theta)\nt_2=2cos(theta+2pi/3)\nt_3=2cos(theta-2pi/3)\n(t_1,t_2,t_3) or (t_1,t_3,t_2) or (t_2,t_1,t_3) or (t_2,t_3,t_1) or (t_3,t_1,t_2)',
+            },
+        },
+        {
+            tag: 'A rounded answer for an exact cubic',
+            ru: 'Округлённый ответ в точном уравнении',
+            review: 'incorrect',
+            f: { q: 'x^3+x+1=0\nx=-0.6823278038280193' },
+        },
+        {
+            tag: 'A lost sign in the triple-angle formula',
+            ru: 'Потерянный знак в формуле тройного угла',
+            review: 'incorrect',
+            f: {
+                q: 'x^3-3x=1\ns=0\np=-3, q=-1\nD=-4p^3-27q^2=81>0\nR=-D/108=-3/4\nh=sqrt(-p/3)=1\nk=q/(2h^3)=1/2\ntheta=acos(k)/3=pi/9\nx_1=2h*cos(theta)\nx_2=2h*cos(theta+2pi/3)\nx_3=2h*cos(theta-2pi/3)',
+            },
+        },
+        {
+            tag: 'The factor in the cosine is missing',
+            ru: 'Пропущен множитель перед косинусом',
+            review: 'incorrect',
+            f: { q: 'x^3-3x^2+1=0\ns=1\np=-3, q=-1\nD=81\nh=1\nk=1/2\ntheta=pi/9\nx_1=s+cos(theta)\nx_2=s+2cos(theta+2pi/3)\nx_3=s+2cos(theta-2pi/3)' },
+        },
         {
             tag: 'Keep one cubic and discard the other',
             ru: 'Принимаем один набор корней и исключаем другой',
@@ -2821,6 +3055,12 @@ export const EXAMPLES = {
         { tag: 'interval', f: { q: '-1 < 2x + 3 <= 7\n-4 < 2x <= 4\n-2 < x <= 2\n(-2; 2]' } },
     ],
     inequality: [
+        { tag: 'Cubic sign chart with three open ends', ru: 'Кубическое неравенство с тремя открытыми границами', f: { q: 'x^3-3x>1' } },
+        { tag: 'Closed ends after the cubic shift', ru: 'Включаем границы после сдвига кубической функции', f: { q: 'x^3-3x^2+1<=0' } },
+        { tag: 'Cardano in an inequality', ru: 'Формула Кардано в неравенстве', f: { q: 'x^3+x+1>=0' } },
+        { tag: 'Reverse the sign of a cubic', ru: 'Обратный знак кубического неравенства', f: { q: '-x^3+3x+1>=0' } },
+        { tag: 'One pole between cubic roots', ru: 'Один полюс между корнями кубического уравнения', f: { q: '(x^3-3x-1)/x>0' } },
+        { tag: 'A cubic in the denominator', ru: 'Кубический трёхчлен в знаменателе', f: { q: '1/(x^3-3x-1)<=0' } },
         { tag: 'Two zeros from a reciprocal substitution', ru: 'Два нуля после возвратной замены', f: { q: 'x^4-5x^3+7x^2-10x+4<=0' } },
         { tag: 'Four irrational boundaries', ru: 'Четыре иррациональные границы', f: { q: 'x^4-5x^3+x^2+10x+4<=0' } },
         { tag: 'A double zero splits the open interval', ru: 'Двойной нуль разделяет открытый промежуток', f: { q: 'x^4-10x^3+32x^2-40x+16<0' } },
@@ -2962,6 +3202,22 @@ export const EXAMPLES = {
         { tag: 'radical', f: { q: 'sqrt(x + 2) > x' } },
     ],
     system: [
+        { tag: 'Six orders of three cosines', ru: 'Шесть перестановок трёх косинусов', f: { q: 'x+y+z=0\nxy+xz+yz=-3\nxyz=1' } },
+        {
+            tag: 'Six rational and six irrational triples',
+            ru: 'Шесть рациональных и шесть иррациональных троек',
+            f: { q: '(x+y+z)^2=121\nxy+xz+yz=26\nxyz=16' },
+        },
+        { tag: 'A cubic curve meets a line three times', ru: 'Три пересечения кубической кривой с прямой', f: { q: 'y=x^3\ny=3x+1' } },
+        { tag: 'A unique intersection by Cardano', ru: 'Единственное пересечение по формуле Кардано', f: { q: 'y=x^3\ny=x+1' } },
+        {
+            tag: 'Three real roots from two power sums',
+            ru: 'Три действительных корня из двух сумм степеней',
+            f: { q: 'x+y+z=0\nx^2+y^2+z^2=6\nx^3+y^3+z^3=3' },
+        },
+        { tag: 'The inverse cosine in each coordinate', ru: 'Арккосинус в каждой координате', f: { q: 'x+y+z=0\nxy+xz+yz=-4\nxyz=2' } },
+        { tag: 'A real cube root in one coordinate', ru: 'Кубический корень в одной координате', f: { q: 'x^3+y^3=3\nx^3-y^3=1' } },
+        { tag: 'A cubic with two translated coordinates', ru: 'Кубическое уравнение и две сдвинутые координаты', f: { q: 'x^3-3x=1\ny=x+1\nz=x-1' } },
         { tag: 'Newton sums to degree six', ru: 'Суммы Ньютона до шестой степени', f: { q: 'x+y+z=6\nx^2+y^2+z^2=14\nx^6+y^6+z^6=794' } },
         { tag: 'An eighth power sum', ru: 'Сумма восьмых степеней', f: { q: 'x+y+z=6\nx^2+y^2+z^2=14\nx^8+y^8+z^8=6818' } },
         { tag: 'Forty-eight signed orders', ru: 'Сорок восемь троек со знаками', f: { q: 'x^2+y^2+z^2=14\nx^4+y^4+z^4=98\nx^6+y^6+z^6=794' } },

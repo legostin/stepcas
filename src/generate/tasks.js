@@ -1050,6 +1050,65 @@ function sumTail(v) {
     return v === 0 ? '' : v > 0 ? ' + ' + v : ' - ' + -v;
 }
 
+// Start with a cubic in t whose exact roots are known, then set x=s+ht.
+// Reflecting t negates the constant term and reverses the ordered key.
+function cubicPractice(g, level, kind) {
+    const single = kind === 'cardano' || ((kind === 'signs' || kind === 'line') && level === 1);
+    const reflection = g.pick([-1, 1]);
+    const s = level === 1 ? 0 : g.nz(-7, 7);
+    const h = level === 3 ? 3 * g.int(1, 3) : g.int(1, 8);
+    const p = single && level === 3 ? 3 : -3;
+    const B = single ? g.pick([3, 4, 5, 6, 8, 10]) : null;
+    const p1 = p * h * h,
+        c = -reflection * (single ? 2 * B * h ** 3 : level === 3 ? (2 * h ** 3) / 3 : h ** 3);
+    const coeffs = [1, -3 * s, 3 * s * s + p1, c - s ** 3 - p1 * s];
+    const lhs = poly(coeffs);
+    let keys;
+    if (single) {
+        const radical = 'sqrt(' + (B * B + (p === 3 ? 1 : -1)) + ')';
+        keys = ['cbrt(' + B + '+' + radical + ')+cbrt(' + B + '-' + radical + ')'];
+    } else if (level === 3) {
+        keys = ['+2*pi', '-2*pi', ''].map((shift) => '2*cos((acos(1/3)' + shift + ')/3)');
+    } else {
+        keys = ['-2*cos(2*pi/9)', '-2*cos(4*pi/9)', '2*cos(pi/9)'];
+    }
+    if (reflection < 0) keys.reverse();
+    const roots = keys.map((k) => (s ? s + (reflection < 0 ? ' - ' : ' + ') : reflection < 0 ? '-' : '') + h + '*(' + k + ')');
+    if (kind === 'signs') {
+        const outer = g.pick([true, false]);
+        const closed = g.pick([true, false]);
+        const op = (outer ? '>' : '<') + (closed ? '=' : '');
+        const L = closed ? '[' : '(',
+            R = closed ? ']' : ')';
+        const [x, y, z] = roots;
+        const intervals = outer
+            ? single
+                ? [L + x + '; +inf)']
+                : [L + x + '; ' + y + R, L + z + '; +inf)']
+            : single
+              ? ['(-inf; ' + x + R]
+              : ['(-inf; ' + x + R, L + y + '; ' + z + R];
+        return { op: 'ineq', task: lhs + ' ' + op + ' 0', answer: { set: setText(intervals) }, prompt: msg('generate.tasks.solve_inequality') };
+    }
+    if (kind === 'line') {
+        const a = g.nz(-4, 4),
+            b = g.nz(-5, 5);
+        return pairTask(
+            'y = ' + poly([a, b]) + '; y = ' + poly([1, -3 * s, coeffs[2] + a, coeffs[3] + b]),
+            roots.map((x) => [x, a + '*(' + x + ')' + (b < 0 ? '' : '+') + b]),
+        );
+    }
+    if (kind === 'triple') {
+        const points = [];
+        for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) if (i !== j) points.push([roots[i], roots[j], roots[3 - i - j]]);
+        const rows = ['x+y+z = ' + 3 * s, 'xy+xz+yz = ' + coeffs[2], 'xyz = ' + -coeffs[3]];
+        if (level === 2) rows[1] = 'x^2+y^2+z^2 = ' + (9 * s * s - 2 * coeffs[2]);
+        if (level === 3) rows[2] = 'x^3+y^3+z^3 = ' + (27 * s ** 3 - 9 * s * coeffs[2] - 3 * coeffs[3]);
+        return { ...pairTask(rows.join('; '), points), vars: ['x', 'y', 'z'] };
+    }
+    return { op: 'solve', task: lhs + ' = 0', answer: { roots }, prompt: SOLVE };
+}
+
 const GEN = {
     'linear-eq'(g, level) {
         const r = level >= 3 ? q(g.nz(-9, 9)).div(q(g.pick([2, 3, 4, 5]))) : q(g.int(-9, 9));
@@ -2116,6 +2175,11 @@ const GEN = {
     'triple-mixed-system': (g, level) => symmetricTask(g, level, 'mixed'),
     'triple-signs-system': (g, level) => symmetricTask(g, level, 'signs'),
     'triple-even-system': (g, level) => symmetricTask(g, level, 'even'),
+    'cubic-cardano-eq': (g, level) => cubicPractice(g, level, 'cardano'),
+    'cubic-angle-eq': (g, level) => cubicPractice(g, level, 'angle'),
+    'cubic-ineq': (g, level) => cubicPractice(g, level, 'signs'),
+    'cubic-system': (g, level) => cubicPractice(g, level, 'line'),
+    'triple-cubic-system': (g, level) => cubicPractice(g, level, 'triple'),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

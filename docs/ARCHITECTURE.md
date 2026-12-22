@@ -237,7 +237,7 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   until the student has ruled out every extra pair. `solve/pairs.js` eliminates variables in polynomial systems
   and checks each pair against both equations. When that fails, `solve/powerpairs.js` proposes
   rational centers from leading coefficients and re-expands the translated polynomials. It tries
-  even powers and unshifted odd powers with rational inverses. It sends the reduced equations through the same direct
+  even powers, unshifted cubes and higher unshifted odd powers with rational inverses. It sends the reduced equations through the same direct
   elimination once. A single equation may require an even power to remove a signed factor.
   The inverse substitution enumerates all real signs, verifies the original polynomial equations
   and hands the surviving pairs back to the domain checker. Independently, `bench/verify.py`
@@ -288,9 +288,22 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   and compares pairs in the original variables. For isolated logarithms of products
   or quotients, direct inversion preserves negative factors. A product can only be split
   into logs when the individual arguments have already been proved positive.
-  `solve/surd.js` represents constants using nested real
-  square roots and compares opposite signs by reducing to earlier radicals. Over-budget comparisons
-  give no verdict. `solve/elimination.js` explains each branch of the substitution and
+  `solve/cubic.js` removes the quadratic term, computes the monic discriminant and
+  constructs real expressions by Cardano or the triple-angle identity. It checks the
+  residual and the order of the three real roots exactly. If direct evaluation suffers
+  cancellation, the derivative and a rational sign test locate the requested root
+  among the finite floating-point values. The sign chart uses multiplicities at
+  roots and poles, so even an interval narrower than one floating-point step has a sign.
+  `solve/cubicwork.js` tracks the checked shift, auxiliary parameters and root indices
+  separately from the original equation, inequality or system.
+  `solve/surd.js` uses nested real quadratic and cubic extensions. Each level has
+  coefficients in earlier levels. `solve/cubicfield.js` reduces products using
+  `r³=mr+d`. For a real cube root, `m=0` and a norm with a separate equal-term
+  check gives the sign. For a triple angle, the largest root of `r³-3r-d` lies
+  in `(1,2)` for `|d|<2`. A signed remainder sequence for the cubic and its
+  derivative times the value being tested gives the sign at that root. The other
+  two branches share the same generator and one square root. Undefined or
+  over-budget comparisons give no verdict. `solve/elimination.js` explains each branch of the substitution and
   displays the rejected candidates. The system solver and checker share this exact analysis.
   `solve/logorder.js` records restrictions on bases, arguments and denominators
   before cancellation. Both real equation and inequality solvers use it. For

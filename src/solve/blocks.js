@@ -2,6 +2,7 @@
 
 import { eachLanguage, inLanguage, msg, wordsPattern } from '../i18n/index.js';
 import { coefficientCase, tripleLine } from './triplework.js';
+import { cubicLine } from './cubicwork.js';
 import { quadraticLine } from './quadraticwork.js';
 import { excludedCase, exclusionLine, vietaLine } from './vietawork.js';
 import { definitionOf } from './bindings.js';
@@ -193,7 +194,7 @@ export function readWork(items, ctx, compare) {
                 ...previous.quadratic?.constants,
                 ...previous.quadratic?.assigned,
             };
-        const q = previous?.quadratic;
+        const q = previous?.quadratic ?? previous?.depressed;
         if (q) return { ...scope.names, ...q.constants, ...q.assigned };
         const roots = previous?.auxiliary?.assigned;
         return roots ? { ...scope.names, ...roots } : scope.names;
@@ -226,8 +227,18 @@ export function readWork(items, ctx, compare) {
         return current;
     }
     function cases(items, base, scope, next) {
-        if (base.auxiliary?.assigned || base.quadratic || base.cubic)
-            scope = { ...scope, names: { ...scope.names, ...base.auxiliary?.assigned, ...base.quadratic?.assigned, ...base.cubic?.assigned } };
+        if (base.auxiliary?.assigned || base.quadratic || base.cubic || base.depressed)
+            scope = {
+                ...scope,
+                names: {
+                    ...scope.names,
+                    ...base.auxiliary?.assigned,
+                    ...base.depressed?.constants,
+                    ...base.depressed?.assigned,
+                    ...base.quadratic?.assigned,
+                    ...base.cubic?.assigned,
+                },
+            };
         const headers = [];
         const ends = [];
         let issue = false;
@@ -310,6 +321,7 @@ export function readWork(items, ctx, compare) {
             const fact =
                 !item.header &&
                 ((!scope.part && ctx.vars?.length === 3 ? tripleLine(item.value, previous, ctx, scope.names) : null) ??
+                    (!scope.part ? cubicLine(item.value, previous, ctx, scope) : null) ??
                     quadraticLine(item.value, previous, ctx, scope) ??
                     (!scope.part && vietaLine(item.value, previous, ctx, scope.names)));
             if (fact) {

@@ -28,6 +28,7 @@ function isolated(n) {
 
 // Look at the student's notation. The engine knows the set even for a completely unsolved equation.
 function explicit(row) {
+    if (row.depressed) return row.depressed.finished ?? false;
     if (row.quadratic) return row.quadratic.finished;
     if (row.definition || row.using || row.domainClaim || row.caseAssumption || row.limited) return false;
     if (row.branches) return row.branches.every(explicit);
@@ -41,6 +42,7 @@ function explicit(row) {
 }
 
 export function completed(row, vars) {
+    if (row.depressed) return row.depressed.finished ?? false;
     if (row.quadratic) return row.quadratic.finished;
     if (
         row.productClaim ||
@@ -123,6 +125,10 @@ function suggest(n) {
     if (nodeSome(n, (x) => x.type === 'pow' && numValue(x.exp)?.eq(4))) {
         const hint = reciprocalHint(n, v);
         if (hint) return hint;
+    }
+    if (v && nodeSome(n, (t) => t.type === 'pow' && numValue(t.exp)?.eq(3))) {
+        const p = Poly.fromNode(rel('=', n.lhs, n.rhs), v);
+        if (p?.degree === 3 && !p.rationalRoots().length) return msg('solve.cubic.start');
     }
     const change = quadraticSubstitution(n);
     if (change) return change;
@@ -240,6 +246,18 @@ export function nextHint(row, pending) {
     const triple = Object.keys(row.system?.pairs?.[0] ?? {}).length === 3;
     if (pending && triple) return msg('solve.triples.verify');
     if (pending) return msg(row.system ? 'solve.student.hint.verifyPairs' : 'solve.student.hint.verify');
+    if (row.depressed) {
+        const { all, assigned, constants, R, terms } = row.depressed;
+        if (all) return msg('solve.cubic.interval');
+        if (Object.keys(assigned).length) return msg('solve.cubic.next');
+        if (Object.keys(row.depressed.shifted).length === (row.depressed.D.isPos() ? 3 : 1)) return msg('solve.cubic.applyShift');
+        if (constants.theta) return msg('solve.cubic.anglesNext');
+        if (Object.keys(terms).length) return msg(Object.keys(terms).length === 2 ? 'solve.cubic.addTerms' : 'solve.cubic.otherTerm');
+        if (R.isZero()) return msg('solve.cubic.repeated');
+        if (constants.D || constants.Delta || constants.R || constants.h || constants.k)
+            return msg(R.isPos() ? 'solve.cubic.useCubes' : 'solve.cubic.useAngles');
+        return msg('solve.cubic.parameterOk');
+    }
     if (row.quadratic) {
         const q = row.quadratic;
         if (q.coefficient && q.all) return msg('solve.triples.testCandidates');

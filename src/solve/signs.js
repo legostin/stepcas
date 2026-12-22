@@ -10,7 +10,7 @@ import { radicalSign } from './surd.js';
 import { IntervalSet, endOf } from './intervals.js';
 import { solveAnyPoly } from './polynomial.js';
 import { polyLcm } from './rational.js';
-import { mergeRoots, sameRoot } from './roots.js';
+import { cmpRoots, mergeRoots, sameRoot } from './roots.js';
 
 // ---------------------------------------------------------------- sign charts (the method of intervals)
 
@@ -52,14 +52,6 @@ export function realRootsMult(P, v) {
     return mergeRoots(out, true);
 }
 
-function testPoint(a, b) {
-    if (a === null && b === null) return Q.ZERO;
-    if (a === null) return Q.of(Math.floor(b.approx) - 1);
-    if (b === null) return Q.of(Math.ceil(a.approx) + 1);
-    const m = (a.approx + b.approx) / 2;
-    return Q.of(Number(m.toPrecision(15)).toString());
-}
-
 /** Sign chart of N/L: {points: [{node, approx, kind, mN, mL, approxOnly}], signs: [+1|-1, …]} */
 export function chartOf(N, L, v) {
     const zn = realRootsMult(N, v);
@@ -71,14 +63,16 @@ export function chartOf(N, L, v) {
         if (p) p.mL = r.mult;
         else pts.push({ node: r.node, approx: r.approx, approxOnly: r.approxOnly, mN: 0, mL: r.mult });
     }
-    pts.sort((a, b) => a.approx - b.approx);
-    const signs = [];
-    for (let k = 0; k <= pts.length; k++) {
-        const t = testPoint(k ? pts[k - 1] : null, k < pts.length ? pts[k] : null);
-        const a = N.evalAt(t).sign();
-        const b = L ? L.evalAt(t).sign() : 1;
-        signs.push(a * b);
+    pts.sort(cmpRoots);
+    // A floating-point midpoint may equal one of two distinct roots. Moving
+    // from right to left, only an odd combined multiplicity changes the sign.
+    let sign = N.lead.sign() * (L ? L.lead.sign() : 1);
+    const signs = [sign];
+    for (let i = pts.length - 1; i >= 0; i--) {
+        if (sign && (pts[i].mN + pts[i].mL) % 2) sign = -sign;
+        signs.push(sign);
     }
+    signs.reverse();
     for (const p of pts) p.kind = p.mL > 0 ? 'pole' : 'zero';
     return { points: pts, signs };
 }

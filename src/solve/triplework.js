@@ -75,7 +75,7 @@ function invariant(rows, plan, active, ctx, alternatives) {
             const env = possible[i];
             const hasAxes = freeVars(n).some((v) => ctx.vars.includes(v));
             for (const point of hasAxes && part.pairs.length ? part.pairs : [{}]) {
-                const check = checkChain(items, operations(n), { ...point, ...active.assigned, ...env });
+                const check = checkChain(items, operations(n), { ...point, ...active.constants, ...active.assigned, ...env });
                 if (check.ok === null) return unknown();
                 if (!check.ok) {
                     const key = discriminant ? 'wrongDiscriminant' : constant ? 'wrongValue' : 'wrongIdentity';
@@ -325,6 +325,9 @@ export function tripleLine(input, previous, ctx, names) {
             result = invariant(rows, plan, active, ctx, or.test(input) || (rows.length > 1 && /±|\\pm/.test(input)));
         } else if (single && active.name && (label === active.name || label?.startsWith(active.name + '_'))) {
             const indexed = label !== active.name;
+            // The shift of the auxiliary variable is a polynomial identity,
+            // not an assertion that the new letter is a constant root.
+            if (!indexed && rows.length === 1 && rows[0].rhs && freeVars(rows[0].rhs).includes(active.name === 't' ? 'r' : 't')) return null;
             if ((indexed && or.test(input)) || (!indexed && and.test(input))) result = unknown();
             else result = roots(rows, single, active, indexed);
         } else if (single && rows.length === 1) {

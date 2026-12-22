@@ -59,10 +59,10 @@ test('combineFractions builds the least common denominator from factored denomin
 });
 
 test('numeric roots print as decimals with ≈ in checks and answers', () => {
-    const s = E.solveEquation('x^3 - 2x - 5 = 0');
-    assert.equal(texOf(s.answer.tex), 'x \\approx 2{,}0946');
-    assert.equal(texOf(s.check[0].tex, 'ru'), '(2{,}0946)^{3} - 2 \\cdot 2{,}0946 - 5 \\approx 0\\ \\checkmark');
-    assert.equal(texOf(s.check[0].tex, 'en'), '(2.0946)^{3} - 2 \\cdot 2.0946 - 5 \\approx 0\\ \\checkmark');
+    const s = E.solveEquation('x^5 - x - 1 = 0');
+    assert.equal(texOf(s.answer.tex), 'x \\approx 1{,}1673');
+    assert.equal(texOf(s.check[0].tex, 'ru'), '(1{,}1673)^{5} - 1{,}1673 - 1 \\approx 0\\ \\checkmark');
+    assert.equal(texOf(s.check[0].tex, 'en'), '(1.1673)^{5} - 1.1673 - 1 \\approx 0\\ \\checkmark');
     for (const c of s.check) assert.ok(!/\d{8}/.test(texOf(c.tex, 'ru')), texOf(c.tex, 'ru'));
     const e = E.solveEquation('e^x = 3 - x');
     assert.ok(!/\d{8}/.test(texOf(e.check[0].tex, 'ru')));

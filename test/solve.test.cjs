@@ -304,11 +304,11 @@ const POLY = [
 for (const [eq, roots] of POLY) test(`polynomial: ${eq}`, () => expectRoots(eq, roots));
 
 test('polynomial: numeric leftovers are marked and explained', () => {
-    const r = expectRoots('x^3 + x + 1 = 0', [-0.6823278038280193], { approx: true });
-    assert.ok(r.roots[0].approxOnly);
-    assert.match(E.pickLang(r.answer.tex, 'ru'), /\\approx -0\{,\}6823/);
-    assert.ok(r.steps.some((s) => /Кардано/.test(s.text?.ru ?? '')));
+    const r = expectRoots('x^3 + x + 1 = 0', [-0.6823278038280193]);
+    assert.ok(!r.numeric && r.steps.some((s) => s.rule === 'cubic-cardano' && /Кардано/.test(s.title.ru)));
     const q = expectRoots('x^5 - x - 1 = 0', [1.1673039782614187], { approx: true });
+    assert.ok(q.roots[0].approxOnly);
+    assert.match(E.pickLang(q.answer.tex, 'ru'), /\\approx 1\{,\}1673/);
     assert.ok(q.steps.some((s) => /Абеля/.test(s.text?.ru ?? '')));
     const c = E.solveEquation('x^5 - x - 1 = 0', 'x', { domain: 'complex' });
     assert.equal(c.roots.length, 5);
@@ -834,11 +834,11 @@ test('inequality: sign chart for the method of intervals', () => {
 });
 
 test('inequality: irrational numeric bounds are decimals and flagged', () => {
-    const r = E.solveInequality('x^3 + x + 1 > 0');
+    const r = E.solveInequality('x^5 - x - 1 > 0');
     assert.ok(r.approx);
-    assert.equal(E.pickLang(r.answer.tex, 'ru'), 'x \\in (-0{,}68233;\\,+\\infty)');
-    assert.equal(E.pickLang(r.answer.tex, 'en'), 'x \\in (-0.68233,\\ +\\infty)');
-    assert.ok(near(r.set.parts[0].lo.x, -0.6823278038280193, 1e-9));
+    assert.equal(E.pickLang(r.answer.tex, 'ru'), 'x \\in (1{,}1673;\\,+\\infty)');
+    assert.equal(E.pickLang(r.answer.tex, 'en'), 'x \\in (1.1673,\\ +\\infty)');
+    assert.ok(near(r.set.parts[0].lo.x, 1.1673039782614187, 1e-9));
     assert.ok(r.signChart.points[0].approx);
     assert.match(r.steps.at(-1).text.ru, /приближённо/);
 });

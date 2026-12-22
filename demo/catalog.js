@@ -57,6 +57,13 @@ function indexEntry(mode, example, index) {
     if ((mode.id === 'inequality' || mode.id === 'check') && /[<>≤≥]/.test(f.q.split('\n')[0]) && f.q.split('\n')[0].includes('sqrt'))
         names.push('radical inequality squaring domain sign case split иррациональное неравенство корень одз возведение в квадрат знаки случаи');
     const task = f.q.split('\n')[0];
+    const cubic =
+        ['equation', 'inequality', 'system', 'check'].includes(mode.id) && (/\bx\^3|\dx\^3/.test(task) || /\nt\^3/.test(f.q)) && !/\^[4-9]/.test(task);
+    if (cubic) {
+        names.push('cubic discriminant кубическое уравнение кубический дискриминант');
+        if (/cbrt|cardano/i.test(f.q + tag)) names.push('cardano real cube roots формула кардано кубический корень');
+        if (/cos|theta|triple angle/i.test(f.q + tag)) names.push('triple angle cosine тройной угол косинус');
+    }
     if (mode.id === 'system' || (mode.id === 'check' && / and /.test(task) && /y/.test(task))) {
         if (/\^(?:x|y|\([^)]*[xy])/.test(task)) names.push('exponential system two substitutions показательная система две замены');
         if (/(?:log_|ln\(|lg\()/.test(task)) names.push('logarithmic system two substitutions логарифмическая система две замены');
@@ -84,7 +91,7 @@ function indexEntry(mode, example, index) {
     if (['equation', 'inequality', 'check'].includes(mode.id) && !task.includes(' and ')) {
         if ((/\^4/.test(task) && /\^3/.test(task)) || /\bx\s*[+-]\s*\d+\s*\/x/.test(task))
             names.push('reciprocal quartic substitution fourth degree возвратное уравнение четвертой степени обратная замена');
-        if (/\n\s*(?:D|Δ)\s*[=<>/]/.test(f.q) || (/\^2/.test(task) && !/\^[3456789]|sin|cos|log/.test(task)))
+        if ((!cubic && /\n\s*(?:D|Δ)\s*[=<>/]/.test(f.q)) || (/\^2/.test(task) && !/\^[3456789]|sin|cos|log/.test(task)))
             names.push('quadratic discriminant delta quadratic formula квадратное дискриминант формула корней');
         if (/[a-z](?:_[12]|[₁₂])/.test(f.q)) names.push('indexed roots named roots индексы корней корни с индексами');
         if (/viète/i.test(tag) || /\n\s*(?:S|P|[a-z]_1\s*[*+]?x_2)\s*=/.test(f.q)) names.push('vieta viete viète теорема виета');

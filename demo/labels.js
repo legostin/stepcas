@@ -216,6 +216,7 @@ export const methodsRu = {
     isolate: 'выражение переменной',
     split: 'разбор случаев',
     polynomial: 'многочлен',
+    identity: 'постоянное равенство',
     product: 'произведение',
     abs: 'модуль',
     trig: 'тригонометрия',

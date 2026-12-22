@@ -83,7 +83,7 @@ export function pairSign(n) {
 }
 
 export function constantTuple(nodes, variables) {
-    if (nodes.length !== 2) return null;
+    if (nodes.length !== variables.length) return null;
     const pair = {};
     for (const v of variables) {
         const entry = nodes.find((n) => n.op === '=' && [n.lhs, n.rhs].some((s) => s.type === 'sym' && s.name === v));

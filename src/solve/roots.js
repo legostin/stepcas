@@ -5,6 +5,7 @@ import { Q } from '../core/rational.js';
 import { Poly } from '../core/poly.js';
 import { toText } from '../core/print.js';
 import { approxC, approxOf, approxTex, close, exactZero, simpOr, tex } from './common.js';
+import { radicalSign } from './surd.js';
 import { IntervalSet, intervalTex, intervalText, parseIntervalSet } from './intervals.js';
 import { phaseOf, piCoefficient, selectPeriods } from './periods.js';
 import { N_SYM, familiesTex } from './families.js';
@@ -73,7 +74,13 @@ export function mergeRoots(list, sumMult = false) {
 export function cmpRoots(a, b) {
     const ar = typeof a.approx === 'number';
     const br = typeof b.approx === 'number';
-    if (ar && br) return a.approx - b.approx;
+    if (ar && br) {
+        if (!a.approxOnly && !b.approxOnly && close(a.approx, b.approx, 1e-9)) {
+            const exact = radicalSign(add(a.node, neg(b.node)));
+            if (exact !== null) return exact;
+        }
+        return a.approx - b.approx;
+    }
     if (ar !== br) return ar ? -1 : 1;
     return a.approx.re - b.approx.re || a.approx.im - b.approx.im;
 }

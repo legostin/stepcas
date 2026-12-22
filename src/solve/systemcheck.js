@@ -7,6 +7,7 @@ import { matRref } from '../linalg/index.js';
 import { exactZero, tex } from './common.js';
 import { solutions } from './student.js';
 import { distinctPairs, includesPair } from './pairs.js';
+import { constantTuple } from './coordinates.js';
 import { systemTriples } from './triples.js';
 import { radicalSign } from './surd.js';
 import { excludedBy, isGuard, polynomialEquation, squareCondition, systemPairs } from './systemdomain.js';
@@ -30,6 +31,8 @@ export function affineSystem(values, parameters, variables) {
 function simultaneous(nodes, variables) {
     const forms = nodes.map((n) => polynomialEquation(n, variables) && linearForm(n, variables));
     if (forms.some((f) => !f)) {
+        const point = [2, 3].includes(variables.length) && constantTuple(nodes, variables);
+        if (point) return { ...point, empty: false, nonlinear: true };
         if (variables.length === 3) {
             const plan = systemTriples(nodes, variables);
             if (!plan) return null;

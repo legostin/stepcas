@@ -243,6 +243,7 @@ function submissions(a, lang) {
     vietaSubmissions(a, or, and, add);
     quadraticSubmissions(a, or, and, add);
     tripleSubmissions(a, or, and, add);
+    cubicSubmissions(a, or, and, add);
     add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=pi/4', kind: 'unsupported' });
     return tasks;
 }
@@ -978,6 +979,76 @@ function quadraticSubmissions(a, or, and, add) {
     record(reciprocal, 'incorrect', q, ...initialQ, ...rejected.slice(0, 2), wrong('  D=1-' + (4 * k + 1) + '<0'), '  ∅', ...valid);
     record(reciprocal, 'incorrect', q, ...initialQ, ...rejected, ...valid.slice(0, 2), wrong('  D=' + (S - 1) ** 2), '  ' + direct);
     record(reciprocal, 'incorrect', q, ...initialQ, ...rejected, ...valid.slice(0, -1), wrong('  x_2=' + a));
+}
+
+// Shift the two irreducible cubics t³-3t=1 and t³-3t=4. Every
+// coefficient, angle and sign below follows from those fixed identities.
+function cubicSubmissions(a, or, and, add) {
+    const record = (topic, kind, problem, ...rows) => add(topic, kind, problem, ...rows.map((n) => (typeof n === 'string' ? pass(n) : n)));
+    const translate = a ** 3 - 3 * a;
+    const lhs = 'x^3-' + 3 * a + 'x^2+' + (3 * a * a - 3) + 'x';
+    const one = lhs + '=' + (translate + 4);
+    const three = lhs + '=' + (translate + 1);
+    const shift = 's=' + a;
+    const p = 'p=' + (3 * a * a - 3) + '-3s^2=-3';
+    const q = 'q=-1';
+    const D = 'D=-4p^3-27q^2=81>0';
+    const common = [shift, p, q, D, 'R=-D/108=-3/4', 'h=sqrt(-p/3)=1', 'k=-q/(2h^3)=1/2'];
+    const theta = 'theta=acos(k)/3=pi/9';
+    const roots = ['x_1=s+2h*cos(theta+2pi/3)', 'x_2=s+2h*cos(theta-2pi/3)', 'x_3=s+2h*cos(theta)'];
+    const angle = 'Cubic triple angles';
+    record(angle, 'finished', three, ...common, theta, ...roots);
+    record(angle, 'finished', three, ...common, 'θ=pi/9', roots[2], roots[0], roots[1]);
+    record(angle, 'progress', three, ...common, theta, ...roots.slice(0, 2));
+    record(angle, 'incorrect', three, wrong('s=' + -a));
+    record(angle, 'incorrect', three, shift, wrong(p.replace('3s', '2s')));
+    record(angle, 'incorrect', three, shift, p, wrong('q=1'));
+    record(angle, 'incorrect', three, shift, p, q, wrong(D.replace('81', '82')));
+    record(angle, 'incorrect', three, ...common.slice(0, 4), wrong('R=3/4'));
+    record(angle, 'incorrect', three, ...common.slice(0, 6), wrong('k=q/(2h^3)=-1/2'));
+    record(angle, 'incorrect', three, ...common, wrong('theta=acos(k)/3=pi/8'));
+    record(angle, 'incorrect', three, ...common, theta, roots[0], wrong(roots[1].replace('-2pi', '+2pi')));
+    record(angle, 'incorrect', three, ...common, theta, roots[0], roots[1], wrong(roots[2] + '+1/10^25'));
+    const cardano = 'Cardano and real cube roots';
+    const terms = [shift, p, 'q=-4', 'D=-324<0', 'R=(q/2)^2+(p/3)^3=3'];
+    const u = 'u=cbrt(-q/2+sqrt(R))=cbrt(2+sqrt(3))';
+    const v = 'v=cbrt(-q/2-sqrt(R))=cbrt(2-sqrt(3))';
+    record(cardano, 'progress', one, ...terms, u, v);
+    record(cardano, 'finished', one, ...terms, u, v, 'x=s+u+v');
+    record(cardano, 'finished', one, ...terms, v.replace('v=', 'u='), u.replace('u=', 'v='), 'x_1=s+u+v');
+    record(cardano, 'incorrect', one, ...terms, wrong(u.replace('sqrt(3)', 'sqrt(2)')));
+    record(cardano, 'incorrect', one, ...terms, u, wrong(v.replaceAll('-sqrt', '+sqrt')));
+    record(cardano, 'incorrect', one, ...terms, u, v, wrong('x=u+v'));
+    record(cardano, 'incorrect', one, ...terms, u, v, wrong('x_1=s+u+v+1/10^25'));
+    const rotated = [shift, 'x=t+s', 't^3-3t-1=0', p, q, D, 'h=1', 't=2h*cos(phi)', '2h^3(4cos(phi)^3-3cos(phi))=-q', 'k=cos(3phi)=-q/(2h^3)=1/2'];
+    record(angle, 'finished', three, ...rotated, theta, ...roots);
+    record(angle, 'incorrect', three, shift, wrong('x=t-s'));
+    record(angle, 'incorrect', three, ...rotated.slice(0, 2), wrong('t^3+3t-1=0'));
+    record(angle, 'incorrect', three, ...rotated.slice(0, 7), wrong('t=h*cos(phi)'));
+    record(angle, 'incorrect', three, ...rotated.slice(0, 8), wrong('2h^3(3cos(phi)^3-3cos(phi))=-q'));
+    record(angle, 'incorrect', three, ...rotated.slice(0, 9), wrong('k=cos(2phi)=1/2'));
+    const pair = [...terms, 't=u+v', 'u*v=-p/3', 'u^3+v^3=-q', 'u^3*v^3=(-p/3)^3', 'u^3=2+sqrt(3)', 'v^3=2-sqrt(3)'];
+    record(cardano, 'finished', one, ...pair, u, v, 'x=s+u+v');
+    record(cardano, 'incorrect', one, ...terms, 't=u+v', wrong('u*v=p/3'));
+    record(cardano, 'incorrect', one, ...pair.slice(0, -1), wrong('v^3=2+sqrt(3)'));
+    record(cardano, 'incorrect', one, ...pair.slice(0, -3), wrong('u^3*v^3=-1'));
+    const sign = 'Cubic boundaries';
+    const test = three.replace('=', '>=');
+    record(sign, 'progress', test, ...common, theta, ...roots);
+    record(sign, 'finished', test, ...common, theta, ...roots, '[x_1;x_2] U [x_3;+inf)');
+    record(sign, 'incorrect', test, ...common, theta, ...roots, wrong('[x_1;x_2) U [x_3;+inf)'));
+    record(sign, 'incorrect', test, ...common, theta, ...roots, wrong('[x_1;x_2]'));
+    const task = ['x+y+z=' + 3 * a, 'xy+xz+yz=' + (3 * a * a - 3), 'xyz=' + (translate + 1)].join(' ' + and + ' ');
+    const poly = three.replaceAll('x', 't');
+    const prefix = [poly, ...common, theta, ...roots.map((r) => 't' + r.slice(1))];
+    const tuples = ['123', '132', '213', '231', '312', '321'].map((word) => '(' + [...word].map((i) => 't_' + i).join('; ') + ')');
+    const join = ' ' + or + ' ';
+    const group = 'Irrational triples';
+    record(group, 'finished', task, ...prefix, tuples.join(join));
+    record(group, 'progress', task, ...prefix);
+    record(group, 'incorrect', task, ...prefix, wrong(tuples.slice(1).join(join)));
+    record(group, 'incorrect', task, ...prefix, wrong([...tuples, '(t_1;t_1;t_3)'].join(join)));
+    record(group, 'incorrect', task, poly, shift, p, q, wrong('D=80'));
 }
 
 // Independent labels for finite triples. In particular, a cubic does not

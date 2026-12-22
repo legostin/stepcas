@@ -2,7 +2,7 @@
 
 Run `npm run bench:student` to grade the suite. Regenerate this file with `npm run bench:student -- --write`.
 
-The suite uses 489 hand-labelled templates, eight choices of constants per template and both English and Russian input.
+The suite uses 527 hand-labelled templates, eight choices of constants per template and both English and Russian input.
 These are synthetic submissions. Translations and parameter variations share mathematical structure.
 The results measure regression coverage on these examples. They do not estimate accuracy on classroom work.
 
@@ -97,8 +97,12 @@ The results measure regression coverage on these examples. They do not estimate 
 | Cases for the cubic coefficients | 96/96 | 96/96 | 336/336 | 48/48 |
 | Three coupled products | 112/112 | 112/112 | 752/752 | 48/48 |
 | Orders of three squares | 96/96 | 96/96 | 464/464 | 64/64 |
+| Cubic triple angles | 288/288 | 288/288 | 2064/2064 | 224/224 |
+| Cardano and real cube roots | 176/176 | 176/176 | 1488/1488 | 112/112 |
+| Cubic boundaries | 64/64 | 64/64 | 752/752 | 32/32 |
+| Irrational triples | 80/80 | 80/80 | 896/896 | 48/48 |
 | Unsupported work | 16/16 | 16/16 | 16/16 | — |
-| **Total** | 7824/7824 | 7824/7824 | 36848/36848 | 4320/4320 |
+| **Total** | 8432/8432 | 8432/8432 | 42048/42048 | 4736/4736 |
 
 - A full match requires every step, the final verdict and the first issue line to agree with the labels.
 - The final verdict includes validity and whether the solution is complete. A valid intermediate result can still need work.

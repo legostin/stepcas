@@ -74666,5 +74666,4049 @@
    "y",
    "z"
   ]
+ },
+ {
+  "id": "gen-cubic-cardano-eq-1-01",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 1,
+  "seed": 103100,
+  "op": "solve",
+  "task": "x^3 - 48x + 1280 = 0",
+  "answer": {
+   "roots": [
+    "-4*(cbrt(10+sqrt(99))+cbrt(10-sqrt(99)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-1-02",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 1,
+  "seed": 103101,
+  "op": "solve",
+  "task": "x^3 - 75x - 1000 = 0",
+  "answer": {
+   "roots": [
+    "5*(cbrt(4+sqrt(15))+cbrt(4-sqrt(15)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-1-03",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 1,
+  "seed": 103102,
+  "op": "solve",
+  "task": "x^3 - 75x + 1250 = 0",
+  "answer": {
+   "roots": [
+    "-5*(cbrt(5+sqrt(24))+cbrt(5-sqrt(24)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-1-04",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 1,
+  "seed": 103103,
+  "op": "solve",
+  "task": "x^3 - 12x + 48 = 0",
+  "answer": {
+   "roots": [
+    "-2*(cbrt(3+sqrt(8))+cbrt(3-sqrt(8)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-1-05",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 1,
+  "seed": 103104,
+  "op": "solve",
+  "task": "x^3 - 3x - 12 = 0",
+  "answer": {
+   "roots": [
+    "1*(cbrt(6+sqrt(35))+cbrt(6-sqrt(35)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-1-06",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 1,
+  "seed": 103105,
+  "op": "solve",
+  "task": "x^3 - 75x + 1500 = 0",
+  "answer": {
+   "roots": [
+    "-5*(cbrt(6+sqrt(35))+cbrt(6-sqrt(35)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-1-07",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 1,
+  "seed": 103106,
+  "op": "solve",
+  "task": "x^3 - 75x + 1000 = 0",
+  "answer": {
+   "roots": [
+    "-5*(cbrt(4+sqrt(15))+cbrt(4-sqrt(15)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-1-08",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 1,
+  "seed": 103107,
+  "op": "solve",
+  "task": "x^3 - 48x - 640 = 0",
+  "answer": {
+   "roots": [
+    "4*(cbrt(5+sqrt(24))+cbrt(5-sqrt(24)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-1-09",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 1,
+  "seed": 103108,
+  "op": "solve",
+  "task": "x^3 - 75x + 750 = 0",
+  "answer": {
+   "roots": [
+    "-5*(cbrt(3+sqrt(8))+cbrt(3-sqrt(8)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-1-10",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 1,
+  "seed": 103109,
+  "op": "solve",
+  "task": "x^3 - 3x - 20 = 0",
+  "answer": {
+   "roots": [
+    "1*(cbrt(10+sqrt(99))+cbrt(10-sqrt(99)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-1-11",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 1,
+  "seed": 103110,
+  "op": "solve",
+  "task": "x^3 - 3x + 6 = 0",
+  "answer": {
+   "roots": [
+    "-1*(cbrt(3+sqrt(8))+cbrt(3-sqrt(8)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-1-12",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 1,
+  "seed": 103112,
+  "op": "solve",
+  "task": "x^3 - 192x + 10240 = 0",
+  "answer": {
+   "roots": [
+    "-8*(cbrt(10+sqrt(99))+cbrt(10-sqrt(99)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-2-01",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 2,
+  "seed": 103200,
+  "op": "solve",
+  "task": "x^3 + 18x^2 + 105x + 206 = 0",
+  "answer": {
+   "roots": [
+    "-6 - 1*(cbrt(4+sqrt(15))+cbrt(4-sqrt(15)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-2-02",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 2,
+  "seed": 103201,
+  "op": "solve",
+  "task": "x^3 - 18x^2 - 3024 = 0",
+  "answer": {
+   "roots": [
+    "6 + 6*(cbrt(8+sqrt(63))+cbrt(8-sqrt(63)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-2-03",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 2,
+  "seed": 103202,
+  "op": "solve",
+  "task": "x^3 - 12x^2 - 99x - 4964 = 0",
+  "answer": {
+   "roots": [
+    "4 + 7*(cbrt(8+sqrt(63))+cbrt(8-sqrt(63)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-2-04",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 2,
+  "seed": 103203,
+  "op": "solve",
+  "task": "x^3 + 3x^2 - 12 = 0",
+  "answer": {
+   "roots": [
+    "-1 + 1*(cbrt(5+sqrt(24))+cbrt(5-sqrt(24)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-2-05",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 2,
+  "seed": 103204,
+  "op": "solve",
+  "task": "x^3 - 9x^2 - 48x + 2198 = 0",
+  "answer": {
+   "roots": [
+    "3 - 5*(cbrt(8+sqrt(63))+cbrt(8-sqrt(63)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-2-06",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 2,
+  "seed": 103205,
+  "op": "solve",
+  "task": "x^3 - 9x^2 - 21x - 651 = 0",
+  "answer": {
+   "roots": [
+    "3 + 4*(cbrt(6+sqrt(35))+cbrt(6-sqrt(35)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-2-07",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 2,
+  "seed": 103206,
+  "op": "solve",
+  "task": "x^3 + 21x^2 + 2744 = 0",
+  "answer": {
+   "roots": [
+    "-7 - 7*(cbrt(5+sqrt(24))+cbrt(5-sqrt(24)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-2-08",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 2,
+  "seed": 103207,
+  "op": "solve",
+  "task": "x^3 - 6x^2 - 135x + 5774 = 0",
+  "answer": {
+   "roots": [
+    "2 - 7*(cbrt(8+sqrt(63))+cbrt(8-sqrt(63)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-2-09",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 2,
+  "seed": 103208,
+  "op": "solve",
+  "task": "x^3 - 6x^2 - 96x - 3248 = 0",
+  "answer": {
+   "roots": [
+    "2 + 6*(cbrt(8+sqrt(63))+cbrt(8-sqrt(63)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-2-10",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 2,
+  "seed": 103209,
+  "op": "solve",
+  "task": "x^3 + 12x^2 - 27x - 2236 = 0",
+  "answer": {
+   "roots": [
+    "-4 + 5*(cbrt(8+sqrt(63))+cbrt(8-sqrt(63)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-2-11",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 2,
+  "seed": 103210,
+  "op": "solve",
+  "task": "x^3 + 12x^2 - 27x - 1486 = 0",
+  "answer": {
+   "roots": [
+    "-4 + 5*(cbrt(5+sqrt(24))+cbrt(5-sqrt(24)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-2-12",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 2,
+  "seed": 103211,
+  "op": "solve",
+  "task": "x^3 - 12x^2 + 36x + 48 = 0",
+  "answer": {
+   "roots": [
+    "4 - 2*(cbrt(4+sqrt(15))+cbrt(4-sqrt(15)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-3-01",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 3,
+  "seed": 103300,
+  "op": "solve",
+  "task": "x^3 - 15x^2 + 102x - 44 = 0",
+  "answer": {
+   "roots": [
+    "5 - 3*(cbrt(4+sqrt(17))+cbrt(4-sqrt(17)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-3-02",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 3,
+  "seed": 103301,
+  "op": "solve",
+  "task": "x^3 - 12x^2 + 291x + 13544 = 0",
+  "answer": {
+   "roots": [
+    "4 - 9*(cbrt(10+sqrt(101))+cbrt(10-sqrt(101)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-3-03",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 3,
+  "seed": 103302,
+  "op": "solve",
+  "task": "x^3 - 12x^2 + 291x + 3338 = 0",
+  "answer": {
+   "roots": [
+    "4 - 9*(cbrt(3+sqrt(10))+cbrt(3-sqrt(10)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-3-04",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 3,
+  "seed": 103303,
+  "op": "solve",
+  "task": "x^3 - 6x^2 + 39x + 370 = 0",
+  "answer": {
+   "roots": [
+    "2 - 3*(cbrt(8+sqrt(65))+cbrt(8-sqrt(65)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-3-05",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 3,
+  "seed": 103304,
+  "op": "solve",
+  "task": "x^3 - 18x^2 + 135x - 540 = 0",
+  "answer": {
+   "roots": [
+    "6 + 3*(cbrt(3+sqrt(10))+cbrt(3-sqrt(10)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-3-06",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 3,
+  "seed": 103305,
+  "op": "solve",
+  "task": "x^3 - 9x^2 + 135x - 1647 = 0",
+  "answer": {
+   "roots": [
+    "3 + 6*(cbrt(3+sqrt(10))+cbrt(3-sqrt(10)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-3-07",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 3,
+  "seed": 103307,
+  "op": "solve",
+  "task": "x^3 - 15x^2 + 183x + 2791 = 0",
+  "answer": {
+   "roots": [
+    "5 - 6*(cbrt(8+sqrt(65))+cbrt(8-sqrt(65)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-3-08",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 3,
+  "seed": 103308,
+  "op": "solve",
+  "task": "x^3 + 21x^2 + 174x + 262 = 0",
+  "answer": {
+   "roots": [
+    "-7 + 3*(cbrt(5+sqrt(26))+cbrt(5-sqrt(26)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-3-09",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 3,
+  "seed": 103309,
+  "op": "solve",
+  "task": "x^3 - 21x^2 + 255x + 197 = 0",
+  "answer": {
+   "roots": [
+    "7 - 6*(cbrt(3+sqrt(10))+cbrt(3-sqrt(10)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-3-10",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 3,
+  "seed": 103310,
+  "op": "solve",
+  "task": "x^3 + 9x^2 + 54x + 432 = 0",
+  "answer": {
+   "roots": [
+    "-3 - 3*(cbrt(6+sqrt(37))+cbrt(6-sqrt(37)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-3-11",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 3,
+  "seed": 103311,
+  "op": "solve",
+  "task": "x^3 - 12x^2 + 156x + 1232 = 0",
+  "answer": {
+   "roots": [
+    "4 - 6*(cbrt(4+sqrt(17))+cbrt(4-sqrt(17)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-cardano-eq-3-12",
+  "source": "generated",
+  "topic": "cubic-cardano-eq",
+  "level": 3,
+  "seed": 103312,
+  "op": "solve",
+  "task": "x^3 - 9x^2 + 270x - 12420 = 0",
+  "answer": {
+   "roots": [
+    "3 + 9*(cbrt(8+sqrt(65))+cbrt(8-sqrt(65)))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-1-01",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 1,
+  "seed": 104100,
+  "op": "solve",
+  "task": "x^3 - 108x + 216 = 0",
+  "answer": {
+   "roots": [
+    "-6*(2*cos(pi/9))",
+    "-6*(-2*cos(4*pi/9))",
+    "-6*(-2*cos(2*pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-1-02",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 1,
+  "seed": 104101,
+  "op": "solve",
+  "task": "x^3 - 12x + 8 = 0",
+  "answer": {
+   "roots": [
+    "-2*(2*cos(pi/9))",
+    "-2*(-2*cos(4*pi/9))",
+    "-2*(-2*cos(2*pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-1-03",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 1,
+  "seed": 104102,
+  "op": "solve",
+  "task": "x^3 - 147x - 343 = 0",
+  "answer": {
+   "roots": [
+    "7*(-2*cos(2*pi/9))",
+    "7*(-2*cos(4*pi/9))",
+    "7*(2*cos(pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-1-04",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 1,
+  "seed": 104103,
+  "op": "solve",
+  "task": "x^3 - 147x + 343 = 0",
+  "answer": {
+   "roots": [
+    "-7*(2*cos(pi/9))",
+    "-7*(-2*cos(4*pi/9))",
+    "-7*(-2*cos(2*pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-1-05",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 1,
+  "seed": 104106,
+  "op": "solve",
+  "task": "x^3 - 27x - 27 = 0",
+  "answer": {
+   "roots": [
+    "3*(-2*cos(2*pi/9))",
+    "3*(-2*cos(4*pi/9))",
+    "3*(2*cos(pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-1-06",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 1,
+  "seed": 104107,
+  "op": "solve",
+  "task": "x^3 - 192x - 512 = 0",
+  "answer": {
+   "roots": [
+    "8*(-2*cos(2*pi/9))",
+    "8*(-2*cos(4*pi/9))",
+    "8*(2*cos(pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-1-07",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 1,
+  "seed": 104108,
+  "op": "solve",
+  "task": "x^3 - 3x - 1 = 0",
+  "answer": {
+   "roots": [
+    "1*(-2*cos(2*pi/9))",
+    "1*(-2*cos(4*pi/9))",
+    "1*(2*cos(pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-1-08",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 1,
+  "seed": 104109,
+  "op": "solve",
+  "task": "x^3 - 108x - 216 = 0",
+  "answer": {
+   "roots": [
+    "6*(-2*cos(2*pi/9))",
+    "6*(-2*cos(4*pi/9))",
+    "6*(2*cos(pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-1-09",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 1,
+  "seed": 104110,
+  "op": "solve",
+  "task": "x^3 - 12x - 8 = 0",
+  "answer": {
+   "roots": [
+    "2*(-2*cos(2*pi/9))",
+    "2*(-2*cos(4*pi/9))",
+    "2*(2*cos(pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-1-10",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 1,
+  "seed": 104114,
+  "op": "solve",
+  "task": "x^3 - 48x + 64 = 0",
+  "answer": {
+   "roots": [
+    "-4*(2*cos(pi/9))",
+    "-4*(-2*cos(4*pi/9))",
+    "-4*(-2*cos(2*pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-1-11",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 1,
+  "seed": 104115,
+  "op": "solve",
+  "task": "x^3 - 3x + 1 = 0",
+  "answer": {
+   "roots": [
+    "-1*(2*cos(pi/9))",
+    "-1*(-2*cos(4*pi/9))",
+    "-1*(-2*cos(2*pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-1-12",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 1,
+  "seed": 104126,
+  "op": "solve",
+  "task": "x^3 - 75x - 125 = 0",
+  "answer": {
+   "roots": [
+    "5*(-2*cos(2*pi/9))",
+    "5*(-2*cos(4*pi/9))",
+    "5*(2*cos(pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-2-01",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 2,
+  "seed": 104200,
+  "op": "solve",
+  "task": "x^3 - 6x^2 - 15x + 73 = 0",
+  "answer": {
+   "roots": [
+    "2 - 3*(2*cos(pi/9))",
+    "2 - 3*(-2*cos(4*pi/9))",
+    "2 - 3*(-2*cos(2*pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-2-02",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 2,
+  "seed": 104201,
+  "op": "solve",
+  "task": "x^3 + 21x^2 - 45x - 489 = 0",
+  "answer": {
+   "roots": [
+    "-7 - 8*(2*cos(pi/9))",
+    "-7 - 8*(-2*cos(4*pi/9))",
+    "-7 - 8*(-2*cos(2*pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-2-03",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 2,
+  "seed": 104202,
+  "op": "solve",
+  "task": "x^3 - 6x^2 + 9x - 3 = 0",
+  "answer": {
+   "roots": [
+    "2 + 1*(-2*cos(2*pi/9))",
+    "2 + 1*(-2*cos(4*pi/9))",
+    "2 + 1*(2*cos(pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-2-04",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 2,
+  "seed": 104203,
+  "op": "solve",
+  "task": "x^3 - 12x^2 + 45x - 53 = 0",
+  "answer": {
+   "roots": [
+    "4 + 1*(-2*cos(2*pi/9))",
+    "4 + 1*(-2*cos(4*pi/9))",
+    "4 + 1*(2*cos(pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-2-05",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 2,
+  "seed": 104204,
+  "op": "solve",
+  "task": "x^3 + 21x^2 + 39x - 197 = 0",
+  "answer": {
+   "roots": [
+    "-7 - 6*(2*cos(pi/9))",
+    "-7 - 6*(-2*cos(4*pi/9))",
+    "-7 - 6*(-2*cos(2*pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-2-06",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 2,
+  "seed": 104205,
+  "op": "solve",
+  "task": "x^3 - 9x^2 + 27 = 0",
+  "answer": {
+   "roots": [
+    "3 + 3*(-2*cos(2*pi/9))",
+    "3 + 3*(-2*cos(4*pi/9))",
+    "3 + 3*(2*cos(pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-2-07",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 2,
+  "seed": 104206,
+  "op": "solve",
+  "task": "x^3 + 21x^2 - 1029 = 0",
+  "answer": {
+   "roots": [
+    "-7 + 7*(-2*cos(2*pi/9))",
+    "-7 + 7*(-2*cos(4*pi/9))",
+    "-7 + 7*(2*cos(pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-2-08",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 2,
+  "seed": 104207,
+  "op": "solve",
+  "task": "x^3 + 12x^2 - 27x - 361 = 0",
+  "answer": {
+   "roots": [
+    "-4 + 5*(-2*cos(2*pi/9))",
+    "-4 + 5*(-2*cos(4*pi/9))",
+    "-4 + 5*(2*cos(pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-2-09",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 2,
+  "seed": 104208,
+  "op": "solve",
+  "task": "x^3 + 3x^2 - 72x - 199 = 0",
+  "answer": {
+   "roots": [
+    "-1 + 5*(-2*cos(2*pi/9))",
+    "-1 + 5*(-2*cos(4*pi/9))",
+    "-1 + 5*(2*cos(pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-2-10",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 2,
+  "seed": 104209,
+  "op": "solve",
+  "task": "x^3 - 21x^2 + 120x - 127 = 0",
+  "answer": {
+   "roots": [
+    "7 - 3*(2*cos(pi/9))",
+    "7 - 3*(-2*cos(4*pi/9))",
+    "7 - 3*(-2*cos(2*pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-2-11",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 2,
+  "seed": 104210,
+  "op": "solve",
+  "task": "x^3 + 12x^2 + 21x - 71 = 0",
+  "answer": {
+   "roots": [
+    "-4 + 3*(-2*cos(2*pi/9))",
+    "-4 + 3*(-2*cos(4*pi/9))",
+    "-4 + 3*(2*cos(pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-2-12",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 2,
+  "seed": 104211,
+  "op": "solve",
+  "task": "x^3 - 12x^2 + 21x + 17 = 0",
+  "answer": {
+   "roots": [
+    "4 + 3*(-2*cos(2*pi/9))",
+    "4 + 3*(-2*cos(4*pi/9))",
+    "4 + 3*(2*cos(pi/9))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-3-01",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 3,
+  "seed": 104300,
+  "op": "solve",
+  "task": "x^3 - 3x^2 - 24x + 8 = 0",
+  "answer": {
+   "roots": [
+    "1 + 3*(2*cos((acos(1/3)+2*pi)/3))",
+    "1 + 3*(2*cos((acos(1/3)-2*pi)/3))",
+    "1 + 3*(2*cos((acos(1/3))/3))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-3-02",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 3,
+  "seed": 104301,
+  "op": "solve",
+  "task": "x^3 - 21x^2 + 39x + 557 = 0",
+  "answer": {
+   "roots": [
+    "7 - 6*(2*cos((acos(1/3))/3))",
+    "7 - 6*(2*cos((acos(1/3)-2*pi)/3))",
+    "7 - 6*(2*cos((acos(1/3)+2*pi)/3))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-3-03",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 3,
+  "seed": 104302,
+  "op": "solve",
+  "task": "x^3 + 18x^2 - 135x - 1728 = 0",
+  "answer": {
+   "roots": [
+    "-6 + 9*(2*cos((acos(1/3)+2*pi)/3))",
+    "-6 + 9*(2*cos((acos(1/3)-2*pi)/3))",
+    "-6 + 9*(2*cos((acos(1/3))/3))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-3-04",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 3,
+  "seed": 104303,
+  "op": "solve",
+  "task": "x^3 - 3x^2 - 24x + 44 = 0",
+  "answer": {
+   "roots": [
+    "1 - 3*(2*cos((acos(1/3))/3))",
+    "1 - 3*(2*cos((acos(1/3)-2*pi)/3))",
+    "1 - 3*(2*cos((acos(1/3)+2*pi)/3))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-3-05",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 3,
+  "seed": 104304,
+  "op": "solve",
+  "task": "x^3 + 21x^2 - 96x - 872 = 0",
+  "answer": {
+   "roots": [
+    "-7 - 9*(2*cos((acos(1/3))/3))",
+    "-7 - 9*(2*cos((acos(1/3)-2*pi)/3))",
+    "-7 - 9*(2*cos((acos(1/3)+2*pi)/3))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-3-06",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 3,
+  "seed": 104305,
+  "op": "solve",
+  "task": "x^3 - 6x^2 - 231x + 964 = 0",
+  "answer": {
+   "roots": [
+    "2 - 9*(2*cos((acos(1/3))/3))",
+    "2 - 9*(2*cos((acos(1/3)-2*pi)/3))",
+    "2 - 9*(2*cos((acos(1/3)+2*pi)/3))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-3-07",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 3,
+  "seed": 104306,
+  "op": "solve",
+  "task": "x^3 + 3x^2 - 105x - 251 = 0",
+  "answer": {
+   "roots": [
+    "-1 + 6*(2*cos((acos(1/3)+2*pi)/3))",
+    "-1 + 6*(2*cos((acos(1/3)-2*pi)/3))",
+    "-1 + 6*(2*cos((acos(1/3))/3))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-3-08",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 3,
+  "seed": 104307,
+  "op": "solve",
+  "task": "x^3 + 6x^2 - 96x - 352 = 0",
+  "answer": {
+   "roots": [
+    "-2 + 6*(2*cos((acos(1/3)+2*pi)/3))",
+    "-2 + 6*(2*cos((acos(1/3)-2*pi)/3))",
+    "-2 + 6*(2*cos((acos(1/3))/3))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-3-09",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 3,
+  "seed": 104308,
+  "op": "solve",
+  "task": "x^3 + 3x^2 - 24x - 8 = 0",
+  "answer": {
+   "roots": [
+    "-1 - 3*(2*cos((acos(1/3))/3))",
+    "-1 - 3*(2*cos((acos(1/3)-2*pi)/3))",
+    "-1 - 3*(2*cos((acos(1/3)+2*pi)/3))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-3-10",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 3,
+  "seed": 104309,
+  "op": "solve",
+  "task": "x^3 - 3x^2 - 105x + 251 = 0",
+  "answer": {
+   "roots": [
+    "1 - 6*(2*cos((acos(1/3))/3))",
+    "1 - 6*(2*cos((acos(1/3)-2*pi)/3))",
+    "1 - 6*(2*cos((acos(1/3)+2*pi)/3))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-3-11",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 3,
+  "seed": 104310,
+  "op": "solve",
+  "task": "x^3 - 9x^2 - 81x + 153 = 0",
+  "answer": {
+   "roots": [
+    "3 + 6*(2*cos((acos(1/3)+2*pi)/3))",
+    "3 + 6*(2*cos((acos(1/3)-2*pi)/3))",
+    "3 + 6*(2*cos((acos(1/3))/3))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-angle-eq-3-12",
+  "source": "generated",
+  "topic": "cubic-angle-eq",
+  "level": 3,
+  "seed": 104311,
+  "op": "solve",
+  "task": "x^3 - 18x^2 + 81x - 36 = 0",
+  "answer": {
+   "roots": [
+    "6 - 3*(2*cos((acos(1/3))/3))",
+    "6 - 3*(2*cos((acos(1/3)-2*pi)/3))",
+    "6 - 3*(2*cos((acos(1/3)+2*pi)/3))"
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-1-01",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 1,
+  "seed": 105100,
+  "op": "ineq",
+  "task": "x^3 - 75x - 750 <= 0",
+  "answer": {
+   "set": "(-inf; 5*(cbrt(3+sqrt(8))+cbrt(3-sqrt(8)))]"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-1-02",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 1,
+  "seed": 105101,
+  "op": "ineq",
+  "task": "x^3 - 108x + 3456 > 0",
+  "answer": {
+   "set": "(-6*(cbrt(8+sqrt(63))+cbrt(8-sqrt(63))); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-1-03",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 1,
+  "seed": 105102,
+  "op": "ineq",
+  "task": "x^3 - 192x + 3072 >= 0",
+  "answer": {
+   "set": "[-8*(cbrt(3+sqrt(8))+cbrt(3-sqrt(8))); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-1-04",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 1,
+  "seed": 105103,
+  "op": "ineq",
+  "task": "x^3 - 12x - 64 >= 0",
+  "answer": {
+   "set": "[2*(cbrt(4+sqrt(15))+cbrt(4-sqrt(15))); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-1-05",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 1,
+  "seed": 105104,
+  "op": "ineq",
+  "task": "x^3 - 192x - 10240 >= 0",
+  "answer": {
+   "set": "[8*(cbrt(10+sqrt(99))+cbrt(10-sqrt(99))); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-1-06",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 1,
+  "seed": 105105,
+  "op": "ineq",
+  "task": "x^3 - 75x - 2000 > 0",
+  "answer": {
+   "set": "(5*(cbrt(8+sqrt(63))+cbrt(8-sqrt(63))); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-1-07",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 1,
+  "seed": 105106,
+  "op": "ineq",
+  "task": "x^3 - 108x - 3456 < 0",
+  "answer": {
+   "set": "(-inf; 6*(cbrt(8+sqrt(63))+cbrt(8-sqrt(63))))"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-1-08",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 1,
+  "seed": 105108,
+  "op": "ineq",
+  "task": "x^3 - 27x + 540 >= 0",
+  "answer": {
+   "set": "[-3*(cbrt(10+sqrt(99))+cbrt(10-sqrt(99))); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-1-09",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 1,
+  "seed": 105109,
+  "op": "ineq",
+  "task": "x^3 - 147x - 2058 <= 0",
+  "answer": {
+   "set": "(-inf; 7*(cbrt(3+sqrt(8))+cbrt(3-sqrt(8)))]"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-1-10",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 1,
+  "seed": 105110,
+  "op": "ineq",
+  "task": "x^3 - 108x + 4320 <= 0",
+  "answer": {
+   "set": "(-inf; -6*(cbrt(10+sqrt(99))+cbrt(10-sqrt(99)))]"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-1-11",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 1,
+  "seed": 105111,
+  "op": "ineq",
+  "task": "x^3 - 108x - 2160 >= 0",
+  "answer": {
+   "set": "[6*(cbrt(5+sqrt(24))+cbrt(5-sqrt(24))); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-1-12",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 1,
+  "seed": 105112,
+  "op": "ineq",
+  "task": "x^3 - 147x - 5488 < 0",
+  "answer": {
+   "set": "(-inf; 7*(cbrt(8+sqrt(63))+cbrt(8-sqrt(63))))"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-2-01",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 2,
+  "seed": 105200,
+  "op": "ineq",
+  "task": "x^3 + 15x^2 - 72x - 953 >= 0",
+  "answer": {
+   "set": "[-5 + 7*(-2*cos(2*pi/9)); -5 + 7*(-2*cos(4*pi/9))] U [-5 + 7*(2*cos(pi/9)); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-2-02",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 2,
+  "seed": 105201,
+  "op": "ineq",
+  "task": "x^3 - 21x^2 + 72x + 57 > 0",
+  "answer": {
+   "set": "(7 + 5*(-2*cos(2*pi/9)); 7 + 5*(-2*cos(4*pi/9))) U (7 + 5*(2*cos(pi/9)); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-2-03",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 2,
+  "seed": 105202,
+  "op": "ineq",
+  "task": "x^3 + 12x^2 - 60x - 584 >= 0",
+  "answer": {
+   "set": "[-4 + 6*(-2*cos(2*pi/9)); -4 + 6*(-2*cos(4*pi/9))] U [-4 + 6*(2*cos(pi/9)); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-2-04",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 2,
+  "seed": 105203,
+  "op": "ineq",
+  "task": "x^3 - 18x^2 - 84x + 424 >= 0",
+  "answer": {
+   "set": "[6 + 8*(-2*cos(2*pi/9)); 6 + 8*(-2*cos(4*pi/9))] U [6 + 8*(2*cos(pi/9)); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-2-05",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 2,
+  "seed": 105204,
+  "op": "ineq",
+  "task": "x^3 - 9x^2 - 81x + 513 <= 0",
+  "answer": {
+   "set": "(-inf; 3 - 6*(2*cos(pi/9))] U [3 - 6*(-2*cos(4*pi/9)); 3 - 6*(-2*cos(2*pi/9))]"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-2-06",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 2,
+  "seed": 105205,
+  "op": "ineq",
+  "task": "x^3 - 9x^2 + 81 < 0",
+  "answer": {
+   "set": "(-inf; 3 - 3*(2*cos(pi/9))) U (3 - 3*(-2*cos(4*pi/9)); 3 - 3*(-2*cos(2*pi/9)))"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-2-07",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 2,
+  "seed": 105206,
+  "op": "ineq",
+  "task": "x^3 - 3x^2 - 45x - 17 > 0",
+  "answer": {
+   "set": "(1 + 4*(-2*cos(2*pi/9)); 1 + 4*(-2*cos(4*pi/9))) U (1 + 4*(2*cos(pi/9)); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-2-08",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 2,
+  "seed": 105207,
+  "op": "ineq",
+  "task": "x^3 + 15x^2 - 33x - 631 >= 0",
+  "answer": {
+   "set": "[-5 + 6*(-2*cos(2*pi/9)); -5 + 6*(-2*cos(4*pi/9))] U [-5 + 6*(2*cos(pi/9)); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-2-09",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 2,
+  "seed": 105208,
+  "op": "ineq",
+  "task": "x^3 - 18x^2 + 648 <= 0",
+  "answer": {
+   "set": "(-inf; 6 - 6*(2*cos(pi/9))] U [6 - 6*(-2*cos(4*pi/9)); 6 - 6*(-2*cos(2*pi/9))]"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-2-10",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 2,
+  "seed": 105209,
+  "op": "ineq",
+  "task": "x^3 - 15x^2 + 72x - 109 >= 0",
+  "answer": {
+   "set": "[5 - 1*(2*cos(pi/9)); 5 - 1*(-2*cos(4*pi/9))] U [5 - 1*(-2*cos(2*pi/9)); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-2-11",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 2,
+  "seed": 105210,
+  "op": "ineq",
+  "task": "x^3 - 9x^2 - 165x + 1061 >= 0",
+  "answer": {
+   "set": "[3 - 8*(2*cos(pi/9)); 3 - 8*(-2*cos(4*pi/9))] U [3 - 8*(-2*cos(2*pi/9)); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-2-12",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 2,
+  "seed": 105211,
+  "op": "ineq",
+  "task": "x^3 + 18x^2 + 105x + 197 >= 0",
+  "answer": {
+   "set": "[-6 + 1*(-2*cos(2*pi/9)); -6 + 1*(-2*cos(4*pi/9))] U [-6 + 1*(2*cos(pi/9)); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-3-01",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 3,
+  "seed": 105300,
+  "op": "ineq",
+  "task": "x^3 - 3x^2 - 240x - 244 <= 0",
+  "answer": {
+   "set": "(-inf; 1 + 9*(2*cos((acos(1/3)+2*pi)/3))] U [1 + 9*(2*cos((acos(1/3)-2*pi)/3)); 1 + 9*(2*cos((acos(1/3))/3))]"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-3-02",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 3,
+  "seed": 105301,
+  "op": "ineq",
+  "task": "x^3 + 18x^2 - 288 > 0",
+  "answer": {
+   "set": "(-6 - 6*(2*cos((acos(1/3))/3)); -6 - 6*(2*cos((acos(1/3)-2*pi)/3))) U (-6 - 6*(2*cos((acos(1/3)+2*pi)/3)); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-3-03",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 3,
+  "seed": 105302,
+  "op": "ineq",
+  "task": "x^3 - 9x^2 - 216x + 1188 > 0",
+  "answer": {
+   "set": "(3 - 9*(2*cos((acos(1/3))/3)); 3 - 9*(2*cos((acos(1/3)-2*pi)/3))) U (3 - 9*(2*cos((acos(1/3)+2*pi)/3)); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-3-04",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 3,
+  "seed": 105303,
+  "op": "ineq",
+  "task": "x^3 - 21x^2 + 39x + 269 <= 0",
+  "answer": {
+   "set": "(-inf; 7 + 6*(2*cos((acos(1/3)+2*pi)/3))] U [7 + 6*(2*cos((acos(1/3)-2*pi)/3)); 7 + 6*(2*cos((acos(1/3))/3))]"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-3-05",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 3,
+  "seed": 105304,
+  "op": "ineq",
+  "task": "x^3 + 15x^2 + 48x - 28 > 0",
+  "answer": {
+   "set": "(-5 + 3*(2*cos((acos(1/3)+2*pi)/3)); -5 + 3*(2*cos((acos(1/3)-2*pi)/3))) U (-5 + 3*(2*cos((acos(1/3))/3)); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-3-06",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 3,
+  "seed": 105305,
+  "op": "ineq",
+  "task": "x^3 + 6x^2 - 231x - 964 <= 0",
+  "answer": {
+   "set": "(-inf; -2 + 9*(2*cos((acos(1/3)+2*pi)/3))] U [-2 + 9*(2*cos((acos(1/3)-2*pi)/3)); -2 + 9*(2*cos((acos(1/3))/3))]"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-3-07",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 3,
+  "seed": 105306,
+  "op": "ineq",
+  "task": "x^3 + 15x^2 - 168x - 1576 < 0",
+  "answer": {
+   "set": "(-inf; -5 + 9*(2*cos((acos(1/3)+2*pi)/3))) U (-5 + 9*(2*cos((acos(1/3)-2*pi)/3)); -5 + 9*(2*cos((acos(1/3))/3)))"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-3-08",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 3,
+  "seed": 105307,
+  "op": "ineq",
+  "task": "x^3 + 18x^2 - 576 > 0",
+  "answer": {
+   "set": "(-6 + 6*(2*cos((acos(1/3)+2*pi)/3)); -6 + 6*(2*cos((acos(1/3)-2*pi)/3))) U (-6 + 6*(2*cos((acos(1/3))/3)); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-3-09",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 3,
+  "seed": 105308,
+  "op": "ineq",
+  "task": "x^3 - 3x^2 - 105x + 251 <= 0",
+  "answer": {
+   "set": "(-inf; 1 - 6*(2*cos((acos(1/3))/3))] U [1 - 6*(2*cos((acos(1/3)-2*pi)/3)); 1 - 6*(2*cos((acos(1/3)+2*pi)/3))]"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-3-10",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 3,
+  "seed": 105309,
+  "op": "ineq",
+  "task": "x^3 + 15x^2 + 48x - 28 < 0",
+  "answer": {
+   "set": "(-inf; -5 + 3*(2*cos((acos(1/3)+2*pi)/3))) U (-5 + 3*(2*cos((acos(1/3)-2*pi)/3)); -5 + 3*(2*cos((acos(1/3))/3)))"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-3-11",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 3,
+  "seed": 105310,
+  "op": "ineq",
+  "task": "x^3 - 15x^2 + 48x - 8 <= 0",
+  "answer": {
+   "set": "(-inf; 5 + 3*(2*cos((acos(1/3)+2*pi)/3))] U [5 + 3*(2*cos((acos(1/3)-2*pi)/3)); 5 + 3*(2*cos((acos(1/3))/3))]"
+  }
+ },
+ {
+  "id": "gen-cubic-ineq-3-12",
+  "source": "generated",
+  "topic": "cubic-ineq",
+  "level": 3,
+  "seed": 105311,
+  "op": "ineq",
+  "task": "x^3 - 6x^2 - 231x + 964 > 0",
+  "answer": {
+   "set": "(2 - 9*(2*cos((acos(1/3))/3)); 2 - 9*(2*cos((acos(1/3)-2*pi)/3))) U (2 - 9*(2*cos((acos(1/3)+2*pi)/3)); +inf)"
+  }
+ },
+ {
+  "id": "gen-cubic-system-1-01",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 1,
+  "seed": 106100,
+  "op": "system",
+  "task": "y = 3x + 4; y = x^3 - 45x + 1284",
+  "answer": {
+   "solutions": [
+    [
+     "-4*(cbrt(10+sqrt(99))+cbrt(10-sqrt(99)))",
+     "3*(-4*(cbrt(10+sqrt(99))+cbrt(10-sqrt(99))))+4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-1-02",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 1,
+  "seed": 106101,
+  "op": "system",
+  "task": "y = 3x + 5; y = x^3 - 72x + 2505",
+  "answer": {
+   "solutions": [
+    [
+     "-5*(cbrt(10+sqrt(99))+cbrt(10-sqrt(99)))",
+     "3*(-5*(cbrt(10+sqrt(99))+cbrt(10-sqrt(99))))+5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-1-03",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 1,
+  "seed": 106102,
+  "op": "system",
+  "task": "y = 3x + 5; y = x^3 - 105x + 2165",
+  "answer": {
+   "solutions": [
+    [
+     "-6*(cbrt(5+sqrt(24))+cbrt(5-sqrt(24)))",
+     "3*(-6*(cbrt(5+sqrt(24))+cbrt(5-sqrt(24))))+5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-1-04",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 1,
+  "seed": 106103,
+  "op": "system",
+  "task": "y = 4x - 3; y = x^3 - 23x + 321",
+  "answer": {
+   "solutions": [
+    [
+     "-3*(cbrt(6+sqrt(35))+cbrt(6-sqrt(35)))",
+     "4*(-3*(cbrt(6+sqrt(35))+cbrt(6-sqrt(35))))-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-1-05",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 1,
+  "seed": 106104,
+  "op": "system",
+  "task": "y = -2x - 2; y = x^3 - 29x + 430",
+  "answer": {
+   "solutions": [
+    [
+     "-3*(cbrt(8+sqrt(63))+cbrt(8-sqrt(63)))",
+     "-2*(-3*(cbrt(8+sqrt(63))+cbrt(8-sqrt(63))))-2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-1-06",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 1,
+  "seed": 106105,
+  "op": "system",
+  "task": "y = -3x - 2; y = x^3 - 6x + 14",
+  "answer": {
+   "solutions": [
+    [
+     "-1*(cbrt(8+sqrt(63))+cbrt(8-sqrt(63)))",
+     "-3*(-1*(cbrt(8+sqrt(63))+cbrt(8-sqrt(63))))-2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-1-07",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 1,
+  "seed": 106106,
+  "op": "system",
+  "task": "y = 4x + 1; y = x^3 + x + 21",
+  "answer": {
+   "solutions": [
+    [
+     "-1*(cbrt(10+sqrt(99))+cbrt(10-sqrt(99)))",
+     "4*(-1*(cbrt(10+sqrt(99))+cbrt(10-sqrt(99))))+1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-1-08",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 1,
+  "seed": 106107,
+  "op": "system",
+  "task": "y = -3x + 4; y = x^3 - 111x + 1300",
+  "answer": {
+   "solutions": [
+    [
+     "-6*(cbrt(3+sqrt(8))+cbrt(3-sqrt(8)))",
+     "-3*(-6*(cbrt(3+sqrt(8))+cbrt(3-sqrt(8))))+4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-1-09",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 1,
+  "seed": 106108,
+  "op": "system",
+  "task": "y = 4x - 2; y = x^3 - 44x + 638",
+  "answer": {
+   "solutions": [
+    [
+     "-4*(cbrt(5+sqrt(24))+cbrt(5-sqrt(24)))",
+     "4*(-4*(cbrt(5+sqrt(24))+cbrt(5-sqrt(24))))-2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-1-10",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 1,
+  "seed": 106109,
+  "op": "system",
+  "task": "y = x - 4; y = x^3 - 74x + 996",
+  "answer": {
+   "solutions": [
+    [
+     "-5*(cbrt(4+sqrt(15))+cbrt(4-sqrt(15)))",
+     "1*(-5*(cbrt(4+sqrt(15))+cbrt(4-sqrt(15))))-4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-1-11",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 1,
+  "seed": 106110,
+  "op": "system",
+  "task": "y = 3x - 3; y = x^3 - 105x - 4323",
+  "answer": {
+   "solutions": [
+    [
+     "6*(cbrt(10+sqrt(99))+cbrt(10-sqrt(99)))",
+     "3*(6*(cbrt(10+sqrt(99))+cbrt(10-sqrt(99))))-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-1-12",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 1,
+  "seed": 106111,
+  "op": "system",
+  "task": "y = -3x - 1; y = x^3 - 30x - 541",
+  "answer": {
+   "solutions": [
+    [
+     "3*(cbrt(10+sqrt(99))+cbrt(10-sqrt(99)))",
+     "-3*(3*(cbrt(10+sqrt(99))+cbrt(10-sqrt(99))))-1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-2-01",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 2,
+  "seed": 106200,
+  "op": "system",
+  "task": "y = x - 5; y = x^3 + 18x^2 + 106x + 192",
+  "answer": {
+   "solutions": [
+    [
+     "-6 + 1*(-2*cos(2*pi/9))",
+     "1*(-6 + 1*(-2*cos(2*pi/9)))-5"
+    ],
+    [
+     "-6 + 1*(-2*cos(4*pi/9))",
+     "1*(-6 + 1*(-2*cos(4*pi/9)))-5"
+    ],
+    [
+     "-6 + 1*(2*cos(pi/9))",
+     "1*(-6 + 1*(2*cos(pi/9)))-5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-2-02",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 2,
+  "seed": 106201,
+  "op": "system",
+  "task": "y = x - 5; y = x^3 - 15x^2 - 32x + 626",
+  "answer": {
+   "solutions": [
+    [
+     "5 - 6*(2*cos(pi/9))",
+     "1*(5 - 6*(2*cos(pi/9)))-5"
+    ],
+    [
+     "5 - 6*(-2*cos(4*pi/9))",
+     "1*(5 - 6*(-2*cos(4*pi/9)))-5"
+    ],
+    [
+     "5 - 6*(-2*cos(2*pi/9))",
+     "1*(5 - 6*(-2*cos(2*pi/9)))-5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-2-03",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 2,
+  "seed": 106202,
+  "op": "system",
+  "task": "y = -3x - 3; y = x^3 - 6x^2 - 183x + 885",
+  "answer": {
+   "solutions": [
+    [
+     "2 - 8*(2*cos(pi/9))",
+     "-3*(2 - 8*(2*cos(pi/9)))-3"
+    ],
+    [
+     "2 - 8*(-2*cos(4*pi/9))",
+     "-3*(2 - 8*(-2*cos(4*pi/9)))-3"
+    ],
+    [
+     "2 - 8*(-2*cos(2*pi/9))",
+     "-3*(2 - 8*(-2*cos(2*pi/9)))-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-2-04",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 2,
+  "seed": 106203,
+  "op": "system",
+  "task": "y = 2x + 3; y = x^3 + 6x^2 - 178x - 885",
+  "answer": {
+   "solutions": [
+    [
+     "-2 + 8*(-2*cos(2*pi/9))",
+     "2*(-2 + 8*(-2*cos(2*pi/9)))+3"
+    ],
+    [
+     "-2 + 8*(-2*cos(4*pi/9))",
+     "2*(-2 + 8*(-2*cos(4*pi/9)))+3"
+    ],
+    [
+     "-2 + 8*(2*cos(pi/9))",
+     "2*(-2 + 8*(2*cos(pi/9)))+3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-2-05",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 2,
+  "seed": 106204,
+  "op": "system",
+  "task": "y = -x - 2; y = x^3 + 6x^2 - x - 10",
+  "answer": {
+   "solutions": [
+    [
+     "-2 - 2*(2*cos(pi/9))",
+     "-1*(-2 - 2*(2*cos(pi/9)))-2"
+    ],
+    [
+     "-2 - 2*(-2*cos(4*pi/9))",
+     "-1*(-2 - 2*(-2*cos(4*pi/9)))-2"
+    ],
+    [
+     "-2 - 2*(-2*cos(2*pi/9))",
+     "-1*(-2 - 2*(-2*cos(2*pi/9)))-2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-2-06",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 2,
+  "seed": 106205,
+  "op": "system",
+  "task": "y = -4x + 1; y = x^3 + 6x^2 - 67x - 16",
+  "answer": {
+   "solutions": [
+    [
+     "-2 - 5*(2*cos(pi/9))",
+     "-4*(-2 - 5*(2*cos(pi/9)))+1"
+    ],
+    [
+     "-2 - 5*(-2*cos(4*pi/9))",
+     "-4*(-2 - 5*(-2*cos(4*pi/9)))+1"
+    ],
+    [
+     "-2 - 5*(-2*cos(2*pi/9))",
+     "-4*(-2 - 5*(-2*cos(2*pi/9)))+1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-2-07",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 2,
+  "seed": 106206,
+  "op": "system",
+  "task": "y = 3x + 4; y = x^3 - 12x^2 + 3x + 68",
+  "answer": {
+   "solutions": [
+    [
+     "4 + 4*(-2*cos(2*pi/9))",
+     "3*(4 + 4*(-2*cos(2*pi/9)))+4"
+    ],
+    [
+     "4 + 4*(-2*cos(4*pi/9))",
+     "3*(4 + 4*(-2*cos(4*pi/9)))+4"
+    ],
+    [
+     "4 + 4*(2*cos(pi/9))",
+     "3*(4 + 4*(2*cos(pi/9)))+4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-2-08",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 2,
+  "seed": 106207,
+  "op": "system",
+  "task": "y = 2x - 4; y = x^3 + 9x^2 - 163x - 41",
+  "answer": {
+   "solutions": [
+    [
+     "-3 - 8*(2*cos(pi/9))",
+     "2*(-3 - 8*(2*cos(pi/9)))-4"
+    ],
+    [
+     "-3 - 8*(-2*cos(4*pi/9))",
+     "2*(-3 - 8*(-2*cos(4*pi/9)))-4"
+    ],
+    [
+     "-3 - 8*(-2*cos(2*pi/9))",
+     "2*(-3 - 8*(-2*cos(2*pi/9)))-4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-2-09",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 2,
+  "seed": 106208,
+  "op": "system",
+  "task": "y = x + 1; y = x^3 + 12x^2 + x - 191",
+  "answer": {
+   "solutions": [
+    [
+     "-4 + 4*(-2*cos(2*pi/9))",
+     "1*(-4 + 4*(-2*cos(2*pi/9)))+1"
+    ],
+    [
+     "-4 + 4*(-2*cos(4*pi/9))",
+     "1*(-4 + 4*(-2*cos(4*pi/9)))+1"
+    ],
+    [
+     "-4 + 4*(2*cos(pi/9))",
+     "1*(-4 + 4*(2*cos(pi/9)))+1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-2-10",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 2,
+  "seed": 106209,
+  "op": "system",
+  "task": "y = 4x - 5; y = x^3 - 21x^2 + 148x - 326",
+  "answer": {
+   "solutions": [
+    [
+     "7 - 1*(2*cos(pi/9))",
+     "4*(7 - 1*(2*cos(pi/9)))-5"
+    ],
+    [
+     "7 - 1*(-2*cos(4*pi/9))",
+     "4*(7 - 1*(-2*cos(4*pi/9)))-5"
+    ],
+    [
+     "7 - 1*(-2*cos(2*pi/9))",
+     "4*(7 - 1*(-2*cos(2*pi/9)))-5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-2-11",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 2,
+  "seed": 106210,
+  "op": "system",
+  "task": "y = -x + 5; y = x^3 + 21x^2 - 46x - 1508",
+  "answer": {
+   "solutions": [
+    [
+     "-7 + 8*(-2*cos(2*pi/9))",
+     "-1*(-7 + 8*(-2*cos(2*pi/9)))+5"
+    ],
+    [
+     "-7 + 8*(-2*cos(4*pi/9))",
+     "-1*(-7 + 8*(-2*cos(4*pi/9)))+5"
+    ],
+    [
+     "-7 + 8*(2*cos(pi/9))",
+     "-1*(-7 + 8*(2*cos(pi/9)))+5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-2-12",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 2,
+  "seed": 106211,
+  "op": "system",
+  "task": "y = 4x - 4; y = x^3 - 18x^2 - 35x + 1005",
+  "answer": {
+   "solutions": [
+    [
+     "6 - 7*(2*cos(pi/9))",
+     "4*(6 - 7*(2*cos(pi/9)))-4"
+    ],
+    [
+     "6 - 7*(-2*cos(4*pi/9))",
+     "4*(6 - 7*(-2*cos(4*pi/9)))-4"
+    ],
+    [
+     "6 - 7*(-2*cos(2*pi/9))",
+     "4*(6 - 7*(-2*cos(2*pi/9)))-4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-3-01",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 3,
+  "seed": 106300,
+  "op": "system",
+  "task": "y = 3x + 4; y = x^3 - 15x^2 - 30x + 275",
+  "answer": {
+   "solutions": [
+    [
+     "5 + 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "3*(5 + 6*(2*cos((acos(1/3)+2*pi)/3)))+4"
+    ],
+    [
+     "5 + 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "3*(5 + 6*(2*cos((acos(1/3)-2*pi)/3)))+4"
+    ],
+    [
+     "5 + 6*(2*cos((acos(1/3))/3))",
+     "3*(5 + 6*(2*cos((acos(1/3))/3)))+4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-3-02",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 3,
+  "seed": 106301,
+  "op": "system",
+  "task": "y = 3x - 4; y = x^3 + 15x^2 + 51x - 32",
+  "answer": {
+   "solutions": [
+    [
+     "-5 + 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "3*(-5 + 3*(2*cos((acos(1/3)+2*pi)/3)))-4"
+    ],
+    [
+     "-5 + 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "3*(-5 + 3*(2*cos((acos(1/3)-2*pi)/3)))-4"
+    ],
+    [
+     "-5 + 3*(2*cos((acos(1/3))/3))",
+     "3*(-5 + 3*(2*cos((acos(1/3))/3)))-4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-3-03",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 3,
+  "seed": 106302,
+  "op": "system",
+  "task": "y = -x + 3; y = x^3 - 9x^2 - x + 39",
+  "answer": {
+   "solutions": [
+    [
+     "3 + 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "-1*(3 + 3*(2*cos((acos(1/3)+2*pi)/3)))+3"
+    ],
+    [
+     "3 + 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "-1*(3 + 3*(2*cos((acos(1/3)-2*pi)/3)))+3"
+    ],
+    [
+     "3 + 3*(2*cos((acos(1/3))/3))",
+     "-1*(3 + 3*(2*cos((acos(1/3))/3)))+3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-3-04",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 3,
+  "seed": 106303,
+  "op": "system",
+  "task": "y = x + 1; y = x^3 + 21x^2 + 40x - 268",
+  "answer": {
+   "solutions": [
+    [
+     "-7 - 6*(2*cos((acos(1/3))/3))",
+     "1*(-7 - 6*(2*cos((acos(1/3))/3)))+1"
+    ],
+    [
+     "-7 - 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "1*(-7 - 6*(2*cos((acos(1/3)-2*pi)/3)))+1"
+    ],
+    [
+     "-7 - 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "1*(-7 - 6*(2*cos((acos(1/3)+2*pi)/3)))+1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-3-05",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 3,
+  "seed": 106304,
+  "op": "system",
+  "task": "y = -2x - 2; y = x^3 + 18x^2 - 2x - 578",
+  "answer": {
+   "solutions": [
+    [
+     "-6 + 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "-2*(-6 + 6*(2*cos((acos(1/3)+2*pi)/3)))-2"
+    ],
+    [
+     "-6 + 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "-2*(-6 + 6*(2*cos((acos(1/3)-2*pi)/3)))-2"
+    ],
+    [
+     "-6 + 6*(2*cos((acos(1/3))/3))",
+     "-2*(-6 + 6*(2*cos((acos(1/3))/3)))-2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-3-06",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 3,
+  "seed": 106305,
+  "op": "system",
+  "task": "y = -3x - 3; y = x^3 - 12x^2 - 63x + 509",
+  "answer": {
+   "solutions": [
+    [
+     "4 - 6*(2*cos((acos(1/3))/3))",
+     "-3*(4 - 6*(2*cos((acos(1/3))/3)))-3"
+    ],
+    [
+     "4 - 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "-3*(4 - 6*(2*cos((acos(1/3)-2*pi)/3)))-3"
+    ],
+    [
+     "4 - 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "-3*(4 - 6*(2*cos((acos(1/3)+2*pi)/3)))-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-3-07",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 3,
+  "seed": 106306,
+  "op": "system",
+  "task": "y = -x + 5; y = x^3 - 3x^2 - 106x - 32",
+  "answer": {
+   "solutions": [
+    [
+     "1 + 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "-1*(1 + 6*(2*cos((acos(1/3)+2*pi)/3)))+5"
+    ],
+    [
+     "1 + 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "-1*(1 + 6*(2*cos((acos(1/3)-2*pi)/3)))+5"
+    ],
+    [
+     "1 + 6*(2*cos((acos(1/3))/3))",
+     "-1*(1 + 6*(2*cos((acos(1/3))/3)))+5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-3-08",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 3,
+  "seed": 106307,
+  "op": "system",
+  "task": "y = -x + 1; y = x^3 + 15x^2 + 47x + 9",
+  "answer": {
+   "solutions": [
+    [
+     "-5 - 3*(2*cos((acos(1/3))/3))",
+     "-1*(-5 - 3*(2*cos((acos(1/3))/3)))+1"
+    ],
+    [
+     "-5 - 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "-1*(-5 - 3*(2*cos((acos(1/3)-2*pi)/3)))+1"
+    ],
+    [
+     "-5 - 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "-1*(-5 - 3*(2*cos((acos(1/3)+2*pi)/3)))+1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-3-09",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 3,
+  "seed": 106308,
+  "op": "system",
+  "task": "y = -3x + 3; y = x^3 - 12x^2 + 18x + 65",
+  "answer": {
+   "solutions": [
+    [
+     "4 - 3*(2*cos((acos(1/3))/3))",
+     "-3*(4 - 3*(2*cos((acos(1/3))/3)))+3"
+    ],
+    [
+     "4 - 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "-3*(4 - 3*(2*cos((acos(1/3)-2*pi)/3)))+3"
+    ],
+    [
+     "4 - 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "-3*(4 - 3*(2*cos((acos(1/3)+2*pi)/3)))+3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-3-10",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 3,
+  "seed": 106309,
+  "op": "system",
+  "task": "y = -4x + 1; y = x^3 - 12x^2 + 17x + 27",
+  "answer": {
+   "solutions": [
+    [
+     "4 + 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "-4*(4 + 3*(2*cos((acos(1/3)+2*pi)/3)))+1"
+    ],
+    [
+     "4 + 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "-4*(4 + 3*(2*cos((acos(1/3)-2*pi)/3)))+1"
+    ],
+    [
+     "4 + 3*(2*cos((acos(1/3))/3))",
+     "-4*(4 + 3*(2*cos((acos(1/3))/3)))+1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-3-11",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 3,
+  "seed": 106310,
+  "op": "system",
+  "task": "y = 3x - 4; y = x^3 + 6x^2 - 12x - 32",
+  "answer": {
+   "solutions": [
+    [
+     "-2 - 3*(2*cos((acos(1/3))/3))",
+     "3*(-2 - 3*(2*cos((acos(1/3))/3)))-4"
+    ],
+    [
+     "-2 - 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "3*(-2 - 3*(2*cos((acos(1/3)-2*pi)/3)))-4"
+    ],
+    [
+     "-2 - 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "3*(-2 - 3*(2*cos((acos(1/3)+2*pi)/3)))-4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-cubic-system-3-12",
+  "source": "generated",
+  "topic": "cubic-system",
+  "level": 3,
+  "seed": 106311,
+  "op": "system",
+  "task": "y = 3x - 2; y = x^3 + 6x^2 - 12x - 30",
+  "answer": {
+   "solutions": [
+    [
+     "-2 - 3*(2*cos((acos(1/3))/3))",
+     "3*(-2 - 3*(2*cos((acos(1/3))/3)))-2"
+    ],
+    [
+     "-2 - 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "3*(-2 - 3*(2*cos((acos(1/3)-2*pi)/3)))-2"
+    ],
+    [
+     "-2 - 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "3*(-2 - 3*(2*cos((acos(1/3)+2*pi)/3)))-2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-triple-cubic-system-1-01",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 1,
+  "seed": 107100,
+  "op": "system",
+  "task": "x+y+z = 0; xy+xz+yz = -12; xyz = -8",
+  "answer": {
+   "solutions": [
+    [
+     "-2*(2*cos(pi/9))",
+     "-2*(-2*cos(4*pi/9))",
+     "-2*(-2*cos(2*pi/9))"
+    ],
+    [
+     "-2*(2*cos(pi/9))",
+     "-2*(-2*cos(2*pi/9))",
+     "-2*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-2*(-2*cos(4*pi/9))",
+     "-2*(2*cos(pi/9))",
+     "-2*(-2*cos(2*pi/9))"
+    ],
+    [
+     "-2*(-2*cos(4*pi/9))",
+     "-2*(-2*cos(2*pi/9))",
+     "-2*(2*cos(pi/9))"
+    ],
+    [
+     "-2*(-2*cos(2*pi/9))",
+     "-2*(2*cos(pi/9))",
+     "-2*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-2*(-2*cos(2*pi/9))",
+     "-2*(-2*cos(4*pi/9))",
+     "-2*(2*cos(pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-1-02",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 1,
+  "seed": 107101,
+  "op": "system",
+  "task": "x+y+z = 0; xy+xz+yz = -12; xyz = 8",
+  "answer": {
+   "solutions": [
+    [
+     "2*(-2*cos(2*pi/9))",
+     "2*(-2*cos(4*pi/9))",
+     "2*(2*cos(pi/9))"
+    ],
+    [
+     "2*(-2*cos(2*pi/9))",
+     "2*(2*cos(pi/9))",
+     "2*(-2*cos(4*pi/9))"
+    ],
+    [
+     "2*(-2*cos(4*pi/9))",
+     "2*(-2*cos(2*pi/9))",
+     "2*(2*cos(pi/9))"
+    ],
+    [
+     "2*(-2*cos(4*pi/9))",
+     "2*(2*cos(pi/9))",
+     "2*(-2*cos(2*pi/9))"
+    ],
+    [
+     "2*(2*cos(pi/9))",
+     "2*(-2*cos(2*pi/9))",
+     "2*(-2*cos(4*pi/9))"
+    ],
+    [
+     "2*(2*cos(pi/9))",
+     "2*(-2*cos(4*pi/9))",
+     "2*(-2*cos(2*pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-1-03",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 1,
+  "seed": 107102,
+  "op": "system",
+  "task": "x+y+z = 0; xy+xz+yz = -108; xyz = -216",
+  "answer": {
+   "solutions": [
+    [
+     "-6*(2*cos(pi/9))",
+     "-6*(-2*cos(4*pi/9))",
+     "-6*(-2*cos(2*pi/9))"
+    ],
+    [
+     "-6*(2*cos(pi/9))",
+     "-6*(-2*cos(2*pi/9))",
+     "-6*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-6*(-2*cos(4*pi/9))",
+     "-6*(2*cos(pi/9))",
+     "-6*(-2*cos(2*pi/9))"
+    ],
+    [
+     "-6*(-2*cos(4*pi/9))",
+     "-6*(-2*cos(2*pi/9))",
+     "-6*(2*cos(pi/9))"
+    ],
+    [
+     "-6*(-2*cos(2*pi/9))",
+     "-6*(2*cos(pi/9))",
+     "-6*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-6*(-2*cos(2*pi/9))",
+     "-6*(-2*cos(4*pi/9))",
+     "-6*(2*cos(pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-1-04",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 1,
+  "seed": 107103,
+  "op": "system",
+  "task": "x+y+z = 0; xy+xz+yz = -75; xyz = -125",
+  "answer": {
+   "solutions": [
+    [
+     "-5*(2*cos(pi/9))",
+     "-5*(-2*cos(4*pi/9))",
+     "-5*(-2*cos(2*pi/9))"
+    ],
+    [
+     "-5*(2*cos(pi/9))",
+     "-5*(-2*cos(2*pi/9))",
+     "-5*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-5*(-2*cos(4*pi/9))",
+     "-5*(2*cos(pi/9))",
+     "-5*(-2*cos(2*pi/9))"
+    ],
+    [
+     "-5*(-2*cos(4*pi/9))",
+     "-5*(-2*cos(2*pi/9))",
+     "-5*(2*cos(pi/9))"
+    ],
+    [
+     "-5*(-2*cos(2*pi/9))",
+     "-5*(2*cos(pi/9))",
+     "-5*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-5*(-2*cos(2*pi/9))",
+     "-5*(-2*cos(4*pi/9))",
+     "-5*(2*cos(pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-1-05",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 1,
+  "seed": 107104,
+  "op": "system",
+  "task": "x+y+z = 0; xy+xz+yz = -27; xyz = -27",
+  "answer": {
+   "solutions": [
+    [
+     "-3*(2*cos(pi/9))",
+     "-3*(-2*cos(4*pi/9))",
+     "-3*(-2*cos(2*pi/9))"
+    ],
+    [
+     "-3*(2*cos(pi/9))",
+     "-3*(-2*cos(2*pi/9))",
+     "-3*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-3*(-2*cos(4*pi/9))",
+     "-3*(2*cos(pi/9))",
+     "-3*(-2*cos(2*pi/9))"
+    ],
+    [
+     "-3*(-2*cos(4*pi/9))",
+     "-3*(-2*cos(2*pi/9))",
+     "-3*(2*cos(pi/9))"
+    ],
+    [
+     "-3*(-2*cos(2*pi/9))",
+     "-3*(2*cos(pi/9))",
+     "-3*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-3*(-2*cos(2*pi/9))",
+     "-3*(-2*cos(4*pi/9))",
+     "-3*(2*cos(pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-1-06",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 1,
+  "seed": 107107,
+  "op": "system",
+  "task": "x+y+z = 0; xy+xz+yz = -3; xyz = 1",
+  "answer": {
+   "solutions": [
+    [
+     "1*(-2*cos(2*pi/9))",
+     "1*(-2*cos(4*pi/9))",
+     "1*(2*cos(pi/9))"
+    ],
+    [
+     "1*(-2*cos(2*pi/9))",
+     "1*(2*cos(pi/9))",
+     "1*(-2*cos(4*pi/9))"
+    ],
+    [
+     "1*(-2*cos(4*pi/9))",
+     "1*(-2*cos(2*pi/9))",
+     "1*(2*cos(pi/9))"
+    ],
+    [
+     "1*(-2*cos(4*pi/9))",
+     "1*(2*cos(pi/9))",
+     "1*(-2*cos(2*pi/9))"
+    ],
+    [
+     "1*(2*cos(pi/9))",
+     "1*(-2*cos(2*pi/9))",
+     "1*(-2*cos(4*pi/9))"
+    ],
+    [
+     "1*(2*cos(pi/9))",
+     "1*(-2*cos(4*pi/9))",
+     "1*(-2*cos(2*pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-1-07",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 1,
+  "seed": 107108,
+  "op": "system",
+  "task": "x+y+z = 0; xy+xz+yz = -108; xyz = 216",
+  "answer": {
+   "solutions": [
+    [
+     "6*(-2*cos(2*pi/9))",
+     "6*(-2*cos(4*pi/9))",
+     "6*(2*cos(pi/9))"
+    ],
+    [
+     "6*(-2*cos(2*pi/9))",
+     "6*(2*cos(pi/9))",
+     "6*(-2*cos(4*pi/9))"
+    ],
+    [
+     "6*(-2*cos(4*pi/9))",
+     "6*(-2*cos(2*pi/9))",
+     "6*(2*cos(pi/9))"
+    ],
+    [
+     "6*(-2*cos(4*pi/9))",
+     "6*(2*cos(pi/9))",
+     "6*(-2*cos(2*pi/9))"
+    ],
+    [
+     "6*(2*cos(pi/9))",
+     "6*(-2*cos(2*pi/9))",
+     "6*(-2*cos(4*pi/9))"
+    ],
+    [
+     "6*(2*cos(pi/9))",
+     "6*(-2*cos(4*pi/9))",
+     "6*(-2*cos(2*pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-1-08",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 1,
+  "seed": 107111,
+  "op": "system",
+  "task": "x+y+z = 0; xy+xz+yz = -27; xyz = 27",
+  "answer": {
+   "solutions": [
+    [
+     "3*(-2*cos(2*pi/9))",
+     "3*(-2*cos(4*pi/9))",
+     "3*(2*cos(pi/9))"
+    ],
+    [
+     "3*(-2*cos(2*pi/9))",
+     "3*(2*cos(pi/9))",
+     "3*(-2*cos(4*pi/9))"
+    ],
+    [
+     "3*(-2*cos(4*pi/9))",
+     "3*(-2*cos(2*pi/9))",
+     "3*(2*cos(pi/9))"
+    ],
+    [
+     "3*(-2*cos(4*pi/9))",
+     "3*(2*cos(pi/9))",
+     "3*(-2*cos(2*pi/9))"
+    ],
+    [
+     "3*(2*cos(pi/9))",
+     "3*(-2*cos(2*pi/9))",
+     "3*(-2*cos(4*pi/9))"
+    ],
+    [
+     "3*(2*cos(pi/9))",
+     "3*(-2*cos(4*pi/9))",
+     "3*(-2*cos(2*pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-1-09",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 1,
+  "seed": 107112,
+  "op": "system",
+  "task": "x+y+z = 0; xy+xz+yz = -147; xyz = -343",
+  "answer": {
+   "solutions": [
+    [
+     "-7*(2*cos(pi/9))",
+     "-7*(-2*cos(4*pi/9))",
+     "-7*(-2*cos(2*pi/9))"
+    ],
+    [
+     "-7*(2*cos(pi/9))",
+     "-7*(-2*cos(2*pi/9))",
+     "-7*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-7*(-2*cos(4*pi/9))",
+     "-7*(2*cos(pi/9))",
+     "-7*(-2*cos(2*pi/9))"
+    ],
+    [
+     "-7*(-2*cos(4*pi/9))",
+     "-7*(-2*cos(2*pi/9))",
+     "-7*(2*cos(pi/9))"
+    ],
+    [
+     "-7*(-2*cos(2*pi/9))",
+     "-7*(2*cos(pi/9))",
+     "-7*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-7*(-2*cos(2*pi/9))",
+     "-7*(-2*cos(4*pi/9))",
+     "-7*(2*cos(pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-1-10",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 1,
+  "seed": 107114,
+  "op": "system",
+  "task": "x+y+z = 0; xy+xz+yz = -48; xyz = 64",
+  "answer": {
+   "solutions": [
+    [
+     "4*(-2*cos(2*pi/9))",
+     "4*(-2*cos(4*pi/9))",
+     "4*(2*cos(pi/9))"
+    ],
+    [
+     "4*(-2*cos(2*pi/9))",
+     "4*(2*cos(pi/9))",
+     "4*(-2*cos(4*pi/9))"
+    ],
+    [
+     "4*(-2*cos(4*pi/9))",
+     "4*(-2*cos(2*pi/9))",
+     "4*(2*cos(pi/9))"
+    ],
+    [
+     "4*(-2*cos(4*pi/9))",
+     "4*(2*cos(pi/9))",
+     "4*(-2*cos(2*pi/9))"
+    ],
+    [
+     "4*(2*cos(pi/9))",
+     "4*(-2*cos(2*pi/9))",
+     "4*(-2*cos(4*pi/9))"
+    ],
+    [
+     "4*(2*cos(pi/9))",
+     "4*(-2*cos(4*pi/9))",
+     "4*(-2*cos(2*pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-1-11",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 1,
+  "seed": 107118,
+  "op": "system",
+  "task": "x+y+z = 0; xy+xz+yz = -192; xyz = -512",
+  "answer": {
+   "solutions": [
+    [
+     "-8*(2*cos(pi/9))",
+     "-8*(-2*cos(4*pi/9))",
+     "-8*(-2*cos(2*pi/9))"
+    ],
+    [
+     "-8*(2*cos(pi/9))",
+     "-8*(-2*cos(2*pi/9))",
+     "-8*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-8*(-2*cos(4*pi/9))",
+     "-8*(2*cos(pi/9))",
+     "-8*(-2*cos(2*pi/9))"
+    ],
+    [
+     "-8*(-2*cos(4*pi/9))",
+     "-8*(-2*cos(2*pi/9))",
+     "-8*(2*cos(pi/9))"
+    ],
+    [
+     "-8*(-2*cos(2*pi/9))",
+     "-8*(2*cos(pi/9))",
+     "-8*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-8*(-2*cos(2*pi/9))",
+     "-8*(-2*cos(4*pi/9))",
+     "-8*(2*cos(pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-1-12",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 1,
+  "seed": 107119,
+  "op": "system",
+  "task": "x+y+z = 0; xy+xz+yz = -147; xyz = 343",
+  "answer": {
+   "solutions": [
+    [
+     "7*(-2*cos(2*pi/9))",
+     "7*(-2*cos(4*pi/9))",
+     "7*(2*cos(pi/9))"
+    ],
+    [
+     "7*(-2*cos(2*pi/9))",
+     "7*(2*cos(pi/9))",
+     "7*(-2*cos(4*pi/9))"
+    ],
+    [
+     "7*(-2*cos(4*pi/9))",
+     "7*(-2*cos(2*pi/9))",
+     "7*(2*cos(pi/9))"
+    ],
+    [
+     "7*(-2*cos(4*pi/9))",
+     "7*(2*cos(pi/9))",
+     "7*(-2*cos(2*pi/9))"
+    ],
+    [
+     "7*(2*cos(pi/9))",
+     "7*(-2*cos(2*pi/9))",
+     "7*(-2*cos(4*pi/9))"
+    ],
+    [
+     "7*(2*cos(pi/9))",
+     "7*(-2*cos(4*pi/9))",
+     "7*(-2*cos(2*pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-2-01",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 2,
+  "seed": 107200,
+  "op": "system",
+  "task": "x+y+z = -6; x^2+y^2+z^2 = 306; xyz = 629",
+  "answer": {
+   "solutions": [
+    [
+     "-2 + 7*(-2*cos(2*pi/9))",
+     "-2 + 7*(-2*cos(4*pi/9))",
+     "-2 + 7*(2*cos(pi/9))"
+    ],
+    [
+     "-2 + 7*(-2*cos(2*pi/9))",
+     "-2 + 7*(2*cos(pi/9))",
+     "-2 + 7*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-2 + 7*(-2*cos(4*pi/9))",
+     "-2 + 7*(-2*cos(2*pi/9))",
+     "-2 + 7*(2*cos(pi/9))"
+    ],
+    [
+     "-2 + 7*(-2*cos(4*pi/9))",
+     "-2 + 7*(2*cos(pi/9))",
+     "-2 + 7*(-2*cos(2*pi/9))"
+    ],
+    [
+     "-2 + 7*(2*cos(pi/9))",
+     "-2 + 7*(-2*cos(2*pi/9))",
+     "-2 + 7*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-2 + 7*(2*cos(pi/9))",
+     "-2 + 7*(-2*cos(4*pi/9))",
+     "-2 + 7*(-2*cos(2*pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-2-02",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 2,
+  "seed": 107201,
+  "op": "system",
+  "task": "x+y+z = -9; x^2+y^2+z^2 = 243; xyz = 513",
+  "answer": {
+   "solutions": [
+    [
+     "-3 + 6*(-2*cos(2*pi/9))",
+     "-3 + 6*(-2*cos(4*pi/9))",
+     "-3 + 6*(2*cos(pi/9))"
+    ],
+    [
+     "-3 + 6*(-2*cos(2*pi/9))",
+     "-3 + 6*(2*cos(pi/9))",
+     "-3 + 6*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-3 + 6*(-2*cos(4*pi/9))",
+     "-3 + 6*(-2*cos(2*pi/9))",
+     "-3 + 6*(2*cos(pi/9))"
+    ],
+    [
+     "-3 + 6*(-2*cos(4*pi/9))",
+     "-3 + 6*(2*cos(pi/9))",
+     "-3 + 6*(-2*cos(2*pi/9))"
+    ],
+    [
+     "-3 + 6*(2*cos(pi/9))",
+     "-3 + 6*(-2*cos(2*pi/9))",
+     "-3 + 6*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-3 + 6*(2*cos(pi/9))",
+     "-3 + 6*(-2*cos(4*pi/9))",
+     "-3 + 6*(-2*cos(2*pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-2-03",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 2,
+  "seed": 107202,
+  "op": "system",
+  "task": "x+y+z = 9; x^2+y^2+z^2 = 33; xyz = 19",
+  "answer": {
+   "solutions": [
+    [
+     "3 + 1*(-2*cos(2*pi/9))",
+     "3 + 1*(-2*cos(4*pi/9))",
+     "3 + 1*(2*cos(pi/9))"
+    ],
+    [
+     "3 + 1*(-2*cos(2*pi/9))",
+     "3 + 1*(2*cos(pi/9))",
+     "3 + 1*(-2*cos(4*pi/9))"
+    ],
+    [
+     "3 + 1*(-2*cos(4*pi/9))",
+     "3 + 1*(-2*cos(2*pi/9))",
+     "3 + 1*(2*cos(pi/9))"
+    ],
+    [
+     "3 + 1*(-2*cos(4*pi/9))",
+     "3 + 1*(2*cos(pi/9))",
+     "3 + 1*(-2*cos(2*pi/9))"
+    ],
+    [
+     "3 + 1*(2*cos(pi/9))",
+     "3 + 1*(-2*cos(2*pi/9))",
+     "3 + 1*(-2*cos(4*pi/9))"
+    ],
+    [
+     "3 + 1*(2*cos(pi/9))",
+     "3 + 1*(-2*cos(4*pi/9))",
+     "3 + 1*(-2*cos(2*pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-2-04",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 2,
+  "seed": 107203,
+  "op": "system",
+  "task": "x+y+z = 12; x^2+y^2+z^2 = 342; xyz = -181",
+  "answer": {
+   "solutions": [
+    [
+     "4 + 7*(-2*cos(2*pi/9))",
+     "4 + 7*(-2*cos(4*pi/9))",
+     "4 + 7*(2*cos(pi/9))"
+    ],
+    [
+     "4 + 7*(-2*cos(2*pi/9))",
+     "4 + 7*(2*cos(pi/9))",
+     "4 + 7*(-2*cos(4*pi/9))"
+    ],
+    [
+     "4 + 7*(-2*cos(4*pi/9))",
+     "4 + 7*(-2*cos(2*pi/9))",
+     "4 + 7*(2*cos(pi/9))"
+    ],
+    [
+     "4 + 7*(-2*cos(4*pi/9))",
+     "4 + 7*(2*cos(pi/9))",
+     "4 + 7*(-2*cos(2*pi/9))"
+    ],
+    [
+     "4 + 7*(2*cos(pi/9))",
+     "4 + 7*(-2*cos(2*pi/9))",
+     "4 + 7*(-2*cos(4*pi/9))"
+    ],
+    [
+     "4 + 7*(2*cos(pi/9))",
+     "4 + 7*(-2*cos(4*pi/9))",
+     "4 + 7*(-2*cos(2*pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-2-05",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 2,
+  "seed": 107204,
+  "op": "system",
+  "task": "x+y+z = 9; x^2+y^2+z^2 = 243; xyz = -513",
+  "answer": {
+   "solutions": [
+    [
+     "3 - 6*(2*cos(pi/9))",
+     "3 - 6*(-2*cos(4*pi/9))",
+     "3 - 6*(-2*cos(2*pi/9))"
+    ],
+    [
+     "3 - 6*(2*cos(pi/9))",
+     "3 - 6*(-2*cos(2*pi/9))",
+     "3 - 6*(-2*cos(4*pi/9))"
+    ],
+    [
+     "3 - 6*(-2*cos(4*pi/9))",
+     "3 - 6*(2*cos(pi/9))",
+     "3 - 6*(-2*cos(2*pi/9))"
+    ],
+    [
+     "3 - 6*(-2*cos(4*pi/9))",
+     "3 - 6*(-2*cos(2*pi/9))",
+     "3 - 6*(2*cos(pi/9))"
+    ],
+    [
+     "3 - 6*(-2*cos(2*pi/9))",
+     "3 - 6*(2*cos(pi/9))",
+     "3 - 6*(-2*cos(4*pi/9))"
+    ],
+    [
+     "3 - 6*(-2*cos(2*pi/9))",
+     "3 - 6*(-2*cos(4*pi/9))",
+     "3 - 6*(2*cos(pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-2-06",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 2,
+  "seed": 107205,
+  "op": "system",
+  "task": "x+y+z = -15; x^2+y^2+z^2 = 81; xyz = -111",
+  "answer": {
+   "solutions": [
+    [
+     "-5 - 1*(2*cos(pi/9))",
+     "-5 - 1*(-2*cos(4*pi/9))",
+     "-5 - 1*(-2*cos(2*pi/9))"
+    ],
+    [
+     "-5 - 1*(2*cos(pi/9))",
+     "-5 - 1*(-2*cos(2*pi/9))",
+     "-5 - 1*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-5 - 1*(-2*cos(4*pi/9))",
+     "-5 - 1*(2*cos(pi/9))",
+     "-5 - 1*(-2*cos(2*pi/9))"
+    ],
+    [
+     "-5 - 1*(-2*cos(4*pi/9))",
+     "-5 - 1*(-2*cos(2*pi/9))",
+     "-5 - 1*(2*cos(pi/9))"
+    ],
+    [
+     "-5 - 1*(-2*cos(2*pi/9))",
+     "-5 - 1*(2*cos(pi/9))",
+     "-5 - 1*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-5 - 1*(-2*cos(2*pi/9))",
+     "-5 - 1*(-2*cos(4*pi/9))",
+     "-5 - 1*(2*cos(pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-2-07",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 2,
+  "seed": 107206,
+  "op": "system",
+  "task": "x+y+z = 15; x^2+y^2+z^2 = 99; xyz = 57",
+  "answer": {
+   "solutions": [
+    [
+     "5 - 2*(2*cos(pi/9))",
+     "5 - 2*(-2*cos(4*pi/9))",
+     "5 - 2*(-2*cos(2*pi/9))"
+    ],
+    [
+     "5 - 2*(2*cos(pi/9))",
+     "5 - 2*(-2*cos(2*pi/9))",
+     "5 - 2*(-2*cos(4*pi/9))"
+    ],
+    [
+     "5 - 2*(-2*cos(4*pi/9))",
+     "5 - 2*(2*cos(pi/9))",
+     "5 - 2*(-2*cos(2*pi/9))"
+    ],
+    [
+     "5 - 2*(-2*cos(4*pi/9))",
+     "5 - 2*(-2*cos(2*pi/9))",
+     "5 - 2*(2*cos(pi/9))"
+    ],
+    [
+     "5 - 2*(-2*cos(2*pi/9))",
+     "5 - 2*(2*cos(pi/9))",
+     "5 - 2*(-2*cos(4*pi/9))"
+    ],
+    [
+     "5 - 2*(-2*cos(2*pi/9))",
+     "5 - 2*(-2*cos(4*pi/9))",
+     "5 - 2*(2*cos(pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-2-08",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 2,
+  "seed": 107207,
+  "op": "system",
+  "task": "x+y+z = -18; x^2+y^2+z^2 = 114; xyz = -199",
+  "answer": {
+   "solutions": [
+    [
+     "-6 - 1*(2*cos(pi/9))",
+     "-6 - 1*(-2*cos(4*pi/9))",
+     "-6 - 1*(-2*cos(2*pi/9))"
+    ],
+    [
+     "-6 - 1*(2*cos(pi/9))",
+     "-6 - 1*(-2*cos(2*pi/9))",
+     "-6 - 1*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-6 - 1*(-2*cos(4*pi/9))",
+     "-6 - 1*(2*cos(pi/9))",
+     "-6 - 1*(-2*cos(2*pi/9))"
+    ],
+    [
+     "-6 - 1*(-2*cos(4*pi/9))",
+     "-6 - 1*(-2*cos(2*pi/9))",
+     "-6 - 1*(2*cos(pi/9))"
+    ],
+    [
+     "-6 - 1*(-2*cos(2*pi/9))",
+     "-6 - 1*(2*cos(pi/9))",
+     "-6 - 1*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-6 - 1*(-2*cos(2*pi/9))",
+     "-6 - 1*(-2*cos(4*pi/9))",
+     "-6 - 1*(2*cos(pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-2-09",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 2,
+  "seed": 107208,
+  "op": "system",
+  "task": "x+y+z = -9; x^2+y^2+z^2 = 81; xyz = 27",
+  "answer": {
+   "solutions": [
+    [
+     "-3 - 3*(2*cos(pi/9))",
+     "-3 - 3*(-2*cos(4*pi/9))",
+     "-3 - 3*(-2*cos(2*pi/9))"
+    ],
+    [
+     "-3 - 3*(2*cos(pi/9))",
+     "-3 - 3*(-2*cos(2*pi/9))",
+     "-3 - 3*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-3 - 3*(-2*cos(4*pi/9))",
+     "-3 - 3*(2*cos(pi/9))",
+     "-3 - 3*(-2*cos(2*pi/9))"
+    ],
+    [
+     "-3 - 3*(-2*cos(4*pi/9))",
+     "-3 - 3*(-2*cos(2*pi/9))",
+     "-3 - 3*(2*cos(pi/9))"
+    ],
+    [
+     "-3 - 3*(-2*cos(2*pi/9))",
+     "-3 - 3*(2*cos(pi/9))",
+     "-3 - 3*(-2*cos(4*pi/9))"
+    ],
+    [
+     "-3 - 3*(-2*cos(2*pi/9))",
+     "-3 - 3*(-2*cos(4*pi/9))",
+     "-3 - 3*(2*cos(pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-2-10",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 2,
+  "seed": 107209,
+  "op": "system",
+  "task": "x+y+z = 21; x^2+y^2+z^2 = 363; xyz = -629",
+  "answer": {
+   "solutions": [
+    [
+     "7 - 6*(2*cos(pi/9))",
+     "7 - 6*(-2*cos(4*pi/9))",
+     "7 - 6*(-2*cos(2*pi/9))"
+    ],
+    [
+     "7 - 6*(2*cos(pi/9))",
+     "7 - 6*(-2*cos(2*pi/9))",
+     "7 - 6*(-2*cos(4*pi/9))"
+    ],
+    [
+     "7 - 6*(-2*cos(4*pi/9))",
+     "7 - 6*(2*cos(pi/9))",
+     "7 - 6*(-2*cos(2*pi/9))"
+    ],
+    [
+     "7 - 6*(-2*cos(4*pi/9))",
+     "7 - 6*(-2*cos(2*pi/9))",
+     "7 - 6*(2*cos(pi/9))"
+    ],
+    [
+     "7 - 6*(-2*cos(2*pi/9))",
+     "7 - 6*(2*cos(pi/9))",
+     "7 - 6*(-2*cos(4*pi/9))"
+    ],
+    [
+     "7 - 6*(-2*cos(2*pi/9))",
+     "7 - 6*(-2*cos(4*pi/9))",
+     "7 - 6*(2*cos(pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-2-11",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 2,
+  "seed": 107210,
+  "op": "system",
+  "task": "x+y+z = 6; x^2+y^2+z^2 = 36; xyz = -24",
+  "answer": {
+   "solutions": [
+    [
+     "2 - 2*(2*cos(pi/9))",
+     "2 - 2*(-2*cos(4*pi/9))",
+     "2 - 2*(-2*cos(2*pi/9))"
+    ],
+    [
+     "2 - 2*(2*cos(pi/9))",
+     "2 - 2*(-2*cos(2*pi/9))",
+     "2 - 2*(-2*cos(4*pi/9))"
+    ],
+    [
+     "2 - 2*(-2*cos(4*pi/9))",
+     "2 - 2*(2*cos(pi/9))",
+     "2 - 2*(-2*cos(2*pi/9))"
+    ],
+    [
+     "2 - 2*(-2*cos(4*pi/9))",
+     "2 - 2*(-2*cos(2*pi/9))",
+     "2 - 2*(2*cos(pi/9))"
+    ],
+    [
+     "2 - 2*(-2*cos(2*pi/9))",
+     "2 - 2*(2*cos(pi/9))",
+     "2 - 2*(-2*cos(4*pi/9))"
+    ],
+    [
+     "2 - 2*(-2*cos(2*pi/9))",
+     "2 - 2*(-2*cos(4*pi/9))",
+     "2 - 2*(2*cos(pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-2-12",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 2,
+  "seed": 107211,
+  "op": "system",
+  "task": "x+y+z = 3; x^2+y^2+z^2 = 297; xyz = -489",
+  "answer": {
+   "solutions": [
+    [
+     "1 - 7*(2*cos(pi/9))",
+     "1 - 7*(-2*cos(4*pi/9))",
+     "1 - 7*(-2*cos(2*pi/9))"
+    ],
+    [
+     "1 - 7*(2*cos(pi/9))",
+     "1 - 7*(-2*cos(2*pi/9))",
+     "1 - 7*(-2*cos(4*pi/9))"
+    ],
+    [
+     "1 - 7*(-2*cos(4*pi/9))",
+     "1 - 7*(2*cos(pi/9))",
+     "1 - 7*(-2*cos(2*pi/9))"
+    ],
+    [
+     "1 - 7*(-2*cos(4*pi/9))",
+     "1 - 7*(-2*cos(2*pi/9))",
+     "1 - 7*(2*cos(pi/9))"
+    ],
+    [
+     "1 - 7*(-2*cos(2*pi/9))",
+     "1 - 7*(2*cos(pi/9))",
+     "1 - 7*(-2*cos(4*pi/9))"
+    ],
+    [
+     "1 - 7*(-2*cos(2*pi/9))",
+     "1 - 7*(-2*cos(4*pi/9))",
+     "1 - 7*(2*cos(pi/9))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-3-01",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 3,
+  "seed": 107300,
+  "op": "system",
+  "task": "x+y+z = 3; xy+xz+yz = -240; x^3+y^3+z^3 = 3",
+  "answer": {
+   "solutions": [
+    [
+     "1 - 9*(2*cos((acos(1/3))/3))",
+     "1 - 9*(2*cos((acos(1/3)-2*pi)/3))",
+     "1 - 9*(2*cos((acos(1/3)+2*pi)/3))"
+    ],
+    [
+     "1 - 9*(2*cos((acos(1/3))/3))",
+     "1 - 9*(2*cos((acos(1/3)+2*pi)/3))",
+     "1 - 9*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "1 - 9*(2*cos((acos(1/3)-2*pi)/3))",
+     "1 - 9*(2*cos((acos(1/3))/3))",
+     "1 - 9*(2*cos((acos(1/3)+2*pi)/3))"
+    ],
+    [
+     "1 - 9*(2*cos((acos(1/3)-2*pi)/3))",
+     "1 - 9*(2*cos((acos(1/3)+2*pi)/3))",
+     "1 - 9*(2*cos((acos(1/3))/3))"
+    ],
+    [
+     "1 - 9*(2*cos((acos(1/3)+2*pi)/3))",
+     "1 - 9*(2*cos((acos(1/3))/3))",
+     "1 - 9*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "1 - 9*(2*cos((acos(1/3)+2*pi)/3))",
+     "1 - 9*(2*cos((acos(1/3)-2*pi)/3))",
+     "1 - 9*(2*cos((acos(1/3))/3))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-3-02",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 3,
+  "seed": 107301,
+  "op": "system",
+  "task": "x+y+z = 21; xy+xz+yz = 120; x^3+y^3+z^3 = 2217",
+  "answer": {
+   "solutions": [
+    [
+     "7 + 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "7 + 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "7 + 3*(2*cos((acos(1/3))/3))"
+    ],
+    [
+     "7 + 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "7 + 3*(2*cos((acos(1/3))/3))",
+     "7 + 3*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "7 + 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "7 + 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "7 + 3*(2*cos((acos(1/3))/3))"
+    ],
+    [
+     "7 + 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "7 + 3*(2*cos((acos(1/3))/3))",
+     "7 + 3*(2*cos((acos(1/3)+2*pi)/3))"
+    ],
+    [
+     "7 + 3*(2*cos((acos(1/3))/3))",
+     "7 + 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "7 + 3*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "7 + 3*(2*cos((acos(1/3))/3))",
+     "7 + 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "7 + 3*(2*cos((acos(1/3)+2*pi)/3))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-3-03",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 3,
+  "seed": 107302,
+  "op": "system",
+  "task": "x+y+z = 12; xy+xz+yz = 21; x^3+y^3+z^3 = 786",
+  "answer": {
+   "solutions": [
+    [
+     "4 - 3*(2*cos((acos(1/3))/3))",
+     "4 - 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "4 - 3*(2*cos((acos(1/3)+2*pi)/3))"
+    ],
+    [
+     "4 - 3*(2*cos((acos(1/3))/3))",
+     "4 - 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "4 - 3*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "4 - 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "4 - 3*(2*cos((acos(1/3))/3))",
+     "4 - 3*(2*cos((acos(1/3)+2*pi)/3))"
+    ],
+    [
+     "4 - 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "4 - 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "4 - 3*(2*cos((acos(1/3))/3))"
+    ],
+    [
+     "4 - 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "4 - 3*(2*cos((acos(1/3))/3))",
+     "4 - 3*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "4 - 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "4 - 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "4 - 3*(2*cos((acos(1/3))/3))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-3-04",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 3,
+  "seed": 107303,
+  "op": "system",
+  "task": "x+y+z = 15; xy+xz+yz = -168; x^3+y^3+z^3 = 9123",
+  "answer": {
+   "solutions": [
+    [
+     "5 + 9*(2*cos((acos(1/3)+2*pi)/3))",
+     "5 + 9*(2*cos((acos(1/3)-2*pi)/3))",
+     "5 + 9*(2*cos((acos(1/3))/3))"
+    ],
+    [
+     "5 + 9*(2*cos((acos(1/3)+2*pi)/3))",
+     "5 + 9*(2*cos((acos(1/3))/3))",
+     "5 + 9*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "5 + 9*(2*cos((acos(1/3)-2*pi)/3))",
+     "5 + 9*(2*cos((acos(1/3)+2*pi)/3))",
+     "5 + 9*(2*cos((acos(1/3))/3))"
+    ],
+    [
+     "5 + 9*(2*cos((acos(1/3)-2*pi)/3))",
+     "5 + 9*(2*cos((acos(1/3))/3))",
+     "5 + 9*(2*cos((acos(1/3)+2*pi)/3))"
+    ],
+    [
+     "5 + 9*(2*cos((acos(1/3))/3))",
+     "5 + 9*(2*cos((acos(1/3)+2*pi)/3))",
+     "5 + 9*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "5 + 9*(2*cos((acos(1/3))/3))",
+     "5 + 9*(2*cos((acos(1/3)-2*pi)/3))",
+     "5 + 9*(2*cos((acos(1/3)+2*pi)/3))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-3-05",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 3,
+  "seed": 107304,
+  "op": "system",
+  "task": "x+y+z = -15; xy+xz+yz = -33; x^3+y^3+z^3 = -3183",
+  "answer": {
+   "solutions": [
+    [
+     "-5 + 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "-5 + 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "-5 + 6*(2*cos((acos(1/3))/3))"
+    ],
+    [
+     "-5 + 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "-5 + 6*(2*cos((acos(1/3))/3))",
+     "-5 + 6*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "-5 + 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "-5 + 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "-5 + 6*(2*cos((acos(1/3))/3))"
+    ],
+    [
+     "-5 + 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "-5 + 6*(2*cos((acos(1/3))/3))",
+     "-5 + 6*(2*cos((acos(1/3)+2*pi)/3))"
+    ],
+    [
+     "-5 + 6*(2*cos((acos(1/3))/3))",
+     "-5 + 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "-5 + 6*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "-5 + 6*(2*cos((acos(1/3))/3))",
+     "-5 + 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "-5 + 6*(2*cos((acos(1/3)+2*pi)/3))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-3-06",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 3,
+  "seed": 107305,
+  "op": "system",
+  "task": "x+y+z = -21; xy+xz+yz = 120; x^3+y^3+z^3 = -2109",
+  "answer": {
+   "solutions": [
+    [
+     "-7 + 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "-7 + 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "-7 + 3*(2*cos((acos(1/3))/3))"
+    ],
+    [
+     "-7 + 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "-7 + 3*(2*cos((acos(1/3))/3))",
+     "-7 + 3*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "-7 + 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "-7 + 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "-7 + 3*(2*cos((acos(1/3))/3))"
+    ],
+    [
+     "-7 + 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "-7 + 3*(2*cos((acos(1/3))/3))",
+     "-7 + 3*(2*cos((acos(1/3)+2*pi)/3))"
+    ],
+    [
+     "-7 + 3*(2*cos((acos(1/3))/3))",
+     "-7 + 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "-7 + 3*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "-7 + 3*(2*cos((acos(1/3))/3))",
+     "-7 + 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "-7 + 3*(2*cos((acos(1/3)+2*pi)/3))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-3-07",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 3,
+  "seed": 107306,
+  "op": "system",
+  "task": "x+y+z = 18; xy+xz+yz = 0; x^3+y^3+z^3 = 4968",
+  "answer": {
+   "solutions": [
+    [
+     "6 + 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "6 + 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "6 + 6*(2*cos((acos(1/3))/3))"
+    ],
+    [
+     "6 + 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "6 + 6*(2*cos((acos(1/3))/3))",
+     "6 + 6*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "6 + 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "6 + 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "6 + 6*(2*cos((acos(1/3))/3))"
+    ],
+    [
+     "6 + 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "6 + 6*(2*cos((acos(1/3))/3))",
+     "6 + 6*(2*cos((acos(1/3)+2*pi)/3))"
+    ],
+    [
+     "6 + 6*(2*cos((acos(1/3))/3))",
+     "6 + 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "6 + 6*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "6 + 6*(2*cos((acos(1/3))/3))",
+     "6 + 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "6 + 6*(2*cos((acos(1/3)+2*pi)/3))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-3-08",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 3,
+  "seed": 107307,
+  "op": "system",
+  "task": "x+y+z = 9; xy+xz+yz = 0; x^3+y^3+z^3 = 621",
+  "answer": {
+   "solutions": [
+    [
+     "3 + 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "3 + 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "3 + 3*(2*cos((acos(1/3))/3))"
+    ],
+    [
+     "3 + 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "3 + 3*(2*cos((acos(1/3))/3))",
+     "3 + 3*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "3 + 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "3 + 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "3 + 3*(2*cos((acos(1/3))/3))"
+    ],
+    [
+     "3 + 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "3 + 3*(2*cos((acos(1/3))/3))",
+     "3 + 3*(2*cos((acos(1/3)+2*pi)/3))"
+    ],
+    [
+     "3 + 3*(2*cos((acos(1/3))/3))",
+     "3 + 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "3 + 3*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "3 + 3*(2*cos((acos(1/3))/3))",
+     "3 + 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "3 + 3*(2*cos((acos(1/3)+2*pi)/3))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-3-09",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 3,
+  "seed": 107308,
+  "op": "system",
+  "task": "x+y+z = 18; xy+xz+yz = 81; x^3+y^3+z^3 = 1674",
+  "answer": {
+   "solutions": [
+    [
+     "6 + 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "6 + 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "6 + 3*(2*cos((acos(1/3))/3))"
+    ],
+    [
+     "6 + 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "6 + 3*(2*cos((acos(1/3))/3))",
+     "6 + 3*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "6 + 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "6 + 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "6 + 3*(2*cos((acos(1/3))/3))"
+    ],
+    [
+     "6 + 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "6 + 3*(2*cos((acos(1/3))/3))",
+     "6 + 3*(2*cos((acos(1/3)+2*pi)/3))"
+    ],
+    [
+     "6 + 3*(2*cos((acos(1/3))/3))",
+     "6 + 3*(2*cos((acos(1/3)+2*pi)/3))",
+     "6 + 3*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "6 + 3*(2*cos((acos(1/3))/3))",
+     "6 + 3*(2*cos((acos(1/3)-2*pi)/3))",
+     "6 + 3*(2*cos((acos(1/3)+2*pi)/3))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-3-10",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 3,
+  "seed": 107309,
+  "op": "system",
+  "task": "x+y+z = 9; xy+xz+yz = -81; x^3+y^3+z^3 = 1593",
+  "answer": {
+   "solutions": [
+    [
+     "3 - 6*(2*cos((acos(1/3))/3))",
+     "3 - 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "3 - 6*(2*cos((acos(1/3)+2*pi)/3))"
+    ],
+    [
+     "3 - 6*(2*cos((acos(1/3))/3))",
+     "3 - 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "3 - 6*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "3 - 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "3 - 6*(2*cos((acos(1/3))/3))",
+     "3 - 6*(2*cos((acos(1/3)+2*pi)/3))"
+    ],
+    [
+     "3 - 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "3 - 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "3 - 6*(2*cos((acos(1/3))/3))"
+    ],
+    [
+     "3 - 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "3 - 6*(2*cos((acos(1/3))/3))",
+     "3 - 6*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "3 - 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "3 - 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "3 - 6*(2*cos((acos(1/3))/3))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-3-11",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 3,
+  "seed": 107310,
+  "op": "system",
+  "task": "x+y+z = -21; xy+xz+yz = -96; x^3+y^3+z^3 = -9777",
+  "answer": {
+   "solutions": [
+    [
+     "-7 + 9*(2*cos((acos(1/3)+2*pi)/3))",
+     "-7 + 9*(2*cos((acos(1/3)-2*pi)/3))",
+     "-7 + 9*(2*cos((acos(1/3))/3))"
+    ],
+    [
+     "-7 + 9*(2*cos((acos(1/3)+2*pi)/3))",
+     "-7 + 9*(2*cos((acos(1/3))/3))",
+     "-7 + 9*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "-7 + 9*(2*cos((acos(1/3)-2*pi)/3))",
+     "-7 + 9*(2*cos((acos(1/3)+2*pi)/3))",
+     "-7 + 9*(2*cos((acos(1/3))/3))"
+    ],
+    [
+     "-7 + 9*(2*cos((acos(1/3)-2*pi)/3))",
+     "-7 + 9*(2*cos((acos(1/3))/3))",
+     "-7 + 9*(2*cos((acos(1/3)+2*pi)/3))"
+    ],
+    [
+     "-7 + 9*(2*cos((acos(1/3))/3))",
+     "-7 + 9*(2*cos((acos(1/3)+2*pi)/3))",
+     "-7 + 9*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "-7 + 9*(2*cos((acos(1/3))/3))",
+     "-7 + 9*(2*cos((acos(1/3)-2*pi)/3))",
+     "-7 + 9*(2*cos((acos(1/3)+2*pi)/3))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-cubic-system-3-12",
+  "source": "generated",
+  "topic": "triple-cubic-system",
+  "level": 3,
+  "seed": 107311,
+  "op": "system",
+  "task": "x+y+z = -21; xy+xz+yz = 39; x^3+y^3+z^3 = -5997",
+  "answer": {
+   "solutions": [
+    [
+     "-7 - 6*(2*cos((acos(1/3))/3))",
+     "-7 - 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "-7 - 6*(2*cos((acos(1/3)+2*pi)/3))"
+    ],
+    [
+     "-7 - 6*(2*cos((acos(1/3))/3))",
+     "-7 - 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "-7 - 6*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "-7 - 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "-7 - 6*(2*cos((acos(1/3))/3))",
+     "-7 - 6*(2*cos((acos(1/3)+2*pi)/3))"
+    ],
+    [
+     "-7 - 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "-7 - 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "-7 - 6*(2*cos((acos(1/3))/3))"
+    ],
+    [
+     "-7 - 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "-7 - 6*(2*cos((acos(1/3))/3))",
+     "-7 - 6*(2*cos((acos(1/3)-2*pi)/3))"
+    ],
+    [
+     "-7 - 6*(2*cos((acos(1/3)+2*pi)/3))",
+     "-7 - 6*(2*cos((acos(1/3)-2*pi)/3))",
+     "-7 - 6*(2*cos((acos(1/3))/3))"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
  }
 ]

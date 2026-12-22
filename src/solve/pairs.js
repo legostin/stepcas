@@ -3,6 +3,7 @@
 import { add, div, freeVars, mul, neg, nodeKey, num, numValue, pow, substitute } from '../core/ast.js';
 import { collectTerms } from '../core/expand.js';
 import { Poly } from '../core/poly.js';
+import { realCubic } from './cubic.js';
 import { pairSign } from './coordinates.js';
 import { radicalSign } from './surd.js';
 import { expd, simpOr, sq } from './common.js';
@@ -102,6 +103,7 @@ export function projectionRoots(p, nested = false) {
     }
     const parts = p.factor().factors;
     if (parts.every((f) => f.poly.degree <= 2)) return parts.flatMap((f) => projectionRoots(f.poly));
+    if (p.degree === 3) return realCubic(p)?.roots.map((r) => r.node) ?? null;
     if (!nested || p.degree !== 4 || !p.coeff(3).isZero() || !p.coeff(1).isZero()) return null;
     // t = x². Determine the sign before extracting either square root.
     const values = [];
