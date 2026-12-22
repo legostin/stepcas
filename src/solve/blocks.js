@@ -1,7 +1,7 @@
 // solve/blocks — preserve physical line numbers while checking indented cases and numbered sections.
 
 import { eachLanguage, inLanguage, msg, wordsPattern } from '../i18n/index.js';
-import { tripleLine } from './triplework.js';
+import { coefficientCase, tripleLine } from './triplework.js';
 import { quadraticLine } from './quadraticwork.js';
 import { excludedCase, exclusionLine, vietaLine } from './vietawork.js';
 import { definitionOf } from './bindings.js';
@@ -185,7 +185,14 @@ export function readWork(items, ctx, compare) {
     const entries = [];
     let missing;
     function localNames(previous, scope) {
-        if (previous?.cubic) return { ...scope.names, ...previous.cubic.constants, ...previous.cubic.assigned };
+        if (previous?.cubic)
+            return {
+                ...scope.names,
+                ...previous.cubic.constants,
+                ...previous.cubic.assigned,
+                ...previous.quadratic?.constants,
+                ...previous.quadratic?.assigned,
+            };
         const q = previous?.quadratic;
         if (q) return { ...scope.names, ...q.constants, ...q.assigned };
         const roots = previous?.auxiliary?.assigned;
@@ -226,7 +233,8 @@ export function readWork(items, ctx, compare) {
         let issue = false;
         let lastHeader;
         for (const item of items) {
-            const parsed = read(item, base, { names: scope.names, selecting: !!base.system?.pairs });
+            const coefficient = coefficientCase(item.value, base, ctx);
+            const parsed = coefficient ?? read(item, base, { names: scope.names, selecting: !!base.system?.pairs });
             // A sign case (x<0, x>=0, ...) is a hypothesis, not an answer.
             // Compare every child on this part of the original domain.
             const limit = scope.region ?? scope.problemDomain;
@@ -234,7 +242,7 @@ export function readWork(items, ctx, compare) {
             const region = hypothesis ? limit.intersect(parsed.set) : undefined;
             let selected = hypothesis
                 ? { ...restrict(base, region), formula: parsed.formula, written: parsed.node, caseAssumption: true }
-                : selectCase(base, parsed);
+                : (coefficient ?? selectCase(base, parsed));
             if (selected.code === 'empty-case' && scope.vietaCases && item.children.length)
                 selected = excludedCase(parsed, scope.vietaCases, scope.names) ?? selected;
             let result = selected.kind ? selected : caseStart();
@@ -245,7 +253,7 @@ export function readWork(items, ctx, compare) {
                 if (check.kind !== 'correct') result = check;
                 headers.push(selected);
             }
-            if (hypothesis && !item.children.length) result = invalid('indent');
+            if ((hypothesis || (coefficient && !coefficient.kind)) && !item.children.length) result = invalid('indent');
             if (selected.condition && !item.children.length && item === items.at(-1) && next && !isCase(next)) result = invalid('indent');
             if (result.kind !== 'correct') issue = true;
             const head = emit(item, { ...parsed, ...selected }, base, scope, result);

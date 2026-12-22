@@ -100,6 +100,324 @@ export const EXAMPLES = {
     ],
     check: [
         {
+            tag: 'Keep one cubic and discard the other',
+            ru: 'Принимаем один набор корней и исключаем другой',
+            f: {
+                q: 'x+y+z=6 and x^2+y^2+z^2=14 and x^6+y^6+z^6=794\nS=6\nP=(S^2-14)/2=11\np_2=S^2-2P=14\np_3=S*p_2-P*S+3Q\np_4=S*p_3-P*p_2+Q*S\np_5=S*p_4-P*p_3+Q*p_2\np_6=S*p_5-P*p_4+Q*p_3=794\nQ^2+168Q-1044=0\nD=168^2+4*1044=32400\nQ_1=(-168-180)/2=-174\nQ_2=(-168+180)/2=6\n\nQ=Q_1:\n  t^3-6t^2+11t+174=0\n  D=-874796<0\n  ∅\n\nQ=Q_2:\n  t^3-6t^2+11t-6=0\n  D=4>0\n  (t-1)(t-2)(t-3)=0\n  t_1=1, t_2=2, t_3=3\n  (1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)',
+            },
+        },
+        {
+            tag: 'From squares to forty-eight triples',
+            ru: 'От квадратов к сорока восьми тройкам',
+            f: {
+                q: 'x^2+y^2+z^2=14 and x^4+y^4+z^4=98 and x^6+y^6+z^6=794\nS=x^2+y^2+z^2=14\nP=(S^2-98)/2=49\nQ=(794-S^3+3SP)/3=36\nt^3-S*t^2+P*t-Q=0\n(t-1)(t-4)(t-9)=0\nt_1=1, t_2=4, t_3=9\n(x=±1 and y=±2 and z=±3) or (x=±1 and y=±3 and z=±2) or (x=±2 and y=±1 and z=±3) or (x=±2 and y=±3 and z=±1) or (x=±3 and y=±1 and z=±2) or (x=±3 and y=±2 and z=±1)',
+            },
+        },
+        {
+            tag: 'Two cases for the sum',
+            ru: 'Два случая по знаку суммы',
+            f: {
+                q: '(x+y+z)^2=36 and xy+xz+yz=11 and x^2*y^2*z^2=36\nS^2=36\nP=11\nQ^2=36\nS=±6\n\nS=6:\n  Q=6\n  t^3-6t^2+11t-6=0\n  (1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)\n\nS=-6:\n  Q=-6\n  t^3+6t^2+11t+6=0\n  (-1,-2,-3) or (-1,-3,-2) or (-2,-1,-3) or (-2,-3,-1) or (-3,-1,-2) or (-3,-2,-1)',
+            },
+        },
+        {
+            tag: 'Restore products one at a time',
+            ru: 'Восстановим произведения по очереди',
+            f: {
+                q: 'xy+yz=8 and xy+xz=5 and xz+yz=9\nu=xy\nv=xz\nw=yz\nu+w=8\nu+v=5\nv+w=9\nxy=(8+5-9)/2=2\nxz=5-2=3\nyz=8-2=6\nx^2=u*v/w=2*3/6=1\nx=±1\n\nx=1:\n  y=2/x=2\n  z=3/x=3\nx=-1:\n  y=2/x=-2\n  z=3/x=-3',
+            },
+        },
+        {
+            tag: 'Sum of reciprocals by Viète',
+            ru: 'Обратные величины по Виету',
+            f: {
+                q: 'x+y+z=6 and xy+xz+yz=11 and 1/x+1/y+1/z=11/6\nS=6\nP=11\nP/Q=11/6\nQ=P*6/11=6\nt^3-6t^2+11t-6=0\n(t-1)(t-2)(t-3)=0\n(1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)',
+            },
+        },
+        {
+            tag: 'Three linear equations for S, P and Q',
+            ru: 'Три линейных уравнения для S, P и Q',
+            f: {
+                q: 'x+y+z+xy+xz+yz=17 and xy+xz+yz+xyz=17 and x+y+z+xyz=12\nS+P=17\nP+Q=17\nS+Q=12\nS=(17+12-17)/2=6\nP=17-S=11\nQ=17-P=6\nt^3-6t^2+11t-6=0\n(1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)',
+            },
+        },
+        {
+            tag: 'Two products shifted by one',
+            ru: 'Два сдвига на единицу',
+            f: {
+                q: 'x+y+z=6 and (x+1)(y+1)(z+1)=24 and (x-1)(y-1)(z-1)=0\nS=6\nQ+P+S+1=24\nQ-P+S-1=0\nQ=(24-2S)/2=6\nP=24-Q-S-1=11\nt^3-6t^2+11t-6=0\n(1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)',
+            },
+        },
+        {
+            tag: 'Recover the product from pairwise sums',
+            ru: 'Найдём произведение через попарные суммы',
+            f: {
+                q: 'x+y+z=6 and xy+yz+xz=11 and (x+y)(y+z)(z+x)=60\nS=6\nP=11\nS*P-Q=60\nQ=6*11-60=6\nt^3-6t^2+11t-6=0\n(t-1)(t-2)(t-3)=0\n(1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)',
+            },
+        },
+        {
+            tag: 'The mixed sum equals SP minus 3Q',
+            ru: 'Смешанная сумма равна SP минус 3Q',
+            f: {
+                q: 'x+y+z=6 and xy+xz+yz=11 and x^2*y+x^2*z+y^2*x+y^2*z+z^2*x+z^2*y=48\nS=6\nP=11\nS*P-3Q=48\nQ=(S*P-48)/3=6\nt^3-6t^2+11t-6=0\n(1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)',
+            },
+        },
+        {
+            tag: 'Subtract twice the mixed products',
+            ru: 'Вычтем удвоенные смешанные произведения',
+            f: {
+                q: 'x+y+z=6 and xy+xz+yz=11 and x^2*y^2+x^2*z^2+y^2*z^2=49\nS=6\nP=11\nP^2-2S*Q=49\nQ=(P^2-49)/(2S)=6\nt^3-6t^2+11t-6=0\n(1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)',
+            },
+        },
+        {
+            tag: 'All three squares coincide',
+            ru: 'Все три квадрата совпадают',
+            f: {
+                q: 'x^2+y^2+z^2=12 and x^4+y^4+z^4=48 and x^6+y^6+z^6=192\nS=12\nP=(S^2-48)/2=48\nQ=(192-S^3+3SP)/3=64\n(t-4)^3=0\nt_1=t_2=t_3=4\nx=±2 and y=±2 and z=±2',
+            },
+        },
+        {
+            tag: 'Discard a negative square',
+            ru: 'Исключим отрицательный квадрат',
+            f: { q: 'x^2+y^2+z^2=2 and x^4+y^4+z^4=6 and x^6+y^6+z^6=8\nS=2\nP=(4-6)/2=-1\nQ=(8-S^3+3SP)/3=-2\n(t+1)(t-1)(t-2)=0\nt_1=-1, t_2=1, t_3=2\n∅' },
+        },
+        {
+            tag: 'A shift of the cubic sum',
+            ru: 'Сдвиг суммы кубов',
+            f: {
+                q: 'x+y+z=6 and xy+xz+yz=11 and (x-1)^3+(y-1)^3+(z-1)^3=9\nS=6\nP=11\np_2=S^2-2P=14\np_3=9+3p_2-3S+3=36\nQ=(p_3-S^3+3SP)/3=6\nt^3-6t^2+11t-6=0\n(1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)',
+            },
+        },
+        {
+            tag: 'Discard the negative product',
+            ru: 'Исключим отрицательное произведение',
+            f: {
+                q: 'x+y+z=6 and xy+xz+yz=11 and x^2*y^2*z^2=36\nS=6\nP=11\nQ=±6\n\nQ=-6:\n  t^3-6t^2+11t+6=0\n  Δ=-3884<0\n  ∅\n\nQ=6:\n  t^3-6t^2+11t-6=0\n  D=4>0\n  (1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)',
+            },
+        },
+        {
+            tag: 'Both signs survive',
+            ru: 'Подходят оба знака',
+            f: {
+                q: 'x+y+z=0 and x^2+y^2+z^2=14 and x^6+y^6+z^6=794\nS=0\nP=-7\nQ^2=36\nQ=±6\nQ=6:\n  t^3-7t-6=0\n  (t+1)(t+2)(t-3)=0\n  (-1,-2,3) or (-1,3,-2) or (-2,-1,3) or (-2,3,-1) or (3,-1,-2) or (3,-2,-1)\nQ=-6:\n  t^3-7t+6=0\n  (1,2,-3) or (1,-3,2) or (2,1,-3) or (2,-3,1) or (-3,1,2) or (-3,2,1)',
+            },
+        },
+        {
+            tag: 'Twelve orders in one answer',
+            ru: 'Двенадцать троек в одном ответе',
+            f: {
+                q: '(x+y+z)^2=36 and xy+xz+yz=11 and x^2*y^2*z^2=36\nS=±6\nP=11\nQ=±6\n(1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1) or (-1,-2,-3) or (-1,-3,-2) or (-2,-1,-3) or (-2,-3,-1) or (-3,-1,-2) or (-3,-2,-1)',
+            },
+        },
+        {
+            tag: 'Cubic discriminant from the coefficients',
+            ru: 'Дискриминант через коэффициенты',
+            f: {
+                q: 'x^2+y^2+z^2=14 and xy+xz+yz=11 and xyz=6\nS^2=14+2*11=36\nP=11\nQ=6\nS=6\nt^3-6t^2+11t-6=0\nD=S^2*P^2-4P^3-4S^3*Q-27Q^2+18S*P*Q=4\n(t-1)(t-2)(t-3)=0\n(1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)',
+            },
+        },
+        {
+            tag: 'Recover three signed radicals',
+            ru: 'Восстановим три корня со знаками',
+            f: {
+                q: 'xy-xz=-10 and xz-yz=18 and xy+xz+yz=-10\nxy=-4\nxz=6\nyz=-12\nx^2=(-4)*6/(-12)=2\nx=±sqrt(2)\n(-sqrt(2),2sqrt(2),-3sqrt(2)) or (sqrt(2),-2sqrt(2),3sqrt(2))',
+            },
+        },
+        {
+            tag: 'A negative square from the products',
+            ru: 'Из произведений получаем отрицательный квадрат',
+            f: { q: 'xy+xz=1 and xy+yz=2 and xz+yz=5\nxy=(1+2-5)/2=-1\nxz=2\nyz=3\nx^2=-2/3<0\n∅' },
+        },
+        {
+            tag: 'Sum of eighth powers',
+            ru: 'Сумма восьмых степеней',
+            f: {
+                q: 'x+y+z=6 and x^2+y^2+z^2=14 and x^8+y^8+z^8=6818\nS=6\nP=(S^2-14)/2=11\np_6=794\np_7=2316\np_8=S*p_7-P*p_6+Q*p_5=6818\nQ=6\nt^3-6t^2+11t-6=0\n(1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)',
+            },
+        },
+        {
+            tag: 'Recover squares with a zero',
+            ru: 'Восстановим квадраты с нулём',
+            f: {
+                q: 'x^2+y^2+z^2=5 and x^4+y^4+z^4=17 and x^6+y^6+z^6=65\nS=5\nP=(S^2-17)/2=4\nQ=(65-S^3+3SP)/3=0\nt(t-1)(t-4)=0\n(x=0 and y=±1 and z=±2) or (x=0 and y=±2 and z=±1) or (x=±1 and y=0 and z=±2) or (x=±1 and y=±2 and z=0) or (x=±2 and y=0 and z=±1) or (x=±2 and y=±1 and z=0)',
+            },
+        },
+        {
+            tag: 'Product of squared differences by Viète',
+            ru: 'Квадраты разностей корней по Виету',
+            f: {
+                q: 'x+y+z=6 and xy+xz+yz=11 and (x-y)^2*(x-z)^2*(y-z)^2=4\nS=6\nP=11\nQ=6\nt^3-6t^2+11t-6=0\nD=4\n(1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)',
+            },
+        },
+        {
+            tag: 'From the sum of two products to x',
+            ru: 'Из суммы двух произведений к x',
+            f: {
+                q: 'x(y+z)=5 and y(x+z)=8 and z(x+y)=9\nxy=2\nxz=3\nyz=6\nx^2=1\nx_1=1\nx_2=-1\nx=x_1:\n  y=2/x=2\n  z=3/x=3\nx=x_2:\n  y=2/x=-2\n  z=3/x=-3',
+            },
+        },
+        {
+            tag: 'A pole after the sixth power',
+            ru: 'Запрет после шестой степени',
+            f: {
+                q: '(x+y+z-6)/(z-2)=0 and x^2+y^2+z^2=14 and x^6+y^6+z^6=794\nDomain: z!=2\n1) x+y+z=6\nS=6\nP=11\nQ=6\nt^3-6t^2+11t-6=0\n(1,2,3) or (2,1,3) or (2,3,1) or (3,2,1)',
+            },
+        },
+        {
+            tag: 'A factor of three disappears',
+            ru: 'Потерян множитель 3',
+            f: {
+                q: 'x+y+z=6 and x^2+y^2+z^2=14 and x^6+y^6+z^6=794\nS=6\nP=(S^2-14)/2=11\np_2=S^2-2P=14\np_3=S*p_2-P*S+2Q\np_4=S*p_3-P*p_2+Q*S\np_5=S*p_4-P*p_3+Q*p_2\np_6=S*p_5-P*p_4+Q*p_3=794\nQ^2+168Q-1044=0\nQ=6 or Q=-174\n\nQ=-174:\n  t^3-6t^2+11t+174=0\n  D=-874796<0\n  ∅\n\nQ=6:\n  t^3-6t^2+11t-6=0\n  D=4>0\n  (t-1)(t-2)(t-3)=0\n  t_1=1, t_2=2, t_3=3\n  (1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Wrong sign in the recurrence',
+            ru: 'Ошибка знака в рекуррентной формуле',
+            f: {
+                q: 'x+y+z=6 and x^2+y^2+z^2=14 and x^6+y^6+z^6=794\nS=6\nP=(S^2-14)/2=11\np_2=S^2-2P=14\np_3=S*p_2-P*S+3Q\np_4=S*p_3-P*p_2+Q*S\np_5=S*p_4-P*p_3+Q*p_2\np_6=S*p_5+P*p_4+Q*p_3=794\nQ^2+168Q-1044=0\nQ=6 or Q=-174\n\nQ=-174:\n  t^3-6t^2+11t+174=0\n  D=-874796<0\n  ∅\n\nQ=6:\n  t^3-6t^2+11t-6=0\n  D=4>0\n  (t-1)(t-2)(t-3)=0\n  t_1=1, t_2=2, t_3=3\n  (1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Incorrect negative discriminant',
+            ru: 'Ошибка в отрицательном дискриминанте',
+            f: {
+                q: 'x+y+z=6 and x^2+y^2+z^2=14 and x^6+y^6+z^6=794\nS=6\nP=(S^2-14)/2=11\np_2=S^2-2P=14\np_3=S*p_2-P*S+3Q\np_4=S*p_3-P*p_2+Q*S\np_5=S*p_4-P*p_3+Q*p_2\np_6=S*p_5-P*p_4+Q*p_3=794\nQ^2+168Q-1044=0\nQ=6 or Q=-174\n\nQ=-174:\n  t^3-6t^2+11t+174=0\n  D=-874797<0\n  ∅\n\nQ=6:\n  t^3-6t^2+11t-6=0\n  D=4>0\n  (t-1)(t-2)(t-3)=0\n  t_1=1, t_2=2, t_3=3\n  (1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'An extra possible product',
+            ru: 'Лишний кандидат на произведение',
+            f: {
+                q: 'x+y+z=6 and x^2+y^2+z^2=14 and x^6+y^6+z^6=794\nS=6\nP=(S^2-14)/2=11\np_2=S^2-2P=14\np_3=S*p_2-P*S+3Q\np_4=S*p_3-P*p_2+Q*S\np_5=S*p_4-P*p_3+Q*p_2\np_6=S*p_5-P*p_4+Q*p_3=794\nQ^2+168Q-1044=0\nQ=6 or Q=174\n\nQ=-174:\n  t^3-6t^2+11t+174=0\n  D=-874796<0\n  ∅\n\nQ=6:\n  t^3-6t^2+11t-6=0\n  D=4>0\n  (t-1)(t-2)(t-3)=0\n  t_1=1, t_2=2, t_3=3\n  (1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A sign lost in one order',
+            ru: 'Потерян знак при одной перестановке',
+            f: {
+                q: 'x^2+y^2+z^2=14 and x^4+y^4+z^4=98 and x^6+y^6+z^6=794\nS=x^2+y^2+z^2=14\nP=(S^2-98)/2=49\nQ=(794-S^3+3SP)/3=36\nt^3-S*t^2+P*t-Q=0\n(t-1)(t-4)(t-9)=0\nt_1=1, t_2=4, t_3=9\n(x=1 and y=±2 and z=±3) or (x=±1 and y=±3 and z=±2) or (x=±2 and y=±1 and z=±3) or (x=±2 and y=±3 and z=±1) or (x=±3 and y=±1 and z=±2) or (x=±3 and y=±2 and z=±1)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Incorrect sum of squared products',
+            ru: 'Ошибка в сумме квадратов произведений',
+            f: {
+                q: 'x^2+y^2+z^2=14 and x^4+y^4+z^4=98 and x^6+y^6+z^6=794\nS=x^2+y^2+z^2=14\nP=(S^2+98)/2=49\nQ=(794-S^3+3SP)/3=36\nt^3-S*t^2+P*t-Q=0\n(t-1)(t-4)(t-9)=0\nt_1=1, t_2=4, t_3=9\n(x=±1 and y=±2 and z=±3) or (x=±1 and y=±3 and z=±2) or (x=±2 and y=±1 and z=±3) or (x=±2 and y=±3 and z=±1) or (x=±3 and y=±1 and z=±2) or (x=±3 and y=±2 and z=±1)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Incorrect branch for the sum',
+            ru: 'Неверная ветвь для суммы',
+            f: {
+                q: '(x+y+z)^2=36 and xy+xz+yz=11 and x^2*y^2*z^2=36\nS^2=36\nP=11\nQ^2=36\nS=±6\n\nS=6:\n  Q=6\n  t^3-6t^2+11t-6=0\n  (1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)\n\nS=-7:\n  Q=-6\n  t^3+6t^2+11t+6=0\n  (-1,-2,-3) or (-1,-3,-2) or (-2,-1,-3) or (-2,-3,-1) or (-3,-1,-2) or (-3,-2,-1)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'An extra zero product',
+            ru: 'Ошибочно получен нуль',
+            f: {
+                q: 'xy+yz=8 and xy+xz=5 and xz+yz=9\nu=xy\nv=xz\nw=yz\nu+w=8\nu+v=5\nv+w=9\nxy=(8+5-9)/2=0\nxz=5-2=3\nyz=8-2=6\nx^2=2*3/6=1\nx=±1\n\nx=1:\n  y=2/x=2\n  z=3/x=3\nx=-1:\n  y=2/x=-2\n  z=3/x=-3',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Wrong denominator in the reciprocal sum',
+            ru: 'Ошибка в знаменателе суммы обратных величин',
+            f: {
+                q: 'x+y+z=6 and xy+xz+yz=11 and 1/x+1/y+1/z=11/6\nS=6\nP=11\nQ/P=11/6\nQ=P*6/11=6\nt^3-6t^2+11t-6=0\n(t-1)(t-2)(t-3)=0\n(1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Missing the constant in the expansion',
+            ru: 'Пропущена единица при раскрытии скобок',
+            f: {
+                q: 'x+y+z=6 and (x+1)(y+1)(z+1)=24 and (x-1)(y-1)(z-1)=0\nS=6\nQ+P+S=24\nQ-P+S-1=0\nQ=(24-2S)/2=6\nP=24-Q-S-1=11\nt^3-6t^2+11t-6=0\n(1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A wrong multiplicity after squaring',
+            ru: 'Неверная кратность после замены квадратов',
+            f: {
+                q: 'x^2+y^2+z^2=12 and x^4+y^4+z^4=48 and x^6+y^6+z^6=192\nS=12\nP=(S^2-48)/2=48\nQ=(192-S^3+3SP)/3=64\n(t-4)^3=0\nt_1=t_2=t_3=3\nx=±2 and y=±2 and z=±2',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Negative squares cannot become positive',
+            ru: 'Отрицательный квадрат стал положительным',
+            f: { q: 'x^2+y^2+z^2=2 and x^4+y^4+z^4=6 and x^6+y^6+z^6=8\nS=2\nP=(4-6)/2=-1\nQ=(8-S^3+3SP)/3=-2\n(t+1)(t-1)(t-2)=0\nt_1=1, t_2=1, t_3=2\n∅' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'An incompatible order',
+            ru: 'Тройка из другого случая',
+            f: {
+                q: '(x+y+z)^2=36 and xy+xz+yz=11 and x^2*y^2*z^2=36\nS^2=36\nP=11\nQ^2=36\nS=±6\n\nS=6:\n  Q=6\n  t^3-6t^2+11t-6=0\n  (-1,-2,-3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)\n\nS=-6:\n  Q=-6\n  t^3+6t^2+11t+6=0\n  (-1,-2,-3) or (-1,-3,-2) or (-2,-1,-3) or (-2,-3,-1) or (-3,-1,-2) or (-3,-2,-1)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A sign error before the right answer',
+            ru: 'Ошибка знака перед верным ответом',
+            f: {
+                q: 'xy-xz=-10 and xz-yz=18 and xy+xz+yz=-10\nxy=4\nxz=6\nyz=-12\nx^2=(-4)*6/(-12)=2\nx=±sqrt(2)\n(-sqrt(2),2sqrt(2),-3sqrt(2)) or (sqrt(2),-2sqrt(2),3sqrt(2))',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'The wrong mixed term',
+            ru: 'Неверное смешанное слагаемое',
+            f: {
+                q: 'x+y+z=6 and xy+xz+yz=11 and x^2*y^2+x^2*z^2+y^2*z^2=49\nS=6\nP=11\nP^2-3S*Q=49\nQ=(P^2-49)/(2S)=6\nt^3-6t^2+11t-6=0\n(1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A lost zero order',
+            ru: 'Потерян порядок с нулём',
+            f: {
+                q: 'x^2+y^2+z^2=5 and x^4+y^4+z^4=17 and x^6+y^6+z^6=65\nS=5\nP=(S^2-17)/2=4\nQ=(65-S^3+3SP)/3=0\nt(t-1)(t-4)=0\n(x=2 and y=±1 and z=±2) or (x=0 and y=±2 and z=±1) or (x=±1 and y=0 and z=±2) or (x=±1 and y=±2 and z=0) or (x=±2 and y=0 and z=±1) or (x=±2 and y=±1 and z=0)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'One sign for the sum',
+            ru: 'Учтён один знак суммы',
+            f: {
+                q: '(x+y+z)^2=36 and xy+xz+yz=11 and x^2*y^2*z^2=36\nS^2=36\nP=11\nQ^2=36\nS=±6\n\nS=6:\n  Q=6\n  t^3-6t^2+11t-6=0\n  (1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)',
+            },
+            review: 'conditional',
+        },
+        {
+            tag: 'Only one cubic is solved',
+            ru: 'Решено только одно кубическое уравнение',
+            f: {
+                q: 'x+y+z=0 and x^2+y^2+z^2=14 and x^6+y^6+z^6=794\nS=0\nP=-7\nQ^2=36\nQ=±6\nQ=6:\n  t^3-7t-6=0\n  (t+1)(t+2)(t-3)=0\n  (-1,-2,3) or (-1,3,-2) or (-2,-1,3) or (-2,3,-1) or (3,-1,-2) or (3,-2,-1)',
+            },
+            review: 'conditional',
+        },
+        {
+            tag: 'Only a discarded coefficient',
+            ru: 'Разобран лишь исключённый случай',
+            f: { q: 'x+y+z=6 and xy+xz+yz=11 and x^2*y^2*z^2=36\nS=6\nP=11\nQ=±6\n\nQ=-6:\n  t^3-6t^2+11t+6=0\n  Δ=-3884<0\n  ∅' },
+            review: 'conditional',
+        },
+        {
+            tag: 'Only the positive first coordinate',
+            ru: 'Разобран только положительный x',
+            f: { q: 'x(y+z)=5 and y(x+z)=8 and z(x+y)=9\nxy=2\nxz=3\nyz=6\nx^2=1\nx_1=1\nx_2=-1\nx=x_1:\n  y=2/x=2\n  z=3/x=3' },
+            review: 'conditional',
+        },
+        {
             tag: 'For each x find y, then z',
             ru: 'Для каждого x найдём y, затем z',
             f: {
@@ -2644,6 +2962,38 @@ export const EXAMPLES = {
         { tag: 'radical', f: { q: 'sqrt(x + 2) > x' } },
     ],
     system: [
+        { tag: 'Newton sums to degree six', ru: 'Суммы Ньютона до шестой степени', f: { q: 'x+y+z=6\nx^2+y^2+z^2=14\nx^6+y^6+z^6=794' } },
+        { tag: 'An eighth power sum', ru: 'Сумма восьмых степеней', f: { q: 'x+y+z=6\nx^2+y^2+z^2=14\nx^8+y^8+z^8=6818' } },
+        { tag: 'Forty-eight signed orders', ru: 'Сорок восемь троек со знаками', f: { q: 'x^2+y^2+z^2=14\nx^4+y^4+z^4=98\nx^6+y^6+z^6=794' } },
+        { tag: 'Two viable cubics', ru: 'Два допустимых кубических уравнения', f: { q: '(x+y+z)^2=36\nxy+xz+yz=11\nx^2*y^2*z^2=36' } },
+        { tag: 'Products hidden by brackets', ru: 'Произведения за скобками', f: { q: 'x(y+z)=5\ny(x+z)=8\nz(x+y)=9' } },
+        { tag: 'Sum of three reciprocals', ru: 'Сумма трёх обратных величин', f: { q: 'x+y+z=6\nxy+xz+yz=11\n1/x+1/y+1/z=11/6' } },
+        {
+            tag: 'Linear relations on three coefficients',
+            ru: 'Линейные связи трёх коэффициентов',
+            f: { q: 'x+y+z+xy+xz+yz=17\nxy+xz+yz+xyz=17\nx+y+z+xyz=12' },
+        },
+        { tag: 'One product and two sums', ru: 'Произведение и две суммы', f: { q: 'x^2+y^2+z^2=14\nxy+xz+yz=11\nxyz=6' } },
+        { tag: 'Choosing the sign of the sum', ru: 'Выбор знака суммы', f: { q: 'x^2+y^2+z^2=14\nxy+xz+yz=11\nx^3+y^3+z^3=36' } },
+        { tag: 'A cubic for each possible product', ru: 'Кубическое уравнение для каждого произведения', f: { q: 'x+y+z=6\nxy+xz+yz=11\nx^2*y^2*z^2=36' } },
+        { tag: 'A vanishing first power sum', ru: 'Сумма первой степени равна нулю', f: { q: 'x+y+z=0\nx^2+y^2+z^2=14\nx^6+y^6+z^6=794' } },
+        { tag: 'Third and fourth powers together', ru: 'Третьи и четвёртые степени вместе', f: { q: 'x+y+z=6\nx^3+y^3+z^3=36\nx^4+y^4+z^4=98' } },
+        { tag: 'From fourth and fifth powers', ru: 'Через четвёртые и пятые степени', f: { q: 'x+y+z=6\nx^4+y^4+z^4=98\nx^5+y^5+z^5=276' } },
+        { tag: 'The product of pairwise sums', ru: 'Произведение попарных сумм', f: { q: 'x+y+z=6\nxy+yz+xz=11\n(x+y)(y+z)(z+x)=60' } },
+        { tag: 'Squares of products', ru: 'Квадраты произведений', f: { q: 'x+y+z=6\nxy+xz+yz=11\nx^2*y^2+x^2*z^2+y^2*z^2=49' } },
+        { tag: 'Six mixed monomials', ru: 'Шесть смешанных одночленов', f: { q: 'x+y+z=6\nxy+xz+yz=11\nx^2*y+x^2*z+y^2*x+y^2*z+z^2*x+z^2*y=48' } },
+        { tag: 'Product of squared differences', ru: 'Произведение квадратов разностей', f: { q: 'x+y+z=6\nxy+xz+yz=11\n(x-y)^2*(x-z)^2*(y-z)^2=4' } },
+        { tag: 'A shifted zero factor', ru: 'Нулевой множитель со сдвигом', f: { q: 'x+y+z=6\nxy+xz+yz=11\n(x-1)(y-1)(z-1)=0' } },
+        { tag: 'Shifted cubes', ru: 'Кубы со сдвигом', f: { q: 'x+y+z=6\nxy+xz+yz=11\n(x-1)^3+(y-1)^3+(z-1)^3=9' } },
+        { tag: 'Three coupled sums', ru: 'Три связанные суммы', f: { q: 'xy+yz=8\nxy+xz=5\nxz+yz=9' } },
+        { tag: 'Two shifted products', ru: 'Два произведения со сдвигом', f: { q: 'x+y+z=6\n(x+1)(y+1)(z+1)=24\n(x-1)(y-1)(z-1)=0' } },
+        { tag: 'Zero has one sign', ru: 'Нуль учитываем один раз', f: { q: 'x^2+y^2+z^2=5\nx^4+y^4+z^4=17\nx^6+y^6+z^6=65' } },
+        { tag: 'One repeated square', ru: 'Один квадрат повторяется', f: { q: 'x^2+y^2+z^2=6\nx^4+y^4+z^4=18\nx^6+y^6+z^6=66' } },
+        { tag: 'A forbidden negative square', ru: 'Отрицательный квадрат невозможен', f: { q: 'x^2+y^2+z^2=2\nx^4+y^4+z^4=6\nx^6+y^6+z^6=8' } },
+        { tag: 'No compatible pairwise products', ru: 'Несовместные попарные произведения', f: { q: 'xy+xz=1\nxy+yz=2\nxz+yz=5' } },
+        { tag: 'Irrational roots with mixed signs', ru: 'Иррациональные корни с разными знаками', f: { q: 'xy-xz=-10\nxz-yz=18\nxy+xz+yz=-10' } },
+        { tag: 'A pole in a symmetric reduction', ru: 'Запрет в симметрической системе', f: { q: '(x+y+z-6)/(z-2)=0\nx^2+y^2+z^2=14\nx^6+y^6+z^6=794' } },
+        { tag: 'Three equal absolute values', ru: 'Три одинаковых модуля', f: { q: 'x^2+y^2+z^2=12\nx^4+y^4+z^4=48\nx^6+y^6+z^6=192' } },
         { tag: 'Three numbers from their symmetric expressions', ru: 'Три числа по симметрическим выражениям', f: { q: 'x+y+z=6\nxy+xz+yz=11\nxyz=6' } },
         {
             tag: 'Recover three numbers from three power sums',

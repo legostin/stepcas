@@ -1,9 +1,11 @@
 // solve/triplework — Checking the auxiliary cubic keeps the original system and all its orders.
 import { add, freeVars, list, neg, nodeSize, num, pow, rel, substitute, sym } from '../core/ast.js';
 import { parse } from '../core/parse.js';
+import { Q as Rational } from '../core/rational.js';
 import { Poly } from '../core/poly.js';
 import { msg, wordsPattern } from '../i18n/index.js';
 import { N0, simpOr, texB } from './common.js';
+import { projectionRoots } from './pairs.js';
 import { polynomialEquation } from './systemdomain.js';
 import { radicalSign } from './surd.js';
 import { checkChain } from './vietawork.js';
@@ -16,28 +18,145 @@ const same = (a, b) => radicalSign(add(a, neg(b)));
 const sides = (n) => (n.type === 'chain' ? n.items : [n.lhs, n.rhs]);
 const operations = (n) => n.ops ?? [n.op];
 
-function invariant(rows, plan, active, ctx) {
+// Evaluate the Newton sums from the coefficients, including for an
+// auxiliary cubic later discarded because two roots are nonreal.
+function coefficients(part, ctx, active) {
+    const { S, P, Q } = part.values;
+    const env = Object.fromEntries(Object.entries(part.labels).map(([k, v]) => [v, num(part.values[k])]));
+    const powers = [Rational.of(3), S, S.pow(2).sub(P.mul(2))];
+    for (let i = 3; i <= 8; i++)
+        powers.push(
+            S.mul(powers[i - 1])
+                .sub(P.mul(powers[i - 2]))
+                .add(Q.mul(powers[i - 3])),
+        );
+    for (const [i, c] of powers.entries()) if (active.name !== 'p' && !ctx.vars.includes('p_' + i)) env['p_' + i] = num(c);
+    if (active.name) for (const v of ['D', 'Delta']) if (!ctx.vars.includes(v) && v !== active.name) env[v] = num(part.polynomial.discriminant());
+    return env;
+}
+
+function usable(plan) {
+    if (!plan.variants) return [plan];
+    const real = plan.variants.filter((p) => p.pairs.length);
+    return real.length ? real : plan.variants;
+}
+
+// A calculation must hold across every admissible coefficient set and every
+// ordering within it. A root list before case splitting can also include the
+// algebraic candidates which still require a real-root test.
+function invariant(rows, plan, active, ctx, alternatives) {
+    const parts = usable(plan);
+    if (!parts.length) return null;
+    const possible = parts.map((p) => coefficients(p, ctx, active));
+    const first = sides(rows[0])[0].name;
+    if (alternatives) {
+        if (!Object.hasOwn(possible[0], first) || !rows.every((n) => n.op === '=' && n.lhs.name === first && !freeVars(n.rhs).length)) return null;
+        const proposed = rows.map((n) => n.rhs);
+        const sets = [possible, ...(plan.variants ? [plan.variants.map((p) => coefficients(p, ctx, active))] : [])];
+        for (const envs of sets) {
+            const matrix = envs.map((e) => proposed.map((r) => same(e[first], r)));
+            if (matrix.some((row) => row.includes(null))) return unknown();
+            if (matrix.every((row) => row.includes(0)) && proposed.every((_, i) => matrix.some((row) => row[i] === 0)))
+                return pass('coefficient-candidates', 'testCandidates');
+        }
+        return fail('wrong-coefficient-list', 'wrongCandidates');
+    }
     for (const n of rows) {
-        const items = sides(n);
-        const name = items[0]?.name;
-        const key = Object.keys(plan.labels).find((k) => plan.labels[k] === name);
-        if (!key || ctx.vars.includes(name) || operations(n).some((op) => op !== '=')) return null;
-        if (items.slice(1).some((item) => freeVars(item).includes(name))) return unknown();
-        const value = num(plan.values[key]);
-        const expected = texB(rel('=', sym(name), value));
-        // Evaluate an expression using x, y, z in every order, never just
-        // the first permutation. Constant-only claims also work for no real triples.
-        for (const point of plan.pairs.length ? plan.pairs : [{}]) {
-            const check = checkChain(items, operations(n), { ...point, ...active.constants, [name]: value });
-            if (check.ok === null) return unknown();
-            if (!check.ok) {
-                const error = fail('wrong-symmetric-value', 'wrongValue', { expected });
-                return { ...error, feedback: check.explain(error.feedback) };
+        const items = sides(n),
+            left = items[0],
+            name = left.name;
+        const variables = freeVars(left);
+        if (!variables.length || !variables.every((v) => Object.hasOwn(possible[0], v))) return null;
+        const discriminant = ['D', 'Delta'].includes(name);
+        if (!discriminant && operations(n).some((op) => op !== '=')) return null;
+        if (name && items.slice(1).some((item) => freeVars(item).includes(name))) return unknown();
+        const constant = name && possible.every((e) => same(e[name], possible[0][name]) === 0);
+        for (const [i, part] of parts.entries()) {
+            const env = possible[i];
+            const hasAxes = freeVars(n).some((v) => ctx.vars.includes(v));
+            for (const point of hasAxes && part.pairs.length ? part.pairs : [{}]) {
+                const check = checkChain(items, operations(n), { ...point, ...active.assigned, ...env });
+                if (check.ok === null) return unknown();
+                if (!check.ok) {
+                    const key = discriminant ? 'wrongDiscriminant' : constant ? 'wrongValue' : 'wrongIdentity';
+                    const error = fail(
+                        discriminant ? 'wrong-cubic-discriminant' : 'wrong-symmetric-value',
+                        key,
+                        constant ? { expected: texB(rel('=', sym(name), env[name])) } : {},
+                    );
+                    return { ...error, feedback: check.explain(error.feedback) };
+                }
             }
         }
-        active.constants[name] = value;
+        if (constant) active.constants[name] = possible[0][name];
     }
+    if (['D', 'Delta'].includes(first) && parts.length === 1)
+        return pass('cubic-discriminant', parts[0].polynomial.discriminant().isNeg() ? 'conjugates' : 'threeReal');
     return pass('symmetric-value', 'valueOk');
+}
+
+// A header such as Q=-174: may be a genuine algebraic candidate with
+// no real orders. Let the student show why it must be discarded.
+export function coefficientCase(input, base, ctx) {
+    const plan = base.system?.triple;
+    if (!plan?.variants || typeof input !== 'string') return null;
+    try {
+        const n = parse(input, { lang: ctx.lang });
+        if (n.op !== '=' || !Object.values(plan.labels).includes(n.lhs.name)) return null;
+        const value = substitute(n.rhs, base.quadratic?.assigned ?? {});
+        if (freeVars(value).length) return null;
+        const name = n.lhs.name;
+        if (radicalSign(value) === null) return null;
+        const matches = plan.variants.map((p) => same(coefficients(p, ctx, {})[name], value));
+        if (matches.includes(null)) return unknown();
+        const variants = plan.variants.filter((_, i) => matches[i] === 0);
+        const formula = texB(n);
+        if (!variants.length) return { ...fail('wrong-coefficient-case', 'wrongCase'), formula, written: n };
+        const pairs = variants.flatMap((v) => v.pairs);
+        const constants = { ...base.cubic?.constants, [name]: simpOr(value) };
+        return {
+            written: n,
+            formula,
+            cubic: { constants, assigned: {} },
+            system: { pairs, nonlinear: true, empty: !pairs.length, triple: { ...plan, variants, pairs } },
+        };
+    } catch {
+        return null;
+    }
+}
+
+function productLine(input, previous, ctx, plan) {
+    if (!plan.products) return null;
+    const n = parse(input, { lang: ctx.lang });
+    if (!['rel', 'chain'].includes(n.type) || operations(n).some((op) => op !== '=') || nodeSize(n) > 128) return null;
+    const items = [...sides(n)];
+    const names = plan.productSystem?.names ?? [];
+    const env = Object.fromEntries(names.map((v, i) => [v, num(plan.products[i])]));
+    const left = items[0],
+        variables = freeVars(left);
+    const label = left.name;
+    const product =
+        left.type === 'mul' && left.args.length === 2 && left.args.every((k) => k.type === 'sym' && ctx.vars.includes(k.name)) && variables.length === 2;
+    if (!product && (!variables.length || !variables.every((v) => names.includes(v)))) return null;
+    if (label && items.slice(1).some((k) => freeVars(k).includes(label))) return null;
+    if (items.slice(1).some((k) => freeVars(k).some((v) => ctx.vars.includes(v))) && !label) return null;
+    // The linear system determines the product even when its signs
+    // rule out every real triple. The ordered products are xy, xz, yz.
+    if (product && !plan.pairs.length) {
+        const missing = ctx.vars.findIndex((v) => !variables.includes(v));
+        items[0] = num(plan.products[2 - missing]);
+    }
+    let result = pass('pairwise-product', 'rightProduct');
+    for (const p of plan.pairs.length ? plan.pairs : [{}]) {
+        const check = checkChain(items, operations(n), { ...p, ...env });
+        if (check.ok === null) return null;
+        if (!check.ok) {
+            result = fail('wrong-pairwise-product', 'badProduct');
+            result.feedback = check.explain(result.feedback);
+            break;
+        }
+    }
+    return { row: { ...previous, productClaim: true, written: n, formula: texB(n) }, result };
 }
 
 function cubic(n, plan, active, ctx, names) {
@@ -54,6 +173,7 @@ function cubic(n, plan, active, ctx, names) {
         !polynomialEquation(normalized, vars)
     )
         return null;
+    if (v === 'p' && [1, 2, 3].some((i) => active.constants['p_' + i])) return unknown();
     const p = Poly.fromNode(normalized, v);
     if (!p || (active.name ? active.name !== v : p.degree !== 3)) return null;
     if (p.degree !== 3 || !p.monic().equals(plan.polynomial))
@@ -131,8 +251,9 @@ function powerLine(input, previous, ctx, plan) {
         value = plan.values[index];
     } else return null;
     if (!polynomialEquation(rel('=', items[0], base), [v]) || !Poly.fromNode(items[0], v)?.equals(Poly.fromNode(base, v))) return null;
-    if (items.slice(1).some((k) => freeVars(k).length)) return null;
-    const check = checkChain([value, ...items.slice(1)], operations(n), {});
+    const known = Object.fromEntries((plan.productSystem?.names ?? []).map((v, i) => [v, num(plan.products[i])]));
+    if (items.slice(1).some((k) => freeVars(k).some((v) => !Object.hasOwn(known, v)))) return null;
+    const check = checkChain([value, ...items.slice(1)], operations(n), known);
     if (check.ok === null) return null;
     let result;
     if (check.ok)
@@ -147,10 +268,32 @@ function powerLine(input, previous, ctx, plan) {
     return { row: { ...previous, written: n, formula: texB(n), powerClaim: rel('=', base, value), quadratic: undefined }, result };
 }
 
+// When a coefficient is still unknown, a quadratic giving its possible
+// values must retain all its candidates. Only then enable D and Q_1, Q_2.
+function coefficientEquation(n, plan, active, ctx) {
+    if (!plan.variants?.length || active.name || n.op !== '=') return null;
+    const vars = freeVars(n),
+        [v] = vars;
+    if (vars.length !== 1 || !Object.values(plan.labels).includes(v) || active.constants[v] || !polynomialEquation(n, vars)) return null;
+    const p = Poly.fromNode(n, v);
+    if (p?.degree !== 2) return null;
+    const expected = plan.variants.map((part) => coefficients(part, ctx, active)[v]);
+    const roots = projectionRoots(p);
+    if (!roots) return null;
+    const matches = expected.map((value) => roots.map((root) => same(root, value)));
+    if (matches.flat().includes(null)) return { result: unknown() };
+    const ok = matches.every((row) => row.includes(0)) && roots.every((_, i) => matches.some((row) => row[i] === 0));
+    return ok ? { equation: n, result: pass('coefficient-quadratic', 'nextCoefficient') } : { result: fail('wrong-coefficient-list', 'wrongCandidates') };
+}
+
 export function tripleLine(input, previous, ctx, names) {
     const plan = previous?.system?.triple;
     if (!plan || previous.kind || typeof input !== 'string' || !input.includes('=') || /^\s*\d+\)/.test(input)) return null;
     try {
+        if (plan.method === 'products') {
+            const fact = productLine(input, previous, ctx, plan);
+            if (fact) return fact;
+        }
         if (plan.method !== 'symmetric') return powerLine(input, previous, ctx, plan);
         const active = { ...previous.cubic, constants: { ...previous.cubic?.constants }, assigned: { ...previous.cubic?.assigned } };
         const or = new RegExp('\\s+(?:' + wordsPattern('or') + ')\\s+|∨', 'i');
@@ -165,17 +308,37 @@ export function tripleLine(input, previous, ctx, names) {
         if (!rows.length || rows.length > 6 || rows.some((n) => !['rel', 'chain'].includes(n.type) || nodeSize(n) > 128)) return null;
         const label = sides(rows[0])[0]?.name;
         let result;
-        if (Object.values(plan.labels).includes(label) && !names?.[label] && !or.test(input)) {
-            if (rows.some((n) => names?.[sides(n)[0]?.name])) return null;
-            result = invariant(rows, plan, active, ctx);
-        } else if (active.name && (label === active.name || label?.startsWith(active.name + '_'))) {
+        const parts = usable(plan);
+        const single = parts.length === 1 ? parts[0] : null;
+        if (!parts.length) return null;
+        const env = coefficients(parts[0], ctx, active);
+        const auxiliary = rows.length === 1 && coefficientEquation(rows[0], plan, active, ctx);
+        if (auxiliary) {
+            return {
+                row: { ...previous, written: rows[0], formula: texB(rows[0]), coefficientEquation: auxiliary.equation, quadratic: undefined, cubic: active },
+                result: auxiliary.result,
+            };
+        }
+        const lhs = freeVars(sides(rows[0])[0]);
+        if (lhs.length && lhs.every((v) => Object.hasOwn(env, v) && !names?.[v])) {
+            if (rows.some((n) => freeVars(sides(n)[0]).some((v) => names?.[v]))) return null;
+            result = invariant(rows, plan, active, ctx, or.test(input) || (rows.length > 1 && /±|\\pm/.test(input)));
+        } else if (single && active.name && (label === active.name || label?.startsWith(active.name + '_'))) {
             const indexed = label !== active.name;
             if ((indexed && or.test(input)) || (!indexed && and.test(input))) result = unknown();
-            else result = roots(rows, plan, active, indexed);
-        } else if (rows.length === 1) result = cubic(rows[0], plan, active, ctx, names);
+            else result = roots(rows, single, active, indexed);
+        } else if (single && rows.length === 1) {
+            result = cubic(rows[0], single, active, ctx, names);
+            if (result && !single.roots.length && result.kind === 'correct') result = pass('triple-cubic', 'testDelta');
+        }
         if (!result) return null;
         const written = rows.length === 1 ? rows[0] : list(rows);
-        return { row: { ...previous, written, formula: texB(written), cubic: result.kind === 'correct' ? active : previous.cubic }, result };
+        const row = { ...previous, written, formula: texB(written), cubic: result.kind === 'correct' ? active : previous.cubic };
+        if (active.name) {
+            row.coefficientEquation = undefined;
+            row.quadratic = undefined;
+        }
+        return { row, result };
     } catch {
         return null;
     }

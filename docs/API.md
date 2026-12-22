@@ -849,10 +849,19 @@ Use `{steps: false}` as the third argument to omit the explanation.
 A nonlinear result identifies its reduction in `method`.
 
 - `symmetric` uses the sum, pairwise sum and product as coefficients of a monic cubic.
-  It can recover the latter two from sums of squares and cubes. It counts repeated roots
-  and checks every distinct permutation. A negative cubic discriminant rules out real triples.
+  The extended reduction recognises polynomials invariant under every permutation of
+  the three unknowns. It rewrites them in these three coefficients. When all exponents
+  are even it can apply the same reduction to the squares. Each supported coefficient
+  tuple gives a separate cubic. A negative discriminant rules out that tuple. The solver
+  counts repeated roots and all distinct orders. For squares, a negative root rules out
+  the entire order and a zero root gives only one sign.
+  The extended reduction accepts at most 64 monomials per input row of total degree up to
+  eight. It requires at most eight rational coefficient tuples, exact factorisation for
+  each real cubic and at most 48 distinct triples before domain filtering.
 - `products` derives a square from the three nonzero pairwise products. The other signs
   then follow from the first coordinate. Exactly one zero product gives a contradiction.
+  If the equations are linear combinations of the products, the solver first uses
+  Gaussian elimination to find them. A singular system with free products can be unsupported.
 - `powers` solves a linear system in powers of the coordinates, including squares with
   consistent shifts. It inverts each substitution over the reals and combines the results.
 - `isolate` expresses one unknown using a constant nonzero coefficient, sometimes after
@@ -1209,6 +1218,18 @@ The resulting `v` is the parameter being solved for. The first step's
   `x+y=5 and xy=6`, the edit `2) x=2 or x=3` keeps the first equation in force. An equivalent full line is
   `x+y=5 and (x=2 or x=3)`. Finish with `(x=2 and y=3) or (x=3 and y=2)`. In a line of complete cases
   `1)` now replaces the entire first case. Each case must preserve its own solutions.
+- In a symmetric system, `p_1` through `p_8` denote power sums of the cubic roots.
+  In the square reduction, for example, `p_3=x^6+y^6+z^6`. A calculated equality such as
+  `p_4=S*p_3-P*p_2+Q*p_1` is checked at the admissible values of the coefficients.
+  It keeps the original system active. To distinguish the different coefficient
+  candidates, use `Q=6 or Q=-174` or solve `Q^2+168Q-1044=0`, show `D=32400`,
+  and write `Q_1=-174`, `Q_2=6`. Start a block with `Q=Q_1:` or `Q=-174:`.
+  After you write a monic cubic in a case, `D` or `Δ` refers to that cubic.
+  The checker accepts `D=-874796<0` and `∅` in the rejected case. The other case must
+  still account for all six permutations. Choosing `p` itself as the cubic variable
+  makes `p_1`, `p_2`, `p_3` root indices, so use `t` when you need both notations.
+- For coupled products in `x,y,z`, the worked solution uses `u=xy`, `v=xz`, `w=yz`.
+  You can show calculations such as `xy=(8+5-9)/2=2` and `x^2=u*v/w=1` on separate lines.
 - After the variables have been established, `(2, 3) or (3, 2)` and `(2; 3) или (3; 2)` are equivalent
   shorthand. Copied answers such as `(2, 3), (3, 2)`, `(2; 3); (3; 2)` and `{(2, 3), (3, 2)}` also work.
   Use semicolons between coordinates with decimal commas. `x=±4 and y=±3` gives all four sign combinations.
@@ -1588,10 +1609,12 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `base-log`, `base-compare`, `base-inverse`, `base-power`, `base-exponent`
   and `base-surd` provide three levels each of logarithmic or exponential
   inequalities. `base-equation` covers equality of powers and logarithmic substitutions.
-- `TASK_KINDS` includes 96 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `TASK_KINDS` includes 102 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, exponential and logarithmic systems,
-  seven families of three-variable systems (Viète, Newton sums, powers, pairwise products, spheres, a plane and two curves, denominator restrictions), factoring,
+  thirteen families of three-variable systems (Viète, Newton sums, powers, products, spheres, plane sections,
+  denominator restrictions, higher power sums, polynomial identities, coupled products, mixed symmetric equations,
+  coefficient signs and symmetric squares), factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.
 - `generateTask(kind, {seed, level})` → `{family, level, seed, op, task, prompt (a message), answer, …}` — built
   backwards from the answer (roots → equation), never through the solver; the same seed gives the same task.

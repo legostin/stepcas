@@ -440,7 +440,7 @@ test('three-variable practice opens a worked system and accepts its exact answer
     const { TOPICS } = await import('../demo/practice.js');
     const { searchExamples } = await import('../demo/catalog.js');
     const topics = TOPICS.filter(({ family }) => family.startsWith('triple-'));
-    assert.equal(topics.length, 21);
+    assert.equal(topics.length, 39);
     const found = searchExamples('check', 'three unknowns');
     assert.deepEqual(found, searchExamples('check', 'три неизвестных'));
     assert.ok(found.find(({ id }) => id === 'check').indices.length >= 40);

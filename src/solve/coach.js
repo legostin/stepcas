@@ -42,7 +42,17 @@ function explicit(row) {
 
 export function completed(row, vars) {
     if (row.quadratic) return row.quadratic.finished;
-    if (row.powerClaim || row.carried || row.cubic || row.auxiliary || row.condition || row.definition || row.using || row.branches?.some((b) => b.using))
+    if (
+        row.productClaim ||
+        row.powerClaim ||
+        row.carried ||
+        row.cubic ||
+        row.auxiliary ||
+        row.condition ||
+        row.definition ||
+        row.using ||
+        row.branches?.some((b) => b.using)
+    )
         return false;
     if (row.system) {
         if (row.system.parametric) return true;
@@ -232,6 +242,7 @@ export function nextHint(row, pending) {
     if (pending) return msg(row.system ? 'solve.student.hint.verifyPairs' : 'solve.student.hint.verify');
     if (row.quadratic) {
         const q = row.quadratic;
+        if (q.coefficient && q.all) return msg('solve.triples.testCandidates');
         if (q.sign < 0 && (q.part || q.power)) return msg('solve.student.hint.contradiction');
         if (q.all || q.sign < 0)
             return msg(q.op !== '=' ? 'solve.quadraticWork.interval' : q.part || q.power ? 'solve.quadraticWork.pairs' : 'solve.quadraticWork.end');
@@ -239,10 +250,13 @@ export function nextHint(row, pending) {
         if (q.constants.D || q.constants.Delta) return msg(q.sign ? 'solve.quadraticWork.positive' : 'solve.quadraticWork.double');
         return msg('solve.quadraticWork.start');
     }
+    if (row.coefficientEquation) return msg('solve.triples.nextCoefficient');
+    if (row.productClaim) return msg(row.system.empty ? 'solve.student.hint.contradiction' : 'solve.triples.hintproducts');
     if (row.powerClaim) return msg(row.system.empty ? 'solve.student.hint.contradiction' : 'solve.triples.complete');
     if (row.carried) return msg('solve.triples.finish');
     if (row.cubic?.name) {
         if (row.system.empty) return msg('solve.student.hint.contradiction');
+        if (row.cubic.all && row.system.triple?.reduction?.squared) return msg('solve.triples.independentSigns');
         if (row.cubic.all) return msg('solve.triples.arrange');
         return msg(Object.keys(row.cubic.assigned).length ? 'solve.triples.nextIndex' : 'solve.triples.cubicOk');
     }
@@ -270,7 +284,11 @@ export function nextHint(row, pending) {
         if (row.system.rows && row.system.rows.length < row.system.variableCount) return msg('solve.student.hint.parameters');
         if (row.system.triple?.restrictions.length && !row.domainClaim) return msg('solve.student.hint.denominator');
         if (row.system.triple) {
-            const { method, v, index } = row.system.triple;
+            const { method, v, index, productSystem, reduction, variants } = row.system.triple;
+            if (productSystem) return msg('solve.triples.hintCoupled');
+            if (reduction?.squared) return msg('solve.triples.hintSquared');
+            if (reduction?.degree > 3 && !row.cubic) return msg('solve.triples.hintPowerSum');
+            if (variants?.length > 1) return msg('solve.triples.hintSeveral');
             return msg(`solve.triples.hint${method}`, { v, i: index + 1 });
         }
         if (row.system.symmetric)

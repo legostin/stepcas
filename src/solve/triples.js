@@ -2,11 +2,12 @@
 // All reduction paths are reversible or enumerate a complete list of candidates.
 import { add, div, freeVars, mul, neg, nodeSize, num, numValue, pow, rel, substitute, sym } from '../core/ast.js';
 import { collectTerms } from '../core/expand.js';
-import { Poly } from '../core/poly.js';
+import { linearForm, Poly } from '../core/poly.js';
 import { Q } from '../core/rational.js';
 import { matRref } from '../linalg/index.js';
 import { N0, expd, simpOr, sq } from './common.js';
 import { distinctPairs, equalAtPair, projectionRoots } from './pairs.js';
+import { symmetricRows } from './symmetric3.js';
 import { restore } from './powerpairs.js';
 import { radicalSign } from './surd.js';
 import { allowedAt, isGuard, polynomialEquation, rationalSystemRows, systemPairs } from './systemdomain.js';
@@ -58,10 +59,17 @@ function symmetric(rows, vars) {
     if (!P) return null;
     const product = values.Q ?? (cubes && cubes.sub(S.pow(3)).add(S.mul(P).mul(3)).div(3));
     if (!product) return null;
-    const polynomial = new Poly([product.neg(), P, S.neg(), Q.ONE]);
+    return cubicCase({ S, P, Q: product, squares, cubes }, vars, coefficientNames(vars));
+}
+
+function coefficientNames(vars) {
     const spare = ['A', 'B', 'C'].filter((v) => !vars.includes(v));
-    const labels = Object.fromEntries(['S', 'P', 'Q'].map((v) => [v, vars.includes(v) ? spare.shift() : v]));
-    const base = { method: 'symmetric', polynomial, values: { S, P, Q: product, squares, cubes }, labels, name: fresh(vars)[0] };
+    return Object.fromEntries(['S', 'P', 'Q'].map((v) => [v, vars.includes(v) ? spare.shift() : v]));
+}
+
+function cubicCase(values, vars, labels, squared = false) {
+    const polynomial = new Poly([values.Q.neg(), values.P, values.S.neg(), Q.ONE]);
+    const base = { method: 'symmetric', polynomial, values, labels, name: fresh(vars)[0] };
     if (polynomial.discriminant().isNeg()) return { ...base, roots: [], pairs: [] };
     const roots = [];
     for (const { poly, mult } of polynomial.factor().factors) {
@@ -71,8 +79,48 @@ function symmetric(rows, vars) {
     }
     if (roots.length !== 3) return null;
     const pairs = [];
-    for (const [i, a] of roots.entries()) for (const [j, b] of roots.entries()) if (i !== j) pairs.push(point(vars, [a, b, roots[3 - i - j]]));
-    return { ...base, roots, pairs };
+    const options = squared ? roots.map((t) => restore({ degree: 2 }, t)) : roots.map((t) => [t]);
+    if (!options.every(Boolean)) return null;
+    for (let i = 0; i < 3; i++)
+        for (let j = 0; j < 3; j++)
+            if (i !== j) for (const x of options[i]) for (const y of options[j]) for (const z of options[3 - i - j]) pairs.push(point(vars, [x, y, z]));
+    return { ...base, roots, options, pairs };
+}
+
+function linearPlan(equations, vars) {
+    const rows = equations.map((n) => linearForm(n, vars));
+    if (!rows.every(Boolean)) return null;
+    const reduced = matRref(rows.map((row) => [...vars.map((v) => row.coeffs[v]), row.constant.neg()]));
+    if (reduced.pivots.includes(3)) return { method: 'linear', pairs: [] };
+    if (reduced.rank !== 3) return null;
+    const values = reduced.matrix.a.map((row) => num(row[3]));
+    return { method: 'linear', pairs: [point(vars, values)] };
+}
+
+// The coefficients are auxiliary variables. Never recurse into another
+// symmetric change of variables. Every coefficient tuple needs its own cubic.
+function generalSymmetric(rows, vars) {
+    const labels = coefficientNames(vars);
+    const change = symmetricRows(rows, vars, labels);
+    if (!change) return null;
+    const { equations, names, squared } = change;
+    const coefficients = equations.map((n) => rationalRow(n, names));
+    const reduced = linearPlan(equations, names) ?? (coefficients.every(Boolean) ? powerSystem(coefficients, names) : null);
+    const plan = reduced ?? elimination(equations, names);
+    if (!plan || plan.pairs.length > 8) return null;
+    const variants = [];
+    for (const p of plan.pairs) {
+        if (equations.some((n) => equalAtPair(n, p) !== true)) return null;
+        const values = Object.fromEntries(Object.entries(labels).map(([key, v]) => [key, numValue(simpOr(p[v]))]));
+        if (!Object.values(values).every(Boolean)) return null;
+        const part = cubicCase(values, vars, labels, squared);
+        if (!part) return null;
+        variants.push(part);
+    }
+    const pairs = distinctPairs(variants.flatMap((part) => part.pairs));
+    if (!pairs) return null;
+    const reduction = { ...change, plan: { ...plan, vars: names, original: equations } };
+    return { method: 'symmetric', labels, variants, reduction, pairs };
 }
 
 // Three pairwise products. Division is justified only when all are nonzero.
@@ -83,6 +131,29 @@ function pairProducts(rows, vars) {
         if (!row) return null;
         products.push((row.get('000') ?? Q.ZERO).neg().div(row.get(key)));
     }
+    return restoreProducts(products, vars);
+}
+
+function coupledProducts(rows, vars) {
+    if (rows.some((row) => [...row.keys()].some((k) => k !== '000' && !types.P.includes(k)))) return null;
+    const names = ['u', 'v', 'w', 't', 's', 'r'].filter((v) => !vars.includes(v)).slice(0, 3);
+    const [x, y, z] = vars.map(sym);
+    const definitions = [mul(x, y), mul(x, z), mul(y, z)].map((n, i) => equation(sym(names[i]), n));
+    const equations = rows.map((row) =>
+        equation(simpOr(add(...types.P.map((k, i) => mul(num(row.get(k) ?? Q.ZERO), sym(names[i]))))), num((row.get('000') ?? Q.ZERO).neg())),
+    );
+    const plan = linearPlan(equations, names);
+    if (!plan) return null;
+    const productSystem = { names, definitions, equations };
+    if (!plan.pairs.length) return { method: 'products', productSystem, pairs: [] };
+    const result = restoreProducts(
+        names.map((v) => numValue(plan.pairs[0][v])),
+        vars,
+    );
+    return result && { ...result, productSystem };
+}
+
+function restoreProducts(products, vars) {
     const zeroes = products.filter((p) => p.isZero()).length;
     if (zeroes === 1) return { method: 'products', products, contradiction: true, pairs: [] };
     if (zeroes > 1) return null;
@@ -209,7 +280,9 @@ export function systemTriples(nodes, vars) {
         const { equations, restrictions } = cleared;
         const guards = [...restrictions, ...conditions];
         const rows = equations.map((n) => rationalRow(n, vars));
-        const special = rows.every(Boolean) ? (symmetric(rows, vars) ?? pairProducts(rows, vars) ?? powerSystem(rows, vars)) : null;
+        const special = rows.every(Boolean)
+            ? (symmetric(rows, vars) ?? pairProducts(rows, vars) ?? coupledProducts(rows, vars) ?? powerSystem(rows, vars) ?? generalSymmetric(rows, vars))
+            : null;
         const plan = special ?? elimination(equations, vars);
         if (!plan || plan.pairs.length > 48) return null;
         const unique = distinctPairs(plan.pairs);
@@ -224,6 +297,12 @@ export function systemTriples(nodes, vars) {
                 if (restrictions.length && original.some((n) => equalAtPair(n, p) !== true)) return null;
                 pairs.push(p);
             } else excluded.push({ point: p, guard: guards[tests.indexOf(false)] });
+        }
+        // Each auxiliary case gets only its own admissible orders. Preserve
+        // the unfiltered cases for explaining a negative discriminant.
+        if (plan.variants) {
+            const kept = new Set(pairs);
+            for (const part of plan.variants) part.pairs = part.pairs.filter((p) => kept.has(p));
         }
         return { ...plan, vars, equations: plan.equations ?? equations, original: equations, restrictions, guards, pairs, excluded };
     } catch {

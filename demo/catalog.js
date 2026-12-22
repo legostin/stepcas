@@ -65,6 +65,11 @@ function indexEntry(mode, example, index) {
         const system = mode.id === 'system' ? f.q : task;
         if (/z/.test(system) && /y/.test(system) && /x/.test(system)) {
             names.push('three unknowns three variables triples 3x3 3×3 три неизвестных три переменные трех переменных с тремя неизвестными тройки');
+            if (/x\^[45678].*y\^[45678].*z\^[45678]/.test(system))
+                names.push('power sums newton identities recurrence суммы степеней формулы ньютона рекуррентная формула');
+            if (/x\^2\+y\^2\+z\^2/.test(system) && /x\^4\+y\^4\+z\^4/.test(system))
+                names.push('symmetric squares permutations sign choices симметрические квадраты сочетания знаков перестановки');
+            if (/xy[+-]xz|x\(y\+z\)/.test(system)) names.push('pairwise products попарные произведения');
             if (/x\+y\+z/.test(system) && /xyz|z\^3|xy\+xz/.test(system))
                 names.push('cubic roots permutations vieta viète viete newton symmetric теорема виета кубическое формулы ньютона перестановки');
             if (/\(x\s*[-+].*\)\^2/.test(system) && /x\^2/.test(system)) names.push('spheres intersection сферы пересечение сфер');

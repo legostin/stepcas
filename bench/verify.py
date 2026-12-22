@@ -859,7 +859,28 @@ def exact_power_system(eqs, vs, ans):
     return 'ok', None
 
 
-def exact_triples(eqs, vs, ans):
+def real_triple_constraints(polys, vs):
+    """Exclude conjugate pairs using the input ideal, without using the answer key."""
+    x, y, z = vs
+    # V is a square on every real triple. For these families V has at most
+    # two values. Prove the relation V²=aV+b by normal-form reduction.
+    ideal = sp.groebner(polys, *vs, domain=sp.QQ, order='grevlex')
+    v = ideal.reduce(sp.expand(((x-y)*(y-z)*(x-z))**2))[1]
+    if not v.free_symbols:
+        return [] if v >= 0 else [sp.Integer(1)]
+    u = ideal.reduce(sp.expand(v**2))[1]
+    a = sp.Poly(u, *vs).LC() / sp.Poly(v, *vs).LC()
+    b = sp.expand(u - a*v)
+    if b.free_symbols:
+        return []
+    d = sp.Dummy('d')
+    roots = sp.real_roots(d**2 - a*d - b)
+    if any(r.is_nonnegative is None for r in roots):
+        return []
+    return [sp.prod(v-r for r in roots if r.is_nonnegative)]
+
+
+def exact_triples(eqs, vs, ans, filter_conjugates=False):
     """Solve the original polynomial ideal, keeping all real orders exactly."""
     rows = [eq.lhs - eq.rhs for eq in eqs]
     terms = [sp.together(row).as_numer_denom() for row in rows]
@@ -871,6 +892,8 @@ def exact_triples(eqs, vs, ans):
         inv = sp.Dummy('inv')
         variables.append(inv)
         polys.append(inv * denominator - 1)
+    if filter_conjugates and len(variables) == 3:
+        polys += real_triple_constraints(polys, vs)
     solutions = sp.solve_poly_system(polys, *variables, strict=True)
     actual = set()
     for point in solutions or []:
@@ -1074,7 +1097,8 @@ def check(t):
             NS[q] = s
         eqs = [ev(s) for s in t['task']]
         if t['id'].startswith('gen-triple-'):
-            return exact_triples(eqs, vs, ans)
+            signed = t['id'].startswith(('gen-triple-high-', 'gen-triple-signs-'))
+            return exact_triples(eqs, vs, ans, filter_conjugates=signed)
         if t['id'].startswith('gen-coord-'):
             return exact_coordinate_system(eqs, vs, ans)
         if t['id'].startswith(('gen-power-system-', 'gen-shifted-power-system-', 'gen-vieta-')):

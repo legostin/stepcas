@@ -961,6 +961,91 @@ function tripleTask(g, level, kind) {
     return task(['x+y+z = 0', 'x^2+y^2 = ' + (m * m + n * n) * k, 'xy = ' + m * n * k], points);
 }
 
+// Symmetric tasks start from a known multiset. In particular, changing
+// the signs of both the sum and product negates every coordinate.
+function symmetricTask(g, level, kind) {
+    const vars = ['x', 'y', 'z'];
+    const task = (rows, points) => ({ ...pairTask(rows.join('; '), points), vars });
+    // The sign family needs S² < 4P. With three distinct sides of a
+    // triangle the opposite sign of Q then gives just one real root:
+    // t²-St+P stays positive. No extra real order is hidden in the key.
+    const [r, s, t0] = g.distinct(3, 1, 8);
+    const [a, b, c] = kind === 'signs' ? [r + s, s + t0, t0 + r] : [r, s, t0];
+    const sum = a + b + c,
+        pairs = a * b + a * c + b * c,
+        product = a * b * c;
+    const S = 'x+y+z',
+        P = 'xy+xz+yz',
+        Q = 'xyz';
+    const known = [S + ' = ' + sum, P + ' = ' + pairs, Q + ' = ' + product];
+    const orders = (x, y, z) => [
+        [x, y, z],
+        [x, z, y],
+        [y, x, z],
+        [y, z, x],
+        [z, x, y],
+        [z, y, x],
+    ];
+    const points = orders(a, b, c);
+    const power = (d, values = [a, b, c]) => vars.map((v) => v + '^' + d).join(' + ') + ' = ' + values.reduce((s, v) => s + v ** d, 0);
+    if (kind === 'high') return task([known[0], power(2), power(2 + 2 * level)], points);
+    if (kind === 'identities') {
+        const identity = [
+            '(x+y)(y+z)(z+x) = ' + (a + b) * (b + c) * (c + a),
+            '(xy)^2+(xz)^2+(yz)^2 = ' + ((a * b) ** 2 + (a * c) ** 2 + (b * c) ** 2),
+            '1/x+1/y+1/z = ' + pairs + '/' + product,
+        ];
+        return task([...known.slice(0, 2), identity[level - 1]], points);
+    }
+    if (kind === 'mixed') {
+        if (level === 1)
+            return task([S + '+' + P + ' = ' + (sum + pairs), P + '+' + Q + ' = ' + (pairs + product), S + '+' + Q + ' = ' + (sum + product)], points);
+        if (level === 2)
+            return task([known[0], '(x+1)(y+1)(z+1) = ' + (a + 1) * (b + 1) * (c + 1), '(x-1)(y-1)(z-1) = ' + (a - 1) * (b - 1) * (c - 1)], points);
+        const k = g.int(2, 5);
+        return task(
+            [
+                k + '(' + S + ')+' + P + ' = ' + (k * sum + pairs),
+                k + '(' + P + ')-' + Q + ' = ' + (k * pairs - product),
+                S + '+' + k + Q + ' = ' + (sum + k * product),
+            ],
+            points,
+        );
+    }
+    if (kind === 'signs') {
+        if (level !== 1) known[0] = '(' + S + ')^2 = ' + sum * sum;
+        if (level !== 2) known[2] = '(' + Q + ')^2 = ' + product * product;
+        return task(known, level === 3 ? [...points, ...orders(-a, -b, -c)] : points);
+    }
+    if (kind === 'coupled') {
+        const d = level === 3 ? g.pick([2, 3, 5, 6, 7]) : 1;
+        const x = a,
+            y = level === 1 ? b : -b,
+            z = c;
+        const u = x * y * d,
+            v = x * z * d,
+            w = y * z * d;
+        const rows =
+            level === 1
+                ? ['x(y+z) = ' + (u + v), 'y(x+z) = ' + (u + w), 'z(x+y) = ' + (v + w)]
+                : ['xy-xz = ' + (u - v), 'xz-yz = ' + (v - w), 'xy+xz+yz = ' + (u + v + w)];
+        return task(
+            rows,
+            [1, -1].map((sign) => [x, y, z].map((v) => (d === 1 ? sign * v : sign * v + '*sqrt(' + d + ')'))),
+        );
+    }
+    const t = g.int(1, 20);
+    const roots = level === 1 ? [t, t, t] : level === 2 ? [0, b, c] : [a, b, c];
+    const values = (v) => (v ? [-v, v] : [0]);
+    const signed = [];
+    for (const [x, y, z] of level === 1 ? [roots] : orders(...roots))
+        for (const u of values(x)) for (const v of values(y)) for (const w of values(z)) signed.push([u, v, w]);
+    return task(
+        [2, 4, 6].map((d) => power(d, roots)),
+        signed,
+    );
+}
+
 function sumTail(v) {
     return v === 0 ? '' : v > 0 ? ' + ' + v : ' - ' + -v;
 }
@@ -2025,6 +2110,12 @@ const GEN = {
     'triple-spheres-system': (g, level) => tripleTask(g, level, 'spheres'),
     'triple-plane-system': (g, level) => tripleTask(g, level, 'plane'),
     'triple-domain-system': (g, level) => tripleTask(g, level, 'domain'),
+    'triple-high-system': (g, level) => symmetricTask(g, level, 'high'),
+    'triple-identities-system': (g, level) => symmetricTask(g, level, 'identities'),
+    'triple-coupled-system': (g, level) => symmetricTask(g, level, 'coupled'),
+    'triple-mixed-system': (g, level) => symmetricTask(g, level, 'mixed'),
+    'triple-signs-system': (g, level) => symmetricTask(g, level, 'signs'),
+    'triple-even-system': (g, level) => symmetricTask(g, level, 'even'),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

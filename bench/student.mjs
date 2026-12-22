@@ -1091,6 +1091,92 @@ function tripleSubmissions(a, or, and, add) {
     record(domain, 'incorrect', guarded, wrong('1) x+y+z=' + S));
     record(domain, 'incorrect', guarded, wrong(restriction.replace('=' + a, '=' + b)));
     record(domain, 'incorrect', guarded, restriction, '1) x+y+z=' + S, wrong(all));
+    // The six permutations of consecutive positive integers give Δ=4.
+    // With S and P fixed, Newton's sixth sum has two possible products.
+    const high = 'Newton sums through degree eight';
+    const powersOf = (n) => 'x^' + n + '+y^' + n + '+z^' + n + '=' + (a ** n + b ** n + c ** n);
+    const powered = (n) => ['x+y+z=' + S, powersOf(2), powersOf(n)].join(sep);
+    const sixth = powered(6);
+    const negative = -2 * S * sum2 - Q;
+    const delta = (q) => S * S * P * P - 4 * P ** 3 - 4 * S ** 3 * q - 27 * q * q + 18 * S * P * q;
+    const disc = delta(negative);
+    const candidates = 'Q=' + Q + alt + 'Q=' + negative;
+    const reject = ['Q=' + negative + ':', '  t^3-' + S + 't^2+' + P + 't+' + -negative + '=0', '  D=' + disc + '<0', '  ∅'];
+    const keep = ['Q=' + Q + ':', '  ' + cubic, '  Δ=4>0', '  ' + factors, '  ' + all];
+    const sequence = [
+        'p_1=S=' + S,
+        'p_2=S^2-2P=' + sum2,
+        'p_3=S*p_2-P*p_1+3Q',
+        'p_4=S*p_3-P*p_2+Q*S',
+        'p_5=S*p_4-P*p_3+Q*p_2',
+        'p_6=S*p_5-P*p_4+Q*p_3=' + (a ** 6 + b ** 6 + c ** 6),
+    ];
+    record(high, 'finished', sixth, ...sequence, candidates, ...reject, ...keep);
+    record(high, 'finished', sixth, totals[0], totals[1], candidates, ...keep, ...reject);
+    record(high, 'progress', sixth, ...sequence, candidates);
+    record(high, 'conditional', sixth, candidates, pending(reject[0]), ...reject.slice(1));
+    record(high, 'incorrect', sixth, candidates, ...keep, reject[0], reject[1], wrong('  D=' + (disc - 1) + '<0'));
+    record(high, 'incorrect', sixth, candidates, keep[0], keep[1], wrong('  D=-4<0'));
+    record(high, 'incorrect', sixth, wrong('Q=' + Q + alt + 'Q=' + -negative));
+    record(high, 'incorrect', sixth, wrong('Q=' + (Q + 1) + ':'));
+    record(high, 'incorrect', sixth, wrong(sequence[2].replace('3Q', '2Q')), all);
+    record(high, 'incorrect', sixth, wrong(sequence[4].replace('-P', '+P')));
+    record(high, 'finished', powered(8), 'p_7=' + (a ** 7 + b ** 7 + c ** 7), 'p_8=S*p_7-P*p_6+Q*p_5=' + (a ** 8 + b ** 8 + c ** 8), cubic, all);
+    record(high, 'incorrect', powered(8), wrong('p_8=S*p_7-P*p_6-Q*p_5'));
+    const aux = 'Q^2+' + (-negative - Q) + 'Q-' + -negative * Q + '=0';
+    const auxD = 'D=' + (negative - Q) ** 2;
+    const q1 = 'Q_1=' + negative,
+        q2 = 'Q_2=' + Q;
+    record(high, 'finished', sixth, aux, auxD, q1, q2, 'Q=Q_1:', ...reject.slice(1), 'Q=Q_2:', ...keep.slice(1));
+    record(high, 'incorrect', sixth, aux, wrong('D=' + disc));
+    record(high, 'incorrect', sixth, aux, auxD, q1, wrong('Q_2=' + negative));
+    record(high, 'incorrect', sixth, wrong('(Q-' + Q + ')(Q+' + (1 - negative) + ')=0'));
+    const relations = 'Symmetric polynomials and reciprocals';
+    const identity = (text) => ['x+y+z=' + S, 'xy+xz+yz=' + P, text].join(sep);
+    const shifts = identity('(x+y)(x+z)(y+z)=' + (a + b) * (a + c) * (b + c));
+    const pairSquares = identity('(xy)^2+(xz)^2+(yz)^2=' + ((a * b) ** 2 + (a * c) ** 2 + (b * c) ** 2));
+    const inverse = identity('1/x+1/y+1/z=' + P + '/' + Q);
+    record(relations, 'finished', shifts, 'S*P-Q=' + (S * P - Q), cubic, all);
+    record(relations, 'incorrect', shifts, wrong('S*P+Q=' + (S * P - Q)));
+    record(relations, 'finished', pairSquares, 'P^2-2S*Q=' + (P ** 2 - 2 * S * Q), factors, all);
+    record(relations, 'incorrect', pairSquares, wrong('P^2-S*Q=' + (P ** 2 - 2 * S * Q)));
+    record(relations, 'finished', inverse, 'P/Q=' + P + '/' + Q, 'Q=' + Q, cubic, all);
+    record(relations, 'incorrect', inverse, wrong('P/Q=' + (P + 1) + '/' + Q));
+    const mixed = ['x+y+z+xy+xz+yz=' + (S + P), 'xy+xz+yz+xyz=' + (P + Q), 'x+y+z+xyz=' + (S + Q)].join(sep);
+    record(relations, 'finished', mixed, 'S+P=' + (S + P), 'P+Q=' + (P + Q), 'S+Q=' + (S + Q), 'S=' + S, 'P=' + P, 'Q=' + Q, cubic, all);
+    record(relations, 'incorrect', mixed, wrong('P-Q=' + (P + Q)));
+    const signs = 'Cases for the cubic coefficients';
+    const opposite = ['(x+y+z)^2=' + S * S, 'xy+xz+yz=' + P, '(xyz)^2=' + Q * Q].join(sep);
+    const negatives = sets.map((s) => s.replace(/\d+/g, (m) => '-' + m)).join(alt);
+    const sign1 = ['S=' + S + ':', '  Q=' + Q, '  ' + all],
+        sign2 = ['S=-' + S + ':', '  Q=-' + Q, '  ' + negatives];
+    record(signs, 'finished', opposite, 'S=±' + S, 'P=' + P, 'Q=±' + Q, ...sign1, ...sign2);
+    record(signs, 'finished', opposite, all + alt + negatives);
+    record(signs, 'conditional', opposite, pending(sign2[0]), ...sign2.slice(1));
+    record(signs, 'incorrect', opposite, wrong('S=' + S));
+    record(signs, 'incorrect', opposite, wrong('Q=±' + (Q + 1)));
+    record(signs, 'incorrect', opposite, sign1[0], wrong('  Q=-' + Q), sign1[2], ...sign2);
+    const combinations = 'Three coupled products';
+    const combined = ['x(y+z)=' + a * (b + c), 'y(x+z)=' + b * (a + c), 'z(x+y)=' + c * (a + b)].join(sep);
+    const linear = ['u=xy', 'v=xz', 'w=yz', 'u+v=' + a * (b + c), 'u+w=' + b * (a + c), 'v+w=' + c * (a + b)];
+    const reduced = ['xy=' + a * b, 'xz=' + a * c, 'yz=' + b * c, 'x^2=u*v/w=' + a * a, 'x=±' + a];
+    record(combinations, 'finished', combined, ...linear, ...reduced, ...plus, ...minus);
+    record(combinations, 'finished', combined, ...reduced, yes);
+    record(combinations, 'progress', combined, ...linear);
+    record(combinations, 'incorrect', combined, wrong('xy=' + (a * b + 1)), yes);
+    record(combinations, 'incorrect', combined, wrong('v+w=' + c * (a + b + 1)));
+    record(combinations, 'incorrect', combined, ...linear, wrong('x^2=u*v/w=' + (a * a + 1)));
+    record(combinations, 'conditional', combined, ...reduced, pending(plus[0]), ...plus.slice(1));
+    const even = 'Orders of three squares';
+    const equal = [2, 4, 6].map((n) => 'x^' + n + '+y^' + n + '+z^' + n + '=' + 3 * a ** n).join(sep);
+    const sameSquare = ['S=' + 3 * a * a, 'P=' + 3 * a ** 4, 'Q=' + a ** 6, '(t-' + a * a + ')^3=0', 't_1=t_2=t_3=' + a * a];
+    const choices = ['x', 'y', 'z'].map((v) => v + '=±' + a).join(sep);
+    record(even, 'finished', equal, ...sameSquare, choices);
+    record(even, 'progress', equal, ...sameSquare);
+    record(even, 'incorrect', equal, ...sameSquare, wrong(choices.replace('±', '')));
+    record(even, 'incorrect', equal, wrong('Q=' + (a ** 6 - 1)));
+    record(even, 'incorrect', equal, ...sameSquare.slice(0, 4), wrong('t_1=' + a));
+    record(even, 'incorrect', equal, ...sameSquare, wrong(tuple(a, a, a)));
 }
 
 const outcomes = {

@@ -255,6 +255,14 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   The input budget is 192 nodes per row. Candidate lists above 48 entries or an uncertain
   sign, residual or branch stop the reduction. Original denominator restrictions survive
   clearing and every retained triple satisfies the input equations.
+  `solve/symmetric3.js` tests the two adjacent transpositions of the exponent triples.
+  For a leading term with exponents `a ≥ b ≥ c` it subtracts a multiple of
+  `S^(a-b) P^(b-c) Q^c`. Its leading coefficient is one and the remaining terms are
+  lexicographically smaller. Only expansions of the bounded basis are cached.
+  The reduced system uses linear elimination, powers or a reduction to two coordinates.
+  Each coefficient tuple is checked before recovering orders from the cubic. The
+  original domain filters the orders within each case. Discarded auxiliary cubics
+  remain available for checking a student's discriminant and empty branch.
   `solve/triplesteps.js` renders the same reduction with nested linear, cubic or pair
   solutions. `solve/triplework.js` checks auxiliary calculations without replacing the
   original solution set. Case blocks fix coordinates and restore them when comparing

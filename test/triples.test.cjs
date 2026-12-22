@@ -213,9 +213,121 @@ test('underdetermined, out-of-scope and malformed inputs never produce a guessed
     assert.equal(E.solveSystem3('x+y=; y+z=2;z+x=3').kind, 'invalid');
     assert.equal(E.solveSystem3(ordered, ['x', 'x', 'z']).kind, 'unsupported');
 });
-test('all seven practice families have exact complete keys and copyable answers in both languages across 1260 combinations', () => {
+test('every symmetric monomial orbit through total degree eight expands back to the original polynomial', async () => {
+    const { symmetricRows } = await import('../src/solve/symmetric3.js');
+    const xyz = ['x', 'y', 'z'];
+    const labels = { S: 'S', P: 'P', Q: 'Q' };
+    const row = new Map([
+        ['100', E.Q.ONE],
+        ['010', E.Q.ONE],
+        ['001', E.Q.ONE],
+    ]);
+    for (let a = 1; a <= 8; a++)
+        for (let b = 0; b <= a; b++)
+            for (let c = 0; c <= b && a + b + c <= 8; c++) {
+                const order = [
+                    [a, b, c],
+                    [a, c, b],
+                    [b, a, c],
+                    [b, c, a],
+                    [c, a, b],
+                    [c, b, a],
+                ];
+                const orbit = new Map(order.map((d) => [d.join(''), E.Q.ONE]));
+                const inputs = [orbit, row, row];
+                const reduced = symmetricRows(inputs, xyz, labels);
+                const replace = Object.fromEntries(reduced.definitions.map((n) => [n.lhs.name, n.rhs]));
+                const original = E.add(...[...orbit.keys()].map((k) => E.mul(...xyz.map((v, i) => (Number(k[i]) ? E.pow(E.sym(v), Number(k[i])) : E.num(1))))));
+                const residual = E.expand(E.add(original, E.neg(E.substitute(reduced.equations[0].lhs, replace))));
+                assert.equal(E.numValue(residual)?.isZero(), true, [a, b, c].join(','));
+            }
+    assert.equal(symmetricRows([row, row, new Map([['200', E.Q.ONE]])], xyz, labels), null);
+});
+test('higher symmetric reductions consider every cubic, remove nonreal branches and obey the original domain', () => {
+    for (const [task, count] of [
+        ['x+y+z=6;x^2+y^2+z^2=14;x^6+y^6+z^6=794', 6],
+        ['x+y+z=0;x^2+y^2+z^2=14;x^6+y^6+z^6=794', 12],
+        ['x+y+z=6;xy+xz+yz=11;(x-y)^2*(x-z)^2*(y-z)^2=4', 6],
+        ['x+y+z=6;xy+xz+yz=11;1/x+1/y+1/z=11/6', 6],
+        ['(x+y+z-6)/(z-2)=0;x^2+y^2+z^2=14;x^6+y^6+z^6=794', 4],
+        ['x^2+y^2+z^2=14;x^4+y^4+z^4=98;x^6+y^6+z^6=794', 48],
+        ['x^2+y^2+z^2=5;x^4+y^4+z^4=17;x^6+y^6+z^6=65', 24],
+        ['x^2+y^2+z^2=6;x^4+y^4+z^4=18;x^6+y^6+z^6=66', 24],
+        ['x^2+y^2+z^2=2;x^4+y^4+z^4=6;x^6+y^6+z^6=8', 0],
+        ['x^2+y^2+z^2=12;x^4+y^4+z^4=48;x^6+y^6+z^6=192', 8],
+    ]) {
+        const r = E.solveSystem3(task);
+        certify(task, r, count);
+        assert.equal(r.method, 'symmetric');
+        assert.ok(r.steps.some((s) => s.rule === 'triple-invariants'));
+    }
+    const sixth = E.solveSystem3('x+y+z=6;x^2+y^2+z^2=14;x^6+y^6+z^6=794');
+    assert.equal(sixth.steps.filter((s) => s.rule === 'triple-cubic').length, 2);
+    assert.equal(sixth.steps.filter((s) => s.rule === 'triple-nonreal').length, 1);
+    // 1, 2, 8 is one order, but another cubic has three irrational real
+    // roots. A partial list would certify an incomplete answer.
+    const unresolved = '(x+y+z)^2=121;xy+xz+yz=26;xyz=16';
+    assert.equal(E.solveSystem3(unresolved).kind, 'unsupported');
+    assert.notEqual(review(question(unresolved) + '\n(1,2,8)').valid, true);
+});
+test('Newton identities, sign branches and product arithmetic stay local and report the first changed line', () => {
+    const sixth =
+        'x+y+z=6 and x^2+y^2+z^2=14 and x^6+y^6+z^6=794\nS=6\nP=(S^2-14)/2=11\np_2=S^2-2P=14\np_3=S*p_2-P*S+3Q\np_4=S*p_3-P*p_2+Q*S\np_5=S*p_4-P*p_3+Q*p_2\np_6=S*p_5-P*p_4+Q*p_3=794\nQ^2+168Q-1044=0\nQ=6 or Q=-174\n\nQ=-174:\n  t^3-6t^2+11t+174=0\n  D=-874796<0\n  ∅\n\nQ=6:\n  t^3-6t^2+11t-6=0\n  D=4>0\n  (t-1)(t-2)(t-3)=0\n  t_1=1, t_2=2, t_3=3\n  (1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)';
+    const split =
+        '(x+y+z)^2=36 and xy+xz+yz=11 and x^2*y^2*z^2=36\nS^2=36\nP=11\nQ^2=36\nS=±6\n\nS=6:\n  Q=6\n  t^3-6t^2+11t-6=0\n  (1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)\n\nS=-6:\n  Q=-6\n  t^3+6t^2+11t+6=0\n  (-1,-2,-3) or (-1,-3,-2) or (-2,-1,-3) or (-2,-3,-1) or (-3,-1,-2) or (-3,-2,-1)';
+    const signs =
+        'x^2+y^2+z^2=14 and x^4+y^4+z^4=98 and x^6+y^6+z^6=794\nS=x^2+y^2+z^2=14\nP=(S^2-98)/2=49\nQ=(794-S^3+3SP)/3=36\nt^3-S*t^2+P*t-Q=0\n(t-1)(t-4)(t-9)=0\nt_1=1, t_2=4, t_3=9\n(x=±1 and y=±2 and z=±3) or (x=±1 and y=±3 and z=±2) or (x=±2 and y=±1 and z=±3) or (x=±2 and y=±3 and z=±1) or (x=±3 and y=±1 and z=±2) or (x=±3 and y=±2 and z=±1)';
+    const coupled =
+        'xy+yz=8 and xy+xz=5 and xz+yz=9\nu=xy\nv=xz\nw=yz\nu+w=8\nu+v=5\nv+w=9\nxy=(8+5-9)/2=2\nxz=5-2=3\nyz=8-2=6\nx^2=u*v/w=2*3/6=1\nx=±1\n\nx=1:\n  y=2/x=2\n  z=3/x=3\nx=-1:\n  y=2/x=-2\n  z=3/x=-3';
+    for (const lang of ['en', 'ru']) {
+        for (const w of [sixth, split, signs, coupled]) assert.equal(review(w, lang).complete, true, w);
+        for (const [w, before, after, line, code] of [
+            [sixth, '3Q', '2Q', 5, 'wrong-symmetric-value'],
+            [sixth, '-P*p_4', '+P*p_4', 8, 'wrong-symmetric-value'],
+            [sixth, 'Q=6 or Q=-174', 'Q=6 or Q=174', 10, 'wrong-coefficient-list'],
+            [sixth, 'D=-874796', 'D=-874797', 14, 'wrong-cubic-discriminant'],
+            [split, 'S=-6:', 'S=-7:', 12, 'wrong-coefficient-case'],
+            [coupled, 'u*v/w', 'u*v*w', 11, 'wrong-triple-power'],
+            [coupled, '8+5-9', '8+5+9', 8, 'wrong-pairwise-product'],
+        ]) {
+            const r = review(w.replace(before, after), lang);
+            assert.equal(r.firstIssueLine, line, before);
+            assert.equal(r.checks.find((c) => c.line === line).code, code);
+        }
+        const short = review(split.split('\nS=-6:')[0], lang);
+        assert.equal(short.kind, 'conditional');
+        assert.equal(short.checks.find((c) => c.code === 'missing-cases').lostPairs.length, 6);
+        const lost = review(signs.replace('x=±1', 'x=1'), lang);
+        assert.equal(lost.checks.at(-1).lostPairs.length, 4);
+        assert.equal(review(sixth.replace('  ∅', '  (1,2,3)'), lang).firstIssueLine, 15);
+        assert.equal(review(coupled.split('\nx^2=')[0], lang).complete, false);
+    }
+});
+test('indexed coefficients distinguish the quadratic discriminant from each cubic and can name a case', () => {
+    const sample =
+        'x+y+z=6 and x^2+y^2+z^2=14 and x^6+y^6+z^6=794\nS=6\nP=(S^2-14)/2=11\np_2=S^2-2P=14\np_3=S*p_2-P*S+3Q\np_4=S*p_3-P*p_2+Q*S\np_5=S*p_4-P*p_3+Q*p_2\np_6=S*p_5-P*p_4+Q*p_3=794\nQ^2+168Q-1044=0\nD=168^2+4*1044=32400\nQ_1=(-168-180)/2=-174\nQ_2=(-168+180)/2=6\n\nQ=Q_1:\n  t^3-6t^2+11t+174=0\n  D=-874796<0\n  ∅\n\nQ=Q_2:\n  t^3-6t^2+11t-6=0\n  D=4>0\n  (t-1)(t-2)(t-3)=0\n  t_1=1, t_2=2, t_3=3\n  (1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)';
+    for (const lang of ['en', 'ru']) {
+        const r = review(sample, lang);
+        assert.ok(r.complete);
+        const codes = r.checks.filter((c) => c.code.includes('discriminant')).map((c) => c.code);
+        assert.deepEqual(codes, ['quadratic-discriminant', 'cubic-discriminant', 'cubic-discriminant']);
+        for (const [from, to, line] of [
+            ['168Q-1044', '167Q-1038', 9],
+            ['32400', '32500', 10],
+            ['Q_2=(-168+180)/2=6', 'Q_2=-174', 12],
+            ['D=-874796', 'D=-874795', 16],
+            ['D=4>0', 'D=4<0', 21],
+        ]) {
+            assert.equal(review(sample.replace(from, to), lang).firstIssueLine, line, from);
+        }
+        const prefix = question(ordered) + '\np^3-6p^2+11p-6=0\n';
+        assert.equal(review(prefix + 'p_1=1, p_2=2, p_3=3', lang).checks.at(-1).code, 'cubic-index');
+        assert.equal(review(prefix + 'p_1=6', lang).kind, 'incorrect');
+    }
+});
+test('all thirteen practice families have exact complete keys and copyable answers in both languages across 2340 combinations', () => {
     const families = E.TASK_KINDS.filter((s) => s.startsWith('triple-'));
-    assert.equal(families.length, 7);
+    assert.equal(families.length, 13);
     for (const family of families)
         for (const level of [1, 2, 3])
             for (let seed = 1; seed <= 60; seed++) {

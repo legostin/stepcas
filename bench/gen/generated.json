@@ -60938,5 +60938,13733 @@
    "y",
    "z"
   ]
+ },
+ {
+  "id": "gen-triple-high-system-1-01",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 1,
+  "seed": 97100,
+  "op": "system",
+  "task": "x+y+z = 11; x^2 + y^2 + z^2 = 49; x^4 + y^4 + z^4 = 1393",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "3",
+     "2"
+    ],
+    [
+     "6",
+     "2",
+     "3"
+    ],
+    [
+     "3",
+     "6",
+     "2"
+    ],
+    [
+     "3",
+     "2",
+     "6"
+    ],
+    [
+     "2",
+     "6",
+     "3"
+    ],
+    [
+     "2",
+     "3",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-1-02",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 1,
+  "seed": 97101,
+  "op": "system",
+  "task": "x+y+z = 10; x^2 + y^2 + z^2 = 54; x^4 + y^4 + z^4 = 2418",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "2",
+     "7"
+    ],
+    [
+     "1",
+     "7",
+     "2"
+    ],
+    [
+     "2",
+     "1",
+     "7"
+    ],
+    [
+     "2",
+     "7",
+     "1"
+    ],
+    [
+     "7",
+     "1",
+     "2"
+    ],
+    [
+     "7",
+     "2",
+     "1"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-1-03",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 1,
+  "seed": 97102,
+  "op": "system",
+  "task": "x+y+z = 14; x^2 + y^2 + z^2 = 74; x^4 + y^4 + z^4 = 2738",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "3",
+     "4"
+    ],
+    [
+     "7",
+     "4",
+     "3"
+    ],
+    [
+     "3",
+     "7",
+     "4"
+    ],
+    [
+     "3",
+     "4",
+     "7"
+    ],
+    [
+     "4",
+     "7",
+     "3"
+    ],
+    [
+     "4",
+     "3",
+     "7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-1-04",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 1,
+  "seed": 97103,
+  "op": "system",
+  "task": "x+y+z = 11; x^2 + y^2 + z^2 = 53; x^4 + y^4 + z^4 = 1553",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "1",
+     "6"
+    ],
+    [
+     "4",
+     "6",
+     "1"
+    ],
+    [
+     "1",
+     "4",
+     "6"
+    ],
+    [
+     "1",
+     "6",
+     "4"
+    ],
+    [
+     "6",
+     "4",
+     "1"
+    ],
+    [
+     "6",
+     "1",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-1-05",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 1,
+  "seed": 97104,
+  "op": "system",
+  "task": "x+y+z = 11; x^2 + y^2 + z^2 = 45; x^4 + y^4 + z^4 = 897",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "4",
+     "2"
+    ],
+    [
+     "5",
+     "2",
+     "4"
+    ],
+    [
+     "4",
+     "5",
+     "2"
+    ],
+    [
+     "4",
+     "2",
+     "5"
+    ],
+    [
+     "2",
+     "5",
+     "4"
+    ],
+    [
+     "2",
+     "4",
+     "5"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-1-06",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 1,
+  "seed": 97107,
+  "op": "system",
+  "task": "x+y+z = 17; x^2 + y^2 + z^2 = 109; x^4 + y^4 + z^4 = 5473",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "3",
+     "8"
+    ],
+    [
+     "6",
+     "8",
+     "3"
+    ],
+    [
+     "3",
+     "6",
+     "8"
+    ],
+    [
+     "3",
+     "8",
+     "6"
+    ],
+    [
+     "8",
+     "6",
+     "3"
+    ],
+    [
+     "8",
+     "3",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-1-07",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 1,
+  "seed": 97108,
+  "op": "system",
+  "task": "x+y+z = 17; x^2 + y^2 + z^2 = 101; x^4 + y^4 + z^4 = 3953",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "7",
+     "4"
+    ],
+    [
+     "6",
+     "4",
+     "7"
+    ],
+    [
+     "7",
+     "6",
+     "4"
+    ],
+    [
+     "7",
+     "4",
+     "6"
+    ],
+    [
+     "4",
+     "6",
+     "7"
+    ],
+    [
+     "4",
+     "7",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-1-08",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 1,
+  "seed": 97109,
+  "op": "system",
+  "task": "x+y+z = 13; x^2 + y^2 + z^2 = 69; x^4 + y^4 + z^4 = 2673",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "2",
+     "7"
+    ],
+    [
+     "4",
+     "7",
+     "2"
+    ],
+    [
+     "2",
+     "4",
+     "7"
+    ],
+    [
+     "2",
+     "7",
+     "4"
+    ],
+    [
+     "7",
+     "4",
+     "2"
+    ],
+    [
+     "7",
+     "2",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-1-09",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 1,
+  "seed": 97110,
+  "op": "system",
+  "task": "x+y+z = 13; x^2 + y^2 + z^2 = 81; x^4 + y^4 + z^4 = 4353",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "8",
+     "1"
+    ],
+    [
+     "4",
+     "1",
+     "8"
+    ],
+    [
+     "8",
+     "4",
+     "1"
+    ],
+    [
+     "8",
+     "1",
+     "4"
+    ],
+    [
+     "1",
+     "4",
+     "8"
+    ],
+    [
+     "1",
+     "8",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-1-10",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 1,
+  "seed": 97111,
+  "op": "system",
+  "task": "x+y+z = 9; x^2 + y^2 + z^2 = 41; x^4 + y^4 + z^4 = 1313",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "1",
+     "6"
+    ],
+    [
+     "2",
+     "6",
+     "1"
+    ],
+    [
+     "1",
+     "2",
+     "6"
+    ],
+    [
+     "1",
+     "6",
+     "2"
+    ],
+    [
+     "6",
+     "2",
+     "1"
+    ],
+    [
+     "6",
+     "1",
+     "2"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-1-11",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 1,
+  "seed": 97112,
+  "op": "system",
+  "task": "x+y+z = 15; x^2 + y^2 + z^2 = 89; x^4 + y^4 + z^4 = 4433",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "3",
+     "4"
+    ],
+    [
+     "8",
+     "4",
+     "3"
+    ],
+    [
+     "3",
+     "8",
+     "4"
+    ],
+    [
+     "3",
+     "4",
+     "8"
+    ],
+    [
+     "4",
+     "8",
+     "3"
+    ],
+    [
+     "4",
+     "3",
+     "8"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-1-12",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 1,
+  "seed": 97113,
+  "op": "system",
+  "task": "x+y+z = 21; x^2 + y^2 + z^2 = 149; x^4 + y^4 + z^4 = 7793",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "7",
+     "6"
+    ],
+    [
+     "8",
+     "6",
+     "7"
+    ],
+    [
+     "7",
+     "8",
+     "6"
+    ],
+    [
+     "7",
+     "6",
+     "8"
+    ],
+    [
+     "6",
+     "8",
+     "7"
+    ],
+    [
+     "6",
+     "7",
+     "8"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-2-01",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 2,
+  "seed": 97200,
+  "op": "system",
+  "task": "x+y+z = 12; x^2 + y^2 + z^2 = 66; x^6 + y^6 + z^6 = 121746",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "1",
+     "4"
+    ],
+    [
+     "7",
+     "4",
+     "1"
+    ],
+    [
+     "1",
+     "7",
+     "4"
+    ],
+    [
+     "1",
+     "4",
+     "7"
+    ],
+    [
+     "4",
+     "7",
+     "1"
+    ],
+    [
+     "4",
+     "1",
+     "7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-2-02",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 2,
+  "seed": 97201,
+  "op": "system",
+  "task": "x+y+z = 18; x^2 + y^2 + z^2 = 110; x^6 + y^6 + z^6 = 179930",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "6",
+     "5"
+    ],
+    [
+     "7",
+     "5",
+     "6"
+    ],
+    [
+     "6",
+     "7",
+     "5"
+    ],
+    [
+     "6",
+     "5",
+     "7"
+    ],
+    [
+     "5",
+     "7",
+     "6"
+    ],
+    [
+     "5",
+     "6",
+     "7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-2-03",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 2,
+  "seed": 97202,
+  "op": "system",
+  "task": "x+y+z = 19; x^2 + y^2 + z^2 = 125; x^6 + y^6 + z^6 = 324425",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "6",
+     "5"
+    ],
+    [
+     "8",
+     "5",
+     "6"
+    ],
+    [
+     "6",
+     "8",
+     "5"
+    ],
+    [
+     "6",
+     "5",
+     "8"
+    ],
+    [
+     "5",
+     "8",
+     "6"
+    ],
+    [
+     "5",
+     "6",
+     "8"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-2-04",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 2,
+  "seed": 97203,
+  "op": "system",
+  "task": "x+y+z = 10; x^2 + y^2 + z^2 = 38; x^6 + y^6 + z^6 = 16418",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "3",
+     "2"
+    ],
+    [
+     "5",
+     "2",
+     "3"
+    ],
+    [
+     "3",
+     "5",
+     "2"
+    ],
+    [
+     "3",
+     "2",
+     "5"
+    ],
+    [
+     "2",
+     "5",
+     "3"
+    ],
+    [
+     "2",
+     "3",
+     "5"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-2-05",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 2,
+  "seed": 97205,
+  "op": "system",
+  "task": "x+y+z = 12; x^2 + y^2 + z^2 = 56; x^6 + y^6 + z^6 = 50816",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "6",
+     "4"
+    ],
+    [
+     "2",
+     "4",
+     "6"
+    ],
+    [
+     "6",
+     "2",
+     "4"
+    ],
+    [
+     "6",
+     "4",
+     "2"
+    ],
+    [
+     "4",
+     "2",
+     "6"
+    ],
+    [
+     "4",
+     "6",
+     "2"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-2-06",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 2,
+  "seed": 97206,
+  "op": "system",
+  "task": "x+y+z = 17; x^2 + y^2 + z^2 = 101; x^6 + y^6 + z^6 = 168401",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "4",
+     "7"
+    ],
+    [
+     "6",
+     "7",
+     "4"
+    ],
+    [
+     "4",
+     "6",
+     "7"
+    ],
+    [
+     "4",
+     "7",
+     "6"
+    ],
+    [
+     "7",
+     "6",
+     "4"
+    ],
+    [
+     "7",
+     "4",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-2-07",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 2,
+  "seed": 97208,
+  "op": "system",
+  "task": "x+y+z = 15; x^2 + y^2 + z^2 = 77; x^6 + y^6 + z^6 = 66377",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "5",
+     "6"
+    ],
+    [
+     "4",
+     "6",
+     "5"
+    ],
+    [
+     "5",
+     "4",
+     "6"
+    ],
+    [
+     "5",
+     "6",
+     "4"
+    ],
+    [
+     "6",
+     "4",
+     "5"
+    ],
+    [
+     "6",
+     "5",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-2-08",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 2,
+  "seed": 97209,
+  "op": "system",
+  "task": "x+y+z = 14; x^2 + y^2 + z^2 = 86; x^6 + y^6 + z^6 = 164306",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "7",
+     "1"
+    ],
+    [
+     "6",
+     "1",
+     "7"
+    ],
+    [
+     "7",
+     "6",
+     "1"
+    ],
+    [
+     "7",
+     "1",
+     "6"
+    ],
+    [
+     "1",
+     "6",
+     "7"
+    ],
+    [
+     "1",
+     "7",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-2-09",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 2,
+  "seed": 97210,
+  "op": "system",
+  "task": "x+y+z = 13; x^2 + y^2 + z^2 = 61; x^6 + y^6 + z^6 = 51481",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "6",
+     "3"
+    ],
+    [
+     "4",
+     "3",
+     "6"
+    ],
+    [
+     "6",
+     "4",
+     "3"
+    ],
+    [
+     "6",
+     "3",
+     "4"
+    ],
+    [
+     "3",
+     "4",
+     "6"
+    ],
+    [
+     "3",
+     "6",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-2-10",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 2,
+  "seed": 97211,
+  "op": "system",
+  "task": "x+y+z = 16; x^2 + y^2 + z^2 = 90; x^6 + y^6 + z^6 = 137370",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "5",
+     "7"
+    ],
+    [
+     "4",
+     "7",
+     "5"
+    ],
+    [
+     "5",
+     "4",
+     "7"
+    ],
+    [
+     "5",
+     "7",
+     "4"
+    ],
+    [
+     "7",
+     "4",
+     "5"
+    ],
+    [
+     "7",
+     "5",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-2-11",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 2,
+  "seed": 97212,
+  "op": "system",
+  "task": "x+y+z = 15; x^2 + y^2 + z^2 = 89; x^6 + y^6 + z^6 = 164369",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "2",
+     "7"
+    ],
+    [
+     "6",
+     "7",
+     "2"
+    ],
+    [
+     "2",
+     "6",
+     "7"
+    ],
+    [
+     "2",
+     "7",
+     "6"
+    ],
+    [
+     "7",
+     "6",
+     "2"
+    ],
+    [
+     "7",
+     "2",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-2-12",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 2,
+  "seed": 97213,
+  "op": "system",
+  "task": "x+y+z = 13; x^2 + y^2 + z^2 = 65; x^6 + y^6 + z^6 = 62345",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "2",
+     "5"
+    ],
+    [
+     "6",
+     "5",
+     "2"
+    ],
+    [
+     "2",
+     "6",
+     "5"
+    ],
+    [
+     "2",
+     "5",
+     "6"
+    ],
+    [
+     "5",
+     "6",
+     "2"
+    ],
+    [
+     "5",
+     "2",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-3-01",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 3,
+  "seed": 97300,
+  "op": "system",
+  "task": "x+y+z = 16; x^2 + y^2 + z^2 = 90; x^8 + y^8 + z^8 = 6220962",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "7",
+     "4"
+    ],
+    [
+     "5",
+     "4",
+     "7"
+    ],
+    [
+     "7",
+     "5",
+     "4"
+    ],
+    [
+     "7",
+     "4",
+     "5"
+    ],
+    [
+     "4",
+     "5",
+     "7"
+    ],
+    [
+     "4",
+     "7",
+     "5"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-3-02",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 3,
+  "seed": 97301,
+  "op": "system",
+  "task": "x+y+z = 16; x^2 + y^2 + z^2 = 98; x^8 + y^8 + z^8 = 17174402",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "3",
+     "5"
+    ],
+    [
+     "8",
+     "5",
+     "3"
+    ],
+    [
+     "3",
+     "8",
+     "5"
+    ],
+    [
+     "3",
+     "5",
+     "8"
+    ],
+    [
+     "5",
+     "8",
+     "3"
+    ],
+    [
+     "5",
+     "3",
+     "8"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-3-03",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 3,
+  "seed": 97302,
+  "op": "system",
+  "task": "x+y+z = 11; x^2 + y^2 + z^2 = 59; x^8 + y^8 + z^8 = 5771363",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "1",
+     "7"
+    ],
+    [
+     "3",
+     "7",
+     "1"
+    ],
+    [
+     "1",
+     "3",
+     "7"
+    ],
+    [
+     "1",
+     "7",
+     "3"
+    ],
+    [
+     "7",
+     "3",
+     "1"
+    ],
+    [
+     "7",
+     "1",
+     "3"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-3-04",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 3,
+  "seed": 97303,
+  "op": "system",
+  "task": "x+y+z = 13; x^2 + y^2 + z^2 = 77; x^8 + y^8 + z^8 = 16784033",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "3",
+     "8"
+    ],
+    [
+     "2",
+     "8",
+     "3"
+    ],
+    [
+     "3",
+     "2",
+     "8"
+    ],
+    [
+     "3",
+     "8",
+     "2"
+    ],
+    [
+     "8",
+     "2",
+     "3"
+    ],
+    [
+     "8",
+     "3",
+     "2"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-3-05",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 3,
+  "seed": 97304,
+  "op": "system",
+  "task": "x+y+z = 11; x^2 + y^2 + z^2 = 45; x^8 + y^8 + z^8 = 456417",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "4",
+     "5"
+    ],
+    [
+     "2",
+     "5",
+     "4"
+    ],
+    [
+     "4",
+     "2",
+     "5"
+    ],
+    [
+     "4",
+     "5",
+     "2"
+    ],
+    [
+     "5",
+     "2",
+     "4"
+    ],
+    [
+     "5",
+     "4",
+     "2"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-3-06",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 3,
+  "seed": 97305,
+  "op": "system",
+  "task": "x+y+z = 12; x^2 + y^2 + z^2 = 74; x^8 + y^8 + z^8 = 16783778",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "8",
+     "1"
+    ],
+    [
+     "3",
+     "1",
+     "8"
+    ],
+    [
+     "8",
+     "3",
+     "1"
+    ],
+    [
+     "8",
+     "1",
+     "3"
+    ],
+    [
+     "1",
+     "3",
+     "8"
+    ],
+    [
+     "1",
+     "8",
+     "3"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-3-07",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 3,
+  "seed": 97306,
+  "op": "system",
+  "task": "x+y+z = 16; x^2 + y^2 + z^2 = 104; x^8 + y^8 + z^8 = 18457088",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "8",
+     "2"
+    ],
+    [
+     "6",
+     "2",
+     "8"
+    ],
+    [
+     "8",
+     "6",
+     "2"
+    ],
+    [
+     "8",
+     "2",
+     "6"
+    ],
+    [
+     "2",
+     "6",
+     "8"
+    ],
+    [
+     "2",
+     "8",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-3-08",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 3,
+  "seed": 97307,
+  "op": "system",
+  "task": "x+y+z = 13; x^2 + y^2 + z^2 = 75; x^8 + y^8 + z^8 = 6155427",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "1",
+     "7"
+    ],
+    [
+     "5",
+     "7",
+     "1"
+    ],
+    [
+     "1",
+     "5",
+     "7"
+    ],
+    [
+     "1",
+     "7",
+     "5"
+    ],
+    [
+     "7",
+     "5",
+     "1"
+    ],
+    [
+     "7",
+     "1",
+     "5"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-3-09",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 3,
+  "seed": 97308,
+  "op": "system",
+  "task": "x+y+z = 7; x^2 + y^2 + z^2 = 21; x^8 + y^8 + z^8 = 65793",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "1",
+     "2"
+    ],
+    [
+     "4",
+     "2",
+     "1"
+    ],
+    [
+     "1",
+     "4",
+     "2"
+    ],
+    [
+     "1",
+     "2",
+     "4"
+    ],
+    [
+     "2",
+     "4",
+     "1"
+    ],
+    [
+     "2",
+     "1",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-3-10",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 3,
+  "seed": 97309,
+  "op": "system",
+  "task": "x+y+z = 9; x^2 + y^2 + z^2 = 29; x^8 + y^8 + z^8 = 72353",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "3",
+     "2"
+    ],
+    [
+     "4",
+     "2",
+     "3"
+    ],
+    [
+     "3",
+     "4",
+     "2"
+    ],
+    [
+     "3",
+     "2",
+     "4"
+    ],
+    [
+     "2",
+     "4",
+     "3"
+    ],
+    [
+     "2",
+     "3",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-3-11",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 3,
+  "seed": 97310,
+  "op": "system",
+  "task": "x+y+z = 19; x^2 + y^2 + z^2 = 129; x^8 + y^8 + z^8 = 22607553",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "4",
+     "7"
+    ],
+    [
+     "8",
+     "7",
+     "4"
+    ],
+    [
+     "4",
+     "8",
+     "7"
+    ],
+    [
+     "4",
+     "7",
+     "8"
+    ],
+    [
+     "7",
+     "8",
+     "4"
+    ],
+    [
+     "7",
+     "4",
+     "8"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-high-system-3-12",
+  "source": "generated",
+  "topic": "triple-high-system",
+  "level": 3,
+  "seed": 97311,
+  "op": "system",
+  "task": "x+y+z = 8; x^2 + y^2 + z^2 = 26; x^8 + y^8 + z^8 = 72098",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "3",
+     "1"
+    ],
+    [
+     "4",
+     "1",
+     "3"
+    ],
+    [
+     "3",
+     "4",
+     "1"
+    ],
+    [
+     "3",
+     "1",
+     "4"
+    ],
+    [
+     "1",
+     "4",
+     "3"
+    ],
+    [
+     "1",
+     "3",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-1-01",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 1,
+  "seed": 98100,
+  "op": "system",
+  "task": "x+y+z = 13; xy+xz+yz = 47; (x+y)(y+z)(z+x) = 576",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "5",
+     "1"
+    ],
+    [
+     "7",
+     "1",
+     "5"
+    ],
+    [
+     "5",
+     "7",
+     "1"
+    ],
+    [
+     "5",
+     "1",
+     "7"
+    ],
+    [
+     "1",
+     "7",
+     "5"
+    ],
+    [
+     "1",
+     "5",
+     "7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-1-02",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 1,
+  "seed": 98101,
+  "op": "system",
+  "task": "x+y+z = 12; xy+xz+yz = 47; (x+y)(y+z)(z+x) = 504",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "5",
+     "3"
+    ],
+    [
+     "4",
+     "3",
+     "5"
+    ],
+    [
+     "5",
+     "4",
+     "3"
+    ],
+    [
+     "5",
+     "3",
+     "4"
+    ],
+    [
+     "3",
+     "4",
+     "5"
+    ],
+    [
+     "3",
+     "5",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-1-03",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 1,
+  "seed": 98102,
+  "op": "system",
+  "task": "x+y+z = 15; xy+xz+yz = 68; (x+y)(y+z)(z+x) = 936",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "7",
+     "2"
+    ],
+    [
+     "6",
+     "2",
+     "7"
+    ],
+    [
+     "7",
+     "6",
+     "2"
+    ],
+    [
+     "7",
+     "2",
+     "6"
+    ],
+    [
+     "2",
+     "6",
+     "7"
+    ],
+    [
+     "2",
+     "7",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-1-04",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 1,
+  "seed": 98103,
+  "op": "system",
+  "task": "x+y+z = 16; xy+xz+yz = 71; (x+y)(y+z)(z+x) = 1080",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "7",
+     "1"
+    ],
+    [
+     "8",
+     "1",
+     "7"
+    ],
+    [
+     "7",
+     "8",
+     "1"
+    ],
+    [
+     "7",
+     "1",
+     "8"
+    ],
+    [
+     "1",
+     "8",
+     "7"
+    ],
+    [
+     "1",
+     "7",
+     "8"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-1-05",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 1,
+  "seed": 98104,
+  "op": "system",
+  "task": "x+y+z = 17; xy+xz+yz = 92; (x+y)(y+z)(z+x) = 1404",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "5",
+     "4"
+    ],
+    [
+     "8",
+     "4",
+     "5"
+    ],
+    [
+     "5",
+     "8",
+     "4"
+    ],
+    [
+     "5",
+     "4",
+     "8"
+    ],
+    [
+     "4",
+     "8",
+     "5"
+    ],
+    [
+     "4",
+     "5",
+     "8"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-1-06",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 1,
+  "seed": 98105,
+  "op": "system",
+  "task": "x+y+z = 9; xy+xz+yz = 20; (x+y)(y+z)(z+x) = 168",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "1",
+     "2"
+    ],
+    [
+     "6",
+     "2",
+     "1"
+    ],
+    [
+     "1",
+     "6",
+     "2"
+    ],
+    [
+     "1",
+     "2",
+     "6"
+    ],
+    [
+     "2",
+     "6",
+     "1"
+    ],
+    [
+     "2",
+     "1",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-1-07",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 1,
+  "seed": 98106,
+  "op": "system",
+  "task": "x+y+z = 18; xy+xz+yz = 101; (x+y)(y+z)(z+x) = 1650",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "3",
+     "8"
+    ],
+    [
+     "7",
+     "8",
+     "3"
+    ],
+    [
+     "3",
+     "7",
+     "8"
+    ],
+    [
+     "3",
+     "8",
+     "7"
+    ],
+    [
+     "8",
+     "7",
+     "3"
+    ],
+    [
+     "8",
+     "3",
+     "7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-1-08",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 1,
+  "seed": 98108,
+  "op": "system",
+  "task": "x+y+z = 9; xy+xz+yz = 26; (x+y)(y+z)(z+x) = 210",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "4",
+     "2"
+    ],
+    [
+     "3",
+     "2",
+     "4"
+    ],
+    [
+     "4",
+     "3",
+     "2"
+    ],
+    [
+     "4",
+     "2",
+     "3"
+    ],
+    [
+     "2",
+     "3",
+     "4"
+    ],
+    [
+     "2",
+     "4",
+     "3"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-1-09",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 1,
+  "seed": 98109,
+  "op": "system",
+  "task": "x+y+z = 11; xy+xz+yz = 36; (x+y)(y+z)(z+x) = 360",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "2",
+     "6"
+    ],
+    [
+     "3",
+     "6",
+     "2"
+    ],
+    [
+     "2",
+     "3",
+     "6"
+    ],
+    [
+     "2",
+     "6",
+     "3"
+    ],
+    [
+     "6",
+     "3",
+     "2"
+    ],
+    [
+     "6",
+     "2",
+     "3"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-1-10",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 1,
+  "seed": 98110,
+  "op": "system",
+  "task": "x+y+z = 17; xy+xz+yz = 94; (x+y)(y+z)(z+x) = 1430",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "7",
+     "6"
+    ],
+    [
+     "4",
+     "6",
+     "7"
+    ],
+    [
+     "7",
+     "4",
+     "6"
+    ],
+    [
+     "7",
+     "6",
+     "4"
+    ],
+    [
+     "6",
+     "4",
+     "7"
+    ],
+    [
+     "6",
+     "7",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-1-11",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 1,
+  "seed": 98111,
+  "op": "system",
+  "task": "x+y+z = 10; xy+xz+yz = 29; (x+y)(y+z)(z+x) = 270",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "1",
+     "4"
+    ],
+    [
+     "5",
+     "4",
+     "1"
+    ],
+    [
+     "1",
+     "5",
+     "4"
+    ],
+    [
+     "1",
+     "4",
+     "5"
+    ],
+    [
+     "4",
+     "5",
+     "1"
+    ],
+    [
+     "4",
+     "1",
+     "5"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-1-12",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 1,
+  "seed": 98112,
+  "op": "system",
+  "task": "x+y+z = 14; xy+xz+yz = 56; (x+y)(y+z)(z+x) = 720",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "8",
+     "4"
+    ],
+    [
+     "2",
+     "4",
+     "8"
+    ],
+    [
+     "8",
+     "2",
+     "4"
+    ],
+    [
+     "8",
+     "4",
+     "2"
+    ],
+    [
+     "4",
+     "2",
+     "8"
+    ],
+    [
+     "4",
+     "8",
+     "2"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-2-01",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 2,
+  "seed": 98200,
+  "op": "system",
+  "task": "x+y+z = 13; xy+xz+yz = 54; (xy)^2+(xz)^2+(yz)^2 = 1044",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "4",
+     "3"
+    ],
+    [
+     "6",
+     "3",
+     "4"
+    ],
+    [
+     "4",
+     "6",
+     "3"
+    ],
+    [
+     "4",
+     "3",
+     "6"
+    ],
+    [
+     "3",
+     "6",
+     "4"
+    ],
+    [
+     "3",
+     "4",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-2-02",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 2,
+  "seed": 98201,
+  "op": "system",
+  "task": "x+y+z = 6; xy+xz+yz = 11; (xy)^2+(xz)^2+(yz)^2 = 49",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "1",
+     "2"
+    ],
+    [
+     "3",
+     "2",
+     "1"
+    ],
+    [
+     "1",
+     "3",
+     "2"
+    ],
+    [
+     "1",
+     "2",
+     "3"
+    ],
+    [
+     "2",
+     "3",
+     "1"
+    ],
+    [
+     "2",
+     "1",
+     "3"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-2-03",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 2,
+  "seed": 98202,
+  "op": "system",
+  "task": "x+y+z = 8; xy+xz+yz = 19; (xy)^2+(xz)^2+(yz)^2 = 169",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "3",
+     "1"
+    ],
+    [
+     "4",
+     "1",
+     "3"
+    ],
+    [
+     "3",
+     "4",
+     "1"
+    ],
+    [
+     "3",
+     "1",
+     "4"
+    ],
+    [
+     "1",
+     "4",
+     "3"
+    ],
+    [
+     "1",
+     "3",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-2-04",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 2,
+  "seed": 98203,
+  "op": "system",
+  "task": "x+y+z = 14; xy+xz+yz = 59; (xy)^2+(xz)^2+(yz)^2 = 1521",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "7",
+     "2"
+    ],
+    [
+     "5",
+     "2",
+     "7"
+    ],
+    [
+     "7",
+     "5",
+     "2"
+    ],
+    [
+     "7",
+     "2",
+     "5"
+    ],
+    [
+     "2",
+     "5",
+     "7"
+    ],
+    [
+     "2",
+     "7",
+     "5"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-2-05",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 2,
+  "seed": 98204,
+  "op": "system",
+  "task": "x+y+z = 12; xy+xz+yz = 47; (xy)^2+(xz)^2+(yz)^2 = 769",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "4",
+     "5"
+    ],
+    [
+     "3",
+     "5",
+     "4"
+    ],
+    [
+     "4",
+     "3",
+     "5"
+    ],
+    [
+     "4",
+     "5",
+     "3"
+    ],
+    [
+     "5",
+     "3",
+     "4"
+    ],
+    [
+     "5",
+     "4",
+     "3"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-2-06",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 2,
+  "seed": 98205,
+  "op": "system",
+  "task": "x+y+z = 10; xy+xz+yz = 29; (xy)^2+(xz)^2+(yz)^2 = 441",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "4",
+     "5"
+    ],
+    [
+     "1",
+     "5",
+     "4"
+    ],
+    [
+     "4",
+     "1",
+     "5"
+    ],
+    [
+     "4",
+     "5",
+     "1"
+    ],
+    [
+     "5",
+     "1",
+     "4"
+    ],
+    [
+     "5",
+     "4",
+     "1"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-2-07",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 2,
+  "seed": 98206,
+  "op": "system",
+  "task": "x+y+z = 21; xy+xz+yz = 146; (xy)^2+(xz)^2+(yz)^2 = 7204",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "6",
+     "7"
+    ],
+    [
+     "8",
+     "7",
+     "6"
+    ],
+    [
+     "6",
+     "8",
+     "7"
+    ],
+    [
+     "6",
+     "7",
+     "8"
+    ],
+    [
+     "7",
+     "8",
+     "6"
+    ],
+    [
+     "7",
+     "6",
+     "8"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-2-08",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 2,
+  "seed": 98207,
+  "op": "system",
+  "task": "x+y+z = 18; xy+xz+yz = 101; (xy)^2+(xz)^2+(yz)^2 = 4153",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "3",
+     "8"
+    ],
+    [
+     "7",
+     "8",
+     "3"
+    ],
+    [
+     "3",
+     "7",
+     "8"
+    ],
+    [
+     "3",
+     "8",
+     "7"
+    ],
+    [
+     "8",
+     "7",
+     "3"
+    ],
+    [
+     "8",
+     "3",
+     "7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-2-09",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 2,
+  "seed": 98209,
+  "op": "system",
+  "task": "x+y+z = 16; xy+xz+yz = 76; (xy)^2+(xz)^2+(yz)^2 = 2704",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "8",
+     "6"
+    ],
+    [
+     "2",
+     "6",
+     "8"
+    ],
+    [
+     "8",
+     "2",
+     "6"
+    ],
+    [
+     "8",
+     "6",
+     "2"
+    ],
+    [
+     "6",
+     "2",
+     "8"
+    ],
+    [
+     "6",
+     "8",
+     "2"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-2-10",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 2,
+  "seed": 98210,
+  "op": "system",
+  "task": "x+y+z = 12; xy+xz+yz = 41; (xy)^2+(xz)^2+(yz)^2 = 961",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "5",
+     "6"
+    ],
+    [
+     "1",
+     "6",
+     "5"
+    ],
+    [
+     "5",
+     "1",
+     "6"
+    ],
+    [
+     "5",
+     "6",
+     "1"
+    ],
+    [
+     "6",
+     "1",
+     "5"
+    ],
+    [
+     "6",
+     "5",
+     "1"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-2-11",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 2,
+  "seed": 98211,
+  "op": "system",
+  "task": "x+y+z = 10; xy+xz+yz = 31; (xy)^2+(xz)^2+(yz)^2 = 361",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "5",
+     "2"
+    ],
+    [
+     "3",
+     "2",
+     "5"
+    ],
+    [
+     "5",
+     "3",
+     "2"
+    ],
+    [
+     "5",
+     "2",
+     "3"
+    ],
+    [
+     "2",
+     "3",
+     "5"
+    ],
+    [
+     "2",
+     "5",
+     "3"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-2-12",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 2,
+  "seed": 98212,
+  "op": "system",
+  "task": "x+y+z = 14; xy+xz+yz = 55; (xy)^2+(xz)^2+(yz)^2 = 1849",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "7",
+     "1"
+    ],
+    [
+     "6",
+     "1",
+     "7"
+    ],
+    [
+     "7",
+     "6",
+     "1"
+    ],
+    [
+     "7",
+     "1",
+     "6"
+    ],
+    [
+     "1",
+     "6",
+     "7"
+    ],
+    [
+     "1",
+     "7",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-3-01",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 3,
+  "seed": 98300,
+  "op": "system",
+  "task": "x+y+z = 16; xy+xz+yz = 83; 1/x+1/y+1/z = 83/140",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "7",
+     "5"
+    ],
+    [
+     "4",
+     "5",
+     "7"
+    ],
+    [
+     "7",
+     "4",
+     "5"
+    ],
+    [
+     "7",
+     "5",
+     "4"
+    ],
+    [
+     "5",
+     "4",
+     "7"
+    ],
+    [
+     "5",
+     "7",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-3-02",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 3,
+  "seed": 98301,
+  "op": "system",
+  "task": "x+y+z = 19; xy+xz+yz = 116; 1/x+1/y+1/z = 116/224",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "7",
+     "8"
+    ],
+    [
+     "4",
+     "8",
+     "7"
+    ],
+    [
+     "7",
+     "4",
+     "8"
+    ],
+    [
+     "7",
+     "8",
+     "4"
+    ],
+    [
+     "8",
+     "4",
+     "7"
+    ],
+    [
+     "8",
+     "7",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-3-03",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 3,
+  "seed": 98302,
+  "op": "system",
+  "task": "x+y+z = 9; xy+xz+yz = 20; 1/x+1/y+1/z = 20/12",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "6",
+     "2"
+    ],
+    [
+     "1",
+     "2",
+     "6"
+    ],
+    [
+     "6",
+     "1",
+     "2"
+    ],
+    [
+     "6",
+     "2",
+     "1"
+    ],
+    [
+     "2",
+     "1",
+     "6"
+    ],
+    [
+     "2",
+     "6",
+     "1"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-3-04",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 3,
+  "seed": 98303,
+  "op": "system",
+  "task": "x+y+z = 10; xy+xz+yz = 27; 1/x+1/y+1/z = 27/18",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "1",
+     "3"
+    ],
+    [
+     "6",
+     "3",
+     "1"
+    ],
+    [
+     "1",
+     "6",
+     "3"
+    ],
+    [
+     "1",
+     "3",
+     "6"
+    ],
+    [
+     "3",
+     "6",
+     "1"
+    ],
+    [
+     "3",
+     "1",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-3-05",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 3,
+  "seed": 98305,
+  "op": "system",
+  "task": "x+y+z = 10; xy+xz+yz = 31; 1/x+1/y+1/z = 31/30",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "2",
+     "3"
+    ],
+    [
+     "5",
+     "3",
+     "2"
+    ],
+    [
+     "2",
+     "5",
+     "3"
+    ],
+    [
+     "2",
+     "3",
+     "5"
+    ],
+    [
+     "3",
+     "5",
+     "2"
+    ],
+    [
+     "3",
+     "2",
+     "5"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-3-06",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 3,
+  "seed": 98307,
+  "op": "system",
+  "task": "x+y+z = 17; xy+xz+yz = 90; 1/x+1/y+1/z = 90/144",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "8",
+     "6"
+    ],
+    [
+     "3",
+     "6",
+     "8"
+    ],
+    [
+     "8",
+     "3",
+     "6"
+    ],
+    [
+     "8",
+     "6",
+     "3"
+    ],
+    [
+     "6",
+     "3",
+     "8"
+    ],
+    [
+     "6",
+     "8",
+     "3"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-3-07",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 3,
+  "seed": 98308,
+  "op": "system",
+  "task": "x+y+z = 12; xy+xz+yz = 47; 1/x+1/y+1/z = 47/60",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "4",
+     "3"
+    ],
+    [
+     "5",
+     "3",
+     "4"
+    ],
+    [
+     "4",
+     "5",
+     "3"
+    ],
+    [
+     "4",
+     "3",
+     "5"
+    ],
+    [
+     "3",
+     "5",
+     "4"
+    ],
+    [
+     "3",
+     "4",
+     "5"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-3-08",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 3,
+  "seed": 98309,
+  "op": "system",
+  "task": "x+y+z = 8; xy+xz+yz = 17; 1/x+1/y+1/z = 17/10",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "5",
+     "1"
+    ],
+    [
+     "2",
+     "1",
+     "5"
+    ],
+    [
+     "5",
+     "2",
+     "1"
+    ],
+    [
+     "5",
+     "1",
+     "2"
+    ],
+    [
+     "1",
+     "2",
+     "5"
+    ],
+    [
+     "1",
+     "5",
+     "2"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-3-09",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 3,
+  "seed": 98310,
+  "op": "system",
+  "task": "x+y+z = 13; xy+xz+yz = 54; 1/x+1/y+1/z = 54/72",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "3",
+     "4"
+    ],
+    [
+     "6",
+     "4",
+     "3"
+    ],
+    [
+     "3",
+     "6",
+     "4"
+    ],
+    [
+     "3",
+     "4",
+     "6"
+    ],
+    [
+     "4",
+     "6",
+     "3"
+    ],
+    [
+     "4",
+     "3",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-3-10",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 3,
+  "seed": 98311,
+  "op": "system",
+  "task": "x+y+z = 14; xy+xz+yz = 59; 1/x+1/y+1/z = 59/70",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "2",
+     "5"
+    ],
+    [
+     "7",
+     "5",
+     "2"
+    ],
+    [
+     "2",
+     "7",
+     "5"
+    ],
+    [
+     "2",
+     "5",
+     "7"
+    ],
+    [
+     "5",
+     "7",
+     "2"
+    ],
+    [
+     "5",
+     "2",
+     "7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-3-11",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 3,
+  "seed": 98312,
+  "op": "system",
+  "task": "x+y+z = 13; xy+xz+yz = 46; 1/x+1/y+1/z = 46/48",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "3",
+     "8"
+    ],
+    [
+     "2",
+     "8",
+     "3"
+    ],
+    [
+     "3",
+     "2",
+     "8"
+    ],
+    [
+     "3",
+     "8",
+     "2"
+    ],
+    [
+     "8",
+     "2",
+     "3"
+    ],
+    [
+     "8",
+     "3",
+     "2"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-identities-system-3-12",
+  "source": "generated",
+  "topic": "triple-identities-system",
+  "level": 3,
+  "seed": 98313,
+  "op": "system",
+  "task": "x+y+z = 15; xy+xz+yz = 68; 1/x+1/y+1/z = 68/96",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "3",
+     "8"
+    ],
+    [
+     "4",
+     "8",
+     "3"
+    ],
+    [
+     "3",
+     "4",
+     "8"
+    ],
+    [
+     "3",
+     "8",
+     "4"
+    ],
+    [
+     "8",
+     "4",
+     "3"
+    ],
+    [
+     "8",
+     "3",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-1-01",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 1,
+  "seed": 99100,
+  "op": "system",
+  "task": "x(y+z) = 36; y(x+z) = 11; z(x+y) = 35",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "1",
+     "5"
+    ],
+    [
+     "-6",
+     "-1",
+     "-5"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-1-02",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 1,
+  "seed": 99101,
+  "op": "system",
+  "task": "x(y+z) = 24; y(x+z) = 10; z(x+y) = 28",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "1",
+     "7"
+    ],
+    [
+     "-3",
+     "-1",
+     "-7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-1-03",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 1,
+  "seed": 99102,
+  "op": "system",
+  "task": "x(y+z) = 30; y(x+z) = 24; z(x+y) = 18",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "3",
+     "2"
+    ],
+    [
+     "-6",
+     "-3",
+     "-2"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-1-04",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 1,
+  "seed": 99103,
+  "op": "system",
+  "task": "x(y+z) = 48; y(x+z) = 24; z(x+y) = 40",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "2",
+     "4"
+    ],
+    [
+     "-8",
+     "-2",
+     "-4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-1-05",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 1,
+  "seed": 99104,
+  "op": "system",
+  "task": "x(y+z) = 60; y(x+z) = 39; z(x+y) = 63",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "3",
+     "7"
+    ],
+    [
+     "-6",
+     "-3",
+     "-7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-1-06",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 1,
+  "seed": 99105,
+  "op": "system",
+  "task": "x(y+z) = 20; y(x+z) = 18; z(x+y) = 14",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "3",
+     "2"
+    ],
+    [
+     "-4",
+     "-3",
+     "-2"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-1-07",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 1,
+  "seed": 99106,
+  "op": "system",
+  "task": "x(y+z) = 54; y(x+z) = 56; z(x+y) = 14",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "8",
+     "1"
+    ],
+    [
+     "-6",
+     "-8",
+     "-1"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-1-08",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 1,
+  "seed": 99107,
+  "op": "system",
+  "task": "x(y+z) = 45; y(x+z) = 80; z(x+y) = 77",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "8",
+     "7"
+    ],
+    [
+     "-3",
+     "-8",
+     "-7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-1-09",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 1,
+  "seed": 99108,
+  "op": "system",
+  "task": "x(y+z) = 50; y(x+z) = 44; z(x+y) = 54",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "4",
+     "6"
+    ],
+    [
+     "-5",
+     "-4",
+     "-6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-1-10",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 1,
+  "seed": 99109,
+  "op": "system",
+  "task": "x(y+z) = 60; y(x+z) = 63; z(x+y) = 39",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "7",
+     "3"
+    ],
+    [
+     "-6",
+     "-7",
+     "-3"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-1-11",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 1,
+  "seed": 99110,
+  "op": "system",
+  "task": "x(y+z) = 45; y(x+z) = 13; z(x+y) = 48",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "1",
+     "8"
+    ],
+    [
+     "-5",
+     "-1",
+     "-8"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-1-12",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 1,
+  "seed": 99111,
+  "op": "system",
+  "task": "x(y+z) = 10; y(x+z) = 12; z(x+y) = 6",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "4",
+     "1"
+    ],
+    [
+     "-2",
+     "-4",
+     "-1"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-2-01",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 2,
+  "seed": 99200,
+  "op": "system",
+  "task": "xy-xz = -12; xz-yz = 6; xy+xz+yz = -6",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "-2",
+     "1"
+    ],
+    [
+     "-4",
+     "2",
+     "-1"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-2-02",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 2,
+  "seed": 99201,
+  "op": "system",
+  "task": "xy-xz = -39; xz-yz = 63; xy+xz+yz = -39",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "-6",
+     "7"
+    ],
+    [
+     "-3",
+     "6",
+     "-7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-2-03",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 2,
+  "seed": 99202,
+  "op": "system",
+  "task": "xy-xz = -13; xz-yz = 48; xy+xz+yz = -43",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "-7",
+     "6"
+    ],
+    [
+     "-1",
+     "7",
+     "-6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-2-04",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 2,
+  "seed": 99203,
+  "op": "system",
+  "task": "xy-xz = -15; xz-yz = 63; xy+xz+yz = -57",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "-8",
+     "7"
+    ],
+    [
+     "-1",
+     "8",
+     "-7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-2-05",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 2,
+  "seed": 99204,
+  "op": "system",
+  "task": "xy-xz = -13; xz-yz = 49; xy+xz+yz = -41",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "-6",
+     "7"
+    ],
+    [
+     "-1",
+     "6",
+     "-7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-2-06",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 2,
+  "seed": 99205,
+  "op": "system",
+  "task": "xy-xz = -77; xz-yz = 72; xy+xz+yz = -23",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "-5",
+     "6"
+    ],
+    [
+     "-7",
+     "5",
+     "-6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-2-07",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 2,
+  "seed": 99206,
+  "op": "system",
+  "task": "xy-xz = -70; xz-yz = 66; xy+xz+yz = -10",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "-4",
+     "6"
+    ],
+    [
+     "-7",
+     "4",
+     "-6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-2-08",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 2,
+  "seed": 99207,
+  "op": "system",
+  "task": "xy-xz = -44; xz-yz = 36; xy+xz+yz = -44",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "-8",
+     "3"
+    ],
+    [
+     "-4",
+     "8",
+     "-3"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-2-09",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 2,
+  "seed": 99208,
+  "op": "system",
+  "task": "xy-xz = -72; xz-yz = 77; xy+xz+yz = -23",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "-5",
+     "7"
+    ],
+    [
+     "-6",
+     "5",
+     "-7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-2-10",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 2,
+  "seed": 99209,
+  "op": "system",
+  "task": "xy-xz = -70; xz-yz = 52; xy+xz+yz = -38",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "-6",
+     "4"
+    ],
+    [
+     "-7",
+     "6",
+     "-4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-2-11",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 2,
+  "seed": 99210,
+  "op": "system",
+  "task": "xy-xz = -52; xz-yz = 60; xy+xz+yz = -52",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "-8",
+     "5"
+    ],
+    [
+     "-4",
+     "8",
+     "-5"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-2-12",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 2,
+  "seed": 99211,
+  "op": "system",
+  "task": "xy-xz = -20; xz-yz = 14; xy+xz+yz = -10",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "-3",
+     "2"
+    ],
+    [
+     "-4",
+     "3",
+     "-2"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-3-01",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 3,
+  "seed": 99300,
+  "op": "system",
+  "task": "xy-xz = -280; xz-yz = 400; xy+xz+yz = -200",
+  "answer": {
+   "solutions": [
+    [
+     "4*sqrt(5)",
+     "-6*sqrt(5)",
+     "8*sqrt(5)"
+    ],
+    [
+     "-4*sqrt(5)",
+     "6*sqrt(5)",
+     "-8*sqrt(5)"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-3-02",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 3,
+  "seed": 99301,
+  "op": "system",
+  "task": "xy-xz = -144; xz-yz = 104; xy+xz+yz = -56",
+  "answer": {
+   "solutions": [
+    [
+     "8*sqrt(2)",
+     "-5*sqrt(2)",
+     "4*sqrt(2)"
+    ],
+    [
+     "-8*sqrt(2)",
+     "5*sqrt(2)",
+     "-4*sqrt(2)"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-3-03",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 3,
+  "seed": 99302,
+  "op": "system",
+  "task": "xy-xz = -120; xz-yz = 48; xy+xz+yz = -78",
+  "answer": {
+   "solutions": [
+    [
+     "5*sqrt(6)",
+     "-3*sqrt(6)",
+     "1*sqrt(6)"
+    ],
+    [
+     "-5*sqrt(6)",
+     "3*sqrt(6)",
+     "-1*sqrt(6)"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-3-04",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 3,
+  "seed": 99303,
+  "op": "system",
+  "task": "xy-xz = -150; xz-yz = 78; xy+xz+yz = -138",
+  "answer": {
+   "solutions": [
+    [
+     "5*sqrt(3)",
+     "-8*sqrt(3)",
+     "2*sqrt(3)"
+    ],
+    [
+     "-5*sqrt(3)",
+     "8*sqrt(3)",
+     "-2*sqrt(3)"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-3-05",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 3,
+  "seed": 99304,
+  "op": "system",
+  "task": "xy-xz = -28; xz-yz = 112; xy+xz+yz = -92",
+  "answer": {
+   "solutions": [
+    [
+     "1*sqrt(2)",
+     "-6*sqrt(2)",
+     "8*sqrt(2)"
+    ],
+    [
+     "-1*sqrt(2)",
+     "6*sqrt(2)",
+     "-8*sqrt(2)"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-3-06",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 3,
+  "seed": 99305,
+  "op": "system",
+  "task": "xy-xz = -126; xz-yz = 54; xy+xz+yz = -126",
+  "answer": {
+   "solutions": [
+    [
+     "3*sqrt(6)",
+     "-6*sqrt(6)",
+     "1*sqrt(6)"
+    ],
+    [
+     "-3*sqrt(6)",
+     "6*sqrt(6)",
+     "-1*sqrt(6)"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-3-07",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 3,
+  "seed": 99306,
+  "op": "system",
+  "task": "xy-xz = -154; xz-yz = 144; xy+xz+yz = -46",
+  "answer": {
+   "solutions": [
+    [
+     "7*sqrt(2)",
+     "-5*sqrt(2)",
+     "6*sqrt(2)"
+    ],
+    [
+     "-7*sqrt(2)",
+     "5*sqrt(2)",
+     "-6*sqrt(2)"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-3-08",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 3,
+  "seed": 99307,
+  "op": "system",
+  "task": "xy-xz = -120; xz-yz = 144; xy+xz+yz = 24",
+  "answer": {
+   "solutions": [
+    [
+     "4*sqrt(3)",
+     "-2*sqrt(3)",
+     "8*sqrt(3)"
+    ],
+    [
+     "-4*sqrt(3)",
+     "2*sqrt(3)",
+     "-8*sqrt(3)"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-3-09",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 3,
+  "seed": 99308,
+  "op": "system",
+  "task": "xy-xz = -48; xz-yz = 120; xy+xz+yz = -78",
+  "answer": {
+   "solutions": [
+    [
+     "1*sqrt(6)",
+     "-3*sqrt(6)",
+     "5*sqrt(6)"
+    ],
+    [
+     "-1*sqrt(6)",
+     "3*sqrt(6)",
+     "-5*sqrt(6)"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-3-10",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 3,
+  "seed": 99309,
+  "op": "system",
+  "task": "xy-xz = -96; xz-yz = 60; xy+xz+yz = -84",
+  "answer": {
+   "solutions": [
+    [
+     "4*sqrt(3)",
+     "-6*sqrt(3)",
+     "2*sqrt(3)"
+    ],
+    [
+     "-4*sqrt(3)",
+     "6*sqrt(3)",
+     "-2*sqrt(3)"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-3-11",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 3,
+  "seed": 99310,
+  "op": "system",
+  "task": "xy-xz = -210; xz-yz = 192; xy+xz+yz = -42",
+  "answer": {
+   "solutions": [
+    [
+     "5*sqrt(6)",
+     "-3*sqrt(6)",
+     "4*sqrt(6)"
+    ],
+    [
+     "-5*sqrt(6)",
+     "3*sqrt(6)",
+     "-4*sqrt(6)"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-coupled-system-3-12",
+  "source": "generated",
+  "topic": "triple-coupled-system",
+  "level": 3,
+  "seed": 99311,
+  "op": "system",
+  "task": "xy-xz = -24; xz-yz = 14; xy+xz+yz = -26",
+  "answer": {
+   "solutions": [
+    [
+     "2*sqrt(2)",
+     "-5*sqrt(2)",
+     "1*sqrt(2)"
+    ],
+    [
+     "-2*sqrt(2)",
+     "5*sqrt(2)",
+     "-1*sqrt(2)"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-1-01",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 1,
+  "seed": 100100,
+  "op": "system",
+  "task": "x+y+z+xy+xz+yz = 97; xy+xz+yz+xyz = 207; x+y+z+xyz = 142",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "7",
+     "3"
+    ],
+    [
+     "6",
+     "3",
+     "7"
+    ],
+    [
+     "7",
+     "6",
+     "3"
+    ],
+    [
+     "7",
+     "3",
+     "6"
+    ],
+    [
+     "3",
+     "6",
+     "7"
+    ],
+    [
+     "3",
+     "7",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-1-02",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 1,
+  "seed": 100101,
+  "op": "system",
+  "task": "x+y+z+xy+xz+yz = 21; xy+xz+yz+xyz = 22; x+y+z+xyz = 15",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "1",
+     "2"
+    ],
+    [
+     "4",
+     "2",
+     "1"
+    ],
+    [
+     "1",
+     "4",
+     "2"
+    ],
+    [
+     "1",
+     "2",
+     "4"
+    ],
+    [
+     "2",
+     "4",
+     "1"
+    ],
+    [
+     "2",
+     "1",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-1-03",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 1,
+  "seed": 100102,
+  "op": "system",
+  "task": "x+y+z+xy+xz+yz = 33; xy+xz+yz+xyz = 37; x+y+z+xyz = 24",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "1",
+     "7"
+    ],
+    [
+     "2",
+     "7",
+     "1"
+    ],
+    [
+     "1",
+     "2",
+     "7"
+    ],
+    [
+     "1",
+     "7",
+     "2"
+    ],
+    [
+     "7",
+     "2",
+     "1"
+    ],
+    [
+     "7",
+     "1",
+     "2"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-1-04",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 1,
+  "seed": 100103,
+  "op": "system",
+  "task": "x+y+z+xy+xz+yz = 59; xy+xz+yz+xyz = 94; x+y+z+xyz = 61",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "3",
+     "8"
+    ],
+    [
+     "2",
+     "8",
+     "3"
+    ],
+    [
+     "3",
+     "2",
+     "8"
+    ],
+    [
+     "3",
+     "8",
+     "2"
+    ],
+    [
+     "8",
+     "2",
+     "3"
+    ],
+    [
+     "8",
+     "3",
+     "2"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-1-05",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 1,
+  "seed": 100104,
+  "op": "system",
+  "task": "x+y+z+xy+xz+yz = 47; xy+xz+yz+xyz = 72; x+y+z+xyz = 47",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "2",
+     "3"
+    ],
+    [
+     "6",
+     "3",
+     "2"
+    ],
+    [
+     "2",
+     "6",
+     "3"
+    ],
+    [
+     "2",
+     "3",
+     "6"
+    ],
+    [
+     "3",
+     "6",
+     "2"
+    ],
+    [
+     "3",
+     "2",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-1-06",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 1,
+  "seed": 100105,
+  "op": "system",
+  "task": "x+y+z+xy+xz+yz = 59; xy+xz+yz+xyz = 107; x+y+z+xyz = 72",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "5",
+     "4"
+    ],
+    [
+     "3",
+     "4",
+     "5"
+    ],
+    [
+     "5",
+     "3",
+     "4"
+    ],
+    [
+     "5",
+     "4",
+     "3"
+    ],
+    [
+     "4",
+     "3",
+     "5"
+    ],
+    [
+     "4",
+     "5",
+     "3"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-1-07",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 1,
+  "seed": 100106,
+  "op": "system",
+  "task": "x+y+z+xy+xz+yz = 137; xy+xz+yz+xyz = 358; x+y+z+xyz = 259",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "5",
+     "8"
+    ],
+    [
+     "6",
+     "8",
+     "5"
+    ],
+    [
+     "5",
+     "6",
+     "8"
+    ],
+    [
+     "5",
+     "8",
+     "6"
+    ],
+    [
+     "8",
+     "6",
+     "5"
+    ],
+    [
+     "8",
+     "5",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-1-08",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 1,
+  "seed": 100108,
+  "op": "system",
+  "task": "x+y+z+xy+xz+yz = 111; xy+xz+yz+xyz = 262; x+y+z+xyz = 185",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "7",
+     "6"
+    ],
+    [
+     "4",
+     "6",
+     "7"
+    ],
+    [
+     "7",
+     "4",
+     "6"
+    ],
+    [
+     "7",
+     "6",
+     "4"
+    ],
+    [
+     "6",
+     "4",
+     "7"
+    ],
+    [
+     "6",
+     "7",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-1-09",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 1,
+  "seed": 100109,
+  "op": "system",
+  "task": "x+y+z+xy+xz+yz = 167; xy+xz+yz+xyz = 482; x+y+z+xyz = 357",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "6",
+     "8"
+    ],
+    [
+     "7",
+     "8",
+     "6"
+    ],
+    [
+     "6",
+     "7",
+     "8"
+    ],
+    [
+     "6",
+     "8",
+     "7"
+    ],
+    [
+     "8",
+     "7",
+     "6"
+    ],
+    [
+     "8",
+     "6",
+     "7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-1-10",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 1,
+  "seed": 100110,
+  "op": "system",
+  "task": "x+y+z+xy+xz+yz = 35; xy+xz+yz+xyz = 50; x+y+z+xyz = 33",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "4",
+     "2"
+    ],
+    [
+     "3",
+     "2",
+     "4"
+    ],
+    [
+     "4",
+     "3",
+     "2"
+    ],
+    [
+     "4",
+     "2",
+     "3"
+    ],
+    [
+     "2",
+     "3",
+     "4"
+    ],
+    [
+     "2",
+     "4",
+     "3"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-1-11",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 1,
+  "seed": 100112,
+  "op": "system",
+  "task": "x+y+z+xy+xz+yz = 125; xy+xz+yz+xyz = 317; x+y+z+xyz = 228",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "7",
+     "5"
+    ],
+    [
+     "6",
+     "5",
+     "7"
+    ],
+    [
+     "7",
+     "6",
+     "5"
+    ],
+    [
+     "7",
+     "5",
+     "6"
+    ],
+    [
+     "5",
+     "6",
+     "7"
+    ],
+    [
+     "5",
+     "7",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-1-12",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 1,
+  "seed": 100113,
+  "op": "system",
+  "task": "x+y+z+xy+xz+yz = 83; xy+xz+yz+xyz = 164; x+y+z+xyz = 111",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "8",
+     "3"
+    ],
+    [
+     "4",
+     "3",
+     "8"
+    ],
+    [
+     "8",
+     "4",
+     "3"
+    ],
+    [
+     "8",
+     "3",
+     "4"
+    ],
+    [
+     "3",
+     "4",
+     "8"
+    ],
+    [
+     "3",
+     "8",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-2-01",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 2,
+  "seed": 100200,
+  "op": "system",
+  "task": "x+y+z = 17; (x+1)(y+1)(z+1) = 270; (x-1)(y-1)(z-1) = 84",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "8",
+     "5"
+    ],
+    [
+     "4",
+     "5",
+     "8"
+    ],
+    [
+     "8",
+     "4",
+     "5"
+    ],
+    [
+     "8",
+     "5",
+     "4"
+    ],
+    [
+     "5",
+     "4",
+     "8"
+    ],
+    [
+     "5",
+     "8",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-2-02",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 2,
+  "seed": 100201,
+  "op": "system",
+  "task": "x+y+z = 14; (x+1)(y+1)(z+1) = 160; (x-1)(y-1)(z-1) = 36",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "7",
+     "3"
+    ],
+    [
+     "4",
+     "3",
+     "7"
+    ],
+    [
+     "7",
+     "4",
+     "3"
+    ],
+    [
+     "7",
+     "3",
+     "4"
+    ],
+    [
+     "3",
+     "4",
+     "7"
+    ],
+    [
+     "3",
+     "7",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-2-03",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 2,
+  "seed": 100202,
+  "op": "system",
+  "task": "x+y+z = 13; (x+1)(y+1)(z+1) = 140; (x-1)(y-1)(z-1) = 30",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "3",
+     "4"
+    ],
+    [
+     "6",
+     "4",
+     "3"
+    ],
+    [
+     "3",
+     "6",
+     "4"
+    ],
+    [
+     "3",
+     "4",
+     "6"
+    ],
+    [
+     "4",
+     "6",
+     "3"
+    ],
+    [
+     "4",
+     "3",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-2-04",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 2,
+  "seed": 100203,
+  "op": "system",
+  "task": "x+y+z = 15; (x+1)(y+1)(z+1) = 162; (x-1)(y-1)(z-1) = 28",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "8",
+     "5"
+    ],
+    [
+     "2",
+     "5",
+     "8"
+    ],
+    [
+     "8",
+     "2",
+     "5"
+    ],
+    [
+     "8",
+     "5",
+     "2"
+    ],
+    [
+     "5",
+     "2",
+     "8"
+    ],
+    [
+     "5",
+     "8",
+     "2"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-2-05",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 2,
+  "seed": 100204,
+  "op": "system",
+  "task": "x+y+z = 10; (x+1)(y+1)(z+1) = 56; (x-1)(y-1)(z-1) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "6",
+     "1"
+    ],
+    [
+     "3",
+     "1",
+     "6"
+    ],
+    [
+     "6",
+     "3",
+     "1"
+    ],
+    [
+     "6",
+     "1",
+     "3"
+    ],
+    [
+     "1",
+     "3",
+     "6"
+    ],
+    [
+     "1",
+     "6",
+     "3"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-2-06",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 2,
+  "seed": 100205,
+  "op": "system",
+  "task": "x+y+z = 11; (x+1)(y+1)(z+1) = 84; (x-1)(y-1)(z-1) = 10",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "3",
+     "6"
+    ],
+    [
+     "2",
+     "6",
+     "3"
+    ],
+    [
+     "3",
+     "2",
+     "6"
+    ],
+    [
+     "3",
+     "6",
+     "2"
+    ],
+    [
+     "6",
+     "2",
+     "3"
+    ],
+    [
+     "6",
+     "3",
+     "2"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-2-07",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 2,
+  "seed": 100206,
+  "op": "system",
+  "task": "x+y+z = 21; (x+1)(y+1)(z+1) = 504; (x-1)(y-1)(z-1) = 210",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "8",
+     "7"
+    ],
+    [
+     "6",
+     "7",
+     "8"
+    ],
+    [
+     "8",
+     "6",
+     "7"
+    ],
+    [
+     "8",
+     "7",
+     "6"
+    ],
+    [
+     "7",
+     "6",
+     "8"
+    ],
+    [
+     "7",
+     "8",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-2-08",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 2,
+  "seed": 100207,
+  "op": "system",
+  "task": "x+y+z = 7; (x+1)(y+1)(z+1) = 30; (x-1)(y-1)(z-1) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "2",
+     "1"
+    ],
+    [
+     "4",
+     "1",
+     "2"
+    ],
+    [
+     "2",
+     "4",
+     "1"
+    ],
+    [
+     "2",
+     "1",
+     "4"
+    ],
+    [
+     "1",
+     "4",
+     "2"
+    ],
+    [
+     "1",
+     "2",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-2-09",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 2,
+  "seed": 100208,
+  "op": "system",
+  "task": "x+y+z = 12; (x+1)(y+1)(z+1) = 105; (x-1)(y-1)(z-1) = 15",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "6",
+     "4"
+    ],
+    [
+     "2",
+     "4",
+     "6"
+    ],
+    [
+     "6",
+     "2",
+     "4"
+    ],
+    [
+     "6",
+     "4",
+     "2"
+    ],
+    [
+     "4",
+     "2",
+     "6"
+    ],
+    [
+     "4",
+     "6",
+     "2"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-2-10",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 2,
+  "seed": 100209,
+  "op": "system",
+  "task": "x+y+z = 13; (x+1)(y+1)(z+1) = 126; (x-1)(y-1)(z-1) = 20",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "2",
+     "5"
+    ],
+    [
+     "6",
+     "5",
+     "2"
+    ],
+    [
+     "2",
+     "6",
+     "5"
+    ],
+    [
+     "2",
+     "5",
+     "6"
+    ],
+    [
+     "5",
+     "6",
+     "2"
+    ],
+    [
+     "5",
+     "2",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-2-11",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 2,
+  "seed": 100210,
+  "op": "system",
+  "task": "x+y+z = 11; (x+1)(y+1)(z+1) = 54; (x-1)(y-1)(z-1) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "2",
+     "8"
+    ],
+    [
+     "1",
+     "8",
+     "2"
+    ],
+    [
+     "2",
+     "1",
+     "8"
+    ],
+    [
+     "2",
+     "8",
+     "1"
+    ],
+    [
+     "8",
+     "1",
+     "2"
+    ],
+    [
+     "8",
+     "2",
+     "1"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-2-12",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 2,
+  "seed": 100211,
+  "op": "system",
+  "task": "x+y+z = 8; (x+1)(y+1)(z+1) = 36; (x-1)(y-1)(z-1) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "1",
+     "5"
+    ],
+    [
+     "2",
+     "5",
+     "1"
+    ],
+    [
+     "1",
+     "2",
+     "5"
+    ],
+    [
+     "1",
+     "5",
+     "2"
+    ],
+    [
+     "5",
+     "2",
+     "1"
+    ],
+    [
+     "5",
+     "1",
+     "2"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-3-01",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 3,
+  "seed": 100300,
+  "op": "system",
+  "task": "5(x+y+z)+xy+xz+yz = 109; 5(xy+xz+yz)-xyz = 188; x+y+z+5xyz = 173",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "8",
+     "1"
+    ],
+    [
+     "4",
+     "1",
+     "8"
+    ],
+    [
+     "8",
+     "4",
+     "1"
+    ],
+    [
+     "8",
+     "1",
+     "4"
+    ],
+    [
+     "1",
+     "4",
+     "8"
+    ],
+    [
+     "1",
+     "8",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-3-02",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 3,
+  "seed": 100301,
+  "op": "system",
+  "task": "2(x+y+z)+xy+xz+yz = 83; 2(xy+xz+yz)-xyz = 68; x+y+z+2xyz = 98",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "6",
+     "1"
+    ],
+    [
+     "7",
+     "1",
+     "6"
+    ],
+    [
+     "6",
+     "7",
+     "1"
+    ],
+    [
+     "6",
+     "1",
+     "7"
+    ],
+    [
+     "1",
+     "7",
+     "6"
+    ],
+    [
+     "1",
+     "6",
+     "7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-3-03",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 3,
+  "seed": 100302,
+  "op": "system",
+  "task": "2(x+y+z)+xy+xz+yz = 38; 2(xy+xz+yz)-xyz = 28; x+y+z+2xyz = 33",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "6",
+     "2"
+    ],
+    [
+     "1",
+     "2",
+     "6"
+    ],
+    [
+     "6",
+     "1",
+     "2"
+    ],
+    [
+     "6",
+     "2",
+     "1"
+    ],
+    [
+     "2",
+     "1",
+     "6"
+    ],
+    [
+     "2",
+     "6",
+     "1"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-3-04",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 3,
+  "seed": 100303,
+  "op": "system",
+  "task": "4(x+y+z)+xy+xz+yz = 42; 4(xy+xz+yz)-xyz = 48; x+y+z+4xyz = 39",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "1",
+     "2"
+    ],
+    [
+     "4",
+     "2",
+     "1"
+    ],
+    [
+     "1",
+     "4",
+     "2"
+    ],
+    [
+     "1",
+     "2",
+     "4"
+    ],
+    [
+     "2",
+     "4",
+     "1"
+    ],
+    [
+     "2",
+     "1",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-3-05",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 3,
+  "seed": 100304,
+  "op": "system",
+  "task": "5(x+y+z)+xy+xz+yz = 137; 5(xy+xz+yz)-xyz = 262; x+y+z+5xyz = 255",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "1",
+     "6"
+    ],
+    [
+     "8",
+     "6",
+     "1"
+    ],
+    [
+     "1",
+     "8",
+     "6"
+    ],
+    [
+     "1",
+     "6",
+     "8"
+    ],
+    [
+     "6",
+     "8",
+     "1"
+    ],
+    [
+     "6",
+     "1",
+     "8"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-3-06",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 3,
+  "seed": 100305,
+  "op": "system",
+  "task": "5(x+y+z)+xy+xz+yz = 79; 5(xy+xz+yz)-xyz = 125; x+y+z+5xyz = 110",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "4",
+     "5"
+    ],
+    [
+     "1",
+     "5",
+     "4"
+    ],
+    [
+     "4",
+     "1",
+     "5"
+    ],
+    [
+     "4",
+     "5",
+     "1"
+    ],
+    [
+     "5",
+     "1",
+     "4"
+    ],
+    [
+     "5",
+     "4",
+     "1"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-3-07",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 3,
+  "seed": 100306,
+  "op": "system",
+  "task": "5(x+y+z)+xy+xz+yz = 197; 5(xy+xz+yz)-xyz = 325; x+y+z+5xyz = 1068",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "6",
+     "5"
+    ],
+    [
+     "7",
+     "5",
+     "6"
+    ],
+    [
+     "6",
+     "7",
+     "5"
+    ],
+    [
+     "6",
+     "5",
+     "7"
+    ],
+    [
+     "5",
+     "7",
+     "6"
+    ],
+    [
+     "5",
+     "6",
+     "7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-3-08",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 3,
+  "seed": 100307,
+  "op": "system",
+  "task": "4(x+y+z)+xy+xz+yz = 96; 4(xy+xz+yz)-xyz = 144; x+y+z+4xyz = 141",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "1",
+     "8"
+    ],
+    [
+     "4",
+     "8",
+     "1"
+    ],
+    [
+     "1",
+     "4",
+     "8"
+    ],
+    [
+     "1",
+     "8",
+     "4"
+    ],
+    [
+     "8",
+     "4",
+     "1"
+    ],
+    [
+     "8",
+     "1",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-3-09",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 3,
+  "seed": 100308,
+  "op": "system",
+  "task": "4(x+y+z)+xy+xz+yz = 154; 4(xy+xz+yz)-xyz = 232; x+y+z+4xyz = 465",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "2",
+     "7"
+    ],
+    [
+     "8",
+     "7",
+     "2"
+    ],
+    [
+     "2",
+     "8",
+     "7"
+    ],
+    [
+     "2",
+     "7",
+     "8"
+    ],
+    [
+     "7",
+     "8",
+     "2"
+    ],
+    [
+     "7",
+     "2",
+     "8"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-3-10",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 3,
+  "seed": 100309,
+  "op": "system",
+  "task": "3(x+y+z)+xy+xz+yz = 35; 3(xy+xz+yz)-xyz = 34; x+y+z+3xyz = 31",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "1",
+     "2"
+    ],
+    [
+     "4",
+     "2",
+     "1"
+    ],
+    [
+     "1",
+     "4",
+     "2"
+    ],
+    [
+     "1",
+     "2",
+     "4"
+    ],
+    [
+     "2",
+     "4",
+     "1"
+    ],
+    [
+     "2",
+     "1",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-3-11",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 3,
+  "seed": 100310,
+  "op": "system",
+  "task": "2(x+y+z)+xy+xz+yz = 111; 2(xy+xz+yz)-xyz = 38; x+y+z+2xyz = 256",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "3",
+     "8"
+    ],
+    [
+     "5",
+     "8",
+     "3"
+    ],
+    [
+     "3",
+     "5",
+     "8"
+    ],
+    [
+     "3",
+     "8",
+     "5"
+    ],
+    [
+     "8",
+     "5",
+     "3"
+    ],
+    [
+     "8",
+     "3",
+     "5"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-mixed-system-3-12",
+  "source": "generated",
+  "topic": "triple-mixed-system",
+  "level": 3,
+  "seed": 100311,
+  "op": "system",
+  "task": "3(x+y+z)+xy+xz+yz = 105; 3(xy+xz+yz)-xyz = 99; x+y+z+3xyz = 284",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "5",
+     "3"
+    ],
+    [
+     "6",
+     "3",
+     "5"
+    ],
+    [
+     "5",
+     "6",
+     "3"
+    ],
+    [
+     "5",
+     "3",
+     "6"
+    ],
+    [
+     "3",
+     "6",
+     "5"
+    ],
+    [
+     "3",
+     "5",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-1-01",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 1,
+  "seed": 101100,
+  "op": "system",
+  "task": "x+y+z = 18; xy+xz+yz = 104; (xyz)^2 = 36864",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "4",
+     "6"
+    ],
+    [
+     "8",
+     "6",
+     "4"
+    ],
+    [
+     "4",
+     "8",
+     "6"
+    ],
+    [
+     "4",
+     "6",
+     "8"
+    ],
+    [
+     "6",
+     "8",
+     "4"
+    ],
+    [
+     "6",
+     "4",
+     "8"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-1-02",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 1,
+  "seed": 101101,
+  "op": "system",
+  "task": "x+y+z = 26; xy+xz+yz = 221; (xyz)^2 = 379456",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "7",
+     "11"
+    ],
+    [
+     "8",
+     "11",
+     "7"
+    ],
+    [
+     "7",
+     "8",
+     "11"
+    ],
+    [
+     "7",
+     "11",
+     "8"
+    ],
+    [
+     "11",
+     "8",
+     "7"
+    ],
+    [
+     "11",
+     "7",
+     "8"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-1-03",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 1,
+  "seed": 101102,
+  "op": "system",
+  "task": "x+y+z = 36; xy+xz+yz = 425; (xyz)^2 = 2722500",
+  "answer": {
+   "solutions": [
+    [
+     "11",
+     "10",
+     "15"
+    ],
+    [
+     "11",
+     "15",
+     "10"
+    ],
+    [
+     "10",
+     "11",
+     "15"
+    ],
+    [
+     "10",
+     "15",
+     "11"
+    ],
+    [
+     "15",
+     "11",
+     "10"
+    ],
+    [
+     "15",
+     "10",
+     "11"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-1-04",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 1,
+  "seed": 101103,
+  "op": "system",
+  "task": "x+y+z = 32; xy+xz+yz = 335; (xyz)^2 = 1308736",
+  "answer": {
+   "solutions": [
+    [
+     "11",
+     "8",
+     "13"
+    ],
+    [
+     "11",
+     "13",
+     "8"
+    ],
+    [
+     "8",
+     "11",
+     "13"
+    ],
+    [
+     "8",
+     "13",
+     "11"
+    ],
+    [
+     "13",
+     "11",
+     "8"
+    ],
+    [
+     "13",
+     "8",
+     "11"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-1-05",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 1,
+  "seed": 101104,
+  "op": "system",
+  "task": "x+y+z = 24; xy+xz+yz = 185; (xyz)^2 = 213444",
+  "answer": {
+   "solutions": [
+    [
+     "11",
+     "7",
+     "6"
+    ],
+    [
+     "11",
+     "6",
+     "7"
+    ],
+    [
+     "7",
+     "11",
+     "6"
+    ],
+    [
+     "7",
+     "6",
+     "11"
+    ],
+    [
+     "6",
+     "11",
+     "7"
+    ],
+    [
+     "6",
+     "7",
+     "11"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-1-06",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 1,
+  "seed": 101105,
+  "op": "system",
+  "task": "x+y+z = 32; xy+xz+yz = 337; (xyz)^2 = 1368900",
+  "answer": {
+   "solutions": [
+    [
+     "10",
+     "9",
+     "13"
+    ],
+    [
+     "10",
+     "13",
+     "9"
+    ],
+    [
+     "9",
+     "10",
+     "13"
+    ],
+    [
+     "9",
+     "13",
+     "10"
+    ],
+    [
+     "13",
+     "10",
+     "9"
+    ],
+    [
+     "13",
+     "9",
+     "10"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-1-07",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 1,
+  "seed": 101106,
+  "op": "system",
+  "task": "x+y+z = 34; xy+xz+yz = 379; (xyz)^2 = 1920996",
+  "answer": {
+   "solutions": [
+    [
+     "14",
+     "9",
+     "11"
+    ],
+    [
+     "14",
+     "11",
+     "9"
+    ],
+    [
+     "9",
+     "14",
+     "11"
+    ],
+    [
+     "9",
+     "11",
+     "14"
+    ],
+    [
+     "11",
+     "14",
+     "9"
+    ],
+    [
+     "11",
+     "9",
+     "14"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-1-08",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 1,
+  "seed": 101107,
+  "op": "system",
+  "task": "x+y+z = 34; xy+xz+yz = 383; (xyz)^2 = 2044900",
+  "answer": {
+   "solutions": [
+    [
+     "10",
+     "13",
+     "11"
+    ],
+    [
+     "10",
+     "11",
+     "13"
+    ],
+    [
+     "13",
+     "10",
+     "11"
+    ],
+    [
+     "13",
+     "11",
+     "10"
+    ],
+    [
+     "11",
+     "10",
+     "13"
+    ],
+    [
+     "11",
+     "13",
+     "10"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-1-09",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 1,
+  "seed": 101108,
+  "op": "system",
+  "task": "x+y+z = 28; xy+xz+yz = 249; (xyz)^2 = 492804",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "13",
+     "9"
+    ],
+    [
+     "6",
+     "9",
+     "13"
+    ],
+    [
+     "13",
+     "6",
+     "9"
+    ],
+    [
+     "13",
+     "9",
+     "6"
+    ],
+    [
+     "9",
+     "6",
+     "13"
+    ],
+    [
+     "9",
+     "13",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-1-10",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 1,
+  "seed": 101110,
+  "op": "system",
+  "task": "x+y+z = 14; xy+xz+yz = 63; (xyz)^2 = 8100",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "6",
+     "5"
+    ],
+    [
+     "3",
+     "5",
+     "6"
+    ],
+    [
+     "6",
+     "3",
+     "5"
+    ],
+    [
+     "6",
+     "5",
+     "3"
+    ],
+    [
+     "5",
+     "3",
+     "6"
+    ],
+    [
+     "5",
+     "6",
+     "3"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-1-11",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 1,
+  "seed": 101111,
+  "op": "system",
+  "task": "x+y+z = 30; xy+xz+yz = 293; (xyz)^2 = 853776",
+  "answer": {
+   "solutions": [
+    [
+     "12",
+     "11",
+     "7"
+    ],
+    [
+     "12",
+     "7",
+     "11"
+    ],
+    [
+     "11",
+     "12",
+     "7"
+    ],
+    [
+     "11",
+     "7",
+     "12"
+    ],
+    [
+     "7",
+     "12",
+     "11"
+    ],
+    [
+     "7",
+     "11",
+     "12"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-1-12",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 1,
+  "seed": 101112,
+  "op": "system",
+  "task": "x+y+z = 38; xy+xz+yz = 479; (xyz)^2 = 4008004",
+  "answer": {
+   "solutions": [
+    [
+     "11",
+     "13",
+     "14"
+    ],
+    [
+     "11",
+     "14",
+     "13"
+    ],
+    [
+     "13",
+     "11",
+     "14"
+    ],
+    [
+     "13",
+     "14",
+     "11"
+    ],
+    [
+     "14",
+     "11",
+     "13"
+    ],
+    [
+     "14",
+     "13",
+     "11"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-2-01",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 2,
+  "seed": 101200,
+  "op": "system",
+  "task": "(x+y+z)^2 = 676; xy+xz+yz = 221; xyz = 616",
+  "answer": {
+   "solutions": [
+    [
+     "11",
+     "8",
+     "7"
+    ],
+    [
+     "11",
+     "7",
+     "8"
+    ],
+    [
+     "8",
+     "11",
+     "7"
+    ],
+    [
+     "8",
+     "7",
+     "11"
+    ],
+    [
+     "7",
+     "11",
+     "8"
+    ],
+    [
+     "7",
+     "8",
+     "11"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-2-02",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 2,
+  "seed": 101201,
+  "op": "system",
+  "task": "(x+y+z)^2 = 400; xy+xz+yz = 131; xyz = 280",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "7",
+     "8"
+    ],
+    [
+     "5",
+     "8",
+     "7"
+    ],
+    [
+     "7",
+     "5",
+     "8"
+    ],
+    [
+     "7",
+     "8",
+     "5"
+    ],
+    [
+     "8",
+     "5",
+     "7"
+    ],
+    [
+     "8",
+     "7",
+     "5"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-2-03",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 2,
+  "seed": 101202,
+  "op": "system",
+  "task": "(x+y+z)^2 = 144; xy+xz+yz = 47; xyz = 60",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "5",
+     "4"
+    ],
+    [
+     "3",
+     "4",
+     "5"
+    ],
+    [
+     "5",
+     "3",
+     "4"
+    ],
+    [
+     "5",
+     "4",
+     "3"
+    ],
+    [
+     "4",
+     "3",
+     "5"
+    ],
+    [
+     "4",
+     "5",
+     "3"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-2-04",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 2,
+  "seed": 101203,
+  "op": "system",
+  "task": "(x+y+z)^2 = 784; xy+xz+yz = 251; xyz = 728",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "8",
+     "13"
+    ],
+    [
+     "7",
+     "13",
+     "8"
+    ],
+    [
+     "8",
+     "7",
+     "13"
+    ],
+    [
+     "8",
+     "13",
+     "7"
+    ],
+    [
+     "13",
+     "7",
+     "8"
+    ],
+    [
+     "13",
+     "8",
+     "7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-2-05",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 2,
+  "seed": 101204,
+  "op": "system",
+  "task": "(x+y+z)^2 = 576; xy+xz+yz = 183; xyz = 440",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "11",
+     "5"
+    ],
+    [
+     "8",
+     "5",
+     "11"
+    ],
+    [
+     "11",
+     "8",
+     "5"
+    ],
+    [
+     "11",
+     "5",
+     "8"
+    ],
+    [
+     "5",
+     "8",
+     "11"
+    ],
+    [
+     "5",
+     "11",
+     "8"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-2-06",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 2,
+  "seed": 101205,
+  "op": "system",
+  "task": "(x+y+z)^2 = 784; xy+xz+yz = 249; xyz = 702",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "9",
+     "13"
+    ],
+    [
+     "6",
+     "13",
+     "9"
+    ],
+    [
+     "9",
+     "6",
+     "13"
+    ],
+    [
+     "9",
+     "13",
+     "6"
+    ],
+    [
+     "13",
+     "6",
+     "9"
+    ],
+    [
+     "13",
+     "9",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-2-07",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 2,
+  "seed": 101206,
+  "op": "system",
+  "task": "(x+y+z)^2 = 900; xy+xz+yz = 291; xyz = 910",
+  "answer": {
+   "solutions": [
+    [
+     "10",
+     "13",
+     "7"
+    ],
+    [
+     "10",
+     "7",
+     "13"
+    ],
+    [
+     "13",
+     "10",
+     "7"
+    ],
+    [
+     "13",
+     "7",
+     "10"
+    ],
+    [
+     "7",
+     "10",
+     "13"
+    ],
+    [
+     "7",
+     "13",
+     "10"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-2-08",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 2,
+  "seed": 101207,
+  "op": "system",
+  "task": "(x+y+z)^2 = 256; xy+xz+yz = 83; xyz = 140",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "4",
+     "5"
+    ],
+    [
+     "7",
+     "5",
+     "4"
+    ],
+    [
+     "4",
+     "7",
+     "5"
+    ],
+    [
+     "4",
+     "5",
+     "7"
+    ],
+    [
+     "5",
+     "7",
+     "4"
+    ],
+    [
+     "5",
+     "4",
+     "7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-2-09",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 2,
+  "seed": 101208,
+  "op": "system",
+  "task": "(x+y+z)^2 = 1024; xy+xz+yz = 337; xyz = 1170",
+  "answer": {
+   "solutions": [
+    [
+     "10",
+     "9",
+     "13"
+    ],
+    [
+     "10",
+     "13",
+     "9"
+    ],
+    [
+     "9",
+     "10",
+     "13"
+    ],
+    [
+     "9",
+     "13",
+     "10"
+    ],
+    [
+     "13",
+     "10",
+     "9"
+    ],
+    [
+     "13",
+     "9",
+     "10"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-2-10",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 2,
+  "seed": 101209,
+  "op": "system",
+  "task": "(x+y+z)^2 = 576; xy+xz+yz = 179; xyz = 396",
+  "answer": {
+   "solutions": [
+    [
+     "11",
+     "4",
+     "9"
+    ],
+    [
+     "11",
+     "9",
+     "4"
+    ],
+    [
+     "4",
+     "11",
+     "9"
+    ],
+    [
+     "4",
+     "9",
+     "11"
+    ],
+    [
+     "9",
+     "11",
+     "4"
+    ],
+    [
+     "9",
+     "4",
+     "11"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-2-11",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 2,
+  "seed": 101210,
+  "op": "system",
+  "task": "(x+y+z)^2 = 1296; xy+xz+yz = 431; xyz = 1716",
+  "answer": {
+   "solutions": [
+    [
+     "13",
+     "12",
+     "11"
+    ],
+    [
+     "13",
+     "11",
+     "12"
+    ],
+    [
+     "12",
+     "13",
+     "11"
+    ],
+    [
+     "12",
+     "11",
+     "13"
+    ],
+    [
+     "11",
+     "13",
+     "12"
+    ],
+    [
+     "11",
+     "12",
+     "13"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-2-12",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 2,
+  "seed": 101211,
+  "op": "system",
+  "task": "(x+y+z)^2 = 1296; xy+xz+yz = 428; xyz = 1680",
+  "answer": {
+   "solutions": [
+    [
+     "14",
+     "10",
+     "12"
+    ],
+    [
+     "14",
+     "12",
+     "10"
+    ],
+    [
+     "10",
+     "14",
+     "12"
+    ],
+    [
+     "10",
+     "12",
+     "14"
+    ],
+    [
+     "12",
+     "14",
+     "10"
+    ],
+    [
+     "12",
+     "10",
+     "14"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-3-01",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 3,
+  "seed": 101300,
+  "op": "system",
+  "task": "(x+y+z)^2 = 1024; xy+xz+yz = 335; (xyz)^2 = 1308736",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "13",
+     "11"
+    ],
+    [
+     "8",
+     "11",
+     "13"
+    ],
+    [
+     "13",
+     "8",
+     "11"
+    ],
+    [
+     "13",
+     "11",
+     "8"
+    ],
+    [
+     "11",
+     "8",
+     "13"
+    ],
+    [
+     "11",
+     "13",
+     "8"
+    ],
+    [
+     "-8",
+     "-13",
+     "-11"
+    ],
+    [
+     "-8",
+     "-11",
+     "-13"
+    ],
+    [
+     "-13",
+     "-8",
+     "-11"
+    ],
+    [
+     "-13",
+     "-11",
+     "-8"
+    ],
+    [
+     "-11",
+     "-8",
+     "-13"
+    ],
+    [
+     "-11",
+     "-13",
+     "-8"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-3-02",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 3,
+  "seed": 101301,
+  "op": "system",
+  "task": "(x+y+z)^2 = 676; xy+xz+yz = 219; (xyz)^2 = 352836",
+  "answer": {
+   "solutions": [
+    [
+     "9",
+     "11",
+     "6"
+    ],
+    [
+     "9",
+     "6",
+     "11"
+    ],
+    [
+     "11",
+     "9",
+     "6"
+    ],
+    [
+     "11",
+     "6",
+     "9"
+    ],
+    [
+     "6",
+     "9",
+     "11"
+    ],
+    [
+     "6",
+     "11",
+     "9"
+    ],
+    [
+     "-9",
+     "-11",
+     "-6"
+    ],
+    [
+     "-9",
+     "-6",
+     "-11"
+    ],
+    [
+     "-11",
+     "-9",
+     "-6"
+    ],
+    [
+     "-11",
+     "-6",
+     "-9"
+    ],
+    [
+     "-6",
+     "-9",
+     "-11"
+    ],
+    [
+     "-6",
+     "-11",
+     "-9"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-3-03",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 3,
+  "seed": 101302,
+  "op": "system",
+  "task": "(x+y+z)^2 = 484; xy+xz+yz = 155; (xyz)^2 = 122500",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "10",
+     "7"
+    ],
+    [
+     "5",
+     "7",
+     "10"
+    ],
+    [
+     "10",
+     "5",
+     "7"
+    ],
+    [
+     "10",
+     "7",
+     "5"
+    ],
+    [
+     "7",
+     "5",
+     "10"
+    ],
+    [
+     "7",
+     "10",
+     "5"
+    ],
+    [
+     "-5",
+     "-10",
+     "-7"
+    ],
+    [
+     "-5",
+     "-7",
+     "-10"
+    ],
+    [
+     "-10",
+     "-5",
+     "-7"
+    ],
+    [
+     "-10",
+     "-7",
+     "-5"
+    ],
+    [
+     "-7",
+     "-5",
+     "-10"
+    ],
+    [
+     "-7",
+     "-10",
+     "-5"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-3-04",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 3,
+  "seed": 101303,
+  "op": "system",
+  "task": "(x+y+z)^2 = 1024; xy+xz+yz = 332; (xyz)^2 = 1254400",
+  "answer": {
+   "solutions": [
+    [
+     "14",
+     "8",
+     "10"
+    ],
+    [
+     "14",
+     "10",
+     "8"
+    ],
+    [
+     "8",
+     "14",
+     "10"
+    ],
+    [
+     "8",
+     "10",
+     "14"
+    ],
+    [
+     "10",
+     "14",
+     "8"
+    ],
+    [
+     "10",
+     "8",
+     "14"
+    ],
+    [
+     "-14",
+     "-8",
+     "-10"
+    ],
+    [
+     "-14",
+     "-10",
+     "-8"
+    ],
+    [
+     "-8",
+     "-14",
+     "-10"
+    ],
+    [
+     "-8",
+     "-10",
+     "-14"
+    ],
+    [
+     "-10",
+     "-14",
+     "-8"
+    ],
+    [
+     "-10",
+     "-8",
+     "-14"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-3-05",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 3,
+  "seed": 101305,
+  "op": "system",
+  "task": "(x+y+z)^2 = 484; xy+xz+yz = 152; (xyz)^2 = 102400",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "10",
+     "8"
+    ],
+    [
+     "4",
+     "8",
+     "10"
+    ],
+    [
+     "10",
+     "4",
+     "8"
+    ],
+    [
+     "10",
+     "8",
+     "4"
+    ],
+    [
+     "8",
+     "4",
+     "10"
+    ],
+    [
+     "8",
+     "10",
+     "4"
+    ],
+    [
+     "-4",
+     "-10",
+     "-8"
+    ],
+    [
+     "-4",
+     "-8",
+     "-10"
+    ],
+    [
+     "-10",
+     "-4",
+     "-8"
+    ],
+    [
+     "-10",
+     "-8",
+     "-4"
+    ],
+    [
+     "-8",
+     "-4",
+     "-10"
+    ],
+    [
+     "-8",
+     "-10",
+     "-4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-3-06",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 3,
+  "seed": 101306,
+  "op": "system",
+  "task": "(x+y+z)^2 = 324; xy+xz+yz = 104; (xyz)^2 = 36864",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "8",
+     "4"
+    ],
+    [
+     "6",
+     "4",
+     "8"
+    ],
+    [
+     "8",
+     "6",
+     "4"
+    ],
+    [
+     "8",
+     "4",
+     "6"
+    ],
+    [
+     "4",
+     "6",
+     "8"
+    ],
+    [
+     "4",
+     "8",
+     "6"
+    ],
+    [
+     "-6",
+     "-8",
+     "-4"
+    ],
+    [
+     "-6",
+     "-4",
+     "-8"
+    ],
+    [
+     "-8",
+     "-6",
+     "-4"
+    ],
+    [
+     "-8",
+     "-4",
+     "-6"
+    ],
+    [
+     "-4",
+     "-6",
+     "-8"
+    ],
+    [
+     "-4",
+     "-8",
+     "-6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-3-07",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 3,
+  "seed": 101307,
+  "op": "system",
+  "task": "(x+y+z)^2 = 1156; xy+xz+yz = 375; (xyz)^2 = 1822500",
+  "answer": {
+   "solutions": [
+    [
+     "15",
+     "10",
+     "9"
+    ],
+    [
+     "15",
+     "9",
+     "10"
+    ],
+    [
+     "10",
+     "15",
+     "9"
+    ],
+    [
+     "10",
+     "9",
+     "15"
+    ],
+    [
+     "9",
+     "15",
+     "10"
+    ],
+    [
+     "9",
+     "10",
+     "15"
+    ],
+    [
+     "-15",
+     "-10",
+     "-9"
+    ],
+    [
+     "-15",
+     "-9",
+     "-10"
+    ],
+    [
+     "-10",
+     "-15",
+     "-9"
+    ],
+    [
+     "-10",
+     "-9",
+     "-15"
+    ],
+    [
+     "-9",
+     "-15",
+     "-10"
+    ],
+    [
+     "-9",
+     "-10",
+     "-15"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-3-08",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 3,
+  "seed": 101308,
+  "op": "system",
+  "task": "(x+y+z)^2 = 576; xy+xz+yz = 183; (xyz)^2 = 193600",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "8",
+     "11"
+    ],
+    [
+     "5",
+     "11",
+     "8"
+    ],
+    [
+     "8",
+     "5",
+     "11"
+    ],
+    [
+     "8",
+     "11",
+     "5"
+    ],
+    [
+     "11",
+     "5",
+     "8"
+    ],
+    [
+     "11",
+     "8",
+     "5"
+    ],
+    [
+     "-5",
+     "-8",
+     "-11"
+    ],
+    [
+     "-5",
+     "-11",
+     "-8"
+    ],
+    [
+     "-8",
+     "-5",
+     "-11"
+    ],
+    [
+     "-8",
+     "-11",
+     "-5"
+    ],
+    [
+     "-11",
+     "-5",
+     "-8"
+    ],
+    [
+     "-11",
+     "-8",
+     "-5"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-3-09",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 3,
+  "seed": 101309,
+  "op": "system",
+  "task": "(x+y+z)^2 = 196; xy+xz+yz = 63; (xyz)^2 = 8100",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "5",
+     "6"
+    ],
+    [
+     "3",
+     "6",
+     "5"
+    ],
+    [
+     "5",
+     "3",
+     "6"
+    ],
+    [
+     "5",
+     "6",
+     "3"
+    ],
+    [
+     "6",
+     "3",
+     "5"
+    ],
+    [
+     "6",
+     "5",
+     "3"
+    ],
+    [
+     "-3",
+     "-5",
+     "-6"
+    ],
+    [
+     "-3",
+     "-6",
+     "-5"
+    ],
+    [
+     "-5",
+     "-3",
+     "-6"
+    ],
+    [
+     "-5",
+     "-6",
+     "-3"
+    ],
+    [
+     "-6",
+     "-3",
+     "-5"
+    ],
+    [
+     "-6",
+     "-5",
+     "-3"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-3-10",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 3,
+  "seed": 101310,
+  "op": "system",
+  "task": "(x+y+z)^2 = 400; xy+xz+yz = 127; (xyz)^2 = 63504",
+  "answer": {
+   "solutions": [
+    [
+     "9",
+     "4",
+     "7"
+    ],
+    [
+     "9",
+     "7",
+     "4"
+    ],
+    [
+     "4",
+     "9",
+     "7"
+    ],
+    [
+     "4",
+     "7",
+     "9"
+    ],
+    [
+     "7",
+     "9",
+     "4"
+    ],
+    [
+     "7",
+     "4",
+     "9"
+    ],
+    [
+     "-9",
+     "-4",
+     "-7"
+    ],
+    [
+     "-9",
+     "-7",
+     "-4"
+    ],
+    [
+     "-4",
+     "-9",
+     "-7"
+    ],
+    [
+     "-4",
+     "-7",
+     "-9"
+    ],
+    [
+     "-7",
+     "-9",
+     "-4"
+    ],
+    [
+     "-7",
+     "-4",
+     "-9"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-3-11",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 3,
+  "seed": 101311,
+  "op": "system",
+  "task": "(x+y+z)^2 = 1764; xy+xz+yz = 587; (xyz)^2 = 7452900",
+  "answer": {
+   "solutions": [
+    [
+     "14",
+     "13",
+     "15"
+    ],
+    [
+     "14",
+     "15",
+     "13"
+    ],
+    [
+     "13",
+     "14",
+     "15"
+    ],
+    [
+     "13",
+     "15",
+     "14"
+    ],
+    [
+     "15",
+     "14",
+     "13"
+    ],
+    [
+     "15",
+     "13",
+     "14"
+    ],
+    [
+     "-14",
+     "-13",
+     "-15"
+    ],
+    [
+     "-14",
+     "-15",
+     "-13"
+    ],
+    [
+     "-13",
+     "-14",
+     "-15"
+    ],
+    [
+     "-13",
+     "-15",
+     "-14"
+    ],
+    [
+     "-15",
+     "-14",
+     "-13"
+    ],
+    [
+     "-15",
+     "-13",
+     "-14"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-signs-system-3-12",
+  "source": "generated",
+  "topic": "triple-signs-system",
+  "level": 3,
+  "seed": 101313,
+  "op": "system",
+  "task": "(x+y+z)^2 = 576; xy+xz+yz = 188; (xyz)^2 = 230400",
+  "answer": {
+   "solutions": [
+    [
+     "10",
+     "6",
+     "8"
+    ],
+    [
+     "10",
+     "8",
+     "6"
+    ],
+    [
+     "6",
+     "10",
+     "8"
+    ],
+    [
+     "6",
+     "8",
+     "10"
+    ],
+    [
+     "8",
+     "10",
+     "6"
+    ],
+    [
+     "8",
+     "6",
+     "10"
+    ],
+    [
+     "-10",
+     "-6",
+     "-8"
+    ],
+    [
+     "-10",
+     "-8",
+     "-6"
+    ],
+    [
+     "-6",
+     "-10",
+     "-8"
+    ],
+    [
+     "-6",
+     "-8",
+     "-10"
+    ],
+    [
+     "-8",
+     "-10",
+     "-6"
+    ],
+    [
+     "-8",
+     "-6",
+     "-10"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-1-01",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 1,
+  "seed": 102100,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 432; x^4 + y^4 + z^4 = 62208; x^6 + y^6 + z^6 = 8957952",
+  "answer": {
+   "solutions": [
+    [
+     "-12",
+     "-12",
+     "-12"
+    ],
+    [
+     "-12",
+     "-12",
+     "12"
+    ],
+    [
+     "-12",
+     "12",
+     "-12"
+    ],
+    [
+     "-12",
+     "12",
+     "12"
+    ],
+    [
+     "12",
+     "-12",
+     "-12"
+    ],
+    [
+     "12",
+     "-12",
+     "12"
+    ],
+    [
+     "12",
+     "12",
+     "-12"
+    ],
+    [
+     "12",
+     "12",
+     "12"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-1-02",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 1,
+  "seed": 102101,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 675; x^4 + y^4 + z^4 = 151875; x^6 + y^6 + z^6 = 34171875",
+  "answer": {
+   "solutions": [
+    [
+     "-15",
+     "-15",
+     "-15"
+    ],
+    [
+     "-15",
+     "-15",
+     "15"
+    ],
+    [
+     "-15",
+     "15",
+     "-15"
+    ],
+    [
+     "-15",
+     "15",
+     "15"
+    ],
+    [
+     "15",
+     "-15",
+     "-15"
+    ],
+    [
+     "15",
+     "-15",
+     "15"
+    ],
+    [
+     "15",
+     "15",
+     "-15"
+    ],
+    [
+     "15",
+     "15",
+     "15"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-1-03",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 1,
+  "seed": 102102,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 75; x^4 + y^4 + z^4 = 1875; x^6 + y^6 + z^6 = 46875",
+  "answer": {
+   "solutions": [
+    [
+     "-5",
+     "-5",
+     "-5"
+    ],
+    [
+     "-5",
+     "-5",
+     "5"
+    ],
+    [
+     "-5",
+     "5",
+     "-5"
+    ],
+    [
+     "-5",
+     "5",
+     "5"
+    ],
+    [
+     "5",
+     "-5",
+     "-5"
+    ],
+    [
+     "5",
+     "-5",
+     "5"
+    ],
+    [
+     "5",
+     "5",
+     "-5"
+    ],
+    [
+     "5",
+     "5",
+     "5"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-1-04",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 1,
+  "seed": 102103,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 192; x^4 + y^4 + z^4 = 12288; x^6 + y^6 + z^6 = 786432",
+  "answer": {
+   "solutions": [
+    [
+     "-8",
+     "-8",
+     "-8"
+    ],
+    [
+     "-8",
+     "-8",
+     "8"
+    ],
+    [
+     "-8",
+     "8",
+     "-8"
+    ],
+    [
+     "-8",
+     "8",
+     "8"
+    ],
+    [
+     "8",
+     "-8",
+     "-8"
+    ],
+    [
+     "8",
+     "-8",
+     "8"
+    ],
+    [
+     "8",
+     "8",
+     "-8"
+    ],
+    [
+     "8",
+     "8",
+     "8"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-1-05",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 1,
+  "seed": 102104,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 1200; x^4 + y^4 + z^4 = 480000; x^6 + y^6 + z^6 = 192000000",
+  "answer": {
+   "solutions": [
+    [
+     "-20",
+     "-20",
+     "-20"
+    ],
+    [
+     "-20",
+     "-20",
+     "20"
+    ],
+    [
+     "-20",
+     "20",
+     "-20"
+    ],
+    [
+     "-20",
+     "20",
+     "20"
+    ],
+    [
+     "20",
+     "-20",
+     "-20"
+    ],
+    [
+     "20",
+     "-20",
+     "20"
+    ],
+    [
+     "20",
+     "20",
+     "-20"
+    ],
+    [
+     "20",
+     "20",
+     "20"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-1-06",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 1,
+  "seed": 102105,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 12; x^4 + y^4 + z^4 = 48; x^6 + y^6 + z^6 = 192",
+  "answer": {
+   "solutions": [
+    [
+     "-2",
+     "-2",
+     "-2"
+    ],
+    [
+     "-2",
+     "-2",
+     "2"
+    ],
+    [
+     "-2",
+     "2",
+     "-2"
+    ],
+    [
+     "-2",
+     "2",
+     "2"
+    ],
+    [
+     "2",
+     "-2",
+     "-2"
+    ],
+    [
+     "2",
+     "-2",
+     "2"
+    ],
+    [
+     "2",
+     "2",
+     "-2"
+    ],
+    [
+     "2",
+     "2",
+     "2"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-1-07",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 1,
+  "seed": 102107,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 27; x^4 + y^4 + z^4 = 243; x^6 + y^6 + z^6 = 2187",
+  "answer": {
+   "solutions": [
+    [
+     "-3",
+     "-3",
+     "-3"
+    ],
+    [
+     "-3",
+     "-3",
+     "3"
+    ],
+    [
+     "-3",
+     "3",
+     "-3"
+    ],
+    [
+     "-3",
+     "3",
+     "3"
+    ],
+    [
+     "3",
+     "-3",
+     "-3"
+    ],
+    [
+     "3",
+     "-3",
+     "3"
+    ],
+    [
+     "3",
+     "3",
+     "-3"
+    ],
+    [
+     "3",
+     "3",
+     "3"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-1-08",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 1,
+  "seed": 102109,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 3; x^4 + y^4 + z^4 = 3; x^6 + y^6 + z^6 = 3",
+  "answer": {
+   "solutions": [
+    [
+     "-1",
+     "-1",
+     "-1"
+    ],
+    [
+     "-1",
+     "-1",
+     "1"
+    ],
+    [
+     "-1",
+     "1",
+     "-1"
+    ],
+    [
+     "-1",
+     "1",
+     "1"
+    ],
+    [
+     "1",
+     "-1",
+     "-1"
+    ],
+    [
+     "1",
+     "-1",
+     "1"
+    ],
+    [
+     "1",
+     "1",
+     "-1"
+    ],
+    [
+     "1",
+     "1",
+     "1"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-1-09",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 1,
+  "seed": 102111,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 108; x^4 + y^4 + z^4 = 3888; x^6 + y^6 + z^6 = 139968",
+  "answer": {
+   "solutions": [
+    [
+     "-6",
+     "-6",
+     "-6"
+    ],
+    [
+     "-6",
+     "-6",
+     "6"
+    ],
+    [
+     "-6",
+     "6",
+     "-6"
+    ],
+    [
+     "-6",
+     "6",
+     "6"
+    ],
+    [
+     "6",
+     "-6",
+     "-6"
+    ],
+    [
+     "6",
+     "-6",
+     "6"
+    ],
+    [
+     "6",
+     "6",
+     "-6"
+    ],
+    [
+     "6",
+     "6",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-1-10",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 1,
+  "seed": 102112,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 48; x^4 + y^4 + z^4 = 768; x^6 + y^6 + z^6 = 12288",
+  "answer": {
+   "solutions": [
+    [
+     "-4",
+     "-4",
+     "-4"
+    ],
+    [
+     "-4",
+     "-4",
+     "4"
+    ],
+    [
+     "-4",
+     "4",
+     "-4"
+    ],
+    [
+     "-4",
+     "4",
+     "4"
+    ],
+    [
+     "4",
+     "-4",
+     "-4"
+    ],
+    [
+     "4",
+     "-4",
+     "4"
+    ],
+    [
+     "4",
+     "4",
+     "-4"
+    ],
+    [
+     "4",
+     "4",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-1-11",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 1,
+  "seed": 102116,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 588; x^4 + y^4 + z^4 = 115248; x^6 + y^6 + z^6 = 22588608",
+  "answer": {
+   "solutions": [
+    [
+     "-14",
+     "-14",
+     "-14"
+    ],
+    [
+     "-14",
+     "-14",
+     "14"
+    ],
+    [
+     "-14",
+     "14",
+     "-14"
+    ],
+    [
+     "-14",
+     "14",
+     "14"
+    ],
+    [
+     "14",
+     "-14",
+     "-14"
+    ],
+    [
+     "14",
+     "-14",
+     "14"
+    ],
+    [
+     "14",
+     "14",
+     "-14"
+    ],
+    [
+     "14",
+     "14",
+     "14"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-1-12",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 1,
+  "seed": 102118,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 1083; x^4 + y^4 + z^4 = 390963; x^6 + y^6 + z^6 = 141137643",
+  "answer": {
+   "solutions": [
+    [
+     "-19",
+     "-19",
+     "-19"
+    ],
+    [
+     "-19",
+     "-19",
+     "19"
+    ],
+    [
+     "-19",
+     "19",
+     "-19"
+    ],
+    [
+     "-19",
+     "19",
+     "19"
+    ],
+    [
+     "19",
+     "-19",
+     "-19"
+    ],
+    [
+     "19",
+     "-19",
+     "19"
+    ],
+    [
+     "19",
+     "19",
+     "-19"
+    ],
+    [
+     "19",
+     "19",
+     "19"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-2-01",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 2,
+  "seed": 102200,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 89; x^4 + y^4 + z^4 = 4721; x^6 + y^6 + z^6 = 277769",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "-5",
+     "-8"
+    ],
+    [
+     "0",
+     "-5",
+     "8"
+    ],
+    [
+     "0",
+     "5",
+     "-8"
+    ],
+    [
+     "0",
+     "5",
+     "8"
+    ],
+    [
+     "0",
+     "-8",
+     "-5"
+    ],
+    [
+     "0",
+     "-8",
+     "5"
+    ],
+    [
+     "0",
+     "8",
+     "-5"
+    ],
+    [
+     "0",
+     "8",
+     "5"
+    ],
+    [
+     "-5",
+     "0",
+     "-8"
+    ],
+    [
+     "-5",
+     "0",
+     "8"
+    ],
+    [
+     "5",
+     "0",
+     "-8"
+    ],
+    [
+     "5",
+     "0",
+     "8"
+    ],
+    [
+     "-5",
+     "-8",
+     "0"
+    ],
+    [
+     "-5",
+     "8",
+     "0"
+    ],
+    [
+     "5",
+     "-8",
+     "0"
+    ],
+    [
+     "5",
+     "8",
+     "0"
+    ],
+    [
+     "-8",
+     "0",
+     "-5"
+    ],
+    [
+     "-8",
+     "0",
+     "5"
+    ],
+    [
+     "8",
+     "0",
+     "-5"
+    ],
+    [
+     "8",
+     "0",
+     "5"
+    ],
+    [
+     "-8",
+     "-5",
+     "0"
+    ],
+    [
+     "-8",
+     "5",
+     "0"
+    ],
+    [
+     "8",
+     "-5",
+     "0"
+    ],
+    [
+     "8",
+     "5",
+     "0"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-2-02",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 2,
+  "seed": 102201,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 40; x^4 + y^4 + z^4 = 1312; x^6 + y^6 + z^6 = 46720",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "-6",
+     "-2"
+    ],
+    [
+     "0",
+     "-6",
+     "2"
+    ],
+    [
+     "0",
+     "6",
+     "-2"
+    ],
+    [
+     "0",
+     "6",
+     "2"
+    ],
+    [
+     "0",
+     "-2",
+     "-6"
+    ],
+    [
+     "0",
+     "-2",
+     "6"
+    ],
+    [
+     "0",
+     "2",
+     "-6"
+    ],
+    [
+     "0",
+     "2",
+     "6"
+    ],
+    [
+     "-6",
+     "0",
+     "-2"
+    ],
+    [
+     "-6",
+     "0",
+     "2"
+    ],
+    [
+     "6",
+     "0",
+     "-2"
+    ],
+    [
+     "6",
+     "0",
+     "2"
+    ],
+    [
+     "-6",
+     "-2",
+     "0"
+    ],
+    [
+     "-6",
+     "2",
+     "0"
+    ],
+    [
+     "6",
+     "-2",
+     "0"
+    ],
+    [
+     "6",
+     "2",
+     "0"
+    ],
+    [
+     "-2",
+     "0",
+     "-6"
+    ],
+    [
+     "-2",
+     "0",
+     "6"
+    ],
+    [
+     "2",
+     "0",
+     "-6"
+    ],
+    [
+     "2",
+     "0",
+     "6"
+    ],
+    [
+     "-2",
+     "-6",
+     "0"
+    ],
+    [
+     "-2",
+     "6",
+     "0"
+    ],
+    [
+     "2",
+     "-6",
+     "0"
+    ],
+    [
+     "2",
+     "6",
+     "0"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-2-03",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 2,
+  "seed": 102202,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 50; x^4 + y^4 + z^4 = 2402; x^6 + y^6 + z^6 = 117650",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "-7",
+     "-1"
+    ],
+    [
+     "0",
+     "-7",
+     "1"
+    ],
+    [
+     "0",
+     "7",
+     "-1"
+    ],
+    [
+     "0",
+     "7",
+     "1"
+    ],
+    [
+     "0",
+     "-1",
+     "-7"
+    ],
+    [
+     "0",
+     "-1",
+     "7"
+    ],
+    [
+     "0",
+     "1",
+     "-7"
+    ],
+    [
+     "0",
+     "1",
+     "7"
+    ],
+    [
+     "-7",
+     "0",
+     "-1"
+    ],
+    [
+     "-7",
+     "0",
+     "1"
+    ],
+    [
+     "7",
+     "0",
+     "-1"
+    ],
+    [
+     "7",
+     "0",
+     "1"
+    ],
+    [
+     "-7",
+     "-1",
+     "0"
+    ],
+    [
+     "-7",
+     "1",
+     "0"
+    ],
+    [
+     "7",
+     "-1",
+     "0"
+    ],
+    [
+     "7",
+     "1",
+     "0"
+    ],
+    [
+     "-1",
+     "0",
+     "-7"
+    ],
+    [
+     "-1",
+     "0",
+     "7"
+    ],
+    [
+     "1",
+     "0",
+     "-7"
+    ],
+    [
+     "1",
+     "0",
+     "7"
+    ],
+    [
+     "-1",
+     "-7",
+     "0"
+    ],
+    [
+     "-1",
+     "7",
+     "0"
+    ],
+    [
+     "1",
+     "-7",
+     "0"
+    ],
+    [
+     "1",
+     "7",
+     "0"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-2-04",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 2,
+  "seed": 102203,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 37; x^4 + y^4 + z^4 = 1297; x^6 + y^6 + z^6 = 46657",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "-6",
+     "-1"
+    ],
+    [
+     "0",
+     "-6",
+     "1"
+    ],
+    [
+     "0",
+     "6",
+     "-1"
+    ],
+    [
+     "0",
+     "6",
+     "1"
+    ],
+    [
+     "0",
+     "-1",
+     "-6"
+    ],
+    [
+     "0",
+     "-1",
+     "6"
+    ],
+    [
+     "0",
+     "1",
+     "-6"
+    ],
+    [
+     "0",
+     "1",
+     "6"
+    ],
+    [
+     "-6",
+     "0",
+     "-1"
+    ],
+    [
+     "-6",
+     "0",
+     "1"
+    ],
+    [
+     "6",
+     "0",
+     "-1"
+    ],
+    [
+     "6",
+     "0",
+     "1"
+    ],
+    [
+     "-6",
+     "-1",
+     "0"
+    ],
+    [
+     "-6",
+     "1",
+     "0"
+    ],
+    [
+     "6",
+     "-1",
+     "0"
+    ],
+    [
+     "6",
+     "1",
+     "0"
+    ],
+    [
+     "-1",
+     "0",
+     "-6"
+    ],
+    [
+     "-1",
+     "0",
+     "6"
+    ],
+    [
+     "1",
+     "0",
+     "-6"
+    ],
+    [
+     "1",
+     "0",
+     "6"
+    ],
+    [
+     "-1",
+     "-6",
+     "0"
+    ],
+    [
+     "-1",
+     "6",
+     "0"
+    ],
+    [
+     "1",
+     "-6",
+     "0"
+    ],
+    [
+     "1",
+     "6",
+     "0"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-2-05",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 2,
+  "seed": 102204,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 45; x^4 + y^4 + z^4 = 1377; x^6 + y^6 + z^6 = 47385",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "-3",
+     "-6"
+    ],
+    [
+     "0",
+     "-3",
+     "6"
+    ],
+    [
+     "0",
+     "3",
+     "-6"
+    ],
+    [
+     "0",
+     "3",
+     "6"
+    ],
+    [
+     "0",
+     "-6",
+     "-3"
+    ],
+    [
+     "0",
+     "-6",
+     "3"
+    ],
+    [
+     "0",
+     "6",
+     "-3"
+    ],
+    [
+     "0",
+     "6",
+     "3"
+    ],
+    [
+     "-3",
+     "0",
+     "-6"
+    ],
+    [
+     "-3",
+     "0",
+     "6"
+    ],
+    [
+     "3",
+     "0",
+     "-6"
+    ],
+    [
+     "3",
+     "0",
+     "6"
+    ],
+    [
+     "-3",
+     "-6",
+     "0"
+    ],
+    [
+     "-3",
+     "6",
+     "0"
+    ],
+    [
+     "3",
+     "-6",
+     "0"
+    ],
+    [
+     "3",
+     "6",
+     "0"
+    ],
+    [
+     "-6",
+     "0",
+     "-3"
+    ],
+    [
+     "-6",
+     "0",
+     "3"
+    ],
+    [
+     "6",
+     "0",
+     "-3"
+    ],
+    [
+     "6",
+     "0",
+     "3"
+    ],
+    [
+     "-6",
+     "-3",
+     "0"
+    ],
+    [
+     "-6",
+     "3",
+     "0"
+    ],
+    [
+     "6",
+     "-3",
+     "0"
+    ],
+    [
+     "6",
+     "3",
+     "0"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-2-06",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 2,
+  "seed": 102205,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 13; x^4 + y^4 + z^4 = 97; x^6 + y^6 + z^6 = 793",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "-3",
+     "-2"
+    ],
+    [
+     "0",
+     "-3",
+     "2"
+    ],
+    [
+     "0",
+     "3",
+     "-2"
+    ],
+    [
+     "0",
+     "3",
+     "2"
+    ],
+    [
+     "0",
+     "-2",
+     "-3"
+    ],
+    [
+     "0",
+     "-2",
+     "3"
+    ],
+    [
+     "0",
+     "2",
+     "-3"
+    ],
+    [
+     "0",
+     "2",
+     "3"
+    ],
+    [
+     "-3",
+     "0",
+     "-2"
+    ],
+    [
+     "-3",
+     "0",
+     "2"
+    ],
+    [
+     "3",
+     "0",
+     "-2"
+    ],
+    [
+     "3",
+     "0",
+     "2"
+    ],
+    [
+     "-3",
+     "-2",
+     "0"
+    ],
+    [
+     "-3",
+     "2",
+     "0"
+    ],
+    [
+     "3",
+     "-2",
+     "0"
+    ],
+    [
+     "3",
+     "2",
+     "0"
+    ],
+    [
+     "-2",
+     "0",
+     "-3"
+    ],
+    [
+     "-2",
+     "0",
+     "3"
+    ],
+    [
+     "2",
+     "0",
+     "-3"
+    ],
+    [
+     "2",
+     "0",
+     "3"
+    ],
+    [
+     "-2",
+     "-3",
+     "0"
+    ],
+    [
+     "-2",
+     "3",
+     "0"
+    ],
+    [
+     "2",
+     "-3",
+     "0"
+    ],
+    [
+     "2",
+     "3",
+     "0"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-2-07",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 2,
+  "seed": 102206,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 74; x^4 + y^4 + z^4 = 3026; x^6 + y^6 + z^6 = 133274",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "-5",
+     "-7"
+    ],
+    [
+     "0",
+     "-5",
+     "7"
+    ],
+    [
+     "0",
+     "5",
+     "-7"
+    ],
+    [
+     "0",
+     "5",
+     "7"
+    ],
+    [
+     "0",
+     "-7",
+     "-5"
+    ],
+    [
+     "0",
+     "-7",
+     "5"
+    ],
+    [
+     "0",
+     "7",
+     "-5"
+    ],
+    [
+     "0",
+     "7",
+     "5"
+    ],
+    [
+     "-5",
+     "0",
+     "-7"
+    ],
+    [
+     "-5",
+     "0",
+     "7"
+    ],
+    [
+     "5",
+     "0",
+     "-7"
+    ],
+    [
+     "5",
+     "0",
+     "7"
+    ],
+    [
+     "-5",
+     "-7",
+     "0"
+    ],
+    [
+     "-5",
+     "7",
+     "0"
+    ],
+    [
+     "5",
+     "-7",
+     "0"
+    ],
+    [
+     "5",
+     "7",
+     "0"
+    ],
+    [
+     "-7",
+     "0",
+     "-5"
+    ],
+    [
+     "-7",
+     "0",
+     "5"
+    ],
+    [
+     "7",
+     "0",
+     "-5"
+    ],
+    [
+     "7",
+     "0",
+     "5"
+    ],
+    [
+     "-7",
+     "-5",
+     "0"
+    ],
+    [
+     "-7",
+     "5",
+     "0"
+    ],
+    [
+     "7",
+     "-5",
+     "0"
+    ],
+    [
+     "7",
+     "5",
+     "0"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-2-08",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 2,
+  "seed": 102207,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 85; x^4 + y^4 + z^4 = 3697; x^6 + y^6 + z^6 = 164305",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "-6",
+     "-7"
+    ],
+    [
+     "0",
+     "-6",
+     "7"
+    ],
+    [
+     "0",
+     "6",
+     "-7"
+    ],
+    [
+     "0",
+     "6",
+     "7"
+    ],
+    [
+     "0",
+     "-7",
+     "-6"
+    ],
+    [
+     "0",
+     "-7",
+     "6"
+    ],
+    [
+     "0",
+     "7",
+     "-6"
+    ],
+    [
+     "0",
+     "7",
+     "6"
+    ],
+    [
+     "-6",
+     "0",
+     "-7"
+    ],
+    [
+     "-6",
+     "0",
+     "7"
+    ],
+    [
+     "6",
+     "0",
+     "-7"
+    ],
+    [
+     "6",
+     "0",
+     "7"
+    ],
+    [
+     "-6",
+     "-7",
+     "0"
+    ],
+    [
+     "-6",
+     "7",
+     "0"
+    ],
+    [
+     "6",
+     "-7",
+     "0"
+    ],
+    [
+     "6",
+     "7",
+     "0"
+    ],
+    [
+     "-7",
+     "0",
+     "-6"
+    ],
+    [
+     "-7",
+     "0",
+     "6"
+    ],
+    [
+     "7",
+     "0",
+     "-6"
+    ],
+    [
+     "7",
+     "0",
+     "6"
+    ],
+    [
+     "-7",
+     "-6",
+     "0"
+    ],
+    [
+     "-7",
+     "6",
+     "0"
+    ],
+    [
+     "7",
+     "-6",
+     "0"
+    ],
+    [
+     "7",
+     "6",
+     "0"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-2-09",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 2,
+  "seed": 102208,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 65; x^4 + y^4 + z^4 = 4097; x^6 + y^6 + z^6 = 262145",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "-8",
+     "-1"
+    ],
+    [
+     "0",
+     "-8",
+     "1"
+    ],
+    [
+     "0",
+     "8",
+     "-1"
+    ],
+    [
+     "0",
+     "8",
+     "1"
+    ],
+    [
+     "0",
+     "-1",
+     "-8"
+    ],
+    [
+     "0",
+     "-1",
+     "8"
+    ],
+    [
+     "0",
+     "1",
+     "-8"
+    ],
+    [
+     "0",
+     "1",
+     "8"
+    ],
+    [
+     "-8",
+     "0",
+     "-1"
+    ],
+    [
+     "-8",
+     "0",
+     "1"
+    ],
+    [
+     "8",
+     "0",
+     "-1"
+    ],
+    [
+     "8",
+     "0",
+     "1"
+    ],
+    [
+     "-8",
+     "-1",
+     "0"
+    ],
+    [
+     "-8",
+     "1",
+     "0"
+    ],
+    [
+     "8",
+     "-1",
+     "0"
+    ],
+    [
+     "8",
+     "1",
+     "0"
+    ],
+    [
+     "-1",
+     "0",
+     "-8"
+    ],
+    [
+     "-1",
+     "0",
+     "8"
+    ],
+    [
+     "1",
+     "0",
+     "-8"
+    ],
+    [
+     "1",
+     "0",
+     "8"
+    ],
+    [
+     "-1",
+     "-8",
+     "0"
+    ],
+    [
+     "-1",
+     "8",
+     "0"
+    ],
+    [
+     "1",
+     "-8",
+     "0"
+    ],
+    [
+     "1",
+     "8",
+     "0"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-2-10",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 2,
+  "seed": 102212,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 34; x^4 + y^4 + z^4 = 706; x^6 + y^6 + z^6 = 16354",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "-3",
+     "-5"
+    ],
+    [
+     "0",
+     "-3",
+     "5"
+    ],
+    [
+     "0",
+     "3",
+     "-5"
+    ],
+    [
+     "0",
+     "3",
+     "5"
+    ],
+    [
+     "0",
+     "-5",
+     "-3"
+    ],
+    [
+     "0",
+     "-5",
+     "3"
+    ],
+    [
+     "0",
+     "5",
+     "-3"
+    ],
+    [
+     "0",
+     "5",
+     "3"
+    ],
+    [
+     "-3",
+     "0",
+     "-5"
+    ],
+    [
+     "-3",
+     "0",
+     "5"
+    ],
+    [
+     "3",
+     "0",
+     "-5"
+    ],
+    [
+     "3",
+     "0",
+     "5"
+    ],
+    [
+     "-3",
+     "-5",
+     "0"
+    ],
+    [
+     "-3",
+     "5",
+     "0"
+    ],
+    [
+     "3",
+     "-5",
+     "0"
+    ],
+    [
+     "3",
+     "5",
+     "0"
+    ],
+    [
+     "-5",
+     "0",
+     "-3"
+    ],
+    [
+     "-5",
+     "0",
+     "3"
+    ],
+    [
+     "5",
+     "0",
+     "-3"
+    ],
+    [
+     "5",
+     "0",
+     "3"
+    ],
+    [
+     "-5",
+     "-3",
+     "0"
+    ],
+    [
+     "-5",
+     "3",
+     "0"
+    ],
+    [
+     "5",
+     "-3",
+     "0"
+    ],
+    [
+     "5",
+     "3",
+     "0"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-2-11",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 2,
+  "seed": 102213,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 10; x^4 + y^4 + z^4 = 82; x^6 + y^6 + z^6 = 730",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "-1",
+     "-3"
+    ],
+    [
+     "0",
+     "-1",
+     "3"
+    ],
+    [
+     "0",
+     "1",
+     "-3"
+    ],
+    [
+     "0",
+     "1",
+     "3"
+    ],
+    [
+     "0",
+     "-3",
+     "-1"
+    ],
+    [
+     "0",
+     "-3",
+     "1"
+    ],
+    [
+     "0",
+     "3",
+     "-1"
+    ],
+    [
+     "0",
+     "3",
+     "1"
+    ],
+    [
+     "-1",
+     "0",
+     "-3"
+    ],
+    [
+     "-1",
+     "0",
+     "3"
+    ],
+    [
+     "1",
+     "0",
+     "-3"
+    ],
+    [
+     "1",
+     "0",
+     "3"
+    ],
+    [
+     "-1",
+     "-3",
+     "0"
+    ],
+    [
+     "-1",
+     "3",
+     "0"
+    ],
+    [
+     "1",
+     "-3",
+     "0"
+    ],
+    [
+     "1",
+     "3",
+     "0"
+    ],
+    [
+     "-3",
+     "0",
+     "-1"
+    ],
+    [
+     "-3",
+     "0",
+     "1"
+    ],
+    [
+     "3",
+     "0",
+     "-1"
+    ],
+    [
+     "3",
+     "0",
+     "1"
+    ],
+    [
+     "-3",
+     "-1",
+     "0"
+    ],
+    [
+     "-3",
+     "1",
+     "0"
+    ],
+    [
+     "3",
+     "-1",
+     "0"
+    ],
+    [
+     "3",
+     "1",
+     "0"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-2-12",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 2,
+  "seed": 102214,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 100; x^4 + y^4 + z^4 = 5392; x^6 + y^6 + z^6 = 308800",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "-6",
+     "-8"
+    ],
+    [
+     "0",
+     "-6",
+     "8"
+    ],
+    [
+     "0",
+     "6",
+     "-8"
+    ],
+    [
+     "0",
+     "6",
+     "8"
+    ],
+    [
+     "0",
+     "-8",
+     "-6"
+    ],
+    [
+     "0",
+     "-8",
+     "6"
+    ],
+    [
+     "0",
+     "8",
+     "-6"
+    ],
+    [
+     "0",
+     "8",
+     "6"
+    ],
+    [
+     "-6",
+     "0",
+     "-8"
+    ],
+    [
+     "-6",
+     "0",
+     "8"
+    ],
+    [
+     "6",
+     "0",
+     "-8"
+    ],
+    [
+     "6",
+     "0",
+     "8"
+    ],
+    [
+     "-6",
+     "-8",
+     "0"
+    ],
+    [
+     "-6",
+     "8",
+     "0"
+    ],
+    [
+     "6",
+     "-8",
+     "0"
+    ],
+    [
+     "6",
+     "8",
+     "0"
+    ],
+    [
+     "-8",
+     "0",
+     "-6"
+    ],
+    [
+     "-8",
+     "0",
+     "6"
+    ],
+    [
+     "8",
+     "0",
+     "-6"
+    ],
+    [
+     "8",
+     "0",
+     "6"
+    ],
+    [
+     "-8",
+     "-6",
+     "0"
+    ],
+    [
+     "-8",
+     "6",
+     "0"
+    ],
+    [
+     "8",
+     "-6",
+     "0"
+    ],
+    [
+     "8",
+     "6",
+     "0"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-3-01",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 3,
+  "seed": 102300,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 65; x^4 + y^4 + z^4 = 1937; x^6 + y^6 + z^6 = 62345",
+  "answer": {
+   "solutions": [
+    [
+     "-6",
+     "-5",
+     "-2"
+    ],
+    [
+     "-6",
+     "-5",
+     "2"
+    ],
+    [
+     "-6",
+     "5",
+     "-2"
+    ],
+    [
+     "-6",
+     "5",
+     "2"
+    ],
+    [
+     "6",
+     "-5",
+     "-2"
+    ],
+    [
+     "6",
+     "-5",
+     "2"
+    ],
+    [
+     "6",
+     "5",
+     "-2"
+    ],
+    [
+     "6",
+     "5",
+     "2"
+    ],
+    [
+     "-6",
+     "-2",
+     "-5"
+    ],
+    [
+     "-6",
+     "-2",
+     "5"
+    ],
+    [
+     "-6",
+     "2",
+     "-5"
+    ],
+    [
+     "-6",
+     "2",
+     "5"
+    ],
+    [
+     "6",
+     "-2",
+     "-5"
+    ],
+    [
+     "6",
+     "-2",
+     "5"
+    ],
+    [
+     "6",
+     "2",
+     "-5"
+    ],
+    [
+     "6",
+     "2",
+     "5"
+    ],
+    [
+     "-5",
+     "-6",
+     "-2"
+    ],
+    [
+     "-5",
+     "-6",
+     "2"
+    ],
+    [
+     "-5",
+     "6",
+     "-2"
+    ],
+    [
+     "-5",
+     "6",
+     "2"
+    ],
+    [
+     "5",
+     "-6",
+     "-2"
+    ],
+    [
+     "5",
+     "-6",
+     "2"
+    ],
+    [
+     "5",
+     "6",
+     "-2"
+    ],
+    [
+     "5",
+     "6",
+     "2"
+    ],
+    [
+     "-5",
+     "-2",
+     "-6"
+    ],
+    [
+     "-5",
+     "-2",
+     "6"
+    ],
+    [
+     "-5",
+     "2",
+     "-6"
+    ],
+    [
+     "-5",
+     "2",
+     "6"
+    ],
+    [
+     "5",
+     "-2",
+     "-6"
+    ],
+    [
+     "5",
+     "-2",
+     "6"
+    ],
+    [
+     "5",
+     "2",
+     "-6"
+    ],
+    [
+     "5",
+     "2",
+     "6"
+    ],
+    [
+     "-2",
+     "-6",
+     "-5"
+    ],
+    [
+     "-2",
+     "-6",
+     "5"
+    ],
+    [
+     "-2",
+     "6",
+     "-5"
+    ],
+    [
+     "-2",
+     "6",
+     "5"
+    ],
+    [
+     "2",
+     "-6",
+     "-5"
+    ],
+    [
+     "2",
+     "-6",
+     "5"
+    ],
+    [
+     "2",
+     "6",
+     "-5"
+    ],
+    [
+     "2",
+     "6",
+     "5"
+    ],
+    [
+     "-2",
+     "-5",
+     "-6"
+    ],
+    [
+     "-2",
+     "-5",
+     "6"
+    ],
+    [
+     "-2",
+     "5",
+     "-6"
+    ],
+    [
+     "-2",
+     "5",
+     "6"
+    ],
+    [
+     "2",
+     "-5",
+     "-6"
+    ],
+    [
+     "2",
+     "-5",
+     "6"
+    ],
+    [
+     "2",
+     "5",
+     "-6"
+    ],
+    [
+     "2",
+     "5",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-3-02",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 3,
+  "seed": 102301,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 54; x^4 + y^4 + z^4 = 2418; x^6 + y^6 + z^6 = 117714",
+  "answer": {
+   "solutions": [
+    [
+     "-7",
+     "-1",
+     "-2"
+    ],
+    [
+     "-7",
+     "-1",
+     "2"
+    ],
+    [
+     "-7",
+     "1",
+     "-2"
+    ],
+    [
+     "-7",
+     "1",
+     "2"
+    ],
+    [
+     "7",
+     "-1",
+     "-2"
+    ],
+    [
+     "7",
+     "-1",
+     "2"
+    ],
+    [
+     "7",
+     "1",
+     "-2"
+    ],
+    [
+     "7",
+     "1",
+     "2"
+    ],
+    [
+     "-7",
+     "-2",
+     "-1"
+    ],
+    [
+     "-7",
+     "-2",
+     "1"
+    ],
+    [
+     "-7",
+     "2",
+     "-1"
+    ],
+    [
+     "-7",
+     "2",
+     "1"
+    ],
+    [
+     "7",
+     "-2",
+     "-1"
+    ],
+    [
+     "7",
+     "-2",
+     "1"
+    ],
+    [
+     "7",
+     "2",
+     "-1"
+    ],
+    [
+     "7",
+     "2",
+     "1"
+    ],
+    [
+     "-1",
+     "-7",
+     "-2"
+    ],
+    [
+     "-1",
+     "-7",
+     "2"
+    ],
+    [
+     "-1",
+     "7",
+     "-2"
+    ],
+    [
+     "-1",
+     "7",
+     "2"
+    ],
+    [
+     "1",
+     "-7",
+     "-2"
+    ],
+    [
+     "1",
+     "-7",
+     "2"
+    ],
+    [
+     "1",
+     "7",
+     "-2"
+    ],
+    [
+     "1",
+     "7",
+     "2"
+    ],
+    [
+     "-1",
+     "-2",
+     "-7"
+    ],
+    [
+     "-1",
+     "-2",
+     "7"
+    ],
+    [
+     "-1",
+     "2",
+     "-7"
+    ],
+    [
+     "-1",
+     "2",
+     "7"
+    ],
+    [
+     "1",
+     "-2",
+     "-7"
+    ],
+    [
+     "1",
+     "-2",
+     "7"
+    ],
+    [
+     "1",
+     "2",
+     "-7"
+    ],
+    [
+     "1",
+     "2",
+     "7"
+    ],
+    [
+     "-2",
+     "-7",
+     "-1"
+    ],
+    [
+     "-2",
+     "-7",
+     "1"
+    ],
+    [
+     "-2",
+     "7",
+     "-1"
+    ],
+    [
+     "-2",
+     "7",
+     "1"
+    ],
+    [
+     "2",
+     "-7",
+     "-1"
+    ],
+    [
+     "2",
+     "-7",
+     "1"
+    ],
+    [
+     "2",
+     "7",
+     "-1"
+    ],
+    [
+     "2",
+     "7",
+     "1"
+    ],
+    [
+     "-2",
+     "-1",
+     "-7"
+    ],
+    [
+     "-2",
+     "-1",
+     "7"
+    ],
+    [
+     "-2",
+     "1",
+     "-7"
+    ],
+    [
+     "-2",
+     "1",
+     "7"
+    ],
+    [
+     "2",
+     "-1",
+     "-7"
+    ],
+    [
+     "2",
+     "-1",
+     "7"
+    ],
+    [
+     "2",
+     "1",
+     "-7"
+    ],
+    [
+     "2",
+     "1",
+     "7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-3-03",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 3,
+  "seed": 102302,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 69; x^4 + y^4 + z^4 = 4113; x^6 + y^6 + z^6 = 262209",
+  "answer": {
+   "solutions": [
+    [
+     "-2",
+     "-1",
+     "-8"
+    ],
+    [
+     "-2",
+     "-1",
+     "8"
+    ],
+    [
+     "-2",
+     "1",
+     "-8"
+    ],
+    [
+     "-2",
+     "1",
+     "8"
+    ],
+    [
+     "2",
+     "-1",
+     "-8"
+    ],
+    [
+     "2",
+     "-1",
+     "8"
+    ],
+    [
+     "2",
+     "1",
+     "-8"
+    ],
+    [
+     "2",
+     "1",
+     "8"
+    ],
+    [
+     "-2",
+     "-8",
+     "-1"
+    ],
+    [
+     "-2",
+     "-8",
+     "1"
+    ],
+    [
+     "-2",
+     "8",
+     "-1"
+    ],
+    [
+     "-2",
+     "8",
+     "1"
+    ],
+    [
+     "2",
+     "-8",
+     "-1"
+    ],
+    [
+     "2",
+     "-8",
+     "1"
+    ],
+    [
+     "2",
+     "8",
+     "-1"
+    ],
+    [
+     "2",
+     "8",
+     "1"
+    ],
+    [
+     "-1",
+     "-2",
+     "-8"
+    ],
+    [
+     "-1",
+     "-2",
+     "8"
+    ],
+    [
+     "-1",
+     "2",
+     "-8"
+    ],
+    [
+     "-1",
+     "2",
+     "8"
+    ],
+    [
+     "1",
+     "-2",
+     "-8"
+    ],
+    [
+     "1",
+     "-2",
+     "8"
+    ],
+    [
+     "1",
+     "2",
+     "-8"
+    ],
+    [
+     "1",
+     "2",
+     "8"
+    ],
+    [
+     "-1",
+     "-8",
+     "-2"
+    ],
+    [
+     "-1",
+     "-8",
+     "2"
+    ],
+    [
+     "-1",
+     "8",
+     "-2"
+    ],
+    [
+     "-1",
+     "8",
+     "2"
+    ],
+    [
+     "1",
+     "-8",
+     "-2"
+    ],
+    [
+     "1",
+     "-8",
+     "2"
+    ],
+    [
+     "1",
+     "8",
+     "-2"
+    ],
+    [
+     "1",
+     "8",
+     "2"
+    ],
+    [
+     "-8",
+     "-2",
+     "-1"
+    ],
+    [
+     "-8",
+     "-2",
+     "1"
+    ],
+    [
+     "-8",
+     "2",
+     "-1"
+    ],
+    [
+     "-8",
+     "2",
+     "1"
+    ],
+    [
+     "8",
+     "-2",
+     "-1"
+    ],
+    [
+     "8",
+     "-2",
+     "1"
+    ],
+    [
+     "8",
+     "2",
+     "-1"
+    ],
+    [
+     "8",
+     "2",
+     "1"
+    ],
+    [
+     "-8",
+     "-1",
+     "-2"
+    ],
+    [
+     "-8",
+     "-1",
+     "2"
+    ],
+    [
+     "-8",
+     "1",
+     "-2"
+    ],
+    [
+     "-8",
+     "1",
+     "2"
+    ],
+    [
+     "8",
+     "-1",
+     "-2"
+    ],
+    [
+     "8",
+     "-1",
+     "2"
+    ],
+    [
+     "8",
+     "1",
+     "-2"
+    ],
+    [
+     "8",
+     "1",
+     "2"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-3-04",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 3,
+  "seed": 102303,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 45; x^4 + y^4 + z^4 = 897; x^6 + y^6 + z^6 = 19785",
+  "answer": {
+   "solutions": [
+    [
+     "-4",
+     "-5",
+     "-2"
+    ],
+    [
+     "-4",
+     "-5",
+     "2"
+    ],
+    [
+     "-4",
+     "5",
+     "-2"
+    ],
+    [
+     "-4",
+     "5",
+     "2"
+    ],
+    [
+     "4",
+     "-5",
+     "-2"
+    ],
+    [
+     "4",
+     "-5",
+     "2"
+    ],
+    [
+     "4",
+     "5",
+     "-2"
+    ],
+    [
+     "4",
+     "5",
+     "2"
+    ],
+    [
+     "-4",
+     "-2",
+     "-5"
+    ],
+    [
+     "-4",
+     "-2",
+     "5"
+    ],
+    [
+     "-4",
+     "2",
+     "-5"
+    ],
+    [
+     "-4",
+     "2",
+     "5"
+    ],
+    [
+     "4",
+     "-2",
+     "-5"
+    ],
+    [
+     "4",
+     "-2",
+     "5"
+    ],
+    [
+     "4",
+     "2",
+     "-5"
+    ],
+    [
+     "4",
+     "2",
+     "5"
+    ],
+    [
+     "-5",
+     "-4",
+     "-2"
+    ],
+    [
+     "-5",
+     "-4",
+     "2"
+    ],
+    [
+     "-5",
+     "4",
+     "-2"
+    ],
+    [
+     "-5",
+     "4",
+     "2"
+    ],
+    [
+     "5",
+     "-4",
+     "-2"
+    ],
+    [
+     "5",
+     "-4",
+     "2"
+    ],
+    [
+     "5",
+     "4",
+     "-2"
+    ],
+    [
+     "5",
+     "4",
+     "2"
+    ],
+    [
+     "-5",
+     "-2",
+     "-4"
+    ],
+    [
+     "-5",
+     "-2",
+     "4"
+    ],
+    [
+     "-5",
+     "2",
+     "-4"
+    ],
+    [
+     "-5",
+     "2",
+     "4"
+    ],
+    [
+     "5",
+     "-2",
+     "-4"
+    ],
+    [
+     "5",
+     "-2",
+     "4"
+    ],
+    [
+     "5",
+     "2",
+     "-4"
+    ],
+    [
+     "5",
+     "2",
+     "4"
+    ],
+    [
+     "-2",
+     "-4",
+     "-5"
+    ],
+    [
+     "-2",
+     "-4",
+     "5"
+    ],
+    [
+     "-2",
+     "4",
+     "-5"
+    ],
+    [
+     "-2",
+     "4",
+     "5"
+    ],
+    [
+     "2",
+     "-4",
+     "-5"
+    ],
+    [
+     "2",
+     "-4",
+     "5"
+    ],
+    [
+     "2",
+     "4",
+     "-5"
+    ],
+    [
+     "2",
+     "4",
+     "5"
+    ],
+    [
+     "-2",
+     "-5",
+     "-4"
+    ],
+    [
+     "-2",
+     "-5",
+     "4"
+    ],
+    [
+     "-2",
+     "5",
+     "-4"
+    ],
+    [
+     "-2",
+     "5",
+     "4"
+    ],
+    [
+     "2",
+     "-5",
+     "-4"
+    ],
+    [
+     "2",
+     "-5",
+     "4"
+    ],
+    [
+     "2",
+     "5",
+     "-4"
+    ],
+    [
+     "2",
+     "5",
+     "4"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-3-05",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 3,
+  "seed": 102304,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 69; x^4 + y^4 + z^4 = 2673; x^6 + y^6 + z^6 = 121809",
+  "answer": {
+   "solutions": [
+    [
+     "-7",
+     "-2",
+     "-4"
+    ],
+    [
+     "-7",
+     "-2",
+     "4"
+    ],
+    [
+     "-7",
+     "2",
+     "-4"
+    ],
+    [
+     "-7",
+     "2",
+     "4"
+    ],
+    [
+     "7",
+     "-2",
+     "-4"
+    ],
+    [
+     "7",
+     "-2",
+     "4"
+    ],
+    [
+     "7",
+     "2",
+     "-4"
+    ],
+    [
+     "7",
+     "2",
+     "4"
+    ],
+    [
+     "-7",
+     "-4",
+     "-2"
+    ],
+    [
+     "-7",
+     "-4",
+     "2"
+    ],
+    [
+     "-7",
+     "4",
+     "-2"
+    ],
+    [
+     "-7",
+     "4",
+     "2"
+    ],
+    [
+     "7",
+     "-4",
+     "-2"
+    ],
+    [
+     "7",
+     "-4",
+     "2"
+    ],
+    [
+     "7",
+     "4",
+     "-2"
+    ],
+    [
+     "7",
+     "4",
+     "2"
+    ],
+    [
+     "-2",
+     "-7",
+     "-4"
+    ],
+    [
+     "-2",
+     "-7",
+     "4"
+    ],
+    [
+     "-2",
+     "7",
+     "-4"
+    ],
+    [
+     "-2",
+     "7",
+     "4"
+    ],
+    [
+     "2",
+     "-7",
+     "-4"
+    ],
+    [
+     "2",
+     "-7",
+     "4"
+    ],
+    [
+     "2",
+     "7",
+     "-4"
+    ],
+    [
+     "2",
+     "7",
+     "4"
+    ],
+    [
+     "-2",
+     "-4",
+     "-7"
+    ],
+    [
+     "-2",
+     "-4",
+     "7"
+    ],
+    [
+     "-2",
+     "4",
+     "-7"
+    ],
+    [
+     "-2",
+     "4",
+     "7"
+    ],
+    [
+     "2",
+     "-4",
+     "-7"
+    ],
+    [
+     "2",
+     "-4",
+     "7"
+    ],
+    [
+     "2",
+     "4",
+     "-7"
+    ],
+    [
+     "2",
+     "4",
+     "7"
+    ],
+    [
+     "-4",
+     "-7",
+     "-2"
+    ],
+    [
+     "-4",
+     "-7",
+     "2"
+    ],
+    [
+     "-4",
+     "7",
+     "-2"
+    ],
+    [
+     "-4",
+     "7",
+     "2"
+    ],
+    [
+     "4",
+     "-7",
+     "-2"
+    ],
+    [
+     "4",
+     "-7",
+     "2"
+    ],
+    [
+     "4",
+     "7",
+     "-2"
+    ],
+    [
+     "4",
+     "7",
+     "2"
+    ],
+    [
+     "-4",
+     "-2",
+     "-7"
+    ],
+    [
+     "-4",
+     "-2",
+     "7"
+    ],
+    [
+     "-4",
+     "2",
+     "-7"
+    ],
+    [
+     "-4",
+     "2",
+     "7"
+    ],
+    [
+     "4",
+     "-2",
+     "-7"
+    ],
+    [
+     "4",
+     "-2",
+     "7"
+    ],
+    [
+     "4",
+     "2",
+     "-7"
+    ],
+    [
+     "4",
+     "2",
+     "7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-3-06",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 3,
+  "seed": 102305,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 74; x^4 + y^4 + z^4 = 2738; x^6 + y^6 + z^6 = 122474",
+  "answer": {
+   "solutions": [
+    [
+     "-7",
+     "-4",
+     "-3"
+    ],
+    [
+     "-7",
+     "-4",
+     "3"
+    ],
+    [
+     "-7",
+     "4",
+     "-3"
+    ],
+    [
+     "-7",
+     "4",
+     "3"
+    ],
+    [
+     "7",
+     "-4",
+     "-3"
+    ],
+    [
+     "7",
+     "-4",
+     "3"
+    ],
+    [
+     "7",
+     "4",
+     "-3"
+    ],
+    [
+     "7",
+     "4",
+     "3"
+    ],
+    [
+     "-7",
+     "-3",
+     "-4"
+    ],
+    [
+     "-7",
+     "-3",
+     "4"
+    ],
+    [
+     "-7",
+     "3",
+     "-4"
+    ],
+    [
+     "-7",
+     "3",
+     "4"
+    ],
+    [
+     "7",
+     "-3",
+     "-4"
+    ],
+    [
+     "7",
+     "-3",
+     "4"
+    ],
+    [
+     "7",
+     "3",
+     "-4"
+    ],
+    [
+     "7",
+     "3",
+     "4"
+    ],
+    [
+     "-4",
+     "-7",
+     "-3"
+    ],
+    [
+     "-4",
+     "-7",
+     "3"
+    ],
+    [
+     "-4",
+     "7",
+     "-3"
+    ],
+    [
+     "-4",
+     "7",
+     "3"
+    ],
+    [
+     "4",
+     "-7",
+     "-3"
+    ],
+    [
+     "4",
+     "-7",
+     "3"
+    ],
+    [
+     "4",
+     "7",
+     "-3"
+    ],
+    [
+     "4",
+     "7",
+     "3"
+    ],
+    [
+     "-4",
+     "-3",
+     "-7"
+    ],
+    [
+     "-4",
+     "-3",
+     "7"
+    ],
+    [
+     "-4",
+     "3",
+     "-7"
+    ],
+    [
+     "-4",
+     "3",
+     "7"
+    ],
+    [
+     "4",
+     "-3",
+     "-7"
+    ],
+    [
+     "4",
+     "-3",
+     "7"
+    ],
+    [
+     "4",
+     "3",
+     "-7"
+    ],
+    [
+     "4",
+     "3",
+     "7"
+    ],
+    [
+     "-3",
+     "-7",
+     "-4"
+    ],
+    [
+     "-3",
+     "-7",
+     "4"
+    ],
+    [
+     "-3",
+     "7",
+     "-4"
+    ],
+    [
+     "-3",
+     "7",
+     "4"
+    ],
+    [
+     "3",
+     "-7",
+     "-4"
+    ],
+    [
+     "3",
+     "-7",
+     "4"
+    ],
+    [
+     "3",
+     "7",
+     "-4"
+    ],
+    [
+     "3",
+     "7",
+     "4"
+    ],
+    [
+     "-3",
+     "-4",
+     "-7"
+    ],
+    [
+     "-3",
+     "-4",
+     "7"
+    ],
+    [
+     "-3",
+     "4",
+     "-7"
+    ],
+    [
+     "-3",
+     "4",
+     "7"
+    ],
+    [
+     "3",
+     "-4",
+     "-7"
+    ],
+    [
+     "3",
+     "-4",
+     "7"
+    ],
+    [
+     "3",
+     "4",
+     "-7"
+    ],
+    [
+     "3",
+     "4",
+     "7"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-3-07",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 3,
+  "seed": 102306,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 93; x^4 + y^4 + z^4 = 4737; x^6 + y^6 + z^6 = 277833",
+  "answer": {
+   "solutions": [
+    [
+     "-8",
+     "-2",
+     "-5"
+    ],
+    [
+     "-8",
+     "-2",
+     "5"
+    ],
+    [
+     "-8",
+     "2",
+     "-5"
+    ],
+    [
+     "-8",
+     "2",
+     "5"
+    ],
+    [
+     "8",
+     "-2",
+     "-5"
+    ],
+    [
+     "8",
+     "-2",
+     "5"
+    ],
+    [
+     "8",
+     "2",
+     "-5"
+    ],
+    [
+     "8",
+     "2",
+     "5"
+    ],
+    [
+     "-8",
+     "-5",
+     "-2"
+    ],
+    [
+     "-8",
+     "-5",
+     "2"
+    ],
+    [
+     "-8",
+     "5",
+     "-2"
+    ],
+    [
+     "-8",
+     "5",
+     "2"
+    ],
+    [
+     "8",
+     "-5",
+     "-2"
+    ],
+    [
+     "8",
+     "-5",
+     "2"
+    ],
+    [
+     "8",
+     "5",
+     "-2"
+    ],
+    [
+     "8",
+     "5",
+     "2"
+    ],
+    [
+     "-2",
+     "-8",
+     "-5"
+    ],
+    [
+     "-2",
+     "-8",
+     "5"
+    ],
+    [
+     "-2",
+     "8",
+     "-5"
+    ],
+    [
+     "-2",
+     "8",
+     "5"
+    ],
+    [
+     "2",
+     "-8",
+     "-5"
+    ],
+    [
+     "2",
+     "-8",
+     "5"
+    ],
+    [
+     "2",
+     "8",
+     "-5"
+    ],
+    [
+     "2",
+     "8",
+     "5"
+    ],
+    [
+     "-2",
+     "-5",
+     "-8"
+    ],
+    [
+     "-2",
+     "-5",
+     "8"
+    ],
+    [
+     "-2",
+     "5",
+     "-8"
+    ],
+    [
+     "-2",
+     "5",
+     "8"
+    ],
+    [
+     "2",
+     "-5",
+     "-8"
+    ],
+    [
+     "2",
+     "-5",
+     "8"
+    ],
+    [
+     "2",
+     "5",
+     "-8"
+    ],
+    [
+     "2",
+     "5",
+     "8"
+    ],
+    [
+     "-5",
+     "-8",
+     "-2"
+    ],
+    [
+     "-5",
+     "-8",
+     "2"
+    ],
+    [
+     "-5",
+     "8",
+     "-2"
+    ],
+    [
+     "-5",
+     "8",
+     "2"
+    ],
+    [
+     "5",
+     "-8",
+     "-2"
+    ],
+    [
+     "5",
+     "-8",
+     "2"
+    ],
+    [
+     "5",
+     "8",
+     "-2"
+    ],
+    [
+     "5",
+     "8",
+     "2"
+    ],
+    [
+     "-5",
+     "-2",
+     "-8"
+    ],
+    [
+     "-5",
+     "-2",
+     "8"
+    ],
+    [
+     "-5",
+     "2",
+     "-8"
+    ],
+    [
+     "-5",
+     "2",
+     "8"
+    ],
+    [
+     "5",
+     "-2",
+     "-8"
+    ],
+    [
+     "5",
+     "-2",
+     "8"
+    ],
+    [
+     "5",
+     "2",
+     "-8"
+    ],
+    [
+     "5",
+     "2",
+     "8"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-3-08",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 3,
+  "seed": 102307,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 26; x^4 + y^4 + z^4 = 338; x^6 + y^6 + z^6 = 4826",
+  "answer": {
+   "solutions": [
+    [
+     "-1",
+     "-4",
+     "-3"
+    ],
+    [
+     "-1",
+     "-4",
+     "3"
+    ],
+    [
+     "-1",
+     "4",
+     "-3"
+    ],
+    [
+     "-1",
+     "4",
+     "3"
+    ],
+    [
+     "1",
+     "-4",
+     "-3"
+    ],
+    [
+     "1",
+     "-4",
+     "3"
+    ],
+    [
+     "1",
+     "4",
+     "-3"
+    ],
+    [
+     "1",
+     "4",
+     "3"
+    ],
+    [
+     "-1",
+     "-3",
+     "-4"
+    ],
+    [
+     "-1",
+     "-3",
+     "4"
+    ],
+    [
+     "-1",
+     "3",
+     "-4"
+    ],
+    [
+     "-1",
+     "3",
+     "4"
+    ],
+    [
+     "1",
+     "-3",
+     "-4"
+    ],
+    [
+     "1",
+     "-3",
+     "4"
+    ],
+    [
+     "1",
+     "3",
+     "-4"
+    ],
+    [
+     "1",
+     "3",
+     "4"
+    ],
+    [
+     "-4",
+     "-1",
+     "-3"
+    ],
+    [
+     "-4",
+     "-1",
+     "3"
+    ],
+    [
+     "-4",
+     "1",
+     "-3"
+    ],
+    [
+     "-4",
+     "1",
+     "3"
+    ],
+    [
+     "4",
+     "-1",
+     "-3"
+    ],
+    [
+     "4",
+     "-1",
+     "3"
+    ],
+    [
+     "4",
+     "1",
+     "-3"
+    ],
+    [
+     "4",
+     "1",
+     "3"
+    ],
+    [
+     "-4",
+     "-3",
+     "-1"
+    ],
+    [
+     "-4",
+     "-3",
+     "1"
+    ],
+    [
+     "-4",
+     "3",
+     "-1"
+    ],
+    [
+     "-4",
+     "3",
+     "1"
+    ],
+    [
+     "4",
+     "-3",
+     "-1"
+    ],
+    [
+     "4",
+     "-3",
+     "1"
+    ],
+    [
+     "4",
+     "3",
+     "-1"
+    ],
+    [
+     "4",
+     "3",
+     "1"
+    ],
+    [
+     "-3",
+     "-1",
+     "-4"
+    ],
+    [
+     "-3",
+     "-1",
+     "4"
+    ],
+    [
+     "-3",
+     "1",
+     "-4"
+    ],
+    [
+     "-3",
+     "1",
+     "4"
+    ],
+    [
+     "3",
+     "-1",
+     "-4"
+    ],
+    [
+     "3",
+     "-1",
+     "4"
+    ],
+    [
+     "3",
+     "1",
+     "-4"
+    ],
+    [
+     "3",
+     "1",
+     "4"
+    ],
+    [
+     "-3",
+     "-4",
+     "-1"
+    ],
+    [
+     "-3",
+     "-4",
+     "1"
+    ],
+    [
+     "-3",
+     "4",
+     "-1"
+    ],
+    [
+     "-3",
+     "4",
+     "1"
+    ],
+    [
+     "3",
+     "-4",
+     "-1"
+    ],
+    [
+     "3",
+     "-4",
+     "1"
+    ],
+    [
+     "3",
+     "4",
+     "-1"
+    ],
+    [
+     "3",
+     "4",
+     "1"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-3-09",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 3,
+  "seed": 102308,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 41; x^4 + y^4 + z^4 = 1313; x^6 + y^6 + z^6 = 46721",
+  "answer": {
+   "solutions": [
+    [
+     "-2",
+     "-6",
+     "-1"
+    ],
+    [
+     "-2",
+     "-6",
+     "1"
+    ],
+    [
+     "-2",
+     "6",
+     "-1"
+    ],
+    [
+     "-2",
+     "6",
+     "1"
+    ],
+    [
+     "2",
+     "-6",
+     "-1"
+    ],
+    [
+     "2",
+     "-6",
+     "1"
+    ],
+    [
+     "2",
+     "6",
+     "-1"
+    ],
+    [
+     "2",
+     "6",
+     "1"
+    ],
+    [
+     "-2",
+     "-1",
+     "-6"
+    ],
+    [
+     "-2",
+     "-1",
+     "6"
+    ],
+    [
+     "-2",
+     "1",
+     "-6"
+    ],
+    [
+     "-2",
+     "1",
+     "6"
+    ],
+    [
+     "2",
+     "-1",
+     "-6"
+    ],
+    [
+     "2",
+     "-1",
+     "6"
+    ],
+    [
+     "2",
+     "1",
+     "-6"
+    ],
+    [
+     "2",
+     "1",
+     "6"
+    ],
+    [
+     "-6",
+     "-2",
+     "-1"
+    ],
+    [
+     "-6",
+     "-2",
+     "1"
+    ],
+    [
+     "-6",
+     "2",
+     "-1"
+    ],
+    [
+     "-6",
+     "2",
+     "1"
+    ],
+    [
+     "6",
+     "-2",
+     "-1"
+    ],
+    [
+     "6",
+     "-2",
+     "1"
+    ],
+    [
+     "6",
+     "2",
+     "-1"
+    ],
+    [
+     "6",
+     "2",
+     "1"
+    ],
+    [
+     "-6",
+     "-1",
+     "-2"
+    ],
+    [
+     "-6",
+     "-1",
+     "2"
+    ],
+    [
+     "-6",
+     "1",
+     "-2"
+    ],
+    [
+     "-6",
+     "1",
+     "2"
+    ],
+    [
+     "6",
+     "-1",
+     "-2"
+    ],
+    [
+     "6",
+     "-1",
+     "2"
+    ],
+    [
+     "6",
+     "1",
+     "-2"
+    ],
+    [
+     "6",
+     "1",
+     "2"
+    ],
+    [
+     "-1",
+     "-2",
+     "-6"
+    ],
+    [
+     "-1",
+     "-2",
+     "6"
+    ],
+    [
+     "-1",
+     "2",
+     "-6"
+    ],
+    [
+     "-1",
+     "2",
+     "6"
+    ],
+    [
+     "1",
+     "-2",
+     "-6"
+    ],
+    [
+     "1",
+     "-2",
+     "6"
+    ],
+    [
+     "1",
+     "2",
+     "-6"
+    ],
+    [
+     "1",
+     "2",
+     "6"
+    ],
+    [
+     "-1",
+     "-6",
+     "-2"
+    ],
+    [
+     "-1",
+     "-6",
+     "2"
+    ],
+    [
+     "-1",
+     "6",
+     "-2"
+    ],
+    [
+     "-1",
+     "6",
+     "2"
+    ],
+    [
+     "1",
+     "-6",
+     "-2"
+    ],
+    [
+     "1",
+     "-6",
+     "2"
+    ],
+    [
+     "1",
+     "6",
+     "-2"
+    ],
+    [
+     "1",
+     "6",
+     "2"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-3-10",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 3,
+  "seed": 102309,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 61; x^4 + y^4 + z^4 = 1633; x^6 + y^6 + z^6 = 51481",
+  "answer": {
+   "solutions": [
+    [
+     "-3",
+     "-4",
+     "-6"
+    ],
+    [
+     "-3",
+     "-4",
+     "6"
+    ],
+    [
+     "-3",
+     "4",
+     "-6"
+    ],
+    [
+     "-3",
+     "4",
+     "6"
+    ],
+    [
+     "3",
+     "-4",
+     "-6"
+    ],
+    [
+     "3",
+     "-4",
+     "6"
+    ],
+    [
+     "3",
+     "4",
+     "-6"
+    ],
+    [
+     "3",
+     "4",
+     "6"
+    ],
+    [
+     "-3",
+     "-6",
+     "-4"
+    ],
+    [
+     "-3",
+     "-6",
+     "4"
+    ],
+    [
+     "-3",
+     "6",
+     "-4"
+    ],
+    [
+     "-3",
+     "6",
+     "4"
+    ],
+    [
+     "3",
+     "-6",
+     "-4"
+    ],
+    [
+     "3",
+     "-6",
+     "4"
+    ],
+    [
+     "3",
+     "6",
+     "-4"
+    ],
+    [
+     "3",
+     "6",
+     "4"
+    ],
+    [
+     "-4",
+     "-3",
+     "-6"
+    ],
+    [
+     "-4",
+     "-3",
+     "6"
+    ],
+    [
+     "-4",
+     "3",
+     "-6"
+    ],
+    [
+     "-4",
+     "3",
+     "6"
+    ],
+    [
+     "4",
+     "-3",
+     "-6"
+    ],
+    [
+     "4",
+     "-3",
+     "6"
+    ],
+    [
+     "4",
+     "3",
+     "-6"
+    ],
+    [
+     "4",
+     "3",
+     "6"
+    ],
+    [
+     "-4",
+     "-6",
+     "-3"
+    ],
+    [
+     "-4",
+     "-6",
+     "3"
+    ],
+    [
+     "-4",
+     "6",
+     "-3"
+    ],
+    [
+     "-4",
+     "6",
+     "3"
+    ],
+    [
+     "4",
+     "-6",
+     "-3"
+    ],
+    [
+     "4",
+     "-6",
+     "3"
+    ],
+    [
+     "4",
+     "6",
+     "-3"
+    ],
+    [
+     "4",
+     "6",
+     "3"
+    ],
+    [
+     "-6",
+     "-3",
+     "-4"
+    ],
+    [
+     "-6",
+     "-3",
+     "4"
+    ],
+    [
+     "-6",
+     "3",
+     "-4"
+    ],
+    [
+     "-6",
+     "3",
+     "4"
+    ],
+    [
+     "6",
+     "-3",
+     "-4"
+    ],
+    [
+     "6",
+     "-3",
+     "4"
+    ],
+    [
+     "6",
+     "3",
+     "-4"
+    ],
+    [
+     "6",
+     "3",
+     "4"
+    ],
+    [
+     "-6",
+     "-4",
+     "-3"
+    ],
+    [
+     "-6",
+     "-4",
+     "3"
+    ],
+    [
+     "-6",
+     "4",
+     "-3"
+    ],
+    [
+     "-6",
+     "4",
+     "3"
+    ],
+    [
+     "6",
+     "-4",
+     "-3"
+    ],
+    [
+     "6",
+     "-4",
+     "3"
+    ],
+    [
+     "6",
+     "4",
+     "-3"
+    ],
+    [
+     "6",
+     "4",
+     "3"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-3-11",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 3,
+  "seed": 102310,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 101; x^4 + y^4 + z^4 = 5393; x^6 + y^6 + z^6 = 308801",
+  "answer": {
+   "solutions": [
+    [
+     "-6",
+     "-8",
+     "-1"
+    ],
+    [
+     "-6",
+     "-8",
+     "1"
+    ],
+    [
+     "-6",
+     "8",
+     "-1"
+    ],
+    [
+     "-6",
+     "8",
+     "1"
+    ],
+    [
+     "6",
+     "-8",
+     "-1"
+    ],
+    [
+     "6",
+     "-8",
+     "1"
+    ],
+    [
+     "6",
+     "8",
+     "-1"
+    ],
+    [
+     "6",
+     "8",
+     "1"
+    ],
+    [
+     "-6",
+     "-1",
+     "-8"
+    ],
+    [
+     "-6",
+     "-1",
+     "8"
+    ],
+    [
+     "-6",
+     "1",
+     "-8"
+    ],
+    [
+     "-6",
+     "1",
+     "8"
+    ],
+    [
+     "6",
+     "-1",
+     "-8"
+    ],
+    [
+     "6",
+     "-1",
+     "8"
+    ],
+    [
+     "6",
+     "1",
+     "-8"
+    ],
+    [
+     "6",
+     "1",
+     "8"
+    ],
+    [
+     "-8",
+     "-6",
+     "-1"
+    ],
+    [
+     "-8",
+     "-6",
+     "1"
+    ],
+    [
+     "-8",
+     "6",
+     "-1"
+    ],
+    [
+     "-8",
+     "6",
+     "1"
+    ],
+    [
+     "8",
+     "-6",
+     "-1"
+    ],
+    [
+     "8",
+     "-6",
+     "1"
+    ],
+    [
+     "8",
+     "6",
+     "-1"
+    ],
+    [
+     "8",
+     "6",
+     "1"
+    ],
+    [
+     "-8",
+     "-1",
+     "-6"
+    ],
+    [
+     "-8",
+     "-1",
+     "6"
+    ],
+    [
+     "-8",
+     "1",
+     "-6"
+    ],
+    [
+     "-8",
+     "1",
+     "6"
+    ],
+    [
+     "8",
+     "-1",
+     "-6"
+    ],
+    [
+     "8",
+     "-1",
+     "6"
+    ],
+    [
+     "8",
+     "1",
+     "-6"
+    ],
+    [
+     "8",
+     "1",
+     "6"
+    ],
+    [
+     "-1",
+     "-6",
+     "-8"
+    ],
+    [
+     "-1",
+     "-6",
+     "8"
+    ],
+    [
+     "-1",
+     "6",
+     "-8"
+    ],
+    [
+     "-1",
+     "6",
+     "8"
+    ],
+    [
+     "1",
+     "-6",
+     "-8"
+    ],
+    [
+     "1",
+     "-6",
+     "8"
+    ],
+    [
+     "1",
+     "6",
+     "-8"
+    ],
+    [
+     "1",
+     "6",
+     "8"
+    ],
+    [
+     "-1",
+     "-8",
+     "-6"
+    ],
+    [
+     "-1",
+     "-8",
+     "6"
+    ],
+    [
+     "-1",
+     "8",
+     "-6"
+    ],
+    [
+     "-1",
+     "8",
+     "6"
+    ],
+    [
+     "1",
+     "-8",
+     "-6"
+    ],
+    [
+     "1",
+     "-8",
+     "6"
+    ],
+    [
+     "1",
+     "8",
+     "-6"
+    ],
+    [
+     "1",
+     "8",
+     "6"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
+ },
+ {
+  "id": "gen-triple-even-system-3-12",
+  "source": "generated",
+  "topic": "triple-even-system",
+  "level": 3,
+  "seed": 102311,
+  "op": "system",
+  "task": "x^2 + y^2 + z^2 = 59; x^4 + y^4 + z^4 = 2483; x^6 + y^6 + z^6 = 118379",
+  "answer": {
+   "solutions": [
+    [
+     "-1",
+     "-7",
+     "-3"
+    ],
+    [
+     "-1",
+     "-7",
+     "3"
+    ],
+    [
+     "-1",
+     "7",
+     "-3"
+    ],
+    [
+     "-1",
+     "7",
+     "3"
+    ],
+    [
+     "1",
+     "-7",
+     "-3"
+    ],
+    [
+     "1",
+     "-7",
+     "3"
+    ],
+    [
+     "1",
+     "7",
+     "-3"
+    ],
+    [
+     "1",
+     "7",
+     "3"
+    ],
+    [
+     "-1",
+     "-3",
+     "-7"
+    ],
+    [
+     "-1",
+     "-3",
+     "7"
+    ],
+    [
+     "-1",
+     "3",
+     "-7"
+    ],
+    [
+     "-1",
+     "3",
+     "7"
+    ],
+    [
+     "1",
+     "-3",
+     "-7"
+    ],
+    [
+     "1",
+     "-3",
+     "7"
+    ],
+    [
+     "1",
+     "3",
+     "-7"
+    ],
+    [
+     "1",
+     "3",
+     "7"
+    ],
+    [
+     "-7",
+     "-1",
+     "-3"
+    ],
+    [
+     "-7",
+     "-1",
+     "3"
+    ],
+    [
+     "-7",
+     "1",
+     "-3"
+    ],
+    [
+     "-7",
+     "1",
+     "3"
+    ],
+    [
+     "7",
+     "-1",
+     "-3"
+    ],
+    [
+     "7",
+     "-1",
+     "3"
+    ],
+    [
+     "7",
+     "1",
+     "-3"
+    ],
+    [
+     "7",
+     "1",
+     "3"
+    ],
+    [
+     "-7",
+     "-3",
+     "-1"
+    ],
+    [
+     "-7",
+     "-3",
+     "1"
+    ],
+    [
+     "-7",
+     "3",
+     "-1"
+    ],
+    [
+     "-7",
+     "3",
+     "1"
+    ],
+    [
+     "7",
+     "-3",
+     "-1"
+    ],
+    [
+     "7",
+     "-3",
+     "1"
+    ],
+    [
+     "7",
+     "3",
+     "-1"
+    ],
+    [
+     "7",
+     "3",
+     "1"
+    ],
+    [
+     "-3",
+     "-1",
+     "-7"
+    ],
+    [
+     "-3",
+     "-1",
+     "7"
+    ],
+    [
+     "-3",
+     "1",
+     "-7"
+    ],
+    [
+     "-3",
+     "1",
+     "7"
+    ],
+    [
+     "3",
+     "-1",
+     "-7"
+    ],
+    [
+     "3",
+     "-1",
+     "7"
+    ],
+    [
+     "3",
+     "1",
+     "-7"
+    ],
+    [
+     "3",
+     "1",
+     "7"
+    ],
+    [
+     "-3",
+     "-7",
+     "-1"
+    ],
+    [
+     "-3",
+     "-7",
+     "1"
+    ],
+    [
+     "-3",
+     "7",
+     "-1"
+    ],
+    [
+     "-3",
+     "7",
+     "1"
+    ],
+    [
+     "3",
+     "-7",
+     "-1"
+    ],
+    [
+     "3",
+     "-7",
+     "1"
+    ],
+    [
+     "3",
+     "7",
+     "-1"
+    ],
+    [
+     "3",
+     "7",
+     "1"
+    ]
+   ]
+  },
+  "vars": [
+   "x",
+   "y",
+   "z"
+  ]
  }
 ]

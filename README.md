@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 1072 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 1144 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -115,7 +115,7 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 220 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 238 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
 From a supported equation, inequality or system, **Try this problem in Check steps** opens a fresh attempt
@@ -332,6 +332,53 @@ Open [the cubic](https://legostin.github.io/stepcas/#m=check&lang=en&topic=tripl
 For `xy=2 and xz=3 and yz=6` there are only two triples. The sign of `x` fixes the signs
 of both `y` and `z`. After `x^2=2*3/6=1` write `x=±1` and start two cases.
 Inside `x=-1:` you can show `y=2/x=2/(-1)=-2` on one line. See [linked signs](https://legostin.github.io/stepcas/#m=check&lang=en&topic=triple-products-system-1&q=xy%3D2%20and%20xz%3D3%20and%20yz%3D6%0Ax%5E2%3D2*3%2F6%3D1%0Ax%3D%C2%B11%0A%0Ax%3D1%3A%0A%20%20y%3D2%2Fx%3D2%2F1%3D2%0A%20%20z%3D3%2Fx%3D3%2F1%3D3%0A%0Ax%3D-1%3A%0A%20%20y%3D2%2Fx%3D2%2F%28-1%29%3D-2%0A%20%20z%3D3%2Fx%3D3%2F%28-1%29%3D-3) and [два случая по знаку](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=triple-products-system-1&q=xy%3D2%20%D0%B8%20xz%3D3%20%D0%B8%20yz%3D6%0Ax%5E2%3D2*3%2F6%3D1%0Ax%3D%C2%B11%0A%0Ax%3D1%3A%0A%20%20y%3D2%2Fx%3D2%2F1%3D2%0A%20%20z%3D3%2Fx%3D3%2F1%3D3%0A%0Ax%3D-1%3A%0A%20%20y%3D2%2Fx%3D2%2F%28-1%29%3D-2%0A%20%20z%3D3%2Fx%3D3%2F%28-1%29%3D-3).
+
+**When the product has two possible values.** Write `p_k` for the sum of the three
+`k`th powers. Newton's identities turn the sum of sixth powers into a quadratic in the
+product `Q`. Both values solve that quadratic, but only one gives a cubic with three real
+roots. Under each heading, `D` now refers to the discriminant of that monic cubic.
+
+```text
+x+y+z=6 and x^2+y^2+z^2=14 and x^6+y^6+z^6=794
+S=6
+P=(S^2-14)/2=11
+p_2=S^2-2P=14
+p_3=S*p_2-P*S+3Q
+p_4=S*p_3-P*p_2+Q*S
+p_5=S*p_4-P*p_3+Q*p_2
+p_6=S*p_5-P*p_4+Q*p_3=794
+Q^2+168Q-1044=0
+D=168^2+4*1044=32400
+Q_1=(-168-180)/2=-174
+Q_2=(-168+180)/2=6
+
+Q=Q_1:
+  t^3-6t^2+11t+174=0
+  D=-874796<0
+  ∅
+
+Q=Q_2:
+  t^3-6t^2+11t-6=0
+  D=4>0
+  (t-1)(t-2)(t-3)=0
+  t_1=1, t_2=2, t_3=3
+  (1,2,3) or (1,3,2) or (2,1,3) or (2,3,1) or (3,1,2) or (3,2,1)
+```
+
+Try [the two discriminants](https://legostin.github.io/stepcas/#m=check&lang=en&topic=triple-high-system-2&q=x%2By%2Bz%3D6%20and%20x%5E2%2By%5E2%2Bz%5E2%3D14%20and%20x%5E6%2By%5E6%2Bz%5E6%3D794%0AS%3D6%0AP%3D%28S%5E2-14%29%2F2%3D11%0Ap_2%3DS%5E2-2P%3D14%0Ap_3%3DS*p_2-P*S%2B3Q%0Ap_4%3DS*p_3-P*p_2%2BQ*S%0Ap_5%3DS*p_4-P*p_3%2BQ*p_2%0Ap_6%3DS*p_5-P*p_4%2BQ*p_3%3D794%0AQ%5E2%2B168Q-1044%3D0%0AD%3D168%5E2%2B4*1044%3D32400%0AQ_1%3D%28-168-180%29%2F2%3D-174%0AQ_2%3D%28-168%2B180%29%2F2%3D6%0A%0AQ%3DQ_1%3A%0A%20%20t%5E3-6t%5E2%2B11t%2B174%3D0%0A%20%20D%3D-874796%3C0%0A%20%20%E2%88%85%0A%0AQ%3DQ_2%3A%0A%20%20t%5E3-6t%5E2%2B11t-6%3D0%0A%20%20D%3D4%3E0%0A%20%20%28t-1%29%28t-2%29%28t-3%29%3D0%0A%20%20t_1%3D1%2C%20t_2%3D2%2C%20t_3%3D3%0A%20%20%281%2C2%2C3%29%20or%20%281%2C3%2C2%29%20or%20%282%2C1%2C3%29%20or%20%282%2C3%2C1%29%20or%20%283%2C1%2C2%29%20or%20%283%2C2%2C1%29) or
+[два дискриминанта](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=triple-high-system-2&q=x%2By%2Bz%3D6%20%D0%B8%20x%5E2%2By%5E2%2Bz%5E2%3D14%20%D0%B8%20x%5E6%2By%5E6%2Bz%5E6%3D794%0AS%3D6%0AP%3D%28S%5E2-14%29%2F2%3D11%0Ap_2%3DS%5E2-2P%3D14%0Ap_3%3DS*p_2-P*S%2B3Q%0Ap_4%3DS*p_3-P*p_2%2BQ*S%0Ap_5%3DS*p_4-P*p_3%2BQ*p_2%0Ap_6%3DS*p_5-P*p_4%2BQ*p_3%3D794%0AQ%5E2%2B168Q-1044%3D0%0AD%3D168%5E2%2B4*1044%3D32400%0AQ_1%3D%28-168-180%29%2F2%3D-174%0AQ_2%3D%28-168%2B180%29%2F2%3D6%0A%0AQ%3DQ_1%3A%0A%20%20t%5E3-6t%5E2%2B11t%2B174%3D0%0A%20%20D%3D-874796%3C0%0A%20%20%E2%88%85%0A%0AQ%3DQ_2%3A%0A%20%20t%5E3-6t%5E2%2B11t-6%3D0%0A%20%20D%3D4%3E0%0A%20%20%28t-1%29%28t-2%29%28t-3%29%3D0%0A%20%20t_1%3D1%2C%20t_2%3D2%2C%20t_3%3D3%0A%20%20%281%2C2%2C3%29%20%D0%B8%D0%BB%D0%B8%20%281%2C3%2C2%29%20%D0%B8%D0%BB%D0%B8%20%282%2C1%2C3%29%20%D0%B8%D0%BB%D0%B8%20%282%2C3%2C1%29%20%D0%B8%D0%BB%D0%B8%20%283%2C1%2C2%29%20%D0%B8%D0%BB%D0%B8%20%283%2C2%2C1%29).
+Changing `-874796` to `-874797` keeps the sign right. The checker still catches
+the arithmetic error. [Find the wrong line](https://legostin.github.io/stepcas/#m=check&lang=en&topic=triple-high-system-2&q=x%2By%2Bz%3D6%20and%20x%5E2%2By%5E2%2Bz%5E2%3D14%20and%20x%5E6%2By%5E6%2Bz%5E6%3D794%0AS%3D6%0AP%3D%28S%5E2-14%29%2F2%3D11%0Ap_2%3DS%5E2-2P%3D14%0Ap_3%3DS*p_2-P*S%2B3Q%0Ap_4%3DS*p_3-P*p_2%2BQ*S%0Ap_5%3DS*p_4-P*p_3%2BQ*p_2%0Ap_6%3DS*p_5-P*p_4%2BQ*p_3%3D794%0AQ%5E2%2B168Q-1044%3D0%0AQ%3D6%20or%20Q%3D-174%0A%0AQ%3D-174%3A%0A%20%20t%5E3-6t%5E2%2B11t%2B174%3D0%0A%20%20D%3D-874797%3C0%0A%20%20%E2%88%85%0A%0AQ%3D6%3A%0A%20%20t%5E3-6t%5E2%2B11t-6%3D0%0A%20%20D%3D4%3E0%0A%20%20%28t-1%29%28t-2%29%28t-3%29%3D0%0A%20%20t_1%3D1%2C%20t_2%3D2%2C%20t_3%3D3%0A%20%20%281%2C2%2C3%29%20or%20%281%2C3%2C2%29%20or%20%282%2C1%2C3%29%20or%20%282%2C3%2C1%29%20or%20%283%2C1%2C2%29%20or%20%283%2C2%2C1%29) or
+[найдите ошибку](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=triple-high-system-2&q=x%2By%2Bz%3D6%20%D0%B8%20x%5E2%2By%5E2%2Bz%5E2%3D14%20%D0%B8%20x%5E6%2By%5E6%2Bz%5E6%3D794%0AS%3D6%0AP%3D%28S%5E2-14%29%2F2%3D11%0Ap_2%3DS%5E2-2P%3D14%0Ap_3%3DS*p_2-P*S%2B3Q%0Ap_4%3DS*p_3-P*p_2%2BQ*S%0Ap_5%3DS*p_4-P*p_3%2BQ*p_2%0Ap_6%3DS*p_5-P*p_4%2BQ*p_3%3D794%0AQ%5E2%2B168Q-1044%3D0%0AQ%3D6%20%D0%B8%D0%BB%D0%B8%20Q%3D-174%0A%0AQ%3D-174%3A%0A%20%20t%5E3-6t%5E2%2B11t%2B174%3D0%0A%20%20D%3D-874797%3C0%0A%20%20%E2%88%85%0A%0AQ%3D6%3A%0A%20%20t%5E3-6t%5E2%2B11t-6%3D0%0A%20%20D%3D4%3E0%0A%20%20%28t-1%29%28t-2%29%28t-3%29%3D0%0A%20%20t_1%3D1%2C%20t_2%3D2%2C%20t_3%3D3%0A%20%20%281%2C2%2C3%29%20%D0%B8%D0%BB%D0%B8%20%281%2C3%2C2%29%20%D0%B8%D0%BB%D0%B8%20%282%2C1%2C3%29%20%D0%B8%D0%BB%D0%B8%20%282%2C3%2C1%29%20%D0%B8%D0%BB%D0%B8%20%283%2C1%2C2%29%20%D0%B8%D0%BB%D0%B8%20%283%2C2%2C1%29).
+
+When every exponent is even, the roots of the cubic can be the three **squares**.
+For squares `1, 4, 9` there are six orders, each with eight choices of signs.
+An answer like `x=±1 and y=±2 and z=±3` covers just one of the six orders.
+Explore [all 48 triples](https://legostin.github.io/stepcas/#m=check&lang=en&topic=triple-even-system-3&q=x%5E2%2By%5E2%2Bz%5E2%3D14%20and%20x%5E4%2By%5E4%2Bz%5E4%3D98%20and%20x%5E6%2By%5E6%2Bz%5E6%3D794%0AS%3Dx%5E2%2By%5E2%2Bz%5E2%3D14%0AP%3D%28S%5E2-98%29%2F2%3D49%0AQ%3D%28794-S%5E3%2B3SP%29%2F3%3D36%0At%5E3-S*t%5E2%2BP*t-Q%3D0%0A%28t-1%29%28t-4%29%28t-9%29%3D0%0At_1%3D1%2C%20t_2%3D4%2C%20t_3%3D9%0A%28x%3D%C2%B11%20and%20y%3D%C2%B12%20and%20z%3D%C2%B13%29%20or%20%28x%3D%C2%B11%20and%20y%3D%C2%B13%20and%20z%3D%C2%B12%29%20or%20%28x%3D%C2%B12%20and%20y%3D%C2%B11%20and%20z%3D%C2%B13%29%20or%20%28x%3D%C2%B12%20and%20y%3D%C2%B13%20and%20z%3D%C2%B11%29%20or%20%28x%3D%C2%B13%20and%20y%3D%C2%B11%20and%20z%3D%C2%B12%29%20or%20%28x%3D%C2%B13%20and%20y%3D%C2%B12%20and%20z%3D%C2%B11%29) or
+[все 48 троек](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=triple-even-system-3&q=x%5E2%2By%5E2%2Bz%5E2%3D14%20%D0%B8%20x%5E4%2By%5E4%2Bz%5E4%3D98%20%D0%B8%20x%5E6%2By%5E6%2Bz%5E6%3D794%0AS%3Dx%5E2%2By%5E2%2Bz%5E2%3D14%0AP%3D%28S%5E2-98%29%2F2%3D49%0AQ%3D%28794-S%5E3%2B3SP%29%2F3%3D36%0At%5E3-S*t%5E2%2BP*t-Q%3D0%0A%28t-1%29%28t-4%29%28t-9%29%3D0%0At_1%3D1%2C%20t_2%3D4%2C%20t_3%3D9%0A%28x%3D%C2%B11%20%D0%B8%20y%3D%C2%B12%20%D0%B8%20z%3D%C2%B13%29%20%D0%B8%D0%BB%D0%B8%20%28x%3D%C2%B11%20%D0%B8%20y%3D%C2%B13%20%D0%B8%20z%3D%C2%B12%29%20%D0%B8%D0%BB%D0%B8%20%28x%3D%C2%B12%20%D0%B8%20y%3D%C2%B11%20%D0%B8%20z%3D%C2%B13%29%20%D0%B8%D0%BB%D0%B8%20%28x%3D%C2%B12%20%D0%B8%20y%3D%C2%B13%20%D0%B8%20z%3D%C2%B11%29%20%D0%B8%D0%BB%D0%B8%20%28x%3D%C2%B13%20%D0%B8%20y%3D%C2%B11%20%D0%B8%20z%3D%C2%B12%29%20%D0%B8%D0%BB%D0%B8%20%28x%3D%C2%B13%20%D0%B8%20y%3D%C2%B12%20%D0%B8%20z%3D%C2%B11%29).
+For a system linear in `xy`, `xz` and `yz`, the other two signs instead follow from
+the first. See [recover the products](https://legostin.github.io/stepcas/#m=check&lang=en&topic=triple-coupled-system-1&q=xy%2Byz%3D8%20and%20xy%2Bxz%3D5%20and%20xz%2Byz%3D9%0Au%3Dxy%0Av%3Dxz%0Aw%3Dyz%0Au%2Bw%3D8%0Au%2Bv%3D5%0Av%2Bw%3D9%0Axy%3D%288%2B5-9%29%2F2%3D2%0Axz%3D5-2%3D3%0Ayz%3D8-2%3D6%0Ax%5E2%3Du*v%2Fw%3D2*3%2F6%3D1%0Ax%3D%C2%B11%0A%0Ax%3D1%3A%0A%20%20y%3D2%2Fx%3D2%0A%20%20z%3D3%2Fx%3D3%0Ax%3D-1%3A%0A%20%20y%3D2%2Fx%3D-2%0A%20%20z%3D3%2Fx%3D-3) or
+[как восстановить произведения](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=triple-coupled-system-1&q=xy%2Byz%3D8%20%D0%B8%20xy%2Bxz%3D5%20%D0%B8%20xz%2Byz%3D9%0Au%3Dxy%0Av%3Dxz%0Aw%3Dyz%0Au%2Bw%3D8%0Au%2Bv%3D5%0Av%2Bw%3D9%0Axy%3D%288%2B5-9%29%2F2%3D2%0Axz%3D5-2%3D3%0Ayz%3D8-2%3D6%0Ax%5E2%3Du*v%2Fw%3D2*3%2F6%3D1%0Ax%3D%C2%B11%0A%0Ax%3D1%3A%0A%20%20y%3D2%2Fx%3D2%0A%20%20z%3D3%2Fx%3D3%0Ax%3D-1%3A%0A%20%20y%3D2%2Fx%3D-2%0A%20%20z%3D3%2Fx%3D-3).
 
 **Checking the discriminant.** You can show the intermediate arithmetic. If you change `25-24`
 to `25-22`, the checker flags line 3 and shows where the two sides disagree. In that step
@@ -1125,7 +1172,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-There are 96 families of exam-style tasks. The generators construct the expected answers independently
+There are 102 families of exam-style tasks. The generators construct the expected answers independently
 of the solver. The same seed gives the same task with a given generator version.
 
 ```js
@@ -1165,7 +1212,7 @@ with SymPy and flags cases it cannot verify. The benchmark uses numeric toleranc
 including system answers. Separate tests check exact signs, equivalence and case coverage.
 The [report](bench/REPORT.md) measures this corpus only.
 
-The 3468 generated cases include 3456 reproducible tasks and 12 earlier power exercises preserved
+The 3684 generated cases include 3672 reproducible tasks and 12 earlier power exercises preserved
 in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
 writing files. This check is part of `npm run check`.
 
@@ -1179,10 +1226,13 @@ SymPy derives inverse maps from the first equation, solves the polynomial system
 and checks every pair against the original equations. Run `node --test test/coordinates.test.cjs`
 to check 1800 additional seed and level combinations in both languages.
 
-To recompute the 252 generated three-variable systems, run
+To recompute the 468 generated three-variable systems, run
 `node bench/prep-verify.mjs && python3 bench/verify.py --prefix gen-triple- --all`.
 SymPy solves the polynomial systems independently. An extra equation rules out poles in
-rational systems. Run `node --test test/triples.test.cjs` to test 1260 combinations of family,
+rational systems. For the higher powers and sign cases, the verifier reduces the squared
+product of pairwise differences modulo the original equations using a Gröbner basis.
+A negative value rules out a real triple. The verifier checks the remaining points by
+exact substitution. Run `node --test test/triples.test.cjs` to test 2340 combinations of family,
 level and seed, including exact substitution and copying answers back into the checker in
 both languages.
 
@@ -1252,7 +1302,7 @@ It checks each quadrant separately and excludes the original poles.
 | ОГЭ | 54 | 100% | 0 | 100% |
 | ЕНТ | 67 | 100% | 0 | 100% |
 | First-year course | 190 | 100% | 0 | 100% |
-| Generated | 3468 | 100% | 0 | 100% |
+| Generated | 3684 | 100% | 0 | 100% |
 
 A wrong answer counts against the engine. A refusal only counts as unsolved. Separate tests check
 the printed solutions, including whether the checker accepts the solver's own answers.
@@ -1264,16 +1314,16 @@ The suite checks each transition, the first issue line and whether a derivation 
 It includes a wrong intermediate step followed by the right answer, a missing case and a squaring
 step that needs a later check. The expected verdicts are specified independently of the solver.
 
-Run `node --test test/systemanswers.test.cjs` for a separate test of the 972 generated
+Run `node --test test/systemanswers.test.cjs` for a separate test of the 1188 generated
 systems. It submits each answer key in English and Russian, adds an extra point, then
 starts from the key again and removes one solution. Removing the only solution leaves
-`∅`. Across 1944 complete and 3888 altered answers, the test checks the verdict, the
+`∅`. Across 2376 complete and 4752 altered answers, the test checks the verdict, the
 line number of each error and the coordinates reported as lost or added.
 
-On the same 446 synthetic templates with eight choices of constants in two languages,
-[the previous version](https://github.com/legostin/stepcas/commit/fea4be7999946419aee2b14032a1eea59b1019c5)
-matched 6432 of 7136 submissions. The current checker matches all 7136, grades all 33616 transitions
-as labelled and locates the first error in all 3936 incorrect submissions.
+On the same 489 synthetic templates with eight choices of constants in two languages,
+[the previous version](https://github.com/legostin/stepcas/commit/30b3c7456afa2a60d0e3018d7d30adf2db568f87)
+matched 7136 of 7824 submissions. The current checker matches all 7824, grades all 36848 transitions
+as labelled and locates the first error in all 4320 incorrect submissions.
 The templates share structure across constants and languages. Classroom accuracy
 and performance relative to other checkers remain unmeasured.
 
@@ -1288,7 +1338,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 4011 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 4227 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 

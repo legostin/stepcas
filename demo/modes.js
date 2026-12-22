@@ -150,6 +150,12 @@ export const MODES = [
             'triple-spheres-system',
             'triple-plane-system',
             'triple-domain-system',
+            'triple-high-system',
+            'triple-identities-system',
+            'triple-coupled-system',
+            'triple-mixed-system',
+            'triple-signs-system',
+            'triple-even-system',
         ],
     },
     {

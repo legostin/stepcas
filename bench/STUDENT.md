@@ -2,7 +2,7 @@
 
 Run `npm run bench:student` to grade the suite. Regenerate this file with `npm run bench:student -- --write`.
 
-The suite uses 446 hand-labelled templates, eight choices of constants per template and both English and Russian input.
+The suite uses 489 hand-labelled templates, eight choices of constants per template and both English and Russian input.
 These are synthetic submissions. Translations and parameter variations share mathematical structure.
 The results measure regression coverage on these examples. They do not estimate accuracy on classroom work.
 
@@ -92,8 +92,13 @@ The results measure regression coverage on these examples. They do not estimate 
 | Three independent signs | 96/96 | 96/96 | 320/320 | 48/48 |
 | Three spheres | 48/48 | 48/48 | 144/144 | 32/32 |
 | Denominators in three variables | 64/64 | 64/64 | 128/128 | 48/48 |
+| Newton sums through degree eight | 256/256 | 256/256 | 1328/1328 | 160/160 |
+| Symmetric polynomials and reciprocals | 128/128 | 128/128 | 352/352 | 64/64 |
+| Cases for the cubic coefficients | 96/96 | 96/96 | 336/336 | 48/48 |
+| Three coupled products | 112/112 | 112/112 | 752/752 | 48/48 |
+| Orders of three squares | 96/96 | 96/96 | 464/464 | 64/64 |
 | Unsupported work | 16/16 | 16/16 | 16/16 | — |
-| **Total** | 7136/7136 | 7136/7136 | 33616/33616 | 3936/3936 |
+| **Total** | 7824/7824 | 7824/7824 | 36848/36848 | 4320/4320 |
 
 - A full match requires every step, the final verdict and the first issue line to agree with the labels.
 - The final verdict includes validity and whether the solution is complete. A valid intermediate result can still need work.

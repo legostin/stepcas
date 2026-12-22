@@ -37,10 +37,11 @@ function resolve(n, scope) {
 function source(row, ctx, scope, part) {
     if (!row || row.kind || row.definition || row.auxiliary) return null;
     if (row.quadratic && (!part || row.quadratic.part === part)) return row.quadratic;
-    if (row.powerClaim && !part) {
-        const [v] = freeVars(row.powerClaim);
-        const co = coefficients(row.powerClaim, v);
-        return co && { ...co, v, op: '=', power: true, constants: {}, assigned: {} };
+    const auxiliary = row.powerClaim ?? row.coefficientEquation;
+    if (auxiliary && !part) {
+        const [v] = freeVars(auxiliary);
+        const co = coefficients(auxiliary, v);
+        return co && { ...co, v, op: '=', power: !!row.powerClaim, coefficient: !!row.coefficientEquation, constants: {}, assigned: {} };
     }
     let target = row;
     if (row.system) {
@@ -154,6 +155,7 @@ function checkClaim(n, q, scope) {
         const chosen = valid[tests.indexOf(true)];
         for (const item of items) if (item.type === 'sym' && q.keys.includes(item.name)) q.assigned[item.name] = chosen[item.name];
         q.all = q.roots.length === 1 || q.keys.every((k) => q.assigned[k]);
+        if (q.coefficient && q.all) return { kind: 'correct', code: 'indexed-root', feedback: msg('solve.triples.testCandidates') };
         return success('indexed-root', !q.all ? 'next' : q.op !== '=' ? 'interval' : q.part || q.power ? 'pairs' : scope.names?.[q.v] ? 'restore' : 'roots');
     }
     if (!delta && ops.some((op) => op !== '=')) return null;
