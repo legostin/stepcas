@@ -193,9 +193,10 @@ function exampleFields(f, id = state.mode) {
                 .replaceAll(' or ', ' или ')
                 .replaceAll(' and ', ' и ')
                 .replaceAll('let ', 'пусть ')
+                .replaceAll('tangent(', 'касательная(')
                 .replace(/^([ \t]*)Domain:/gim, '$1ОДЗ:'),
         };
-    if (id === 'check') return { ...f, q: f.q.replace(/^([ \t]*)ОДЗ[:：]/gim, '$1Domain:') };
+    if (id === 'check') return { ...f, q: f.q.replaceAll('касательная(', 'tangent(').replace(/^([ \t]*)ОДЗ[:：]/gim, '$1Domain:') };
     return { ...f };
 }
 

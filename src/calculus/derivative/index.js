@@ -14,4 +14,5 @@
 // derivative (the numeric check and the public API).
 export { quickDerivative } from './quick.js';
 export { niceForm, ratFunctionOf } from './clean.js';
-export { derivative, derivativeN, derivativeOf, gradientOf, partialDerivative, tangentLine } from './derivative.js';
+export { derivative, derivativeAt, derivativeN, derivativeOf, gradientOf, partialDerivative, tangentLine } from './derivative.js';
+export { derivativeWork } from './work.js';

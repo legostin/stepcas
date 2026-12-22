@@ -25,10 +25,13 @@ import {
     solveSystem2 as solveSystem20,
     solveSystem3 as solveSystem30,
     checkRoot as checkRoot0,
+    checkSolution as checkSolution0,
 } from './solve/index.js';
 import { solveWithParameter as solveWithParameter0 } from './problems/parameter.js';
 import {
     derivative as derivative0,
+    derivativeAt as derivativeAt0,
+    derivativeWork,
     partialDerivative as partialDerivative0,
     derivativeN as derivativeN0,
     gradientOf as gradientOf0,
@@ -174,6 +177,11 @@ const derivativeSpec = (opts) => ({ opts, ok: (r) => !!r.result, kind: () => 'de
  * @type {(f: Input, v?: string, opts?: Options & {simplify?: boolean}) => Result<'derivative', {result: Node}>}
  */
 export const derivative = solver(derivative0, derivativeSpec(2));
+/**
+ * Evaluate the first derivative at a point of the original function.
+ * @type {(f: Input, v: string, a: Input | number, opts?: Options) => Result<'derivative', {result: Node, at: Node, derivative: Node}>}
+ */
+export const derivativeAt = solver(derivativeAt0, derivativeSpec(3));
 /**
  * A partial derivative.
  * @type {(f: Input, v?: string, opts?: Options) => Result<'derivative', {result: Node}>}
@@ -350,4 +358,7 @@ export const simplifySteps = solver(simplifySteps0, expressionSpec);
  * @typedef {import('./solve/index.js').SolutionCheck} SolutionCheck
  * @typedef {import('./solve/index.js').CheckOptions} CheckOptions
  */
-export { checkStep, checkSolution } from './solve/index.js';
+/** @type {(input: string | readonly Input[], opts?: CheckOptions) => SolutionCheck} */
+export const checkSolution = (input, opts) => checkSolution0(input, opts, derivativeWork);
+/** @type {(before: Input, after: Input, opts?: CheckOptions) => SolutionCheck} */
+export const checkStep = (before, after, opts) => checkSolution([before, after], opts);

@@ -1,5 +1,6 @@
 // solve/arcwork — read indexed intervals and compare their full periodic solution sets.
-import { add, freeVars, rel, substitute, sym } from '../core/ast.js';
+import { add, fn, freeVars, num, rel, substitute, sym } from '../core/ast.js';
+import { collectConds } from './domain.js';
 import { parse } from '../core/parse.js';
 import { eachLanguage, inLanguage, msg, notation } from '../i18n/index.js';
 import { arcs, arcAnswer, arcDifference, asArcs, combineArcs, constantArcs, offset, selectArcs } from './arcs.js';
@@ -156,6 +157,22 @@ export function expressionDomain(main, guards, v) {
     if (freeVars(main).length) rows.push(periodicInequality(rel('=', main, main), v)?.cycle);
     const domain = combineArcs(rows, 'and');
     return domain && !domain.set.isEmpty() ? domain : null;
+}
+
+// Strict periodic restrictions define an open set. Include nested guards,
+// e.g. cos(x)>0 for ln(cos(x)) as well as cos(x)!=0 for its derivative.
+export function openPeriodicDomain(node, v) {
+    const conditions = collectConds(node, v);
+    if (!conditions.length || conditions.some((c) => c.kind === 'ge0')) return null;
+    return (
+        combineArcs(
+            conditions.map(({ kind, expr }) => {
+                const value = kind === 'cos' || kind === 'sin' ? fn(kind, expr) : expr;
+                return periodicInequality(rel(kind === 'gt0' ? '>' : '!=', value, num(0)), v)?.cycle;
+            }),
+            'and',
+        ) ?? null
+    );
 }
 
 export function compareTrigExpressions(a, b, v) {

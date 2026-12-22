@@ -121,10 +121,22 @@ export function runTask(t) {
             return { status: eq ? 'correct' : 'wrong', got: text(n), steps: r ? r.steps.filter((st) => !st.final).length - 1 : 0 };
         }
         case 'diff': {
-            const r = E.derivative(t.task, v, { steps: true });
+            const opts = { steps: true };
+            const r =
+                t.kind === 'tangent'
+                    ? E.tangentLine(t.task, v, t.at, opts)
+                    : t.kind === 'slope'
+                      ? E.derivativeAt(t.task, v, t.at, opts)
+                      : t.kind === 'partial'
+                        ? E.partialDerivative(t.task, v, opts)
+                        : t.order
+                          ? E.derivativeN(t.task, v, t.order, opts)
+                          : E.derivative(t.task, v, opts);
+            if (!r.ok) return { status: 'refused', note: r.reason?.en };
+            const result = r.line ?? r.result;
             return {
-                status: sameFunction(r.result, t.answer.expr, E.freeVars(P(t.task)).length > 1 ? E.freeVars(P(t.task)) : [v]) ? 'correct' : 'wrong',
-                got: text(r.result),
+                status: sameFunction(result, t.answer.expr, E.freeVars(P(t.task)).length > 1 ? E.freeVars(P(t.task)) : [v]) ? 'correct' : 'wrong',
+                got: text(result),
                 steps: stepsOf(r),
             };
         }

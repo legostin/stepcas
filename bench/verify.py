@@ -1118,7 +1118,16 @@ def check(t):
         d = simplify(ev(t['task']) - ev(ans['expr']))
         return ('ok', None) if d == 0 else ('MISMATCH', str(d))
     if op == 'diff':
-        d = simplify(diff(ev(t['task']), v) - ev(ans['expr']))
+        f = ev(t['task'])
+        derivative = diff(f, v, t.get('order', 1))
+        if t.get('kind') in ('slope', 'tangent'):
+            a = ev(t['at'])
+            derivative = derivative.subs(v, a)
+            if t['kind'] == 'tangent':
+                derivative = f.subs(v, a) + derivative * (v - a)
+        d = simplify(derivative - ev(ans['expr']))
+        if t['id'].startswith('gen-diff-'):
+            return ('ok', None) if d == 0 else ('MISMATCH', str(d)[:120])
         if d == 0:
             return 'ok', None
         pts = [0.37, 1.3, 2.1, -0.7, 3.3]

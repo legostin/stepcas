@@ -1,8 +1,11 @@
 // calculus/derivative/derivative — the public API (derivative, partial and higher derivatives, gradient, tangent line) with
 // the numeric check against central differences.
 
+import { toTex } from '../../core/print.js';
+import { domainSet } from '../../solve/index.js';
+import { absoluteSlopes, formulaDomain, interior, realSlope, smoothAbsolute } from './proof.js';
 import { rng } from '../../core/random.js';
-import { freeVars, toNode, substitute, sym, neg } from '../../core/ast.js';
+import { freeVars, nodeSome, toNode, substitute, sym, neg } from '../../core/ast.js';
 import { evaluate } from '../../core/evaluate.js';
 import { step } from '../../core/steps.js';
 import { MathError } from '../../core/rational.js';
@@ -139,6 +142,19 @@ export function derivative(node, v = 'x', opts = {}) {
         result = niceForm(fast, v);
         verified = agree(result, fast, v, { tol: 1e-8 }).ok !== false;
     }
+    const smooth = opts.simplify === false ? null : smoothAbsolute(node, v);
+    if (smooth) {
+        result = smooth;
+        if (wantSteps)
+            steps.push(
+                step({
+                    title: msg('calculus.derivative.derivative.joinTitle'),
+                    text: msg('calculus.derivative.derivative.joinReason'),
+                    rule: 'smooth-join',
+                    tex: eachLanguage((l) => primeTex(v, 1, partial) + ' = ' + calcTex(result, l)),
+                }),
+            );
+    }
     if (numericCheck(node, result, v) === false) verified = false;
     const tex = eachLanguage((L) => `${primeTex(v, 1, partial)} = ${calcTex(result, L)}`);
     if (wantSteps) steps.push(step({ title: msg('calculus.derivative.derivative.answer'), tex: tex, rule: 'answer', final: true }));
@@ -224,34 +240,89 @@ export function gradientOf(node, vars = null, opts = {}) {
     return { result, components, vars: vs, steps, tex };
 }
 
-/**
- * Tangent to y = f(v) at v = a (number, string or node): {k, b (nodes), point: {x, y}, line (node), tex, steps}.
- * Throws MathError 'undefined' when f(a) is not defined and 'no-derivative' when f'(a) is not finite.
- */
-export function tangentLine(node, v = 'x', a = 0, opts = {}) {
+function pointData(node, v, a, opts) {
     node = asNode(node);
     checkExpr(node);
     const A = typeof a === 'string' ? parse(a) : toNode(a);
     const noF = () => new MathError(msg('calculus.derivative.derivative.function_is_not_defined_at_this'), null, null, 'undefined');
+    if (freeVars(A).length || !formulaDomain(A, v)?.isAll()) throw noF();
+    if (nodeSome(node, (n) => n.type === 'fn' && ['sign', 'floor', 'ceil'].includes(n.name)))
+        throw new MathError(msg('calculus.derivative.work.domain'), null, null, 'unsupported');
+    const source = domainSet(node, v) ?? formulaDomain(node, v);
+    if (source && !source.contains(A)) throw noF();
     let fa;
     try {
         fa = simplify(substitute(node, { [v]: A }));
     } catch {
         throw noF();
     }
-    const others = freeVars(node).filter((w) => w !== v);
-    const env = Object.fromEntries(others.map((w) => [w, 1.3]));
-    if (!Number.isFinite(evaluate(fa, env))) throw noF();
+    if (!freeVars(fa).length && !Number.isFinite(evaluate(fa, {}))) throw noF();
+    if (freeVars(node).some((x) => x !== v) && !formulaDomain(node, v)?.isAll())
+        throw new MathError(msg('calculus.derivative.work.domain'), null, null, 'unsupported');
     const d = derivative(node, v, { steps: !!opts.steps });
-    let k = null;
+    const raw = realSlope(node, v);
+    let k;
     try {
-        k = simplify(substitute(quickDerivative(node, v), { [v]: A }));
+        k = simplify(substitute(raw, { [v]: A }));
     } catch {
         k = null;
     }
-    if (!k || !Number.isFinite(evaluate(k, env))) {
+    const slopes = domainSet(raw, v) ?? formulaDomain(raw, v);
+    const endpoint = source && !interior(source).contains(A);
+    if (!k || (!freeVars(k).length && !Number.isFinite(evaluate(k, {}))) || endpoint || (slopes && !slopes.contains(A))) {
+        const sides = endpoint ? null : absoluteSlopes(node, v, A);
+        if (sides?.same) return { A, fa, k: sides.left, d, sides };
         throw new MathError(msg('calculus.derivative.derivative.function_has_no_finite_derivative_here'), null, null, 'no-derivative');
     }
+    return { A, fa, k, d };
+}
+
+function sidesStep(A, sides) {
+    return step({
+        title: msg('calculus.derivative.derivative.joinTitle'),
+        text: msg('calculus.derivative.derivative.sidesReason'),
+        rule: 'one-sided',
+        tex: eachLanguage(
+            (l) => "f'_{-}(" + calcTex(A, l) + ')=' + calcTex(sides.left, l) + ",\\qquad f'_{+}(" + calcTex(A, l) + ')=' + calcTex(sides.right, l),
+        ),
+    });
+}
+
+/** Substitute into the derivative only after checking the original function. */
+export function derivativeAt(node, v = 'x', a = 0, opts = {}) {
+    const { A, k, d, sides } = pointData(node, v, a, opts);
+    const steps = d.steps.filter((s) => !s.final);
+    const tex = eachLanguage((l) => "f'(" + calcTex(A, l) + ') = ' + calcTex(k, l));
+    if (opts.steps) {
+        steps.push(
+            step({
+                title: msg('calculus.derivative.derivative.derivative'),
+                tex: d.tex,
+                rule: 'derivative',
+            }),
+        );
+        const value = substitute(d.result, { [v]: A });
+        steps.push(
+            sides
+                ? sidesStep(A, sides)
+                : step({
+                      title: msg('calculus.derivative.derivative.slope'),
+                      text: msg('calculus.derivative.derivative.substitute_point_into_derivative_this_is'),
+                      tex: eachLanguage((l) => "f'(" + calcTex(A, l) + ') = ' + toTex(value, { lang: l })),
+                      rule: 'substitute-point',
+                  }),
+        );
+        steps.push(step({ title: msg('calculus.derivative.derivative.answer'), tex, rule: 'answer', final: true }));
+    }
+    return { result: k, at: A, derivative: d.result, verified: d.verified, steps, tex };
+}
+
+/**
+ * Tangent to y = f(v) at v = a (number, string or node): {k, b (nodes), point: {x, y}, line (node), tex, steps}.
+ * Throws MathError 'undefined' when f(a) is not defined and 'no-derivative' when f'(a) is not finite.
+ */
+export function tangentLine(node, v = 'x', a = 0, opts = {}) {
+    const { A, fa, k, d, sides } = pointData(node, v, a, opts);
     const C = canonContext();
     const X = sym(v);
     const b = C.add([fa, C.mul([NM1, k, A])]);
@@ -285,11 +356,14 @@ export function tangentLine(node, v = 'x', a = 0, opts = {}) {
                 sub: d.steps.filter((s) => s.rule !== 'start' && s.rule !== 'answer'),
             }),
         );
+        if (sides) steps.push(sidesStep(A, sides));
         steps.push(
             step({
                 title: msg('calculus.derivative.derivative.slope'),
                 tex: eachLanguage((L) => `k = f'(${at(L)}) = ${calcTex(k, L)}`),
-                text: msg('calculus.derivative.derivative.substitute_point_into_derivative_this_is'),
+                text: sides
+                    ? msg('calculus.derivative.derivative.slopeAtJoin')
+                    : msg('calculus.derivative.derivative.substitute_point_into_derivative_this_is'),
                 rule: 'slope',
             }),
         );

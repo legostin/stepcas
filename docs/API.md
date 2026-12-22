@@ -894,6 +894,32 @@ string or an array of strings and AST nodes. The first nonblank line is the prob
 but count toward the one-based line numbers. Options include `v` (otherwise inferred), `lang` for parsing and
 `steps: false` to omit the display steps. Use `localize(result, lang)` to render messages.
 
+<a id="checking-derivatives"></a>
+**Checking derivatives** uses the same result structure. Pass a string or an array of text lines.
+See [worked examples](../README.md#checking-derivatives-and-tangents).
+
+- Start with `f(x)=...`, `g(t)=...`, `h(x)=...` or `d/dx(...)`. The shorthand `y=...`
+  requires a subsequent `y'` or `dy/dx` to distinguish it from an algebra problem.
+- Use `f(x)=...; f''(x)` through `f''''(x)` for higher orders. A first derivative alone
+  keeps `complete` false for a higher-order task. Unicode primes are accepted.
+- For a first partial derivative, list two to four variables in `f(x,y)=...; df/dy`.
+  Use `df/dy` or `∂f/∂y`. Other declared variables remain constant. The checker handles
+  multivariable polynomials and supported entire compositions such as `xy*e^(2z)`.
+- Use `f(x)=...; f'(3)` for a slope. Use `tangent(3)` or `касательная(3)` after
+  the separator for the tangent. Intermediate `f(3)`, `k`, and `b` values are checked.
+  Finish with `y=...` or `y-9=...`. Point tasks require a first derivative.
+- Name parts using `u=...` and `v=...`. Check them with `u'` and `v'`, apply rules
+  like `f'=u'v+uv'`, then continue with `=...`. Every equality must hold.
+  A rule containing unresolved derivatives can be valid with `complete: false`.
+  A bad intermediate step keeps its original line number after a later correction.
+- Domain statements such as `D(f)=[0;+inf)` and `D(f')=(0;+inf)` must match
+  the corresponding domains. The formula must hold at every required point.
+  The checker retains exclusions from the original function even after cancellation.
+  It checks ordinary two-sided derivatives. Piecewise functions, arbitrary periodic
+  domains and mixed partial derivatives are outside its current scope.
+  Unresolved identities return `unsupported`. A domain error in the task itself
+  is distinguished from an incorrect substitution in the student's work.
+
 For **variable bases**, a domain line can precede the calculation in an equation
 or inequality. For example, write `Domain: x>0 and x!=1` or `ОДЗ: x>0 и x!=1` for
 `log_x(4)<=2`. The cases `0<x<1:` and `x>1:` each scope their indented steps.
@@ -1383,9 +1409,13 @@ exact.
 - `quickDerivative(node, v)` — canonical derivative without steps (fast; used for checks, L'Hôpital,
   Taylor). `ratFunctionOf(node, v)` → `{num: Poly, den: Poly}` reduced, or null.
 - `partialDerivative(f, v)` (∂ notation), `derivativeN(f, v, n)` → `{result, list, steps, tex}`
-  (`f'''(x)`, `f^{(4)}(x)`), `gradientOf(f, vars?)` → `{result: list, components, tex}`,
-  `tangentLine(f, v, a)` → `{k, b, point, line, tex: 'y = 2x - 1', steps}` (throws `undefined` /
-  `no-derivative`).
+  (`f'''(x)`, `f^{(4)}(x)`), `gradientOf(f, vars?)` → `{result: list, components, tex}`.
+- `derivativeAt(f, v, a, opts?)` returns `{kind: 'derivative', result, at, derivative, steps, tex, …}`.
+  The result is the slope and `derivative` is the symbolic formula. The point may be a number,
+  expression string or node. For example, `derivativeAt('sin(x)', 'x', 'pi')` gives −1.
+- `tangentLine(f, v, a, opts?)` returns `{kind: 'line', k, b, point, line, tex, steps, …}`.
+  Both point solvers check the original function before substitution. A missing point can give
+  `{ok: false, code: 'undefined'}`, a corner or endpoint `{ok: false, code: 'no-derivative'}`.
 
 ### calculus/integral — integrals
 
@@ -1627,7 +1657,10 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `base-log`, `base-compare`, `base-inverse`, `base-power`, `base-exponent`
   and `base-surd` provide three levels each of logarithmic or exponential
   inequalities. `base-equation` covers equality of powers and logarithmic substitutions.
-- `TASK_KINDS` includes 107 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `diff-product`, `diff-quotient`, `diff-chain`, `diff-higher`, `diff-partial`,
+  `diff-slope` and `diff-tangent` extend `derivative`. Each uses `op: 'diff'` and
+  `answer.expr`. Optional `order`, `v`, `kind` and `at` specify the goal.
+- `TASK_KINDS` includes 114 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, exponential and logarithmic systems,
   fourteen families of three-variable systems (Viète, Newton sums, powers, products, spheres, plane sections,

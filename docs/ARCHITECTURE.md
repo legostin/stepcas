@@ -426,4 +426,12 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   both sides of every cut with the original domain restrictions.
   `solve/verify.js` compares adjacent states. `solve/coach.js` reads the submitted form to recognise explicit
   answers and suggest the next move. Parsed nodes live in `step.data`, independently of the solver’s TeX.
+  The API passes `calculus/derivative/work.js` into the verifier so the lower solving layer
+  can share the reporting logic without importing calculus. `notation.js` reads function names,
+  derivative references, points and the target. It retains the original spelling of references
+  for display while substituting their meaning for checks. `proof.js` intersects the source
+  and derivative domains before comparing formulas. It uses exact simplification, rational
+  functions and supported trigonometric identities. An exact counterexample can disprove a claim.
+  Agreement at a finite collection of points never establishes an identity. The checker tracks
+  verified definitions separately from the target so an unevaluated rule can still need work.
   Matching a student's method to a specific solver trace would require richer data in those traces.

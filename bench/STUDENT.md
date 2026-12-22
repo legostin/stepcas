@@ -2,7 +2,7 @@
 
 Run `npm run bench:student` to grade the suite. Regenerate this file with `npm run bench:student -- --write`.
 
-The suite uses 527 hand-labelled templates, eight choices of constants per template and both English and Russian input.
+The suite uses 569 hand-labelled templates, eight choices of constants per template and both English and Russian input.
 These are synthetic submissions. Translations and parameter variations share mathematical structure.
 The results measure regression coverage on these examples. They do not estimate accuracy on classroom work.
 
@@ -101,8 +101,17 @@ The results measure regression coverage on these examples. They do not estimate 
 | Cardano and real cube roots | 176/176 | 176/176 | 1488/1488 | 112/112 |
 | Cubic boundaries | 64/64 | 64/64 | 752/752 | 32/32 |
 | Irrational triples | 80/80 | 80/80 | 896/896 | 48/48 |
+| Power rule | 64/64 | 64/64 | 80/80 | 32/32 |
+| Chain rule | 96/96 | 96/96 | 336/336 | 48/48 |
+| Product rule | 64/64 | 64/64 | 304/304 | 32/32 |
+| Quotient rule | 48/48 | 48/48 | 256/256 | 32/32 |
+| Derivative domains | 128/128 | 128/128 | 240/240 | 80/80 |
+| Higher derivatives | 64/64 | 64/64 | 112/112 | 16/16 |
+| Partial derivatives | 64/64 | 64/64 | 128/128 | 32/32 |
+| Derivative at a point | 48/48 | 48/48 | 112/112 | 16/16 |
+| Tangent lines | 96/96 | 96/96 | 320/320 | 48/48 |
 | Unsupported work | 16/16 | 16/16 | 16/16 | — |
-| **Total** | 8432/8432 | 8432/8432 | 42048/42048 | 4736/4736 |
+| **Total** | 9104/9104 | 9104/9104 | 43936/43936 | 5072/5072 |
 
 - A full match requires every step, the final verdict and the first issue line to agree with the labels.
 - The final verdict includes validity and whether the solution is complete. A valid intermediate result can still need work.

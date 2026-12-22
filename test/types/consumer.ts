@@ -6,6 +6,7 @@ import {
     solveWithParameter,
     parseIntervalSet,
     integrate,
+    derivativeAt,
     limit,
     checkRoot,
     step,
@@ -39,6 +40,9 @@ if (r.ok) {
 
 const F: Result<'antiderivative', { result: Node }> = integrate('x e^x');
 if (F.ok) void toTex(F.result, { lang: 'en' });
+
+const slope = derivativeAt('x^2', 'x', 3);
+if (slope.ok) void [toTex(slope.result), toTex(slope.derivative), toTex(slope.at)];
 
 const L = limit('sin(x)/x', 'x', 0);
 if (L.ok && L.kind === 'value') void L.value;

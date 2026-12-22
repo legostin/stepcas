@@ -244,8 +244,76 @@ function submissions(a, lang) {
     quadraticSubmissions(a, or, and, add);
     tripleSubmissions(a, or, and, add);
     cubicSubmissions(a, or, and, add);
+    derivativeSubmissions(a, lang, add);
     add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=pi/4', kind: 'unsupported' });
     return tasks;
+}
+
+function derivativeSubmissions(a, lang, add) {
+    const record = (topic, expected, problem, ...rows) => add(topic, expected, problem, ...rows.map((r) => (typeof r === 'string' ? pass(r) : r)));
+    const A = a * a,
+        n = a + 2;
+    const power = `f(x)=x^${n}`,
+        answer = `f'=${n}x^${n - 1}`;
+    record('Power rule', 'finished', power, answer);
+    record('Power rule', 'incorrect', power, wrong(`f'=x^${n - 1}`), answer);
+    record('Power rule', 'incorrect', power, wrong(answer + '+1/10^25'));
+    record('Power rule', 'progress', power, "f'=f'");
+    const u = `u=${a}x`,
+        du = `u'=${a}`,
+        phase = `f(x)=sin(${a}x)`;
+    record('Chain rule', 'finished', phase, u, du, "f'=cos(u)*u'", `=${a}cos(${a}x)`);
+    record('Chain rule', 'progress', phase, u, du);
+    record('Chain rule', 'incorrect', phase, u, du, wrong("f'=cos(u)"), `=${a}cos(${a}x)`);
+    record('Chain rule', 'incorrect', phase, u, wrong("u'=1"), `f'=${a}cos(u)`);
+    record('Chain rule', 'finished', `f(x)=e^(sin(${a}x))`, u, du, 'v=sin(u)', "v'=cos(u)*u'", "f'=e^v*v'");
+    record('Chain rule', 'incorrect', `f(x)=(${a}x+1)^3`, u + '+1', du, wrong(`f'=3u^2*u'=${2 * a}u^2=${3 * a}u^2`));
+    const product = `f(x)=x^2*e^(${a}x)`,
+        terms = ['u=x^2', `v=e^(${a}x)`, "u'=2x", `v'=${a}v`];
+    record('Product rule', 'finished', product, ...terms, "f'=u'v+uv'", `=(2x+${a}x^2)*v`);
+    record('Product rule', 'progress', product, ...terms.slice(0, 2), "f'=u'v+uv'");
+    record('Product rule', 'incorrect', product, ...terms, wrong("f'=u'v"));
+    record('Product rule', 'incorrect', product, ...terms, wrong("f'=u'v'"));
+    const quotient = `f(x)=(x+${a})/(x-${a})`,
+        parts = [`u=x+${a}`, `v=x-${a}`, "u'=1", "v'=1"];
+    record('Quotient rule', 'finished', quotient, ...parts, "f'=(u'v-uv')/v^2", `=-${2 * a}/(x-${a})^2`);
+    record('Quotient rule', 'incorrect', quotient, ...parts, wrong("f'=(u'v-uv')/v"));
+    record('Quotient rule', 'incorrect', quotient, ...parts, wrong("f'=(uv'-u'v)/v^2"));
+    const log = `f(x)=ln(x-${a})`,
+        root = `f(x)=sqrt(x-${a})`;
+    record('Derivative domains', 'finished', log, `D(f)=(${a};+inf)`, `f'=1/(x-${a})`);
+    record('Derivative domains', 'incorrect', log, wrong(`D(f)=[${a};+inf)`), `f'=1/(x-${a})`);
+    record('Derivative domains', 'finished', root, `D(f)=[${a};+inf)`, `D(f')=(${a};+inf)`, `f'=1/(2sqrt(x-${a}))`);
+    record('Derivative domains', 'incorrect', root, wrong(`f'(${a})=0`));
+    record('Derivative domains', 'incorrect', `f(x)=(x^2-${A})/(x-${a})`, `f(x)=x+${a}`, "f'=1", wrong(`f'(${a})=1`));
+    record('Derivative domains', 'incorrect', `f(x)=x^2+${a}`, wrong("f'=2x^2/x"));
+    record('Derivative domains', 'finished', `f(x)=(x-${a})*abs(x-${a})`, `f'=2abs(x-${a})`, `f'(${a})=0`);
+    record('Derivative domains', 'incorrect', `f(x)=abs(x-${a})`, wrong(`f'(${a})=0`));
+    const higher = power + "; f''(x)";
+    record('Higher derivatives', 'progress', higher, answer);
+    record('Higher derivatives', 'finished', higher, answer, `f''=${n * (n - 1)}x^${n - 2}`);
+    record('Higher derivatives', 'incorrect', higher, answer, wrong(`f''=${n - 1}x^${n - 2}`));
+    record('Higher derivatives', 'finished', phase + "; f''(x)", `f'=${a}cos(${a}x)`, `f''=-${A}sin(${a}x)`);
+    const partial = `f(x,y)=${a}x^2 y+y^3; df/d`;
+    record('Partial derivatives', 'finished', partial + 'y', `u=${a}x^2 y`, 'v=y^3', `du/dy=${a}x^2`, 'dv/dy=3y^2', "df/dy=u'+v'");
+    record('Partial derivatives', 'finished', partial + 'x', `df/dx=${2 * a}xy`);
+    record('Partial derivatives', 'incorrect', partial + 'x', wrong(`df/dx=${a}x^2+3y^2`));
+    record('Partial derivatives', 'incorrect', partial + 'y', wrong(`df/dy=${a}x^2+3y`));
+    const point = `f(x)=x^2+1; f'(${a})`,
+        value = `f(${a})=${A + 1}`,
+        slope = `f'(${a})=${2 * a}`;
+    record('Derivative at a point', 'finished', point, "f'=2x", slope);
+    record('Derivative at a point', 'progress', point, value, "f'=2x");
+    record('Derivative at a point', 'incorrect', point, value, "f'=2x", wrong(`f'(${a})=${A + 1}`));
+    const tangent = `f(x)=x^2+1; ${lang === 'ru' ? 'касательная' : 'tangent'}(${a})`,
+        k = 'k=' + slope,
+        intercept = `b=${A + 1}-k*${a}=${1 - A}`;
+    record('Tangent lines', 'finished', tangent, value, "f'=2x", k, intercept, 'y=kx+b', `=${2 * a}x-${A - 1}`);
+    record('Tangent lines', 'finished', tangent, value, slope, `y-${A + 1}=${2 * a}(x-${a})`);
+    record('Tangent lines', 'progress', tangent, value, k);
+    record('Tangent lines', 'incorrect', tangent, value, wrong(`k=${A + 1}`));
+    record('Tangent lines', 'incorrect', tangent, value, k, wrong(`b=${A + 1}+k*${a}`), `y=${2 * a}x-${A - 1}`);
+    record('Tangent lines', 'incorrect', tangent, value, k, wrong(`y-${A + 1}=${2 * a}(x+${a})`));
 }
 
 function powerSubmissions(a, b, and, or, letWord, add) {

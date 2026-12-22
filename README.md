@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 1204 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 1260 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -115,10 +115,10 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 253 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 277 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
-From a supported equation, inequality or system, **Try this problem in Check steps** opens a fresh attempt
+From a supported equation, inequality, system or derivative, **Try this problem in Check steps** opens a fresh attempt
 in a separate tab.
 
 Open **Examples** to search the library in English or Russian. Try `Eight intersections`,
@@ -379,6 +379,62 @@ Explore [all 48 triples](https://legostin.github.io/stepcas/#m=check&lang=en&top
 For a system linear in `xy`, `xz` and `yz`, the other two signs instead follow from
 the first. See [recover the products](https://legostin.github.io/stepcas/#m=check&lang=en&topic=triple-coupled-system-1&q=xy%2Byz%3D8%20and%20xy%2Bxz%3D5%20and%20xz%2Byz%3D9%0Au%3Dxy%0Av%3Dxz%0Aw%3Dyz%0Au%2Bw%3D8%0Au%2Bv%3D5%0Av%2Bw%3D9%0Axy%3D%288%2B5-9%29%2F2%3D2%0Axz%3D5-2%3D3%0Ayz%3D8-2%3D6%0Ax%5E2%3Du*v%2Fw%3D2*3%2F6%3D1%0Ax%3D%C2%B11%0A%0Ax%3D1%3A%0A%20%20y%3D2%2Fx%3D2%0A%20%20z%3D3%2Fx%3D3%0Ax%3D-1%3A%0A%20%20y%3D2%2Fx%3D-2%0A%20%20z%3D3%2Fx%3D-3) or
 [как восстановить произведения](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=triple-coupled-system-1&q=xy%2Byz%3D8%20%D0%B8%20xy%2Bxz%3D5%20%D0%B8%20xz%2Byz%3D9%0Au%3Dxy%0Av%3Dxz%0Aw%3Dyz%0Au%2Bw%3D8%0Au%2Bv%3D5%0Av%2Bw%3D9%0Axy%3D%288%2B5-9%29%2F2%3D2%0Axz%3D5-2%3D3%0Ayz%3D8-2%3D6%0Ax%5E2%3Du*v%2Fw%3D2*3%2F6%3D1%0Ax%3D%C2%B11%0A%0Ax%3D1%3A%0A%20%20y%3D2%2Fx%3D2%0A%20%20z%3D3%2Fx%3D3%0Ax%3D-1%3A%0A%20%20y%3D2%2Fx%3D-2%0A%20%20z%3D3%2Fx%3D-3).
+
+### Checking derivatives and tangents
+
+Start with a function. You can name the factors, take their derivatives on separate lines
+and use a leading `=` to continue the previous calculation.
+
+```text
+f(x)=x^2*sin(3x)
+
+  u=x^2
+  u'=2x
+
+  v=sin(3x)
+  v'=3cos(3x)
+
+f'=u'v+uv'
+=2x*sin(3x)+3x^2*cos(3x)
+```
+
+[Open the product rule](https://legostin.github.io/stepcas/#m=check&lang=en&topic=diff-product-2&q=f%28x%29%3Dx%5E2*sin%283x%29%0A%0A%20%20u%3Dx%5E2%0A%20%20u%27%3D2x%0A%0A%20%20v%3Dsin%283x%29%0A%20%20v%27%3D3cos%283x%29%0A%0Af%27%3Du%27v%2Buv%27%0A%3D2x*sin%283x%29%2B3x%5E2*cos%283x%29) or
+[разобрать производную произведения](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=diff-product-2&q=f%28x%29%3Dx%5E2*sin%283x%29%0A%0A%20%20u%3Dx%5E2%0A%20%20u%27%3D2x%0A%0A%20%20v%3Dsin%283x%29%0A%20%20v%27%3D3cos%283x%29%0A%0Af%27%3Du%27v%2Buv%27%0A%3D2x*sin%283x%29%2B3x%5E2*cos%283x%29).
+For another example, find the missing factor on line 5 in
+[English](https://legostin.github.io/stepcas/#m=check&lang=en&topic=diff-chain-1&q=f%28x%29%3Dsin%28x%5E2%2B1%29%0A%20%20u%3Dx%5E2%2B1%0A%20%20u%27%3D2x%0A%0Af%27%28x%29%3Dcos%28u%29%0A%3D2x*cos%28x%5E2%2B1%29) or [Russian](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=diff-chain-1&q=f%28x%29%3Dsin%28x%5E2%2B1%29%0A%20%20u%3Dx%5E2%2B1%0A%20%20u%27%3D2x%0A%0Af%27%28x%29%3Dcos%28u%29%0A%3D2x*cos%28x%5E2%2B1%29).
+The last line is correct. The checker still points to the first error.
+Replace `f'(x)=cos(u)` with `f'(x)=cos(u)*u'` to finish the solution.
+
+For a tangent, compute the ordinate and slope separately. Both the point-slope
+form and the slope-intercept form work.
+
+```text
+f(x)=x^2; tangent(3)
+  f(3)=9
+  f'(x)=2x
+  f'(3)=6
+
+y-9=6(x-3)
+y=6x-9
+```
+
+[Try the same tangent using k and b](https://legostin.github.io/stepcas/#m=check&lang=en&topic=diff-tangent-1&q=f%28x%29%3Dx%5E2%3B%20tangent%283%29%0A%20%20f%283%29%3D9%0A%20%20f%27%28x%29%3D2x%0A%20%20f%27%283%29%3D6%0A%0Ak%3Df%27%283%29%0Ab%3D9-6*3%3D-9%0Ay%3Dkx%2Bb%3D6x-9) or
+[найти касательную через k и b](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=diff-tangent-1&q=f%28x%29%3Dx%5E2%3B%20%D0%BA%D0%B0%D1%81%D0%B0%D1%82%D0%B5%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F%283%29%0A%20%20f%283%29%3D9%0A%20%20f%27%28x%29%3D2x%0A%20%20f%27%283%29%3D6%0A%0Ak%3Df%27%283%29%0Ab%3D9-6*3%3D-9%0Ay%3Dkx%2Bb%3D6x-9).
+In **Derivatives**, enter the point alone for the slope or select **Tangent line** for the equation.
+
+| Goal | First line | An accepted final line |
+|---|---|---|
+| Slope | `f(x)=x^3-2x; f'(-2)` | `f'(-2)=10` |
+| Second derivative | `f(x)=x*e^x; f''(x)` | `f''=(x+2)*e^x` |
+| Partial derivative | `f(x,y)=x^2 y+y^3; df/dy` | `df/dy=x^2+3y^2` |
+
+Use `D(f)` and `D(f')` to state domains. For `f(x)=sqrt(x)`, zero belongs to the
+function's domain and the two-sided derivative requires `x>0`. For `f(x)=x^2`,
+writing `f'=2x^2/x` loses the point 0. In contrast to the corner of `abs(x)`, the
+[graph of sin(x)·|x|](https://legostin.github.io/stepcas/#m=derivative&lang=en&q=sin%28x%29*abs%28x%29&at=0&tangent=1)
+has a horizontal tangent at zero. The solver compares the left and right derivatives.
+See the [API guide](docs/API.md#checking-derivatives)
+for supported notation and limits.
 
 ### Exact real roots of a cubic
 
@@ -1143,6 +1199,7 @@ Supply `{interval: '[0;2pi]'}` to get the selected intervals and isolated points
 | Call | `answer.text` |
 |---|---|
 | `derivative('ln(cos x)')` | `-tan(x)` |
+| `derivativeAt('x^3-2x', 'x', -2)` | `10` |
 | `derivativeN('x e^x', 'x', 3)` | `e^x*(x + 3)` |
 | `partialDerivative('x^2 y + y^3', 'y')` | `x^2 + 3y^2` |
 | `gradientOf('x^2 y + y^3')` | `(2x*y, x^2 + 3y^2)` |
@@ -1235,7 +1292,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-There are 107 families of exam-style tasks. The generators construct the expected answers independently
+There are 114 families of exam-style tasks. The generators construct the expected answers independently
 of the solver. The same seed gives the same task with a given generator version.
 
 ```js
@@ -1275,9 +1332,14 @@ with SymPy and flags cases it cannot verify. The benchmark uses numeric toleranc
 including system answers. Separate tests check exact signs, equivalence and case coverage.
 The [report](bench/REPORT.md) measures this corpus only.
 
-The 3864 generated cases include 3852 reproducible tasks and 12 earlier power exercises preserved
+The 4116 generated cases include 4104 reproducible tasks and 12 earlier power exercises preserved
 in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
 writing files. This check is part of `npm run check`.
+
+Run `node bench/prep-verify.mjs && python3 bench/verify.py --op diff --all` to check
+the 320 differentiation answers with SymPy. The 252 new tasks require symbolic agreement.
+Run `node --test test/derivativework.test.cjs` to grade the answer key, the solver's own
+answer and a change of 10⁻²⁵ on all 288 generated differentiation tasks in both languages.
 
 To recompute just the systems with SymPy installed, run
 `node bench/prep-verify.mjs && python3 bench/verify.py --op system --all`.
@@ -1409,10 +1471,11 @@ starts from the key again and removes one solution. Removing the only solution l
 `∅`. Across 2520 complete and 5040 altered answers, the test checks the verdict, the
 line number of each error and the coordinates reported as lost or added.
 
-On the same 527 synthetic templates with eight choices of constants in two languages,
-[the previous version](https://github.com/legostin/stepcas/commit/1955caf0db35b2ea88513f019e8c96a81f5017f3)
-matched 7824 of 8432 submissions. The current checker matches all 8432, grades all 42048 transitions
-as labelled and locates the first error in all 4736 incorrect submissions.
+On the same 569 synthetic templates with eight choices of constants in two languages,
+[the previous version](https://github.com/legostin/stepcas/commit/07a0505c9c208325f2106565f4b1c52ab64ad34b)
+matched 8432 of 9104 submissions. The current checker matches all 9104, grades all 43936 transitions
+as labelled and locates the first error in all 5072 incorrect submissions.
+The 672 additional matches cover differentiation and tangents.
 The templates share structure across constants and languages. Classroom accuracy
 and performance relative to other checkers remain unmeasured.
 
@@ -1427,7 +1490,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 4407 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 4659 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 

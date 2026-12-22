@@ -57,8 +57,18 @@ function indexEntry(mode, example, index) {
     if ((mode.id === 'inequality' || mode.id === 'check') && /[<>≤≥]/.test(f.q.split('\n')[0]) && f.q.split('\n')[0].includes('sqrt'))
         names.push('radical inequality squaring domain sign case split иррациональное неравенство корень одз возведение в квадрат знаки случаи');
     const task = f.q.split('\n')[0];
+    const differentiating = mode.id === 'derivative' || (mode.id === 'check' && (/^f\(/.test(task) || /dy\/dx/.test(f.q)));
+    if (differentiating) {
+        names.push('derivative differentiate differentiation calculus производная производные дифференцирование');
+        if (f.tangent || task.includes('tangent(')) names.push('tangent slope касательная наклон касательной');
+        if (/df\/d|∂f/.test(f.q)) names.push('partial частная производная');
+        if (/u['′]/.test(f.q)) names.push('chain rule inner function цепное правило сложная функция');
+    }
     const cubic =
-        ['equation', 'inequality', 'system', 'check'].includes(mode.id) && (/\bx\^3|\dx\^3/.test(task) || /\nt\^3/.test(f.q)) && !/\^[4-9]/.test(task);
+        !differentiating &&
+        ['equation', 'inequality', 'system', 'check'].includes(mode.id) &&
+        (/\bx\^3|\dx\^3/.test(task) || /\nt\^3/.test(f.q)) &&
+        !/\^[4-9]/.test(task);
     if (cubic) {
         names.push('cubic discriminant кубическое уравнение кубический дискриминант');
         if (/cbrt|cardano/i.test(f.q + tag)) names.push('cardano real cube roots формула кардано кубический корень');

@@ -5,6 +5,16 @@ const assert = require('node:assert/strict');
 
 let run;
 let randomTask;
+function derivativeInput(t, lang) {
+    const v = t.v ?? 'x';
+    const vars = t.kind === 'partial' ? (t.task.includes('z') ? 'x,y,z' : 'x,y') : v;
+    const q = 'f(' + vars + ')=' + t.task;
+    if (t.kind === 'partial') return q + '; df/d' + v;
+    if (t.kind === 'tangent') return q + '; ' + (lang === 'ru' ? 'касательная' : 'tangent') + '(' + t.at + ')';
+    if (t.kind === 'slope') return q + "; f'(" + t.at + ')';
+    if (t.order) return q + '; f' + "'".repeat(t.order) + '(' + v + ')';
+    return q;
+}
 let MODES;
 let EXAMPLES;
 before(async () => {
@@ -161,11 +171,13 @@ test('a selected practice topic produces a fresh problem, bilingual guidance and
                 const expected = E.generateTask(t.family, { seed, level });
                 const count = { 3: '=3', 4: '=4', 'no-roots': '=0', 'one-root': '=1', 'two-roots': '=2', 'infinite-roots': '=∞', 'has-roots': '>=1' };
                 const input =
-                    expected.op === 'param'
-                        ? expected.task + '; N' + count[expected.want]
-                        : expected.interval
-                          ? expected.task + '; x∈[' + expected.interval.join('; ') + ']'
-                          : expected.task.replace(/;\s*/g, ' and ');
+                    expected.op === 'diff'
+                        ? derivativeInput(expected, lang)
+                        : expected.op === 'param'
+                          ? expected.task + '; N' + count[expected.want]
+                          : expected.interval
+                            ? expected.task + '; x∈[' + expected.interval.join('; ') + ']'
+                            : expected.task.replace(/;\s*/g, ' and ');
                 assert.equal(task.fields.q, input);
                 assert.equal(task.prompt, expected.prompt.in(lang));
                 const view = run('check', task.fields, lang);
@@ -217,10 +229,11 @@ test('the three quadratic practice topics suggest different first moves without 
 
 test('copied answers work verbatim for every solver example linked to practice, in both languages', () => {
     let count = 0;
-    for (const mode of ['system', 'equation', 'inequality', 'parameter']) {
+    for (const mode of ['system', 'equation', 'inequality', 'parameter', 'derivative']) {
         for (const { f } of EXAMPLES[mode])
             for (const lang of ['en', 'ru']) {
                 const r = run(mode, f, lang);
+                if (mode === 'derivative') assert.ok(r.practice, f.q);
                 if (!r.practice) continue;
                 count++;
                 const result = run('check', { q: r.practice + '\n' + r.answerText }, lang);
@@ -228,6 +241,47 @@ test('copied answers work verbatim for every solver example linked to practice, 
             }
     }
     assert.ok(count >= 98);
+});
+
+test('differentiation practice preserves the goal and identifies the first wrong line', () => {
+    const errors = new Map([
+        ['A missing inner derivative', 5],
+        ['The missing product term', 6],
+        ['Product of the derivatives', 6],
+        ['Forgot the denominator squared', 7],
+        ['A reversed quotient numerator', 2],
+        ['A hidden error in an equality chain', 4],
+        ['The derivative at the endpoint', 4],
+        ['The cancelled hole still matters', 5],
+        ['An extra hole at zero', 2],
+        ['The sign of a cosine derivative', 4],
+        ['One factor lost on the third derivative', 4],
+        ['The base also varies', 2],
+        ['Partial derivative in the wrong variable', 2],
+        ['The value is not the slope', 4],
+        ['A tangent through the wrong point', 6],
+        ['Incorrect intercept', 5],
+        ['A sign at the corner', 3],
+        ['Exact coefficient in the power rule', 2],
+    ]);
+    const examples = EXAMPLES.check.filter(({ f }) => /^f\(|\ndy\/dx/.test(f.q));
+    assert.ok(examples.length >= 38);
+    for (const lang of ['en', 'ru']) {
+        for (const { f, tag } of examples) {
+            const r = run('check', f, lang);
+            assert.equal(r.firstIssueLine, errors.get(tag) ?? null, tag);
+            assert.equal(r.complete, !errors.has(tag), tag);
+            assert.equal(r.worked?.mode, 'derivative', tag);
+            const solved = run(r.worked.mode, r.worked.fields, lang);
+            assert.ok(solved.ok, tag);
+            assert.ok(run('check', { q: f.q.split('\n')[0] + '\n' + (f.q.startsWith('y=') ? 'dy/dx=' : '') + solved.answerText }, lang).complete, tag);
+        }
+        for (const fields of [{ tangent: true }, { n: '2', at: '1' }, { q: 'xy', at: '1' }]) {
+            const r = run('derivative', { q: 'x^2', ...fields }, lang);
+            assert.equal(r.kind, 'invalid');
+            assert.equal(/[а-яё]/i.test(r.reason), lang === 'ru');
+        }
+    }
 });
 
 function fakeWorkers() {

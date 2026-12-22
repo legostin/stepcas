@@ -1109,6 +1109,113 @@ function cubicPractice(g, level, kind) {
     return { op: 'solve', task: lhs + ' = 0', answer: { roots }, prompt: SOLVE };
 }
 
+// Construct the keys with the elementary rules, without calling the solver.
+// At the chosen argument m the radical is b and the exponential is 1.
+function derivativeTask(g, level, which) {
+    const a = g.nz(-5, 5),
+        b = g.int(1, 7),
+        c = g.nz(-6, 6),
+        k = g.int(2, 6);
+    const linear = poly([a, c]);
+    const square = poly([1, 0, b]);
+    const e = expTerm(1, a);
+    const sin = 'sin(' + kx(k) + ')',
+        cos = 'cos(' + kx(k) + ')';
+    const make = (task, expr, fields = {}, prompt = msg('generate.tasks.find_derivative')) => ({ op: 'diff', task, answer: { expr }, ...fields, prompt });
+    if (which === 'product') {
+        if (level === 1) return make('(' + linear + ')(' + square + ')', poly([3 * a, 2 * c, a * b]));
+        if (level === 2) return make('(' + square + ')*' + sin, '2x*' + sin + ' + ' + k + '(' + square + ')*' + cos);
+        return make(
+            e + '*' + sin,
+            e +
+                '*(' +
+                sum([
+                    [a, sin],
+                    [k, cos],
+                ]) +
+                ')',
+        );
+    }
+    if (which === 'quotient') {
+        if (level === 1) {
+            const t = a * b === c ? c + 1 : c;
+            return make('(' + poly([a, t]) + ')/(x+' + b + ')', a * b - t + '/(x+' + b + ')^2');
+        }
+        if (level === 2) return make('(' + linear + ')/(' + square + ')', '(' + poly([-a, -2 * c, a * b]) + ')/(' + square + ')^2');
+        return make(sin + '/(' + square + ')', '(' + k + '(' + square + ')*' + cos + '-2x*' + sin + ')/(' + square + ')^2');
+    }
+    if (which === 'chain') {
+        if (level === 1) return make('sin(' + linear + ')', kx(a, 'cos(' + linear + ')'));
+        const inner = poly([k, 0, b]);
+        if (level === 2) return make('ln(' + inner + ')', 2 * k + 'x/(' + inner + ')');
+        return make('e^(sin(' + linear + '))', kx(a, 'cos(' + linear + ')') + '*e^(sin(' + linear + '))');
+    }
+    if (which === 'higher') {
+        const n = level === 1 ? 2 : 3;
+        const higher = (task, expr) => make(task, expr, { order: n }, msg('generate.tasks.higher', { n }));
+        if (level === 1) return higher(poly([a, c, b, 0, k]), poly([12 * a, 6 * c, 2 * b]));
+        if (level === 2)
+            return higher(
+                sum([
+                    [c, sin],
+                    [b, cos],
+                ]),
+                sum([
+                    [b * k ** 3, sin],
+                    [-c * k ** 3, cos],
+                ]),
+            );
+        return higher('(' + linear + ')*' + e, '(' + poly([a ** 4, (c + 3) * a ** 3]) + ')*' + e);
+    }
+    if (which === 'partial') {
+        const v = level === 1 ? 'y' : level === 2 ? 'x' : 'z';
+        const partial = (task, expr) => make(task, expr, { kind: 'partial', v }, msg('generate.tasks.partial', { v }));
+        if (level === 1)
+            return partial(
+                sum([
+                    [a, 'x^2 y'],
+                    [b, 'y^3'],
+                    [c, 'x'],
+                ]),
+                sum([
+                    [a, 'x^2'],
+                    [3 * b, 'y^2'],
+                ]),
+            );
+        if (level === 2)
+            return partial(
+                kx(a, 'x^2 y') + ' + ' + b + 'sin(' + kx(k, 'xy') + ')',
+                sum([
+                    [2 * a, 'xy'],
+                    [b * k, 'y*cos(' + kx(k, 'xy') + ')'],
+                ]),
+            );
+        return partial(
+            sum([
+                [a, 'xy*e^(' + kx(k, 'z') + ')'],
+                [b, 'z^2'],
+                [c, 'x^2'],
+            ]),
+            sum([
+                [a * k, 'xy*e^(' + kx(k, 'z') + ')'],
+                [2 * b, 'z'],
+            ]),
+        );
+    }
+    const m = g.nz(-5, 5),
+        tangent = which === 'tangent';
+    const at = (task, value, slope) =>
+        make(
+            task,
+            tangent ? poly([slope, q(value).sub(q(slope).mul(m))]) : qs(slope),
+            { at: m, kind: which },
+            msg(tangent ? 'generate.tasks.tangent' : 'generate.tasks.slope', { m }),
+        );
+    if (level === 1) return at(poly([a, b, c]), a * m * m + b * m + c, 2 * a * m + b);
+    if (level === 2) return at('sqrt(' + poly([a, b * b - a * m]) + ')', b, q(a).div(2 * b));
+    return at('x*e^(' + poly([a, -a * m]) + ')', m, 1 + a * m);
+}
+
 const GEN = {
     'linear-eq'(g, level) {
         const r = level >= 3 ? q(g.nz(-9, 9)).div(q(g.pick([2, 3, 4, 5]))) : q(g.int(-9, 9));
@@ -2180,6 +2287,13 @@ const GEN = {
     'cubic-ineq': (g, level) => cubicPractice(g, level, 'signs'),
     'cubic-system': (g, level) => cubicPractice(g, level, 'line'),
     'triple-cubic-system': (g, level) => cubicPractice(g, level, 'triple'),
+    'diff-product': (g, level) => derivativeTask(g, level, 'product'),
+    'diff-quotient': (g, level) => derivativeTask(g, level, 'quotient'),
+    'diff-chain': (g, level) => derivativeTask(g, level, 'chain'),
+    'diff-higher': (g, level) => derivativeTask(g, level, 'higher'),
+    'diff-partial': (g, level) => derivativeTask(g, level, 'partial'),
+    'diff-slope': (g, level) => derivativeTask(g, level, 'slope'),
+    'diff-tangent': (g, level) => derivativeTask(g, level, 'tangent'),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

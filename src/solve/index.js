@@ -26,5 +26,10 @@ export { domainSet, solveInequality } from './inequality.js';
 export { solveLinearSystem, solveSystem2, solveSystem3 } from './systems.js';
 export { graphProfile } from './graphprofile.js';
 export { parameterProfile } from './paramroots.js';
+export { comparable, unsafe } from './student.js';
+export { exactZero } from './common.js';
+export { ratParts } from './signs.js';
+export { compareTrigExpressions, openPeriodicDomain } from './arcwork.js';
+export { arcDifference, combineArcs, constantArcs, fullArcs, selectArcs } from './arcs.js';
 
 export * from './verify.js';

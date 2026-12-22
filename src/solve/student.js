@@ -58,7 +58,7 @@ export function solutions(n, v) {
 
 // domainSet handles variable restrictions. Refuse undefined constant parts (also 1/(x-x))
 // and functions with restrictions that the domain collector does not cover.
-function unsafe(n) {
+export function unsafe(n) {
     if (isConst(n)) return n.name === 'i' || n.name === 'inf';
     if (n.type === 'div' && exactZero(n.den) === true) return true;
     if (n.type === 'fn') {

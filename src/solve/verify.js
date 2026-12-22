@@ -288,6 +288,7 @@ function display(row, result) {
             caseLine: row.caseLine,
             header: row.header,
             parameter: row.parameter,
+            differentiation: row.differentiation,
             join: row.join,
             branches: row.branches?.map((b) => b.written ?? b.node ?? b.set ?? b.branches?.map((item) => item.written ?? item.node)),
         },
@@ -298,14 +299,15 @@ function display(row, result) {
  * Check each transition independently. Line numbers are one-based, including blank lines in pasted text.
  * @param {string | readonly (string | Node)[]} input
  * @param {CheckOptions} [opts]
+ * @param {Function} [readCalculus] Supplied by the API layer to keep solving independent of calculus.
  * @returns {SolutionCheck}
  */
-export function checkSolution(input, opts = {}) {
+export function checkSolution(input, opts = {}, readCalculus) {
     const ctx = { v: opts.v, lang: opts.lang, afterRelation: false };
     const items = outline(input);
-    const parameter = parameterWork(items, opts);
-    const { entries, last, missing } = parameter ?? readWork(items, ctx, compare);
-    if (parameter) ctx.v = parameter.a;
+    const special = parameterWork(items, opts) ?? readCalculus?.(items, opts);
+    const { entries, last, missing } = special ?? readWork(items, ctx, compare);
+    if (special) ctx.v = special.v ?? special.a;
     const checks = [];
     const steps = [];
     let error;
@@ -340,12 +342,12 @@ export function checkSolution(input, opts = {}) {
     const pending = [...outstanding.values()].sort((a, b) => a.line - b.line)[0];
     if (!error && entries.length < 2) error = { kind: 'invalid', line: null, feedback: msg('solve.student.input'), code: 'input' };
     const line = error?.line ?? pending?.line ?? missing ?? null;
-    const complete = error ? (error.kind === 'incorrect' ? false : null) : pending || missing ? false : (parameter?.complete ?? completed(last, ctx.vars));
+    const complete = error ? (error.kind === 'incorrect' ? false : null) : pending || missing ? false : (special?.complete ?? completed(last, ctx.vars));
     const hint =
         !error && missing && !pending
             ? msg('solve.student.hint.cases')
             : last && !complete && (!error || (error.code === 'input' && !last.kind))
-              ? (pending?.hint ?? parameter?.hint ?? nextHint(last, pending))
+              ? (pending?.hint ?? special?.hint ?? nextHint(last, pending))
               : null;
     const common = { v: ctx.v ?? ctx.vars?.[0] ?? 'x', vars: ctx.vars, steps, checks, firstIssueLine: line, complete, hint };
     if (error && error.kind !== 'incorrect') {

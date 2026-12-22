@@ -254,6 +254,30 @@ const choices = [
     ['param-pair-ray', 'Two roots on a half-line', 'Два радикала на луче', 1],
     ['param-pair-ray', 'A limit that is never attained', 'Предел, который не достигается', 2],
     ['param-pair-ray', 'A minimum and an endpoint', 'Минимум и конец луча', 3],
+    ['derivative', 'Powers and sums', 'Степени и суммы', 1],
+    ['derivative', 'Differentiate a product or a fraction', 'Производная произведения или дроби', 2],
+    ['derivative', 'Find the inner function', 'Ищем внутреннюю функцию', 3],
+    ['diff-product', 'Two polynomial factors', 'Произведение многочленов', 1],
+    ['diff-product', 'A polynomial times a sine', 'Многочлен и синус', 2],
+    ['diff-product', 'An exponential times a sine', 'Экспонента и синус', 3],
+    ['diff-quotient', 'A ratio of linear functions', 'Частное линейных функций', 1],
+    ['diff-quotient', 'A quadratic denominator', 'Квадратный трёхчлен в знаменателе', 2],
+    ['diff-quotient', 'A sine over a polynomial', 'Синус в числителе дроби', 3],
+    ['diff-chain', 'A sine with a linear argument', 'Синус линейного выражения', 1],
+    ['diff-chain', 'A logarithm of a quadratic', 'Логарифм квадратного трёхчлена', 2],
+    ['diff-chain', 'A sine in the exponent', 'Синус в показателе степени', 3],
+    ['diff-higher', 'Second derivative of a polynomial', 'Вторая производная многочлена', 1],
+    ['diff-higher', 'Third derivative of a trigonometric sum', 'Третья производная суммы синуса и косинуса', 2],
+    ['diff-higher', 'Three product rules in a row', 'Трижды применяем правило произведения', 3],
+    ['diff-partial', 'Hold x constant', 'Считаем x постоянной', 1],
+    ['diff-partial', 'The chain rule with two variables', 'Сложная функция двух переменных', 2],
+    ['diff-partial', 'Differentiate with respect to z', 'Частная производная по z', 3],
+    ['diff-slope', 'Slope at a point on a parabola', 'Наклон касательной к параболе', 1],
+    ['diff-slope', 'Slope at a point on a radical curve', 'Производная корня в точке', 2],
+    ['diff-slope', 'Evaluate after the product rule', 'Подстановка после правила произведения', 3],
+    ['diff-tangent', 'Tangent to a parabola', 'Касательная к параболе', 1],
+    ['diff-tangent', 'Tangent to a square root graph', 'Касательная к графику квадратного корня', 2],
+    ['diff-tangent', 'Tangent to a product with an exponential', 'Касательная к графику с экспонентой', 3],
 ];
 
 export const TOPICS = choices.map(([family, en, ru, level]) => ({ id: level ? family + '-' + level : family, family, en, ru, level }));
@@ -266,6 +290,14 @@ export function workedProblem(check, input) {
     if (first?.kind !== 'start' || first.header || first.index) return null;
     const q = input.split(/\r\n?|\n/)[first.line - 1]?.trim();
     if (!q) return null;
+    if (first.differentiation) {
+        const t = first.differentiation;
+        const fields = { q: t.q, v: t.v };
+        if (t.order > 1) fields.n = String(t.order);
+        if (t.at) fields.at = t.at;
+        if (t.tangent) fields.tangent = true;
+        return { mode: 'derivative', fields };
+    }
     if (first.parameter) {
         const { task, v, param, want } = first.parameter;
         return { mode: 'parameter', fields: { q: task.trim(), v, param, want: String(want) } };
@@ -301,6 +333,17 @@ export function systemLines(input) {
 }
 
 export function practiceInput(mode, fields, lang) {
+    if (mode === 'derivative') {
+        const v = fields.v?.trim() || 'x';
+        const variables = fields.variables?.length > 1 ? fields.variables : [v];
+        const n = Number(fields.n || 1);
+        if (!variables.includes(v) || !variables.every((name) => /^[a-z]$/.test(name)) || !Number.isInteger(n) || n > 4 || n < 1) return null;
+        const problem = 'f(' + variables.join(',') + ')=' + fields.q.trim();
+        if (variables.length > 1) return n === 1 && !fields.at ? problem + '; df/d' + v : null;
+        if (fields.tangent) return problem + '; ' + (lang === 'ru' ? 'касательная' : 'tangent') + '(' + fields.at.trim() + ')';
+        if (fields.at) return problem + "; f'(" + fields.at.trim() + ')';
+        return n === 1 ? problem : problem + '; f' + "'".repeat(n) + '(' + v + ')';
+    }
     if (mode === 'parameter') {
         const marker = /^\d+$/.test(fields.want)
             ? '=' + fields.want

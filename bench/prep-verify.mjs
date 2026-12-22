@@ -49,6 +49,7 @@ for (const t of tasks) {
         if (t.segment) o.segment = t.segment.map((s) => sp(s).src);
         if (t.bounds) o.bounds = t.bounds.map((b) => (/inf/.test(String(b)) ? (String(b).startsWith('-') ? '-oo' : 'oo') : sp(b).src));
         if (t.at !== undefined) o.at = /inf/.test(String(t.at)) ? (String(t.at).startsWith('-') ? '-oo' : 'oo') : sp(t.at).src;
+        if (t.order) o.order = t.order;
         if (t.side) o.side = t.side;
         if (t.kind) o.kind = t.kind;
         if (t.want) o.want = t.want;

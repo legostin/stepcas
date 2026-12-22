@@ -69,7 +69,7 @@ export const MODES = [
         label: 'Check steps',
         families: PRACTICE_FAMILIES,
         fields: [{ key: 'q', label: 'Problem first, then one step per line', placeholder: '2x + 3 = 7\n2x = 4\nx = 2', main: true, lines: 6, noPreview: true }],
-        note: 'Join equations with “and” and cases with “or”. Write t=x² on its own line. Indent steps after x=2: or 1). Leave blank lines anywhere. Use x=πk for a family of roots. For a bounded task, start with sin(x)=0; x∈[0;2π). For one real root, write ax²+2x+1=0; N=1.',
+        note: 'Use f(x)=x² and f′(x)=2x for derivatives. Join equations with “and” and cases with “or”. Indent after x=2: or 1). Blank lines are welcome. For an interval, write sin(x)=0; x∈[0;2π). For one real root, write ax²+2x+1=0; N=1.',
     },
     {
         id: 'inequality',
@@ -206,8 +206,15 @@ export const MODES = [
     {
         id: 'derivative',
         label: 'Derivatives',
-        fields: [{ key: 'q', label: 'Function', placeholder: 'x^2 sin x', main: true }, V, { key: 'n', label: 'Order', placeholder: '1', size: 'xs' }],
-        families: ['derivative'],
+        fields: [
+            { key: 'q', label: 'Function', placeholder: 'x^2 sin x', main: true },
+            V,
+            { key: 'n', label: 'Order', placeholder: '1', size: 'xs' },
+            { key: 'at', label: 'At point', placeholder: 'optional', size: 'xs' },
+            { key: 'tangent', label: 'Tangent line', type: 'check' },
+        ],
+        note: 'Leave the point blank for a formula. Enter a point for the slope, or select Tangent line to find its equation.',
+        families: ['derivative', 'diff-product', 'diff-quotient', 'diff-chain', 'diff-higher', 'diff-partial', 'diff-slope', 'diff-tangent'],
     },
     {
         id: 'integral',

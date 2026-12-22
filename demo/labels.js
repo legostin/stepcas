@@ -52,8 +52,8 @@ export const labelsRu = {
     'no solutions': 'нет решений',
     nonlinear: 'нелинейная',
     'Problem first, then one step per line': 'Сначала условие, затем каждый шаг с новой строки',
-    'Join equations with “and” and cases with “or”. Write t=x² on its own line. Indent steps after x=2: or 1). Leave blank lines anywhere. Use x=πk for a family of roots. For a bounded task, start with sin(x)=0; x∈[0;2π). For one real root, write ax²+2x+1=0; N=1.':
-        'Соединяйте уравнения словом «и», случаи — словом «или». Замену t=x² пишите с новой строки. После x=2: или 1) делайте отступ. Пустые строки можно оставлять везде. Серию корней пишите как x=πk. Пример с промежутком — sin(x)=0; x∈[0;2π). Для одного действительного корня пишите ax²+2x+1=0; N=1.',
+    'Use f(x)=x² and f′(x)=2x for derivatives. Join equations with “and” and cases with “or”. Indent after x=2: or 1). Blank lines are welcome. For an interval, write sin(x)=0; x∈[0;2π). For one real root, write ax²+2x+1=0; N=1.':
+        'Для производных пишите f(x)=x², затем f′(x)=2x. Соединяйте уравнения словом «и», случаи — словом «или». После x=2: или 1) делайте отступ. Пустые строки можно оставлять везде. Пример с промежутком — sin(x)=0; x∈[0;2π). Для одного действительного корня пишите ax²+2x+1=0; N=1.',
     'two cases': 'два случая',
     'two quadratics': 'два квадратных уравнения',
     'lost pairs': 'потерянные пары',
@@ -81,6 +81,10 @@ export const labelsRu = {
     graphical: 'графический метод',
     Function: 'Функция',
     Order: 'Порядок',
+    'At point': 'В точке',
+    'Tangent line': 'Касательная',
+    'Leave the point blank for a formula. Enter a point for the slope, or select Tangent line to find its equation.':
+        'Оставьте точку пустой, чтобы получить формулу. Укажите точку для вычисления производной в ней или выберите «Касательная», чтобы найти уравнение прямой.',
     'product rule': 'производная произведения',
     'chain rule': 'производная сложной функции',
     'product + chain': 'произведение и сложная функция',

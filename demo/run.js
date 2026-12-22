@@ -25,7 +25,22 @@ const SOLVE = {
     },
     derivative: (f) => {
         const n = Number(opt(f.n) ?? 1);
-        return n > 1 ? E.derivativeN(f.q, opt(f.v) ?? 'x', n) : E.derivative(f.q, opt(f.v) ?? 'x');
+        const v = opt(f.v) ?? 'x',
+            at = opt(f.at);
+        if (!Number.isInteger(n) || n < 1 || n > 30) throw inputError('Enter a derivative order from 1 to 30.', 'Укажите порядок производной от 1 до 30.');
+        if (f.tangent && !at) throw inputError('Enter the point of contact.', 'Укажите абсциссу точки касания.');
+        if (at && n !== 1) throw inputError('For a point or a tangent, use order 1.', 'Для значения в точке или касательной укажите порядок 1.');
+        const parsed = E.tryParse(f.q);
+        const variables = parsed.ok ? E.freeVars(parsed.node) : [];
+        if (at && variables.some((x) => x !== v))
+            throw inputError(
+                'Use a function of one variable for a point or a tangent.',
+                'Для вычисления в точке или касательной нужна функция одной переменной.',
+            );
+        if (at) return f.tangent ? E.tangentLine(f.q, v, at) : E.derivativeAt(f.q, v, at);
+        f.variables = variables;
+        if (n > 1) return E.derivativeN(f.q, v, n);
+        return variables.length > 1 ? E.partialDerivative(f.q, v) : E.derivative(f.q, v);
     },
     integral: (f) => {
         const v = opt(f.v) ?? 'x';
@@ -349,6 +364,13 @@ export function randomTask(modeId, seed, topicId, lang = 'en') {
     if (t.segment) [f.a, f.b, f.kind] = [s(t.segment[0]), s(t.segment[1]), t.kind];
     if (t.bounds) [f.a, f.b] = [s(t.bounds[0]), s(t.bounds[1])];
     if (t.at != null) f.at = s(t.at);
+    if (t.op === 'diff') {
+        if (t.v) f.v = t.v;
+        if (t.order) f.n = String(t.order);
+        if (t.kind === 'tangent') f.tangent = true;
+        if (modeId === 'check')
+            return { fields: { q: practiceInput('derivative', { ...f, variables: E.freeVars(E.parse(t.task)) }, lang) }, prompt: E.localize(t.prompt, lang) };
+    }
     if (t.param) {
         if (modeId === 'check') f.q = practiceInput('parameter', { q: t.task, want: t.want }, lang);
         else [f.param, f.want] = [t.param, String(t.want)];

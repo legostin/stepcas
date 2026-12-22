@@ -78710,5 +78710,3281 @@
    "y",
    "z"
   ]
+ },
+ {
+  "id": "gen-diff-product-1-01",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 1,
+  "seed": 108100,
+  "op": "diff",
+  "task": "(x + 6)(x^2 + 3)",
+  "answer": {
+   "expr": "3x^2 + 12x + 3"
+  }
+ },
+ {
+  "id": "gen-diff-product-1-02",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 1,
+  "seed": 108101,
+  "op": "diff",
+  "task": "(x - 5)(x^2 + 4)",
+  "answer": {
+   "expr": "3x^2 - 10x + 4"
+  }
+ },
+ {
+  "id": "gen-diff-product-1-03",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 1,
+  "seed": 108102,
+  "op": "diff",
+  "task": "(-x + 3)(x^2 + 7)",
+  "answer": {
+   "expr": "-3x^2 + 6x - 7"
+  }
+ },
+ {
+  "id": "gen-diff-product-1-04",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 1,
+  "seed": 108103,
+  "op": "diff",
+  "task": "(-5x - 6)(x^2 + 6)",
+  "answer": {
+   "expr": "-15x^2 - 12x - 30"
+  }
+ },
+ {
+  "id": "gen-diff-product-1-05",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 1,
+  "seed": 108104,
+  "op": "diff",
+  "task": "(-4x - 1)(x^2 + 3)",
+  "answer": {
+   "expr": "-12x^2 - 2x - 12"
+  }
+ },
+ {
+  "id": "gen-diff-product-1-06",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 1,
+  "seed": 108105,
+  "op": "diff",
+  "task": "(-2x + 3)(x^2 + 6)",
+  "answer": {
+   "expr": "-6x^2 + 6x - 12"
+  }
+ },
+ {
+  "id": "gen-diff-product-1-07",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 1,
+  "seed": 108106,
+  "op": "diff",
+  "task": "(-4x - 6)(x^2 + 4)",
+  "answer": {
+   "expr": "-12x^2 - 12x - 16"
+  }
+ },
+ {
+  "id": "gen-diff-product-1-08",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 1,
+  "seed": 108107,
+  "op": "diff",
+  "task": "(3x - 1)(x^2 + 3)",
+  "answer": {
+   "expr": "9x^2 - 2x + 9"
+  }
+ },
+ {
+  "id": "gen-diff-product-1-09",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 1,
+  "seed": 108108,
+  "op": "diff",
+  "task": "(-2x - 6)(x^2 + 2)",
+  "answer": {
+   "expr": "-6x^2 - 12x - 4"
+  }
+ },
+ {
+  "id": "gen-diff-product-1-10",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 1,
+  "seed": 108109,
+  "op": "diff",
+  "task": "(3x + 2)(x^2 + 2)",
+  "answer": {
+   "expr": "9x^2 + 4x + 6"
+  }
+ },
+ {
+  "id": "gen-diff-product-1-11",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 1,
+  "seed": 108110,
+  "op": "diff",
+  "task": "(4x + 4)(x^2 + 2)",
+  "answer": {
+   "expr": "12x^2 + 8x + 8"
+  }
+ },
+ {
+  "id": "gen-diff-product-1-12",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 1,
+  "seed": 108111,
+  "op": "diff",
+  "task": "(-5x + 6)(x^2 + 7)",
+  "answer": {
+   "expr": "-15x^2 + 12x - 35"
+  }
+ },
+ {
+  "id": "gen-diff-product-2-01",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 2,
+  "seed": 108200,
+  "op": "diff",
+  "task": "(x^2 + 1)*sin(6x)",
+  "answer": {
+   "expr": "2x*sin(6x) + 6(x^2 + 1)*cos(6x)"
+  }
+ },
+ {
+  "id": "gen-diff-product-2-02",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 2,
+  "seed": 108201,
+  "op": "diff",
+  "task": "(x^2 + 5)*sin(6x)",
+  "answer": {
+   "expr": "2x*sin(6x) + 6(x^2 + 5)*cos(6x)"
+  }
+ },
+ {
+  "id": "gen-diff-product-2-03",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 2,
+  "seed": 108202,
+  "op": "diff",
+  "task": "(x^2 + 3)*sin(3x)",
+  "answer": {
+   "expr": "2x*sin(3x) + 3(x^2 + 3)*cos(3x)"
+  }
+ },
+ {
+  "id": "gen-diff-product-2-04",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 2,
+  "seed": 108203,
+  "op": "diff",
+  "task": "(x^2 + 2)*sin(2x)",
+  "answer": {
+   "expr": "2x*sin(2x) + 2(x^2 + 2)*cos(2x)"
+  }
+ },
+ {
+  "id": "gen-diff-product-2-05",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 2,
+  "seed": 108204,
+  "op": "diff",
+  "task": "(x^2 + 5)*sin(4x)",
+  "answer": {
+   "expr": "2x*sin(4x) + 4(x^2 + 5)*cos(4x)"
+  }
+ },
+ {
+  "id": "gen-diff-product-2-06",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 2,
+  "seed": 108205,
+  "op": "diff",
+  "task": "(x^2 + 6)*sin(6x)",
+  "answer": {
+   "expr": "2x*sin(6x) + 6(x^2 + 6)*cos(6x)"
+  }
+ },
+ {
+  "id": "gen-diff-product-2-07",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 2,
+  "seed": 108206,
+  "op": "diff",
+  "task": "(x^2 + 7)*sin(5x)",
+  "answer": {
+   "expr": "2x*sin(5x) + 5(x^2 + 7)*cos(5x)"
+  }
+ },
+ {
+  "id": "gen-diff-product-2-08",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 2,
+  "seed": 108207,
+  "op": "diff",
+  "task": "(x^2 + 4)*sin(3x)",
+  "answer": {
+   "expr": "2x*sin(3x) + 3(x^2 + 4)*cos(3x)"
+  }
+ },
+ {
+  "id": "gen-diff-product-2-09",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 2,
+  "seed": 108208,
+  "op": "diff",
+  "task": "(x^2 + 3)*sin(5x)",
+  "answer": {
+   "expr": "2x*sin(5x) + 5(x^2 + 3)*cos(5x)"
+  }
+ },
+ {
+  "id": "gen-diff-product-2-10",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 2,
+  "seed": 108210,
+  "op": "diff",
+  "task": "(x^2 + 5)*sin(2x)",
+  "answer": {
+   "expr": "2x*sin(2x) + 2(x^2 + 5)*cos(2x)"
+  }
+ },
+ {
+  "id": "gen-diff-product-2-11",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 2,
+  "seed": 108211,
+  "op": "diff",
+  "task": "(x^2 + 3)*sin(2x)",
+  "answer": {
+   "expr": "2x*sin(2x) + 2(x^2 + 3)*cos(2x)"
+  }
+ },
+ {
+  "id": "gen-diff-product-2-12",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 2,
+  "seed": 108213,
+  "op": "diff",
+  "task": "(x^2 + 5)*sin(3x)",
+  "answer": {
+   "expr": "2x*sin(3x) + 3(x^2 + 5)*cos(3x)"
+  }
+ },
+ {
+  "id": "gen-diff-product-3-01",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 3,
+  "seed": 108300,
+  "op": "diff",
+  "task": "e^(4x)*sin(5x)",
+  "answer": {
+   "expr": "e^(4x)*(4sin(5x) + 5cos(5x))"
+  }
+ },
+ {
+  "id": "gen-diff-product-3-02",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 3,
+  "seed": 108301,
+  "op": "diff",
+  "task": "e^(2x)*sin(3x)",
+  "answer": {
+   "expr": "e^(2x)*(2sin(3x) + 3cos(3x))"
+  }
+ },
+ {
+  "id": "gen-diff-product-3-03",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 3,
+  "seed": 108302,
+  "op": "diff",
+  "task": "e^(-5x)*sin(2x)",
+  "answer": {
+   "expr": "e^(-5x)*(-5sin(2x) + 2cos(2x))"
+  }
+ },
+ {
+  "id": "gen-diff-product-3-04",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 3,
+  "seed": 108303,
+  "op": "diff",
+  "task": "e^(5x)*sin(4x)",
+  "answer": {
+   "expr": "e^(5x)*(5sin(4x) + 4cos(4x))"
+  }
+ },
+ {
+  "id": "gen-diff-product-3-05",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 3,
+  "seed": 108304,
+  "op": "diff",
+  "task": "e^(2x)*sin(4x)",
+  "answer": {
+   "expr": "e^(2x)*(2sin(4x) + 4cos(4x))"
+  }
+ },
+ {
+  "id": "gen-diff-product-3-06",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 3,
+  "seed": 108305,
+  "op": "diff",
+  "task": "e^(4x)*sin(4x)",
+  "answer": {
+   "expr": "e^(4x)*(4sin(4x) + 4cos(4x))"
+  }
+ },
+ {
+  "id": "gen-diff-product-3-07",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 3,
+  "seed": 108308,
+  "op": "diff",
+  "task": "e^(-2x)*sin(4x)",
+  "answer": {
+   "expr": "e^(-2x)*(-2sin(4x) + 4cos(4x))"
+  }
+ },
+ {
+  "id": "gen-diff-product-3-08",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 3,
+  "seed": 108309,
+  "op": "diff",
+  "task": "e^(-2x)*sin(6x)",
+  "answer": {
+   "expr": "e^(-2x)*(-2sin(6x) + 6cos(6x))"
+  }
+ },
+ {
+  "id": "gen-diff-product-3-09",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 3,
+  "seed": 108311,
+  "op": "diff",
+  "task": "e^(4x)*sin(2x)",
+  "answer": {
+   "expr": "e^(4x)*(4sin(2x) + 2cos(2x))"
+  }
+ },
+ {
+  "id": "gen-diff-product-3-10",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 3,
+  "seed": 108312,
+  "op": "diff",
+  "task": "e^(4x)*sin(6x)",
+  "answer": {
+   "expr": "e^(4x)*(4sin(6x) + 6cos(6x))"
+  }
+ },
+ {
+  "id": "gen-diff-product-3-11",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 3,
+  "seed": 108313,
+  "op": "diff",
+  "task": "e^(-3x)*sin(6x)",
+  "answer": {
+   "expr": "e^(-3x)*(-3sin(6x) + 6cos(6x))"
+  }
+ },
+ {
+  "id": "gen-diff-product-3-12",
+  "source": "generated",
+  "topic": "diff-product",
+  "level": 3,
+  "seed": 108315,
+  "op": "diff",
+  "task": "e^(-3x)*sin(3x)",
+  "answer": {
+   "expr": "e^(-3x)*(-3sin(3x) + 3cos(3x))"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-1-01",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 1,
+  "seed": 109100,
+  "op": "diff",
+  "task": "(-4x - 5)/(x+7)",
+  "answer": {
+   "expr": "-23/(x+7)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-1-02",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 1,
+  "seed": 109101,
+  "op": "diff",
+  "task": "(-2x + 3)/(x+5)",
+  "answer": {
+   "expr": "-13/(x+5)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-1-03",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 1,
+  "seed": 109102,
+  "op": "diff",
+  "task": "(-2x - 6)/(x+1)",
+  "answer": {
+   "expr": "4/(x+1)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-1-04",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 1,
+  "seed": 109103,
+  "op": "diff",
+  "task": "(4x + 5)/(x+1)",
+  "answer": {
+   "expr": "-1/(x+1)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-1-05",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 1,
+  "seed": 109104,
+  "op": "diff",
+  "task": "(3x - 1)/(x+2)",
+  "answer": {
+   "expr": "7/(x+2)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-1-06",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 1,
+  "seed": 109105,
+  "op": "diff",
+  "task": "(-x - 1)/(x+3)",
+  "answer": {
+   "expr": "-2/(x+3)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-1-07",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 1,
+  "seed": 109106,
+  "op": "diff",
+  "task": "(-2x - 3)/(x+5)",
+  "answer": {
+   "expr": "-7/(x+5)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-1-08",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 1,
+  "seed": 109107,
+  "op": "diff",
+  "task": "(5x + 6)/(x+4)",
+  "answer": {
+   "expr": "14/(x+4)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-1-09",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 1,
+  "seed": 109108,
+  "op": "diff",
+  "task": "(4x + 1)/(x+6)",
+  "answer": {
+   "expr": "23/(x+6)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-1-10",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 1,
+  "seed": 109109,
+  "op": "diff",
+  "task": "(3x + 3)/(x+6)",
+  "answer": {
+   "expr": "15/(x+6)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-1-11",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 1,
+  "seed": 109110,
+  "op": "diff",
+  "task": "(4x + 4)/(x+6)",
+  "answer": {
+   "expr": "20/(x+6)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-1-12",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 1,
+  "seed": 109111,
+  "op": "diff",
+  "task": "(-2x + 1)/(x+5)",
+  "answer": {
+   "expr": "-11/(x+5)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-2-01",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 2,
+  "seed": 109200,
+  "op": "diff",
+  "task": "(-5x - 4)/(x^2 + 4)",
+  "answer": {
+   "expr": "(5x^2 + 8x - 20)/(x^2 + 4)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-2-02",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 2,
+  "seed": 109201,
+  "op": "diff",
+  "task": "(-2x - 3)/(x^2 + 2)",
+  "answer": {
+   "expr": "(2x^2 + 6x - 4)/(x^2 + 2)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-2-03",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 2,
+  "seed": 109202,
+  "op": "diff",
+  "task": "(2x - 5)/(x^2 + 3)",
+  "answer": {
+   "expr": "(-2x^2 + 10x + 6)/(x^2 + 3)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-2-04",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 2,
+  "seed": 109203,
+  "op": "diff",
+  "task": "(x - 1)/(x^2 + 7)",
+  "answer": {
+   "expr": "(-x^2 + 2x + 7)/(x^2 + 7)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-2-05",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 2,
+  "seed": 109204,
+  "op": "diff",
+  "task": "(-x + 4)/(x^2 + 2)",
+  "answer": {
+   "expr": "(x^2 - 8x - 2)/(x^2 + 2)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-2-06",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 2,
+  "seed": 109205,
+  "op": "diff",
+  "task": "(4x + 4)/(x^2 + 7)",
+  "answer": {
+   "expr": "(-4x^2 - 8x + 28)/(x^2 + 7)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-2-07",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 2,
+  "seed": 109206,
+  "op": "diff",
+  "task": "(2x + 3)/(x^2 + 2)",
+  "answer": {
+   "expr": "(-2x^2 - 6x + 4)/(x^2 + 2)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-2-08",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 2,
+  "seed": 109207,
+  "op": "diff",
+  "task": "(-5x - 3)/(x^2 + 4)",
+  "answer": {
+   "expr": "(5x^2 + 6x - 20)/(x^2 + 4)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-2-09",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 2,
+  "seed": 109208,
+  "op": "diff",
+  "task": "(-3x + 3)/(x^2 + 5)",
+  "answer": {
+   "expr": "(3x^2 - 6x - 15)/(x^2 + 5)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-2-10",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 2,
+  "seed": 109209,
+  "op": "diff",
+  "task": "(-3x + 3)/(x^2 + 4)",
+  "answer": {
+   "expr": "(3x^2 - 6x - 12)/(x^2 + 4)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-2-11",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 2,
+  "seed": 109210,
+  "op": "diff",
+  "task": "(3x + 4)/(x^2 + 3)",
+  "answer": {
+   "expr": "(-3x^2 - 8x + 9)/(x^2 + 3)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-2-12",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 2,
+  "seed": 109211,
+  "op": "diff",
+  "task": "(5x - 4)/(x^2 + 1)",
+  "answer": {
+   "expr": "(-5x^2 + 8x + 5)/(x^2 + 1)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-3-01",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 3,
+  "seed": 109300,
+  "op": "diff",
+  "task": "sin(2x)/(x^2 + 1)",
+  "answer": {
+   "expr": "(2(x^2 + 1)*cos(2x)-2x*sin(2x))/(x^2 + 1)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-3-02",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 3,
+  "seed": 109301,
+  "op": "diff",
+  "task": "sin(3x)/(x^2 + 2)",
+  "answer": {
+   "expr": "(3(x^2 + 2)*cos(3x)-2x*sin(3x))/(x^2 + 2)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-3-03",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 3,
+  "seed": 109302,
+  "op": "diff",
+  "task": "sin(5x)/(x^2 + 4)",
+  "answer": {
+   "expr": "(5(x^2 + 4)*cos(5x)-2x*sin(5x))/(x^2 + 4)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-3-04",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 3,
+  "seed": 109303,
+  "op": "diff",
+  "task": "sin(4x)/(x^2 + 5)",
+  "answer": {
+   "expr": "(4(x^2 + 5)*cos(4x)-2x*sin(4x))/(x^2 + 5)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-3-05",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 3,
+  "seed": 109304,
+  "op": "diff",
+  "task": "sin(6x)/(x^2 + 3)",
+  "answer": {
+   "expr": "(6(x^2 + 3)*cos(6x)-2x*sin(6x))/(x^2 + 3)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-3-06",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 3,
+  "seed": 109306,
+  "op": "diff",
+  "task": "sin(3x)/(x^2 + 6)",
+  "answer": {
+   "expr": "(3(x^2 + 6)*cos(3x)-2x*sin(3x))/(x^2 + 6)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-3-07",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 3,
+  "seed": 109307,
+  "op": "diff",
+  "task": "sin(4x)/(x^2 + 1)",
+  "answer": {
+   "expr": "(4(x^2 + 1)*cos(4x)-2x*sin(4x))/(x^2 + 1)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-3-08",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 3,
+  "seed": 109308,
+  "op": "diff",
+  "task": "sin(5x)/(x^2 + 7)",
+  "answer": {
+   "expr": "(5(x^2 + 7)*cos(5x)-2x*sin(5x))/(x^2 + 7)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-3-09",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 3,
+  "seed": 109309,
+  "op": "diff",
+  "task": "sin(4x)/(x^2 + 3)",
+  "answer": {
+   "expr": "(4(x^2 + 3)*cos(4x)-2x*sin(4x))/(x^2 + 3)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-3-10",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 3,
+  "seed": 109311,
+  "op": "diff",
+  "task": "sin(6x)/(x^2 + 4)",
+  "answer": {
+   "expr": "(6(x^2 + 4)*cos(6x)-2x*sin(6x))/(x^2 + 4)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-3-11",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 3,
+  "seed": 109312,
+  "op": "diff",
+  "task": "sin(6x)/(x^2 + 5)",
+  "answer": {
+   "expr": "(6(x^2 + 5)*cos(6x)-2x*sin(6x))/(x^2 + 5)^2"
+  }
+ },
+ {
+  "id": "gen-diff-quotient-3-12",
+  "source": "generated",
+  "topic": "diff-quotient",
+  "level": 3,
+  "seed": 109318,
+  "op": "diff",
+  "task": "sin(2x)/(x^2 + 3)",
+  "answer": {
+   "expr": "(2(x^2 + 3)*cos(2x)-2x*sin(2x))/(x^2 + 3)^2"
+  }
+ },
+ {
+  "id": "gen-diff-chain-1-01",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 1,
+  "seed": 110100,
+  "op": "diff",
+  "task": "sin(2x + 2)",
+  "answer": {
+   "expr": "2cos(2x + 2)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-1-02",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 1,
+  "seed": 110101,
+  "op": "diff",
+  "task": "sin(-2x + 6)",
+  "answer": {
+   "expr": "-2cos(-2x + 6)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-1-03",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 1,
+  "seed": 110102,
+  "op": "diff",
+  "task": "sin(-4x + 5)",
+  "answer": {
+   "expr": "-4cos(-4x + 5)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-1-04",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 1,
+  "seed": 110103,
+  "op": "diff",
+  "task": "sin(-3x + 5)",
+  "answer": {
+   "expr": "-3cos(-3x + 5)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-1-05",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 1,
+  "seed": 110104,
+  "op": "diff",
+  "task": "sin(3x - 2)",
+  "answer": {
+   "expr": "3cos(3x - 2)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-1-06",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 1,
+  "seed": 110105,
+  "op": "diff",
+  "task": "sin(-x + 1)",
+  "answer": {
+   "expr": "-cos(-x + 1)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-1-07",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 1,
+  "seed": 110106,
+  "op": "diff",
+  "task": "sin(-4x - 5)",
+  "answer": {
+   "expr": "-4cos(-4x - 5)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-1-08",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 1,
+  "seed": 110107,
+  "op": "diff",
+  "task": "sin(5x + 4)",
+  "answer": {
+   "expr": "5cos(5x + 4)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-1-09",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 1,
+  "seed": 110108,
+  "op": "diff",
+  "task": "sin(x - 2)",
+  "answer": {
+   "expr": "cos(x - 2)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-1-10",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 1,
+  "seed": 110109,
+  "op": "diff",
+  "task": "sin(4x - 5)",
+  "answer": {
+   "expr": "4cos(4x - 5)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-1-11",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 1,
+  "seed": 110110,
+  "op": "diff",
+  "task": "sin(-3x - 5)",
+  "answer": {
+   "expr": "-3cos(-3x - 5)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-1-12",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 1,
+  "seed": 110111,
+  "op": "diff",
+  "task": "sin(-5x + 5)",
+  "answer": {
+   "expr": "-5cos(-5x + 5)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-2-01",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 2,
+  "seed": 110200,
+  "op": "diff",
+  "task": "ln(2x^2 + 5)",
+  "answer": {
+   "expr": "4x/(2x^2 + 5)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-2-02",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 2,
+  "seed": 110201,
+  "op": "diff",
+  "task": "ln(5x^2 + 1)",
+  "answer": {
+   "expr": "10x/(5x^2 + 1)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-2-03",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 2,
+  "seed": 110202,
+  "op": "diff",
+  "task": "ln(2x^2 + 1)",
+  "answer": {
+   "expr": "4x/(2x^2 + 1)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-2-04",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 2,
+  "seed": 110203,
+  "op": "diff",
+  "task": "ln(3x^2 + 6)",
+  "answer": {
+   "expr": "6x/(3x^2 + 6)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-2-05",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 2,
+  "seed": 110204,
+  "op": "diff",
+  "task": "ln(5x^2 + 7)",
+  "answer": {
+   "expr": "10x/(5x^2 + 7)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-2-06",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 2,
+  "seed": 110205,
+  "op": "diff",
+  "task": "ln(5x^2 + 3)",
+  "answer": {
+   "expr": "10x/(5x^2 + 3)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-2-07",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 2,
+  "seed": 110208,
+  "op": "diff",
+  "task": "ln(4x^2 + 6)",
+  "answer": {
+   "expr": "8x/(4x^2 + 6)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-2-08",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 2,
+  "seed": 110209,
+  "op": "diff",
+  "task": "ln(2x^2 + 3)",
+  "answer": {
+   "expr": "4x/(2x^2 + 3)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-2-09",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 2,
+  "seed": 110210,
+  "op": "diff",
+  "task": "ln(4x^2 + 3)",
+  "answer": {
+   "expr": "8x/(4x^2 + 3)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-2-10",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 2,
+  "seed": 110211,
+  "op": "diff",
+  "task": "ln(2x^2 + 4)",
+  "answer": {
+   "expr": "4x/(2x^2 + 4)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-2-11",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 2,
+  "seed": 110212,
+  "op": "diff",
+  "task": "ln(6x^2 + 2)",
+  "answer": {
+   "expr": "12x/(6x^2 + 2)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-2-12",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 2,
+  "seed": 110213,
+  "op": "diff",
+  "task": "ln(5x^2 + 2)",
+  "answer": {
+   "expr": "10x/(5x^2 + 2)"
+  }
+ },
+ {
+  "id": "gen-diff-chain-3-01",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 3,
+  "seed": 110300,
+  "op": "diff",
+  "task": "e^(sin(-5x - 1))",
+  "answer": {
+   "expr": "-5cos(-5x - 1)*e^(sin(-5x - 1))"
+  }
+ },
+ {
+  "id": "gen-diff-chain-3-02",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 3,
+  "seed": 110301,
+  "op": "diff",
+  "task": "e^(sin(-4x - 1))",
+  "answer": {
+   "expr": "-4cos(-4x - 1)*e^(sin(-4x - 1))"
+  }
+ },
+ {
+  "id": "gen-diff-chain-3-03",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 3,
+  "seed": 110302,
+  "op": "diff",
+  "task": "e^(sin(-x - 1))",
+  "answer": {
+   "expr": "-cos(-x - 1)*e^(sin(-x - 1))"
+  }
+ },
+ {
+  "id": "gen-diff-chain-3-04",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 3,
+  "seed": 110303,
+  "op": "diff",
+  "task": "e^(sin(3x + 6))",
+  "answer": {
+   "expr": "3cos(3x + 6)*e^(sin(3x + 6))"
+  }
+ },
+ {
+  "id": "gen-diff-chain-3-05",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 3,
+  "seed": 110304,
+  "op": "diff",
+  "task": "e^(sin(4x - 4))",
+  "answer": {
+   "expr": "4cos(4x - 4)*e^(sin(4x - 4))"
+  }
+ },
+ {
+  "id": "gen-diff-chain-3-06",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 3,
+  "seed": 110305,
+  "op": "diff",
+  "task": "e^(sin(2x - 1))",
+  "answer": {
+   "expr": "2cos(2x - 1)*e^(sin(2x - 1))"
+  }
+ },
+ {
+  "id": "gen-diff-chain-3-07",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 3,
+  "seed": 110306,
+  "op": "diff",
+  "task": "e^(sin(5x + 1))",
+  "answer": {
+   "expr": "5cos(5x + 1)*e^(sin(5x + 1))"
+  }
+ },
+ {
+  "id": "gen-diff-chain-3-08",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 3,
+  "seed": 110307,
+  "op": "diff",
+  "task": "e^(sin(-4x + 3))",
+  "answer": {
+   "expr": "-4cos(-4x + 3)*e^(sin(-4x + 3))"
+  }
+ },
+ {
+  "id": "gen-diff-chain-3-09",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 3,
+  "seed": 110309,
+  "op": "diff",
+  "task": "e^(sin(-3x - 3))",
+  "answer": {
+   "expr": "-3cos(-3x - 3)*e^(sin(-3x - 3))"
+  }
+ },
+ {
+  "id": "gen-diff-chain-3-10",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 3,
+  "seed": 110310,
+  "op": "diff",
+  "task": "e^(sin(3x + 3))",
+  "answer": {
+   "expr": "3cos(3x + 3)*e^(sin(3x + 3))"
+  }
+ },
+ {
+  "id": "gen-diff-chain-3-11",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 3,
+  "seed": 110312,
+  "op": "diff",
+  "task": "e^(sin(-3x - 5))",
+  "answer": {
+   "expr": "-3cos(-3x - 5)*e^(sin(-3x - 5))"
+  }
+ },
+ {
+  "id": "gen-diff-chain-3-12",
+  "source": "generated",
+  "topic": "diff-chain",
+  "level": 3,
+  "seed": 110313,
+  "op": "diff",
+  "task": "e^(sin(-5x - 5))",
+  "answer": {
+   "expr": "-5cos(-5x - 5)*e^(sin(-5x - 5))"
+  }
+ },
+ {
+  "id": "gen-diff-higher-1-01",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 1,
+  "seed": 111100,
+  "op": "diff",
+  "task": "-x^4 + x^3 + 6x^2 + 3",
+  "answer": {
+   "expr": "-12x^2 + 6x + 12"
+  },
+  "order": 2
+ },
+ {
+  "id": "gen-diff-higher-1-02",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 1,
+  "seed": 111101,
+  "op": "diff",
+  "task": "-5x^4 + x^3 + 5x^2 + 5",
+  "answer": {
+   "expr": "-60x^2 + 6x + 10"
+  },
+  "order": 2
+ },
+ {
+  "id": "gen-diff-higher-1-03",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 1,
+  "seed": 111102,
+  "op": "diff",
+  "task": "x^4 + 3x^3 + 2x^2 + 4",
+  "answer": {
+   "expr": "12x^2 + 18x + 4"
+  },
+  "order": 2
+ },
+ {
+  "id": "gen-diff-higher-1-04",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 1,
+  "seed": 111103,
+  "op": "diff",
+  "task": "5x^4 + 5x^3 + 4x^2 + 3",
+  "answer": {
+   "expr": "60x^2 + 30x + 8"
+  },
+  "order": 2
+ },
+ {
+  "id": "gen-diff-higher-1-05",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 1,
+  "seed": 111104,
+  "op": "diff",
+  "task": "x^4 - 3x^3 + x^2 + 4",
+  "answer": {
+   "expr": "12x^2 - 18x + 2"
+  },
+  "order": 2
+ },
+ {
+  "id": "gen-diff-higher-1-06",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 1,
+  "seed": 111105,
+  "op": "diff",
+  "task": "-2x^4 + 5x^3 + 5x^2 + 5",
+  "answer": {
+   "expr": "-24x^2 + 30x + 10"
+  },
+  "order": 2
+ },
+ {
+  "id": "gen-diff-higher-1-07",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 1,
+  "seed": 111106,
+  "op": "diff",
+  "task": "-3x^4 - 5x^3 + 3x^2 + 3",
+  "answer": {
+   "expr": "-36x^2 - 30x + 6"
+  },
+  "order": 2
+ },
+ {
+  "id": "gen-diff-higher-1-08",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 1,
+  "seed": 111107,
+  "op": "diff",
+  "task": "-x^4 - 4x^3 + 6x^2 + 5",
+  "answer": {
+   "expr": "-12x^2 - 24x + 12"
+  },
+  "order": 2
+ },
+ {
+  "id": "gen-diff-higher-1-09",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 1,
+  "seed": 111108,
+  "op": "diff",
+  "task": "4x^4 - 5x^3 + 2x^2 + 5",
+  "answer": {
+   "expr": "48x^2 - 30x + 4"
+  },
+  "order": 2
+ },
+ {
+  "id": "gen-diff-higher-1-10",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 1,
+  "seed": 111109,
+  "op": "diff",
+  "task": "-3x^4 + x^3 + 7x^2 + 4",
+  "answer": {
+   "expr": "-36x^2 + 6x + 14"
+  },
+  "order": 2
+ },
+ {
+  "id": "gen-diff-higher-1-11",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 1,
+  "seed": 111110,
+  "op": "diff",
+  "task": "-4x^4 + 2x^3 + 3x^2 + 6",
+  "answer": {
+   "expr": "-48x^2 + 12x + 6"
+  },
+  "order": 2
+ },
+ {
+  "id": "gen-diff-higher-1-12",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 1,
+  "seed": 111111,
+  "op": "diff",
+  "task": "4x^4 - 2x^3 + 4x^2 + 5",
+  "answer": {
+   "expr": "48x^2 - 12x + 8"
+  },
+  "order": 2
+ },
+ {
+  "id": "gen-diff-higher-2-01",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 2,
+  "seed": 111200,
+  "op": "diff",
+  "task": "6sin(6x) + 5cos(6x)",
+  "answer": {
+   "expr": "1080sin(6x) - 1296cos(6x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-2-02",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 2,
+  "seed": 111201,
+  "op": "diff",
+  "task": "5sin(6x) + 7cos(6x)",
+  "answer": {
+   "expr": "1512sin(6x) - 1080cos(6x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-2-03",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 2,
+  "seed": 111202,
+  "op": "diff",
+  "task": "-4sin(2x) + 6cos(2x)",
+  "answer": {
+   "expr": "48sin(2x) + 32cos(2x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-2-04",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 2,
+  "seed": 111203,
+  "op": "diff",
+  "task": "-sin(5x) + 4cos(5x)",
+  "answer": {
+   "expr": "500sin(5x) + 125cos(5x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-2-05",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 2,
+  "seed": 111204,
+  "op": "diff",
+  "task": "-2sin(5x) + 2cos(5x)",
+  "answer": {
+   "expr": "250sin(5x) + 250cos(5x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-2-06",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 2,
+  "seed": 111205,
+  "op": "diff",
+  "task": "-6sin(6x) + 6cos(6x)",
+  "answer": {
+   "expr": "1296sin(6x) + 1296cos(6x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-2-07",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 2,
+  "seed": 111206,
+  "op": "diff",
+  "task": "-2sin(4x) + cos(4x)",
+  "answer": {
+   "expr": "64sin(4x) + 128cos(4x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-2-08",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 2,
+  "seed": 111207,
+  "op": "diff",
+  "task": "sin(5x) + 4cos(5x)",
+  "answer": {
+   "expr": "500sin(5x) - 125cos(5x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-2-09",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 2,
+  "seed": 111208,
+  "op": "diff",
+  "task": "-3sin(6x) + cos(6x)",
+  "answer": {
+   "expr": "216sin(6x) + 648cos(6x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-2-10",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 2,
+  "seed": 111209,
+  "op": "diff",
+  "task": "sin(4x) + 5cos(4x)",
+  "answer": {
+   "expr": "320sin(4x) - 64cos(4x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-2-11",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 2,
+  "seed": 111210,
+  "op": "diff",
+  "task": "-6sin(2x) + 4cos(2x)",
+  "answer": {
+   "expr": "32sin(2x) + 48cos(2x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-2-12",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 2,
+  "seed": 111211,
+  "op": "diff",
+  "task": "-5sin(4x) + cos(4x)",
+  "answer": {
+   "expr": "64sin(4x) + 320cos(4x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-3-01",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 3,
+  "seed": 111300,
+  "op": "diff",
+  "task": "(3x + 6)*e^(3x)",
+  "answer": {
+   "expr": "(81x + 243)*e^(3x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-3-02",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 3,
+  "seed": 111301,
+  "op": "diff",
+  "task": "(x + 2)*e^(x)",
+  "answer": {
+   "expr": "(x + 5)*e^(x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-3-03",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 3,
+  "seed": 111302,
+  "op": "diff",
+  "task": "(5x - 1)*e^(5x)",
+  "answer": {
+   "expr": "(625x + 250)*e^(5x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-3-04",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 3,
+  "seed": 111303,
+  "op": "diff",
+  "task": "(5x - 4)*e^(5x)",
+  "answer": {
+   "expr": "(625x - 125)*e^(5x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-3-05",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 3,
+  "seed": 111304,
+  "op": "diff",
+  "task": "(x + 6)*e^(x)",
+  "answer": {
+   "expr": "(x + 9)*e^(x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-3-06",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 3,
+  "seed": 111305,
+  "op": "diff",
+  "task": "(2x + 1)*e^(2x)",
+  "answer": {
+   "expr": "(16x + 32)*e^(2x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-3-07",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 3,
+  "seed": 111306,
+  "op": "diff",
+  "task": "(-3x + 2)*e^(-3x)",
+  "answer": {
+   "expr": "(81x - 135)*e^(-3x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-3-08",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 3,
+  "seed": 111307,
+  "op": "diff",
+  "task": "(-3x - 6)*e^(-3x)",
+  "answer": {
+   "expr": "(81x + 81)*e^(-3x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-3-09",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 3,
+  "seed": 111308,
+  "op": "diff",
+  "task": "(5x - 5)*e^(5x)",
+  "answer": {
+   "expr": "(625x - 250)*e^(5x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-3-10",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 3,
+  "seed": 111310,
+  "op": "diff",
+  "task": "(2x + 4)*e^(2x)",
+  "answer": {
+   "expr": "(16x + 56)*e^(2x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-3-11",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 3,
+  "seed": 111311,
+  "op": "diff",
+  "task": "(-2x - 4)*e^(-2x)",
+  "answer": {
+   "expr": "(16x + 8)*e^(-2x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-higher-3-12",
+  "source": "generated",
+  "topic": "diff-higher",
+  "level": 3,
+  "seed": 111312,
+  "op": "diff",
+  "task": "(4x - 1)*e^(4x)",
+  "answer": {
+   "expr": "(256x + 128)*e^(4x)"
+  },
+  "order": 3
+ },
+ {
+  "id": "gen-diff-partial-1-01",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 1,
+  "seed": 112100,
+  "op": "diff",
+  "task": "-4x^2 y + 4y^3 - 3x",
+  "answer": {
+   "expr": "-4x^2 + 12y^2"
+  },
+  "kind": "partial",
+  "v": "y"
+ },
+ {
+  "id": "gen-diff-partial-1-02",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 1,
+  "seed": 112101,
+  "op": "diff",
+  "task": "x^2 y + 4y^3 + 5x",
+  "answer": {
+   "expr": "x^2 + 12y^2"
+  },
+  "kind": "partial",
+  "v": "y"
+ },
+ {
+  "id": "gen-diff-partial-1-03",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 1,
+  "seed": 112102,
+  "op": "diff",
+  "task": "5x^2 y + 7y^3 + 4x",
+  "answer": {
+   "expr": "5x^2 + 21y^2"
+  },
+  "kind": "partial",
+  "v": "y"
+ },
+ {
+  "id": "gen-diff-partial-1-04",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 1,
+  "seed": 112103,
+  "op": "diff",
+  "task": "4x^2 y + 2y^3 + 4x",
+  "answer": {
+   "expr": "4x^2 + 6y^2"
+  },
+  "kind": "partial",
+  "v": "y"
+ },
+ {
+  "id": "gen-diff-partial-1-05",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 1,
+  "seed": 112104,
+  "op": "diff",
+  "task": "x^2 y + 5y^3 - 3x",
+  "answer": {
+   "expr": "x^2 + 15y^2"
+  },
+  "kind": "partial",
+  "v": "y"
+ },
+ {
+  "id": "gen-diff-partial-1-06",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 1,
+  "seed": 112105,
+  "op": "diff",
+  "task": "-4x^2 y + 5y^3 - 6x",
+  "answer": {
+   "expr": "-4x^2 + 15y^2"
+  },
+  "kind": "partial",
+  "v": "y"
+ },
+ {
+  "id": "gen-diff-partial-1-07",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 1,
+  "seed": 112106,
+  "op": "diff",
+  "task": "-x^2 y + y^3 + 4x",
+  "answer": {
+   "expr": "-x^2 + 3y^2"
+  },
+  "kind": "partial",
+  "v": "y"
+ },
+ {
+  "id": "gen-diff-partial-1-08",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 1,
+  "seed": 112107,
+  "op": "diff",
+  "task": "-4x^2 y + 4y^3 - x",
+  "answer": {
+   "expr": "-4x^2 + 12y^2"
+  },
+  "kind": "partial",
+  "v": "y"
+ },
+ {
+  "id": "gen-diff-partial-1-09",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 1,
+  "seed": 112108,
+  "op": "diff",
+  "task": "-4x^2 y + y^3 - 5x",
+  "answer": {
+   "expr": "-4x^2 + 3y^2"
+  },
+  "kind": "partial",
+  "v": "y"
+ },
+ {
+  "id": "gen-diff-partial-1-10",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 1,
+  "seed": 112109,
+  "op": "diff",
+  "task": "-x^2 y + 2y^3 + 6x",
+  "answer": {
+   "expr": "-x^2 + 6y^2"
+  },
+  "kind": "partial",
+  "v": "y"
+ },
+ {
+  "id": "gen-diff-partial-1-11",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 1,
+  "seed": 112110,
+  "op": "diff",
+  "task": "-x^2 y + 7y^3 - 4x",
+  "answer": {
+   "expr": "-x^2 + 21y^2"
+  },
+  "kind": "partial",
+  "v": "y"
+ },
+ {
+  "id": "gen-diff-partial-1-12",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 1,
+  "seed": 112111,
+  "op": "diff",
+  "task": "-2x^2 y + 3y^3 - 5x",
+  "answer": {
+   "expr": "-2x^2 + 9y^2"
+  },
+  "kind": "partial",
+  "v": "y"
+ },
+ {
+  "id": "gen-diff-partial-2-01",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 2,
+  "seed": 112200,
+  "op": "diff",
+  "task": "5x^2 y + 3sin(6xy)",
+  "answer": {
+   "expr": "10xy + 18y*cos(6xy)"
+  },
+  "kind": "partial",
+  "v": "x"
+ },
+ {
+  "id": "gen-diff-partial-2-02",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 2,
+  "seed": 112201,
+  "op": "diff",
+  "task": "-5x^2 y + 2sin(2xy)",
+  "answer": {
+   "expr": "-10xy + 4y*cos(2xy)"
+  },
+  "kind": "partial",
+  "v": "x"
+ },
+ {
+  "id": "gen-diff-partial-2-03",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 2,
+  "seed": 112202,
+  "op": "diff",
+  "task": "4x^2 y + 5sin(6xy)",
+  "answer": {
+   "expr": "8xy + 30y*cos(6xy)"
+  },
+  "kind": "partial",
+  "v": "x"
+ },
+ {
+  "id": "gen-diff-partial-2-04",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 2,
+  "seed": 112203,
+  "op": "diff",
+  "task": "-4x^2 y + 3sin(2xy)",
+  "answer": {
+   "expr": "-8xy + 6y*cos(2xy)"
+  },
+  "kind": "partial",
+  "v": "x"
+ },
+ {
+  "id": "gen-diff-partial-2-05",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 2,
+  "seed": 112204,
+  "op": "diff",
+  "task": "-x^2 y + 7sin(6xy)",
+  "answer": {
+   "expr": "-2xy + 42y*cos(6xy)"
+  },
+  "kind": "partial",
+  "v": "x"
+ },
+ {
+  "id": "gen-diff-partial-2-06",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 2,
+  "seed": 112205,
+  "op": "diff",
+  "task": "-4x^2 y + 2sin(5xy)",
+  "answer": {
+   "expr": "-8xy + 10y*cos(5xy)"
+  },
+  "kind": "partial",
+  "v": "x"
+ },
+ {
+  "id": "gen-diff-partial-2-07",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 2,
+  "seed": 112206,
+  "op": "diff",
+  "task": "x^2 y + 5sin(4xy)",
+  "answer": {
+   "expr": "2xy + 20y*cos(4xy)"
+  },
+  "kind": "partial",
+  "v": "x"
+ },
+ {
+  "id": "gen-diff-partial-2-08",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 2,
+  "seed": 112207,
+  "op": "diff",
+  "task": "2x^2 y + 7sin(4xy)",
+  "answer": {
+   "expr": "4xy + 28y*cos(4xy)"
+  },
+  "kind": "partial",
+  "v": "x"
+ },
+ {
+  "id": "gen-diff-partial-2-09",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 2,
+  "seed": 112208,
+  "op": "diff",
+  "task": "-4x^2 y + 4sin(4xy)",
+  "answer": {
+   "expr": "-8xy + 16y*cos(4xy)"
+  },
+  "kind": "partial",
+  "v": "x"
+ },
+ {
+  "id": "gen-diff-partial-2-10",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 2,
+  "seed": 112209,
+  "op": "diff",
+  "task": "-x^2 y + 4sin(6xy)",
+  "answer": {
+   "expr": "-2xy + 24y*cos(6xy)"
+  },
+  "kind": "partial",
+  "v": "x"
+ },
+ {
+  "id": "gen-diff-partial-2-11",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 2,
+  "seed": 112210,
+  "op": "diff",
+  "task": "5x^2 y + 4sin(5xy)",
+  "answer": {
+   "expr": "10xy + 20y*cos(5xy)"
+  },
+  "kind": "partial",
+  "v": "x"
+ },
+ {
+  "id": "gen-diff-partial-2-12",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 2,
+  "seed": 112211,
+  "op": "diff",
+  "task": "3x^2 y + 7sin(6xy)",
+  "answer": {
+   "expr": "6xy + 42y*cos(6xy)"
+  },
+  "kind": "partial",
+  "v": "x"
+ },
+ {
+  "id": "gen-diff-partial-3-01",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 3,
+  "seed": 112300,
+  "op": "diff",
+  "task": "2xy*e^(4z) + z^2 - 2x^2",
+  "answer": {
+   "expr": "8xy*e^(4z) + 2z"
+  },
+  "kind": "partial",
+  "v": "z"
+ },
+ {
+  "id": "gen-diff-partial-3-02",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 3,
+  "seed": 112301,
+  "op": "diff",
+  "task": "-5xy*e^(6z) + 3z^2 - 6x^2",
+  "answer": {
+   "expr": "-30xy*e^(6z) + 6z"
+  },
+  "kind": "partial",
+  "v": "z"
+ },
+ {
+  "id": "gen-diff-partial-3-03",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 3,
+  "seed": 112302,
+  "op": "diff",
+  "task": "-xy*e^(5z) + 5z^2 - 5x^2",
+  "answer": {
+   "expr": "-5xy*e^(5z) + 10z"
+  },
+  "kind": "partial",
+  "v": "z"
+ },
+ {
+  "id": "gen-diff-partial-3-04",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 3,
+  "seed": 112303,
+  "op": "diff",
+  "task": "-4xy*e^(5z) + 7z^2 - 6x^2",
+  "answer": {
+   "expr": "-20xy*e^(5z) + 14z"
+  },
+  "kind": "partial",
+  "v": "z"
+ },
+ {
+  "id": "gen-diff-partial-3-05",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 3,
+  "seed": 112304,
+  "op": "diff",
+  "task": "-5xy*e^(4z) + 6z^2 - 2x^2",
+  "answer": {
+   "expr": "-20xy*e^(4z) + 12z"
+  },
+  "kind": "partial",
+  "v": "z"
+ },
+ {
+  "id": "gen-diff-partial-3-06",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 3,
+  "seed": 112305,
+  "op": "diff",
+  "task": "xy*e^(2z) + 6z^2 + 3x^2",
+  "answer": {
+   "expr": "2xy*e^(2z) + 12z"
+  },
+  "kind": "partial",
+  "v": "z"
+ },
+ {
+  "id": "gen-diff-partial-3-07",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 3,
+  "seed": 112306,
+  "op": "diff",
+  "task": "xy*e^(6z) + 6z^2 - 4x^2",
+  "answer": {
+   "expr": "6xy*e^(6z) + 12z"
+  },
+  "kind": "partial",
+  "v": "z"
+ },
+ {
+  "id": "gen-diff-partial-3-08",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 3,
+  "seed": 112307,
+  "op": "diff",
+  "task": "-3xy*e^(6z) + 5z^2 + x^2",
+  "answer": {
+   "expr": "-18xy*e^(6z) + 10z"
+  },
+  "kind": "partial",
+  "v": "z"
+ },
+ {
+  "id": "gen-diff-partial-3-09",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 3,
+  "seed": 112308,
+  "op": "diff",
+  "task": "4xy*e^(3z) + 5z^2 - 3x^2",
+  "answer": {
+   "expr": "12xy*e^(3z) + 10z"
+  },
+  "kind": "partial",
+  "v": "z"
+ },
+ {
+  "id": "gen-diff-partial-3-10",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 3,
+  "seed": 112309,
+  "op": "diff",
+  "task": "-5xy*e^(2z) + 6z^2 - 6x^2",
+  "answer": {
+   "expr": "-10xy*e^(2z) + 12z"
+  },
+  "kind": "partial",
+  "v": "z"
+ },
+ {
+  "id": "gen-diff-partial-3-11",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 3,
+  "seed": 112310,
+  "op": "diff",
+  "task": "4xy*e^(2z) + 7z^2 - 6x^2",
+  "answer": {
+   "expr": "8xy*e^(2z) + 14z"
+  },
+  "kind": "partial",
+  "v": "z"
+ },
+ {
+  "id": "gen-diff-partial-3-12",
+  "source": "generated",
+  "topic": "diff-partial",
+  "level": 3,
+  "seed": 112311,
+  "op": "diff",
+  "task": "-2xy*e^(2z) + z^2 - 6x^2",
+  "answer": {
+   "expr": "-4xy*e^(2z) + 2z"
+  },
+  "kind": "partial",
+  "v": "z"
+ },
+ {
+  "id": "gen-diff-slope-1-01",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 1,
+  "seed": 113100,
+  "op": "diff",
+  "task": "-4x^2 + 4x - 6",
+  "answer": {
+   "expr": "20"
+  },
+  "at": -2,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-1-02",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 1,
+  "seed": 113101,
+  "op": "diff",
+  "task": "-x^2 + 7x + 4",
+  "answer": {
+   "expr": "5"
+  },
+  "at": 1,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-1-03",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 1,
+  "seed": 113102,
+  "op": "diff",
+  "task": "5x^2 + 7x - 1",
+  "answer": {
+   "expr": "-3"
+  },
+  "at": -1,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-1-04",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 1,
+  "seed": 113103,
+  "op": "diff",
+  "task": "-3x^2 + 4x - 5",
+  "answer": {
+   "expr": "-26"
+  },
+  "at": 5,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-1-05",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 1,
+  "seed": 113104,
+  "op": "diff",
+  "task": "-4x^2 + x - 2",
+  "answer": {
+   "expr": "-15"
+  },
+  "at": 2,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-1-06",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 1,
+  "seed": 113105,
+  "op": "diff",
+  "task": "4x^2 + 7x + 2",
+  "answer": {
+   "expr": "47"
+  },
+  "at": 5,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-1-07",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 1,
+  "seed": 113106,
+  "op": "diff",
+  "task": "-3x^2 + 5x - 2",
+  "answer": {
+   "expr": "-1"
+  },
+  "at": 1,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-1-08",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 1,
+  "seed": 113107,
+  "op": "diff",
+  "task": "-x^2 + x + 5",
+  "answer": {
+   "expr": "-3"
+  },
+  "at": 2,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-1-09",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 1,
+  "seed": 113108,
+  "op": "diff",
+  "task": "-5x^2 + 7x + 1",
+  "answer": {
+   "expr": "-3"
+  },
+  "at": 1,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-1-10",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 1,
+  "seed": 113109,
+  "op": "diff",
+  "task": "x^2 + 5x - 6",
+  "answer": {
+   "expr": "-1"
+  },
+  "at": -3,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-1-11",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 1,
+  "seed": 113110,
+  "op": "diff",
+  "task": "-2x^2 + x - 6",
+  "answer": {
+   "expr": "-15"
+  },
+  "at": 4,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-1-12",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 1,
+  "seed": 113111,
+  "op": "diff",
+  "task": "4x^2 + 7x + 3",
+  "answer": {
+   "expr": "-33"
+  },
+  "at": -5,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-2-01",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 2,
+  "seed": 113200,
+  "op": "diff",
+  "task": "sqrt(-x + 17)",
+  "answer": {
+   "expr": "-1/8"
+  },
+  "at": 1,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-2-02",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 2,
+  "seed": 113201,
+  "op": "diff",
+  "task": "sqrt(4x + 9)",
+  "answer": {
+   "expr": "2/5"
+  },
+  "at": 4,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-2-03",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 2,
+  "seed": 113202,
+  "op": "diff",
+  "task": "sqrt(3x + 18)",
+  "answer": {
+   "expr": "1/2"
+  },
+  "at": -3,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-2-04",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 2,
+  "seed": 113203,
+  "op": "diff",
+  "task": "sqrt(x + 12)",
+  "answer": {
+   "expr": "1/6"
+  },
+  "at": -3,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-2-05",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 2,
+  "seed": 113204,
+  "op": "diff",
+  "task": "sqrt(3x + 34)",
+  "answer": {
+   "expr": "3/14"
+  },
+  "at": 5,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-2-06",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 2,
+  "seed": 113205,
+  "op": "diff",
+  "task": "sqrt(-2x + 17)",
+  "answer": {
+   "expr": "-1/5"
+  },
+  "at": -4,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-2-07",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 2,
+  "seed": 113206,
+  "op": "diff",
+  "task": "sqrt(5x + 16)",
+  "answer": {
+   "expr": "5/12"
+  },
+  "at": 4,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-2-08",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 2,
+  "seed": 113207,
+  "op": "diff",
+  "task": "sqrt(-3x + 37)",
+  "answer": {
+   "expr": "-3/14"
+  },
+  "at": -4,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-2-09",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 2,
+  "seed": 113209,
+  "op": "diff",
+  "task": "sqrt(4x + 13)",
+  "answer": {
+   "expr": "2/3"
+  },
+  "at": -1,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-2-10",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 2,
+  "seed": 113210,
+  "op": "diff",
+  "task": "sqrt(-4x)",
+  "answer": {
+   "expr": "-1/2"
+  },
+  "at": -4,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-2-11",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 2,
+  "seed": 113211,
+  "op": "diff",
+  "task": "sqrt(3x + 42)",
+  "answer": {
+   "expr": "1/4"
+  },
+  "at": -2,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-2-12",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 2,
+  "seed": 113212,
+  "op": "diff",
+  "task": "sqrt(-2x + 26)",
+  "answer": {
+   "expr": "-1/6"
+  },
+  "at": -5,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-3-01",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 3,
+  "seed": 113300,
+  "op": "diff",
+  "task": "x*e^(-3x + 9)",
+  "answer": {
+   "expr": "-8"
+  },
+  "at": 3,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-3-02",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 3,
+  "seed": 113301,
+  "op": "diff",
+  "task": "x*e^(-5x - 25)",
+  "answer": {
+   "expr": "26"
+  },
+  "at": -5,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-3-03",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 3,
+  "seed": 113302,
+  "op": "diff",
+  "task": "x*e^(-2x - 6)",
+  "answer": {
+   "expr": "7"
+  },
+  "at": -3,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-3-04",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 3,
+  "seed": 113303,
+  "op": "diff",
+  "task": "x*e^(-3x - 12)",
+  "answer": {
+   "expr": "13"
+  },
+  "at": -4,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-3-05",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 3,
+  "seed": 113304,
+  "op": "diff",
+  "task": "x*e^(4x + 8)",
+  "answer": {
+   "expr": "-7"
+  },
+  "at": -2,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-3-06",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 3,
+  "seed": 113305,
+  "op": "diff",
+  "task": "x*e^(2x + 6)",
+  "answer": {
+   "expr": "-5"
+  },
+  "at": -3,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-3-07",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 3,
+  "seed": 113306,
+  "op": "diff",
+  "task": "x*e^(2x - 8)",
+  "answer": {
+   "expr": "9"
+  },
+  "at": 4,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-3-08",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 3,
+  "seed": 113307,
+  "op": "diff",
+  "task": "x*e^(3x - 12)",
+  "answer": {
+   "expr": "13"
+  },
+  "at": 4,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-3-09",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 3,
+  "seed": 113308,
+  "op": "diff",
+  "task": "x*e^(2x - 10)",
+  "answer": {
+   "expr": "11"
+  },
+  "at": 5,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-3-10",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 3,
+  "seed": 113309,
+  "op": "diff",
+  "task": "x*e^(x + 1)",
+  "answer": {
+   "expr": "0"
+  },
+  "at": -1,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-3-11",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 3,
+  "seed": 113310,
+  "op": "diff",
+  "task": "x*e^(-3x - 6)",
+  "answer": {
+   "expr": "7"
+  },
+  "at": -2,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-slope-3-12",
+  "source": "generated",
+  "topic": "diff-slope",
+  "level": 3,
+  "seed": 113311,
+  "op": "diff",
+  "task": "x*e^(4x - 12)",
+  "answer": {
+   "expr": "13"
+  },
+  "at": 3,
+  "kind": "slope"
+ },
+ {
+  "id": "gen-diff-tangent-1-01",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 1,
+  "seed": 114100,
+  "op": "diff",
+  "task": "-2x^2 + 7x - 1",
+  "answer": {
+   "expr": "15x + 7"
+  },
+  "at": -2,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-1-02",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 1,
+  "seed": 114101,
+  "op": "diff",
+  "task": "-4x^2 + 6x - 5",
+  "answer": {
+   "expr": "22x + 11"
+  },
+  "at": -2,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-1-03",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 1,
+  "seed": 114102,
+  "op": "diff",
+  "task": "-3x^2 + 2x + 2",
+  "answer": {
+   "expr": "8x + 5"
+  },
+  "at": -1,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-1-04",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 1,
+  "seed": 114103,
+  "op": "diff",
+  "task": "3x^2 + 2x - 6",
+  "answer": {
+   "expr": "14x - 18"
+  },
+  "at": 2,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-1-05",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 1,
+  "seed": 114104,
+  "op": "diff",
+  "task": "-2x^2 + 6x + 5",
+  "answer": {
+   "expr": "26x + 55"
+  },
+  "at": -5,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-1-06",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 1,
+  "seed": 114105,
+  "op": "diff",
+  "task": "5x^2 + 2x - 2",
+  "answer": {
+   "expr": "-48x - 127"
+  },
+  "at": -5,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-1-07",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 1,
+  "seed": 114106,
+  "op": "diff",
+  "task": "x^2 + x + 2",
+  "answer": {
+   "expr": "9x - 14"
+  },
+  "at": 4,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-1-08",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 1,
+  "seed": 114107,
+  "op": "diff",
+  "task": "3x^2 + 2x + 2",
+  "answer": {
+   "expr": "8x - 1"
+  },
+  "at": 1,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-1-09",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 1,
+  "seed": 114108,
+  "op": "diff",
+  "task": "-3x^2 + 7x - 1",
+  "answer": {
+   "expr": "x + 2"
+  },
+  "at": 1,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-1-10",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 1,
+  "seed": 114109,
+  "op": "diff",
+  "task": "-x^2 + 5x - 3",
+  "answer": {
+   "expr": "-3x + 13"
+  },
+  "at": 4,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-1-11",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 1,
+  "seed": 114110,
+  "op": "diff",
+  "task": "-5x^2 + 4x + 3",
+  "answer": {
+   "expr": "-16x + 23"
+  },
+  "at": 2,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-1-12",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 1,
+  "seed": 114111,
+  "op": "diff",
+  "task": "-5x^2 + 2x + 3",
+  "answer": {
+   "expr": "-28x + 48"
+  },
+  "at": 3,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-2-01",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 2,
+  "seed": 114200,
+  "op": "diff",
+  "task": "sqrt(5x + 6)",
+  "answer": {
+   "expr": "(5/8)x + 11/4"
+  },
+  "at": 2,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-2-02",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 2,
+  "seed": 114201,
+  "op": "diff",
+  "task": "sqrt(2x + 53)",
+  "answer": {
+   "expr": "(1/7)x + 51/7"
+  },
+  "at": -2,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-2-03",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 2,
+  "seed": 114202,
+  "op": "diff",
+  "task": "sqrt(-5x + 5)",
+  "answer": {
+   "expr": "-(1/2)x + 3"
+  },
+  "at": -4,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-2-04",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 2,
+  "seed": 114203,
+  "op": "diff",
+  "task": "sqrt(-x + 5)",
+  "answer": {
+   "expr": "-(1/4)x + 9/4"
+  },
+  "at": 1,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-2-05",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 2,
+  "seed": 114204,
+  "op": "diff",
+  "task": "sqrt(-2x + 17)",
+  "answer": {
+   "expr": "-(1/3)x + 13/3"
+  },
+  "at": 4,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-2-06",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 2,
+  "seed": 114205,
+  "op": "diff",
+  "task": "sqrt(-5x + 59)",
+  "answer": {
+   "expr": "-(5/14)x + 54/7"
+  },
+  "at": 2,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-2-07",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 2,
+  "seed": 114206,
+  "op": "diff",
+  "task": "sqrt(x + 9)",
+  "answer": {
+   "expr": "(1/4)x + 13/4"
+  },
+  "at": -5,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-2-08",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 2,
+  "seed": 114207,
+  "op": "diff",
+  "task": "sqrt(x + 28)",
+  "answer": {
+   "expr": "(1/10)x + 53/10"
+  },
+  "at": -3,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-2-09",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 2,
+  "seed": 114208,
+  "op": "diff",
+  "task": "sqrt(2x + 39)",
+  "answer": {
+   "expr": "(1/7)x + 44/7"
+  },
+  "at": 5,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-2-10",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 2,
+  "seed": 114209,
+  "op": "diff",
+  "task": "sqrt(-4x + 13)",
+  "answer": {
+   "expr": "-2x + 7"
+  },
+  "at": 3,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-2-11",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 2,
+  "seed": 114210,
+  "op": "diff",
+  "task": "sqrt(2x - 7)",
+  "answer": {
+   "expr": "x - 3"
+  },
+  "at": 4,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-2-12",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 2,
+  "seed": 114211,
+  "op": "diff",
+  "task": "sqrt(-x + 6)",
+  "answer": {
+   "expr": "-(1/6)x + 5/2"
+  },
+  "at": -3,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-3-01",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 3,
+  "seed": 114300,
+  "op": "diff",
+  "task": "x*e^(x + 3)",
+  "answer": {
+   "expr": "-2x - 9"
+  },
+  "at": -3,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-3-02",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 3,
+  "seed": 114301,
+  "op": "diff",
+  "task": "x*e^(3x - 12)",
+  "answer": {
+   "expr": "13x - 48"
+  },
+  "at": 4,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-3-03",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 3,
+  "seed": 114302,
+  "op": "diff",
+  "task": "x*e^(5x + 10)",
+  "answer": {
+   "expr": "-9x - 20"
+  },
+  "at": -2,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-3-04",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 3,
+  "seed": 114303,
+  "op": "diff",
+  "task": "x*e^(4x + 20)",
+  "answer": {
+   "expr": "-19x - 100"
+  },
+  "at": -5,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-3-05",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 3,
+  "seed": 114304,
+  "op": "diff",
+  "task": "x*e^(-3x + 3)",
+  "answer": {
+   "expr": "-2x + 3"
+  },
+  "at": 1,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-3-06",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 3,
+  "seed": 114305,
+  "op": "diff",
+  "task": "x*e^(-5x + 5)",
+  "answer": {
+   "expr": "-4x + 5"
+  },
+  "at": 1,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-3-07",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 3,
+  "seed": 114306,
+  "op": "diff",
+  "task": "x*e^(-4x + 4)",
+  "answer": {
+   "expr": "-3x + 4"
+  },
+  "at": 1,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-3-08",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 3,
+  "seed": 114307,
+  "op": "diff",
+  "task": "x*e^(-5x - 15)",
+  "answer": {
+   "expr": "16x + 45"
+  },
+  "at": -3,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-3-09",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 3,
+  "seed": 114308,
+  "op": "diff",
+  "task": "x*e^(-5x - 25)",
+  "answer": {
+   "expr": "26x + 125"
+  },
+  "at": -5,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-3-10",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 3,
+  "seed": 114309,
+  "op": "diff",
+  "task": "x*e^(-2x - 2)",
+  "answer": {
+   "expr": "3x + 2"
+  },
+  "at": -1,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-3-11",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 3,
+  "seed": 114310,
+  "op": "diff",
+  "task": "x*e^(5x + 15)",
+  "answer": {
+   "expr": "-14x - 45"
+  },
+  "at": -3,
+  "kind": "tangent"
+ },
+ {
+  "id": "gen-diff-tangent-3-12",
+  "source": "generated",
+  "topic": "diff-tangent",
+  "level": 3,
+  "seed": 114311,
+  "op": "diff",
+  "task": "x*e^(-3x - 6)",
+  "answer": {
+   "expr": "7x + 12"
+  },
+  "at": -2,
+  "kind": "tangent"
  }
 ]
