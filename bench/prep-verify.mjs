@@ -35,11 +35,21 @@ for (const t of tasks) {
             const m = /^sum\((.*),\s*([a-z])\s*,\s*([^,]+),\s*([^,]+)\)$/.exec(t.task);
             o.series = { expr: sp(m[1]).src, k: m[2], from: sp(m[3]).src, to: /inf/.test(m[4]) ? 'oo' : sp(m[4]).src };
         }
-        if (['solve', 'ineq', 'value', 'simplify', 'factor', 'diff', 'integrate', 'integral', 'limit', 'extremum', 'param', 'argext'].includes(t.op)) {
+        if (['solve', 'ineq', 'value', 'simplify', 'factor', 'diff', 'integrate', 'integral', 'limit', 'study', 'extremum', 'param', 'argext'].includes(t.op)) {
             if (t.op === 'system') continue;
             const x = sp(t.task);
             o.task = x.src;
             o.syms = x.syms;
+        }
+        if (t.op === 'study') {
+            // SymPy may cancel a factor while constructing an expression.
+            // Retain the original denominator restrictions separately.
+            o.denominators = [];
+            E.nodeSome(E.parse(t.task), (n) => {
+                if (n.type === 'div') o.denominators.push(toSympy(n.den));
+                return false;
+            });
+            o.answer = t.answer;
         }
         if (t.op === 'limit') {
             const { value, method } = E.limit(t.task, o.v, t.at, { side: t.side, steps: false });

@@ -628,6 +628,13 @@ h2 {
     min-width: 0;
 }
 
+.study-copy {
+    flex-wrap: wrap;
+}
+.study-copy code {
+    white-space: pre;
+}
+
 .katex-display {
     margin: 0.5em 0;
     overflow-x: auto;
@@ -927,7 +934,7 @@ h2 {
     }
 }
 
-/* Horizontal intersections in an exact parameter solution. */
+/* Horizontal intersections in parameter problems and function studies. */
 .level-plot {
     --level: #a74c11;
     margin: 12px 0 20px;

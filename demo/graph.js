@@ -2,7 +2,7 @@
 // exact levels already classified by the solver and never re-solves the task.
 export function showLevels(host, plot, bilingual, tex) {
     if (!plot) return;
-    const { x, a, xmin, xmax, ymin, ymax, states, curves, holes, start } = plot;
+    const { study, x, a, xmin, xmax, ymin, ymax, states, curves, holes, start } = plot;
     const ordinate = ['y', 'z', 'u'].find((letter) => letter !== x && letter !== a);
     const w = 460,
         h = 254,
@@ -22,7 +22,9 @@ export function showLevels(host, plot, bilingual, tex) {
         .filter((s, i) => i % 2 && s.value !== 0)
         .map((s) => line(s.value, 'level-guide'))
         .join('');
-    const title = bilingual('Move the horizontal line', 'Двигайте горизонтальную прямую');
+    const title = study
+        ? bilingual('Explore the range', 'Исследуйте область значений')
+        : bilingual('Move the horizontal line', 'Двигайте горизонтальную прямую');
     figure.innerHTML = `
       <figcaption><span class="level-value"></span><strong class="level-count"></strong></figcaption>
       <svg viewBox="0 0 ${w} ${h}" role="img">
@@ -101,11 +103,21 @@ export function showLevels(host, plot, bilingual, tex) {
                     'Ромб отмечает общий корень для всех уровней (' + positions(fixed) + ').',
                 ),
             );
-        notes.push(
-            state.answer
-                ? bilingual('This level meets the condition.', 'Этот уровень подходит.')
-                : bilingual('This level does not meet the condition.', 'Этот уровень не подходит.'),
-        );
+        if (study)
+            notes.push(
+                state.answer
+                    ? bilingual('This height is in the range.', 'Это значение входит в область значений.')
+                    : bilingual(
+                          'There are no intersections at this height. The value is outside the range.',
+                          'На этой высоте пересечений нет. Значение не входит в область значений.',
+                      ),
+            );
+        else
+            notes.push(
+                state.answer
+                    ? bilingual('This level meets the condition.', 'Этот уровень подходит.')
+                    : bilingual('This level does not meet the condition.', 'Этот уровень не подходит.'),
+            );
         figure.querySelector('.level-note').textContent = notes.join(' ');
     }
     slider.addEventListener('input', () => select(slider.valueAsNumber));

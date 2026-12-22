@@ -109,7 +109,7 @@ function assertion(match, g, x, lang, state) {
     const symbol = extremum ? '\\' + extremum : name + (prime ? "'" : '');
     const relation = { '>=': '\\ge ', '≤': '\\le ', '<=': '\\le ', '≥': '\\ge ' }[op] ?? op;
     const row = { formula: eachLanguage((l) => symbol + '(' + tex(t, l) + ') ' + relation + ' ' + tex(rhs.main, l)) };
-    if (derivative && variable && /^[+−-]?0$/.test(raw)) {
+    if (!state.formulaOnly && derivative && variable && /^[+−-]?0$/.test(raw)) {
         const { zero, positive, negative } = g.signs;
         state.expected = { '=': zero, '>': positive, '<': negative, '\\ge ': positive.union(zero), '\\le ': negative.union(zero) }[relation].intersect(
             state.scope,
@@ -130,6 +130,12 @@ function transformed(node, g, x, a) {
     const ok = identity(g.expr, other.expr, x, g.radical);
     if (ok === null) return unknown(row);
     return ok ? pass(row, 'graph-function', 'function') : fail(row, 'graph-rewrite', 'graphRewrite');
+}
+
+// In a function study, f'=0 without a query is an actual formula claim.
+export function functionAssertion(input, graph, v, lang, scope) {
+    const match = functionLine.exec(input);
+    return match && assertion(match, graph, v, lang, { scope, formulaOnly: true });
 }
 
 export function graphStep(item, profile, query, lang, state, hasX, singleton) {

@@ -35,7 +35,7 @@ A *unit* is a directory of `src/` (`solve`, `numbers/theory`, `calculus/limit`, 
 | 6 | `calculus/display` | what every calculus module shares: constants, `simp`, the display form and TeX |
 | 7 | `calculus/derivative` | derivatives with a step tree that mirrors the expression |
 | 8 | `calculus/limit` | limits: limit arithmetic, indeterminate forms, Taylor polynomials |
-| 9 | `calculus/integral`, `calculus/series` | antiderivatives, definite integrals, sums of series |
+| 9 | `calculus/integral`, `calculus/series`, `calculus/study` | antiderivatives, definite integrals, sums of series and function studies |
 | 10 | `calculus/extrema`, `calculus/ode` | greatest and least values, differential equations |
 | 11 | `problems`, `generate` | composite school tasks (a parameter, ЕГЭ №18), task generators |
 | 12 | `api` | the public contract of the solvers |
@@ -434,6 +434,12 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   functions and supported trigonometric identities. An exact counterexample can disprove a claim.
   Agreement at a finite collection of points never establishes an identity. The checker tracks
   verified definitions separately from the target so an unevaluated rule can still need work.
+  Function studies use the same exact branch partition in `solve/graphprofile.js`
+  as horizontal parameter intersections. `calculus/study/profile.js` joins adjacent
+  monotone pieces through included points and unions their images with the attained
+  boundary heights. `calculus/study/work.js` checks each global or local claim against
+  this original partition. The demo uses exact counts and range membership with
+  numerical coordinates only for the drawing.
   For limits, `calculus/limit/expansion.js` takes each real direction separately.
   It uses a positive parameter h with distance h⁶ or reciprocal distance h⁶ at
   infinity. Integer powers of h can then represent square and cube roots.

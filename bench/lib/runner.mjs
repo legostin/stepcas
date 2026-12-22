@@ -154,6 +154,23 @@ export function runTask(t) {
             const ok = t.answer.diverges ? r.converges === false || !Number.isFinite(got) : close(got, want);
             return { status: ok ? 'correct' : 'wrong', got: r.value && typeof r.value === 'object' ? text(r.value) : got, steps: stepsOf(r), exact: !!r.exact };
         }
+        case 'study': {
+            const r = E.studyFunction(t.task, v);
+            if (!r.ok) return { status: 'refused' };
+            const errors = Object.entries(t.answer)
+                .filter(([key, raw]) => {
+                    const set = E.parseIntervalSet(raw);
+                    return !r[key] || !set.minus(r[key]).isEmpty() || !r[key].minus(set).isEmpty();
+                })
+                .map(([key]) => key);
+            return {
+                status: errors.length ? 'wrong' : 'correct',
+                got: r.answer.text.en ?? r.answer.text,
+                steps: stepsOf(r),
+                exact: true,
+                note: errors.join(', '),
+            };
+        }
         case 'limit': {
             const r = E.limit(t.task, v, t.at, { steps: true, side: t.side || 'both' });
             if (r.value == null)

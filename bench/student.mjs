@@ -247,8 +247,111 @@ function submissions(a, lang) {
     derivativeSubmissions(a, lang, add);
     integralSubmissions(a, lang, add);
     limitSubmissions(a, lang, add);
+    studySubmissions(a, lang, add);
     add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=pi/4', kind: 'unsupported' });
     return tasks;
+}
+
+// Variation and range are independent claims. The same branch may have
+// the correct derivative and a false maximum or an omitted boundary.
+function studySubmissions(a, lang, add) {
+    const ru = lang === 'ru',
+        b = a * a,
+        h = 2 * a,
+        set = '{-' + a + ';' + a + '}',
+        all = 'D(f)=R',
+        high = 'max=∅',
+        low = 'min=∅',
+        whole = 'E(f)=R';
+    const inc = ru ? 'возрастает: ' : 'increasing: ',
+        dec = ru ? 'убывает: ' : 'decreasing: ',
+        bend = ru ? 'перегибы=' : 'inflections=',
+        holes = ru ? 'выколоты=' : 'holes=',
+        poles = ru ? 'полюсы=' : 'poles=';
+    const task = (f) => (ru ? 'исследовать(' : 'study(') + f + ', x)';
+    const record = (topic, expected, f, ...rows) => add(topic, expected, task(f), ...rows.map((r) => (typeof r === 'string' ? pass(r) : r)));
+    const cubic = 'x^3-' + 3 * b + 'x',
+        dy = "f'=3x^2-" + 3 * b,
+        outer = '(-inf;-' + a + ') U (' + a + ';inf)',
+        inner = '(-' + a + ';' + a + ')';
+    const summary = [inc + outer, dec + inner, 'max=-' + a, 'min=' + a, whole];
+    const turns = (...args) => record('Function variation', ...args);
+    turns('finished', cubic, all, dy, "f'(x)=0", 'x^2=' + b, set, ...summary);
+    turns('finished', cubic, all, "f'>0: " + outer, "f'<0: " + inner, 'max(-' + a + ')=' + 2 * a * b, 'min(' + a + ')=-' + 2 * a * b, ...summary);
+    turns('progress', cubic, all, dy, "f'(x)=0", set);
+    turns('incorrect', cubic, all, wrong("f'=3x^2+" + 3 * b), dy, ...summary);
+    turns('incorrect', cubic, dy, "f'(x)=0", wrong('x=' + a), set);
+    turns('incorrect', cubic, wrong("f'>0: " + inner), inc + outer);
+    turns('incorrect', cubic, wrong(inc + inner), dec + inner);
+    turns('incorrect', cubic, wrong('min=-' + a), 'min=' + a);
+    turns('incorrect', cubic, wrong('max(' + a + ')=-' + 2 * a * b), 'min(' + a + ')=-' + 2 * a * b);
+    turns('incorrect', cubic, wrong('max(-' + a + ')=-' + 2 * a * b), 'max(-' + a + ')=' + 2 * a * b);
+
+    const flex = '(x-' + a + ')^3',
+        quartic = '(x-' + a + ')^4';
+    const curvature = (...args) => record('Inflections', ...args);
+    curvature('finished', flex, all, "f'=3(x-" + a + ')^2', "f''=6(x-" + a + ')', bend + a, inc + 'R', dec + '∅', low, high, whole);
+    curvature('progress', flex, "f'>0: x!=" + a, inc + 'R', bend + a);
+    curvature('incorrect', flex, wrong(inc + 'x!=' + a), inc + 'R');
+    curvature('incorrect', flex, wrong("f''=3(x-" + a + ')'), bend + a);
+    curvature('incorrect', flex, wrong('min=' + a), low);
+    curvature('incorrect', quartic, "f''(x)=0", 'x=' + a, wrong(bend + a), bend + '∅');
+    curvature('finished', quartic, all, "f''=12(x-" + a + ')^2', bend + '∅', inc + 'x>' + a, dec + 'x<' + a, 'min=' + a, high, 'E(f)=[0;inf)');
+    curvature('incorrect', '1/(x-' + a + ')', wrong(bend + a), bend + '∅');
+
+    const gap = '(x^2-' + b + ')/(x-' + a + ')',
+        point = 'D(f)=x!=' + a;
+    const breaks = (...args) => record('Function discontinuities', ...args);
+    breaks('finished', gap, point, 'f(x)=x+' + a, holes + a, poles + '∅', inc + 'x!=' + a, dec + '∅', high, low, 'E(f)=y!=' + h);
+    breaks('incorrect', gap, wrong(all), point);
+    breaks('incorrect', gap, wrong('f(' + a + ')=' + h), holes + a);
+    breaks('incorrect', gap, point, wrong(whole), 'E(f)=y!=' + h);
+    breaks('incorrect', gap, wrong(poles + a), holes + a);
+    breaks('incorrect', gap, wrong(inc + 'R'), inc + 'x!=' + a);
+    breaks('incorrect', '(x^3-' + a + 'x^2)/(x-' + a + ')', 'f(-' + a + ')=' + b, wrong('E(f)=[0;' + b + ') U (' + b + ';inf)'), 'E(f)=[0;inf)');
+    const rational = 'x+' + b + '/x';
+    breaks('progress', rational, poles + '0', 'asymptote: y=x', "f''=" + 2 * b + '/x^3');
+    breaks('incorrect', rational, wrong('asymptote: y=x+' + a), 'asymptote: y=x');
+    breaks('incorrect', rational, wrong('E(f)=(-inf;-' + h + ') U (' + h + ';inf)'), 'E(f)=(-inf;-' + h + '] U [' + h + ';inf)');
+
+    const corners = (...args) => record('Corners and flat intervals', ...args);
+    const corner = 'abs(x-' + a + ')',
+        left = 'x<' + a + ':',
+        right = 'x>' + a + ':',
+        plateau = 'abs(x-' + a + ')+abs(x+' + a + ')';
+    corners(
+        'finished',
+        corner,
+        all,
+        left,
+        '    f(x)=' + a + '-x',
+        "    f'=-1",
+        right,
+        '    f(x)=x-' + a,
+        "    f'=1",
+        inc + 'x>' + a,
+        dec + 'x<' + a,
+        'min=' + a,
+        high,
+        'E(f)=[0;inf)',
+    );
+    corners('incorrect', corner, left, wrong('    f(x)=x-' + a), "    f'=-1", right, "    f'=1");
+    corners('incorrect', corner, "D(f')=x!=" + a, wrong("f'(" + a + ')=0'), 'min=' + a);
+    corners('incorrect', corner, wrong("D(f')=R"), "D(f')=x!=" + a);
+    corners('progress', plateau, all, inc + 'x>' + a, dec + 'x<-' + a, low, high, 'E(f)=[' + h + ';inf)');
+    corners('finished', plateau, all, inc + 'x>' + a, dec + 'x<-' + a, 'constant: ' + inner, low, high, 'E(f)=[' + h + ';inf)');
+    corners('incorrect', plateau, wrong('min=' + inner), low);
+    corners('incorrect', plateau, wrong('constant: [-' + a + ';' + a + ']'), 'constant: ' + inner);
+    const root = 'sqrt(' + b + '-x^2)',
+        domain = 'D(f)=[-' + a + ';' + a + ']';
+    const circle = (...args) => record('Semicircles', ...args);
+    circle('finished', root, domain, 'zeros=' + set, "D(f')=" + inner, inc + '(-' + a + ';0)', dec + '(0;' + a + ')', 'max=0', low, 'E(f)=[0;' + a + ']');
+    circle('incorrect', root, wrong('D(f)=' + inner), domain);
+    circle('incorrect', root, wrong("D(f')=[-" + a + ';' + a + ']'), "D(f')=" + inner);
+    circle('incorrect', root, wrong('zeros=' + a), 'zeros=' + set);
+    circle('incorrect', root, wrong("f'(" + a + ')=0'), 'f(' + a + ')=0');
+    circle('incorrect', root, wrong('E(f)=[0;' + a + ')'), 'E(f)=[0;' + a + ']');
+    circle('incorrect', root, wrong('min=' + set), low);
 }
 
 // Compare each claimed identity, direction and derivative to labels

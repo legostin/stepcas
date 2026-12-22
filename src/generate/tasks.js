@@ -1370,6 +1370,74 @@ function integralTask(g, level, kind) {
     return definite(kx(k) + '*' + expTerm(1, -a), 0, 'inf', qs(q(k).div(a * a)));
 }
 
+// In the translated coordinate u=x-h all boundaries are known by
+// construction. In particular removing one preimage need not remove its height.
+function studyTask(g, level, family) {
+    const h = g.int(-8, 8),
+        a = g.int(1, 6),
+        b = g.int(1, 9),
+        u = '(' + lin(h) + ')',
+        r = a * a,
+        l = h - a,
+        t = h + a;
+    const all = '(-inf;inf)',
+        none = '∅',
+        pt = (...xs) => '{' + xs.join(';') + '}',
+        up = (x) => '(' + x + ';inf)',
+        down = (x) => '(-inf;' + x + ')',
+        join = (...parts) => parts.join(' U '),
+        except = (x) => join(down(x), up(x)),
+        between = (x, y) => '(' + x + ';' + y + ')',
+        above = (x) => '[' + x + ';inf)';
+    function task(expr, increasing, decreasing, range, extra = {}) {
+        return {
+            op: 'study',
+            task: expr,
+            prompt: msg('generate.tasks.study'),
+            answer: { domain: all, increasing, decreasing, constant: none, maxima: none, minima: none, range, ...extra },
+        };
+    }
+    const vertex = { minima: pt(h) };
+    const wells = { minima: pt(l, t), maxima: pt(h) };
+    if (family === 'turns') {
+        if (level === 1) return task(a + '*' + u + '^2 + ' + b, up(h), down(h), above(b), vertex);
+        if (level === 2) return task(u + '^3 - ' + 3 * r + '*' + u, join(down(l), up(t)), between(l, t), all, { maxima: pt(l), minima: pt(t) });
+        return task('(' + u + '^2 - ' + r + ')^2', join(between(l, h), up(t)), join(down(l), between(h, t)), above(0), wells);
+    }
+    if (family === 'bend') {
+        if (level === 1) return task(u + '^3 + ' + b, all, none, all, { inflections: pt(h) });
+        if (level === 2) return task(a + '*' + u + '^4 + ' + b, up(h), down(h), above(b), { ...vertex, inflections: none });
+        return task(u + '^3 + ' + a + '*' + u, all, none, all, { inflections: pt(h) });
+    }
+    if (family === 'poles') {
+        if (level === 1) return task(a + '/' + u + ' + ' + b, none, except(h), except(b), { domain: except(h), poles: pt(h) });
+        if (level === 2)
+            return task(u + ' + ' + r + '/' + u, join(down(l), up(t)), join(between(l, h), between(h, t)), join('(-inf;' + -2 * a + ']', above(2 * a)), {
+                domain: except(h),
+                poles: pt(h),
+                maxima: pt(l),
+                minima: pt(t),
+            });
+        return task(r + '/(' + u + '^2 + ' + r + ')', down(h), up(h), '(0;1]', { maxima: pt(h) });
+    }
+    if (family === 'hole') {
+        const cut = level === 3 ? t : h;
+        const gap = { domain: except(cut), holes: pt(cut) };
+        if (level === 1) return task('(' + poly(fromRoots([h, h - b])) + ')/' + u, except(h), none, except(b), gap);
+        if (level === 2) return task(u + '^3/' + u + ' + ' + b, up(h), down(h), up(b), gap);
+        return task('(' + poly(fromRoots([h, h, t])) + ')/(' + lin(t) + ')', join(between(h, t), up(t)), down(h), above(0), { ...gap, ...vertex });
+    }
+    if (family === 'abs') {
+        if (level === 1) return task('abs' + u + ' + ' + b, up(h), down(h), above(b), vertex);
+        if (level === 2) return task('abs(' + lin(l) + ') + abs(' + lin(t) + ')', up(t), down(l), above(2 * a), { constant: between(l, t) });
+        return task(u + '^2 - ' + 2 * a + 'abs' + u, join(between(l, h), up(t)), join(down(l), between(h, t)), above(-r), wells);
+    }
+    if (level === 1) return task('sqrt' + u + ' + ' + b, up(h), none, above(b), { domain: above(h) });
+    if (level === 2)
+        return task('sqrt(' + r + ' - ' + u + '^2)', between(l, h), between(h, t), '[0;' + a + ']', { domain: '[' + l + ';' + t + ']', maxima: pt(h) });
+    return task('sqrt(' + u + '^2 + ' + r + ') - ' + u, none, all, up(0));
+}
+
 const GEN = {
     'linear-eq'(g, level) {
         const r = level >= 3 ? q(g.nz(-9, 9)).div(q(g.pick([2, 3, 4, 5]))) : q(g.int(-9, 9));
@@ -2464,6 +2532,12 @@ const GEN = {
     'lim-squeeze': (g, level) => limitTask(g, level, 'squeeze'),
     'lim-growth': (g, level) => limitTask(g, level, 'growth'),
     'lim-series': (g, level) => limitTask(g, level, 'series'),
+    'study-turns': (g, level) => studyTask(g, level, 'turns'),
+    'study-bend': (g, level) => studyTask(g, level, 'bend'),
+    'study-poles': (g, level) => studyTask(g, level, 'poles'),
+    'study-hole': (g, level) => studyTask(g, level, 'hole'),
+    'study-abs': (g, level) => studyTask(g, level, 'abs'),
+    'study-root': (g, level) => studyTask(g, level, 'root'),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

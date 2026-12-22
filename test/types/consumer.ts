@@ -4,6 +4,7 @@ import {
     solveInequality,
     solveSystem3,
     solveWithParameter,
+    studyFunction,
     parseIntervalSet,
     integrate,
     derivativeAt,
@@ -84,3 +85,9 @@ if (periodic.ok && periodic.kind === 'periodic') {
 
 const exactAngles = parseIntervalSet('[asin(1/3);pi-asin(1/3)]');
 void exactAngles.contains('pi/2');
+
+const study = studyFunction('x+1/x','x',{lang:'en'});
+if(study.ok) {
+    const derivative:Node|null = study.derivative;
+    void [derivative, study.increasing.contains(3), study.range.toText('ru'),study.inflections?.isEmpty()];
+}

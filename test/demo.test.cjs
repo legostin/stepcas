@@ -171,17 +171,19 @@ test('a selected practice topic produces a fresh problem, bilingual guidance and
                 const expected = E.generateTask(t.family, { seed, level });
                 const count = { 3: '=3', 4: '=4', 'no-roots': '=0', 'one-root': '=1', 'two-roots': '=2', 'infinite-roots': '=∞', 'has-roots': '>=1' };
                 const input =
-                    expected.op === 'limit'
-                        ? 'lim(' + expected.task + ', x, ' + expected.at + (expected.side === 'left' ? '-' : expected.side === 'right' ? '+' : '') + ')'
-                        : ['integral', 'integrate'].includes(expected.op)
-                          ? 'int(' + expected.task + ', x' + (expected.bounds ? ', ' + expected.bounds.join(', ') : '') + ')'
-                          : expected.op === 'diff'
-                            ? derivativeInput(expected, lang)
-                            : expected.op === 'param'
-                              ? expected.task + '; N' + count[expected.want]
-                              : expected.interval
-                                ? expected.task + '; x∈[' + expected.interval.join('; ') + ']'
-                                : expected.task.replace(/;\s*/g, ' and ');
+                    expected.op === 'study'
+                        ? 'study(' + expected.task + ', x)'
+                        : expected.op === 'limit'
+                          ? 'lim(' + expected.task + ', x, ' + expected.at + (expected.side === 'left' ? '-' : expected.side === 'right' ? '+' : '') + ')'
+                          : ['integral', 'integrate'].includes(expected.op)
+                            ? 'int(' + expected.task + ', x' + (expected.bounds ? ', ' + expected.bounds.join(', ') : '') + ')'
+                            : expected.op === 'diff'
+                              ? derivativeInput(expected, lang)
+                              : expected.op === 'param'
+                                ? expected.task + '; N' + count[expected.want]
+                                : expected.interval
+                                  ? expected.task + '; x∈[' + expected.interval.join('; ') + ']'
+                                  : expected.task.replace(/;\s*/g, ' and ');
                 assert.equal(task.fields.q, input);
                 assert.equal(task.prompt, expected.prompt.in(lang));
                 const view = run('check', task.fields, lang);
@@ -233,11 +235,11 @@ test('the three quadratic practice topics suggest different first moves without 
 
 test('copied answers work verbatim for every solver example linked to practice, in both languages', () => {
     let count = 0;
-    for (const mode of ['system', 'equation', 'inequality', 'parameter', 'derivative', 'integral', 'limit']) {
+    for (const mode of ['system', 'equation', 'inequality', 'parameter', 'derivative', 'integral', 'limit', 'study']) {
         for (const { f } of EXAMPLES[mode])
             for (const lang of ['en', 'ru']) {
                 const r = run(mode, f, lang);
-                if (mode === 'derivative' || mode === 'integral' || mode === 'limit') assert.ok(r.practice, f.q);
+                if (mode === 'derivative' || mode === 'integral' || mode === 'limit' || mode === 'study') assert.ok(r.practice, f.q);
                 if (!r.practice) continue;
                 count++;
                 const result = run('check', { q: r.practice + '\n' + r.answerText }, lang);
@@ -837,5 +839,80 @@ test('an inner parameter preserves fixed roots and quadratic preimages in the gr
         );
         assert.equal(shared.plot.states.find((s) => s.value === 2).dots[0].fixed, true);
         assert.ok(shared.plot.states.every((s) => s.dots.filter((d) => d.fixed).length === 1));
+    }
+});
+
+test('function studies show an interactive range, preserve the task and keep the student draft free of answers', async () => {
+    const { searchExamples } = await import('../demo/catalog.js');
+    for (const lang of ['en', 'ru']) {
+        const solved = run('study', { q: 'x+1/x' }, lang);
+        assert.equal(solved.practice, 'study(x+1/x, x)');
+        assert.deepEqual(
+            solved.plot.states.map((s) => s.count),
+            [2, 1, 0, 1, 2],
+        );
+        assert.deepEqual(
+            solved.plot.states.map((s) => s.answer),
+            [true, true, false, true, true],
+        );
+        assert.deepEqual(structuredClone(solved), solved);
+        const draft = run('check', { q: solved.practice }, lang);
+        assert.equal(draft.kind, 'start');
+        assert.equal(draft.plot, undefined);
+        assert.equal(draft.answerText, null);
+        assert.deepEqual(draft.worked, { mode: 'study', fields: { q: 'x+1/x', v: 'x' } });
+        const hole = run('study', { q: '(x^3-x^2)/(x-1)' }, lang).plot;
+        assert.equal(hole.holes[0].x, 1);
+        assert.equal(hole.states.find((s) => s.value === 1).count, 1);
+        for (const { f } of EXAMPLES.study) {
+            const result = run('study', f, lang);
+            assert.ok(result.plot?.study, f.q);
+            for (const s of result.plot.states) {
+                assert.equal(s.answer, s.count !== 0, f.q);
+                assert.equal(s.segments.length ? Infinity : s.dots.length, s.count, f.q);
+            }
+        }
+        const [section] = searchExamples('study', lang === 'en' ? 'range' : 'область значений');
+        assert.equal(section.id, 'study');
+        assert.equal(section.indices.length, EXAMPLES.study.length);
+    }
+});
+test('student studies locate the first mistake in the original text and keep the worked solution available', () => {
+    const bad = new Map([
+        ['Losing a stationary point', 5],
+        ['A sign error before correct extrema', 4],
+        ['An extremum has the wrong type', 3],
+        ['A false intermediate derivative', 2],
+        ['Growth continues through zero', 3],
+        ['A horizontal tangent mistaken for a minimum', 3],
+        ['No change of concavity', 5],
+        ['A second derivative with a missing factor', 3],
+        ['One minimum missing from a pair', 3],
+        ['A denominator was cancelled too soon', 3],
+        ['A finite limit at a missing point', 4],
+        ['A hole mistaken for a pole', 3],
+        ['Removing a height that is still attained', 3],
+        ['An incorrect oblique asymptote', 3],
+        ['A change of sign across a pole', 3],
+        ['A closed endpoint at infinity', 3],
+        ['A sign error on the left branch', 4],
+        ['No derivative at a sharp peak', 3],
+        ['A plateau mistaken for strict minima', 3],
+        ['Endpoints lost from the domain', 2],
+        ['Confusing the two domains', 3],
+        ['A false zero after squaring', 2],
+        ['A minimum that is only a limit', 3],
+    ]);
+    const studies = EXAMPLES.check.filter((e) => e.f.q.startsWith('study('));
+    assert.ok(studies.length >= 36);
+    for (const { tag, f, review } of studies) {
+        for (const lang of ['en', 'ru']) {
+            const view = run('check', f, lang);
+            assert.equal(view.worked?.mode, 'study', tag);
+            assert.equal(view.kind, review ?? 'correct', tag);
+            assert.equal(view.firstIssueLine, bad.get(tag) ?? null, tag);
+            assert.equal(view.complete, !bad.has(tag), tag);
+            assert.equal(view.steps.length, f.q.split('\n').filter((s) => s.trim()).length, tag);
+        }
     }
 });

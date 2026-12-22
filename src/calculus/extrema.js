@@ -8,12 +8,13 @@
 // (f′ = 0 or f′ undefined) or at the ends. Critical points are found exactly when the equation solver can do it,
 // else numerically with an exact form recognised when there is one (rational, a rational multiple of π, √).
 import { MathError, Q } from '../core/rational.js';
-import { num, rel, substitute, freeVars, numValue } from '../core/ast.js';
+import { add, neg, num, rel, substitute, freeVars, numValue } from '../core/ast.js';
 import { parse, asNode } from '../core/parse.js';
 import { compile } from '../core/evaluate.js';
 import { toTex, toText } from '../core/print.js';
-import { derivative } from './derivative/index.js';
-import { solveEquation } from '../solve/index.js';
+import { derivative, formulaDomain, quickDerivative } from './derivative/index.js';
+import { studyFunction, stationarySteps } from './study/index.js';
+import { solveEquation, functionProfile, IntervalSet, comparable, radicalSign } from '../solve/index.js';
 import { numFindRoots } from '../numbers/numeric/index.js';
 import { step } from '../core/steps.js';
 import { trySimplify, approx } from '../core/safe.js';
@@ -55,7 +56,8 @@ export function exactGuess(x) {
 export function extremeOnSegment(fIn, v = 'x', aIn, bIn, opts = {}) {
     const kind = opts.kind || 'both';
     const wantSteps = opts.steps !== false;
-    const f = trySimplify(asNode(fIn));
+    const original = asNode(fIn),
+        f = trySimplify(original);
     const A = trySimplify(asNode(aIn)),
         B = trySimplify(asNode(bIn));
     const a = approx(A),
@@ -72,10 +74,15 @@ export function extremeOnSegment(fIn, v = 'x', aIn, bIn, opts = {}) {
         fc = null;
     }
     if (!fc) throw new MathError(msg('calculus.extrema.function_could_not_be_evaluated'), null, null, 'nan');
-    // defined on the segment?
-    let bad = 0;
-    for (let i = 0; i <= 400; i++) if (!Number.isFinite(fc(a + ((b - a) * i) / 400))) bad++;
-    if (bad > 0) {
+    // Read the original exclusions before cancellation. A pole can lie
+    // strictly between consecutive samples even on a very short segment.
+    const graph = functionProfile(original, v)?.graph;
+    const segment = IntervalSet.interval(A, B, true, true);
+    const domain = graph?.domain ?? formulaDomain(original, v);
+    let bad = false;
+    if (domain instanceof IntervalSet && comparable(domain, segment)) bad = !segment.minus(domain).isEmpty();
+    else for (let i = 0; i <= 400; i++) if (!Number.isFinite(fc(a + ((b - a) * i) / 400))) bad = true;
+    if (bad) {
         return { kind: 'unsupported', reason: msg('calculus.extrema.function_is_undefined_or_unbounded_on'), steps: [] };
     }
     const steps = [];
@@ -100,71 +107,80 @@ export function extremeOnSegment(fIn, v = 'x', aIn, bIn, opts = {}) {
     const crit = [];
     let exactCrit = true;
     let solved;
-    try {
-        solved = solveEquation(rel('=', df, num(0)), v, { steps: wantSteps, interval: [A, B] });
-    } catch {
-        solved = null;
-    }
-    if (solved && solved.kind !== 'unsupported' && !solved.numeric) {
-        const list = solved.families?.length && solved.inInterval ? solved.inInterval : solved.roots || [];
-        for (const r of list) {
-            const t = typeof r.approx === 'number' ? r.approx : approx(r.node);
-            if (inside(t)) crit.push({ x: r.node, t, why: 'f′ = 0' });
+    if (graph) {
+        const interior = IntervalSet.interval(A, B);
+        for (const { at: x } of graph.points) {
+            if (!interior.contains(x)) continue;
+            if (graph.signs.positive.contains(x) || graph.signs.negative.contains(x)) continue;
+            crit.push({ x, t: approx(x), why: graph.signs.zero.contains(x) ? 'f′ = 0' : msg('calculus.extrema.no_derivative') });
         }
-        if (solved.families?.length && !solved.inInterval) exactCrit = false;
-    } else exactCrit = false;
-    if (!exactCrit) {
-        crit.length = 0;
-        let dc;
+    } else {
         try {
-            dc = compile(df, [v]);
+            solved = solveEquation(rel('=', df, num(0)), v, { steps: wantSteps, interval: [A, B] });
         } catch {
-            dc = null;
+            solved = null;
         }
-        for (const r of dc ? numFindRoots(dc, a, b, { samples: 2000 }) : []) {
-            if (r.kind === 'interval' || !inside(r.x)) continue;
-            const g = exactGuess(r.x);
-            crit.push({
-                x: g && Math.abs(approx(g) - r.x) < 1e-9 ? g : num(+r.x.toPrecision(12)),
-                t: r.x,
-                why: msg('calculus.extrema.f_0_numerically'),
-                numeric: !g,
-            });
+        if (solved && solved.kind !== 'unsupported' && !solved.numeric) {
+            const list = solved.families?.length && solved.inInterval ? solved.inInterval : solved.roots || [];
+            for (const r of list) {
+                const t = typeof r.approx === 'number' ? r.approx : approx(r.node);
+                if (inside(t)) crit.push({ x: r.node, t, why: 'f′ = 0' });
+            }
+            if (solved.families?.length && !solved.inInterval) exactCrit = false;
+        } else exactCrit = false;
+        if (!exactCrit) {
+            crit.length = 0;
+            let dc;
+            try {
+                dc = compile(df, [v]);
+            } catch {
+                dc = null;
+            }
+            for (const r of dc ? numFindRoots(dc, a, b, { samples: 2000 }) : []) {
+                if (r.kind === 'interval' || !inside(r.x)) continue;
+                const g = exactGuess(r.x);
+                crit.push({
+                    x: g && Math.abs(approx(g) - r.x) < 1e-9 ? g : num(+r.x.toPrecision(12)),
+                    t: r.x,
+                    why: msg('calculus.extrema.f_0_numerically'),
+                    numeric: !g,
+                });
+            }
         }
-    }
-    // points where f′ does not exist (|x − 1|, ∛x): f finite, f′ not
-    let dcomp;
-    try {
-        dcomp = compile(df, [v]);
-    } catch {
-        dcomp = null;
-    }
-    if (dcomp) {
-        const N = 2000;
-        for (let i = 1; i < N; i++) {
-            const t0 = a + ((b - a) * (i - 0.5)) / N,
-                t1 = a + ((b - a) * (i + 0.5)) / N;
-            const y0 = dcomp(t0),
-                y1 = dcomp(t1);
-            // a jump of the derivative's sign with a huge or undefined derivative between: a corner or a cusp
-            if (Number.isFinite(y0) && Number.isFinite(y1) && Math.sign(y0) !== Math.sign(y1) && Math.abs(y0 - y1) > 1e-6) {
-                let lo = t0,
-                    hi = t1;
-                for (let k = 0; k < 60; k++) {
+        // points where f′ does not exist (|x − 1|, ∛x): f finite, f′ not
+        let dcomp;
+        try {
+            dcomp = compile(df, [v]);
+        } catch {
+            dcomp = null;
+        }
+        if (dcomp) {
+            const N = 2000;
+            for (let i = 1; i < N; i++) {
+                const t0 = a + ((b - a) * (i - 0.5)) / N,
+                    t1 = a + ((b - a) * (i + 0.5)) / N;
+                const y0 = dcomp(t0),
+                    y1 = dcomp(t1);
+                // a jump of the derivative's sign with a huge or undefined derivative between: a corner or a cusp
+                if (Number.isFinite(y0) && Number.isFinite(y1) && Math.sign(y0) !== Math.sign(y1) && Math.abs(y0 - y1) > 1e-6) {
+                    let lo = t0,
+                        hi = t1;
+                    for (let k = 0; k < 60; k++) {
+                        const m = (lo + hi) / 2;
+                        const ym = dcomp(m);
+                        if (Number.isFinite(ym) && Math.sign(ym) === Math.sign(y0)) lo = m;
+                        else hi = m;
+                    }
                     const m = (lo + hi) / 2;
-                    const ym = dcomp(m);
-                    if (Number.isFinite(ym) && Math.sign(ym) === Math.sign(y0)) lo = m;
-                    else hi = m;
-                }
-                const m = (lo + hi) / 2;
-                const yl = dcomp(lo),
-                    yr = dcomp(hi);
-                // a corner (|x|) or a cusp (∛x²): the sign flips but the derivative stays away from zero on both sides
-                const jump = !Number.isFinite(yl) || !Number.isFinite(yr) || Math.min(Math.abs(yl), Math.abs(yr)) > 1e-7;
-                if (jump) {
-                    if (!crit.some((c) => Math.abs(c.t - m) < 1e-6) && inside(m)) {
-                        const g = exactGuess(m);
-                        crit.push({ x: g ?? num(+m.toPrecision(12)), t: m, why: msg('calculus.extrema.no_derivative') });
+                    const yl = dcomp(lo),
+                        yr = dcomp(hi);
+                    // a corner (|x|) or a cusp (∛x²): the sign flips but the derivative stays away from zero on both sides
+                    const jump = !Number.isFinite(yl) || !Number.isFinite(yr) || Math.min(Math.abs(yl), Math.abs(yr)) > 1e-7;
+                    if (jump) {
+                        if (!crit.some((c) => Math.abs(c.t - m) < 1e-6) && inside(m)) {
+                            const g = exactGuess(m);
+                            crit.push({ x: g ?? num(+m.toPrecision(12)), t: m, why: msg('calculus.extrema.no_derivative') });
+                        }
                     }
                 }
             }
@@ -176,10 +192,13 @@ export function extremeOnSegment(fIn, v = 'x', aIn, bIn, opts = {}) {
             step({
                 title: msg('calculus.extrema.critical_points_inside_segment'),
                 tex: crit.length ? eachLanguage((l) => crit.map((c) => `${x} = ${texOf(c.x, l)}`).join(sepL(l))) : undefined,
-                text: crit.length
-                    ? msg('calculus.extrema.solve_and_keep_roots_inside', { x, A: (lng) => texOf(A, lng), B: (lng) => texOf(B, lng) })
-                    : msg('calculus.extrema.inside_segment_derivative_has_no_zeros'),
-                sub: solved?.steps?.length && exactCrit ? solved.steps : undefined,
+                text:
+                    graph && (!graph.signs.zero.isFinite() || !graph.joins.isEmpty() || graph.radical)
+                        ? msg('calculus.extrema.split')
+                        : crit.length
+                          ? msg('calculus.extrema.solve_and_keep_roots_inside', { x, A: (lng) => texOf(A, lng), B: (lng) => texOf(B, lng) })
+                          : msg('calculus.extrema.inside_segment_derivative_has_no_zeros'),
+                sub: graph ? stationarySteps(graph, v) : solved?.steps?.length && exactCrit ? solved.steps : undefined,
             }),
         );
     }
@@ -194,8 +213,13 @@ export function extremeOnSegment(fIn, v = 'x', aIn, bIn, opts = {}) {
         })
         .filter((c) => Number.isFinite(c.approx));
     if (!cands.length) return { kind: 'unsupported', reason: msg('calculus.extrema.could_not_evaluate_function'), steps };
-    const maxC = cands.reduce((p, q) => (q.approx > p.approx + 1e-12 ? q : p));
-    const minC = cands.reduce((p, q) => (q.approx < p.approx - 1e-12 ? q : p));
+    function compare(p, q) {
+        const exact = radicalSign(add(p.y, neg(q.y)));
+        if (exact !== null) return exact;
+        return Math.sign(p.approx - q.approx);
+    }
+    const maxC = cands.reduce((p, q) => (compare(q, p) > 0 ? q : p));
+    const minC = cands.reduce((p, q) => (compare(q, p) < 0 ? q : p));
     const nice = (c, l) => (numValue(c.y) !== null ? texOf(c.y, l) : `${texOf(c.y, l)} \\approx ${fmt(c.approx, l)}`);
     if (wantSteps) {
         steps.push(
@@ -237,6 +261,27 @@ export function extremeOnSegment(fIn, v = 'x', aIn, bIn, opts = {}) {
 // of f′ just left and right of each point (a sign change + → − is a maximum, − → + a minimum).
 export function extremePoints(fIn, v = 'x', opts = {}) {
     const wantSteps = opts.steps !== false;
+    // Use the exact signs on adjacent intervals. A fixed offset may jump
+    // over a nearby critical point, or miss a corner whose derivative never vanishes.
+    if (!opts.range) {
+        const study = studyFunction(fIn, v, { steps: wantSteps });
+        if (study.kind !== 'unsupported') {
+            const critical = study.points
+                .filter((p) => study.critical.contains(p.at))
+                .map((p) => ({ x: p.at, y: p.value, approx: approx(p.value), kind: p.extremum ?? 'none' }));
+            const steps = study.steps.filter((s) => ['study-domain', 'study-slope', 'study-slopeSigns', 'study-variation', 'study-extrema'].includes(s.rule));
+            if (steps.length) steps.at(-1).final = true;
+            return {
+                critical,
+                criticalSet: study.critical,
+                max: critical.filter((c) => c.kind === 'max'),
+                min: critical.filter((c) => c.kind === 'min'),
+                steps,
+                derivative: study.derivative ?? quickDerivative(fIn, v),
+                numeric: false,
+            };
+        }
+    }
     const [lo, hi] = opts.range || [-50, 50];
     const f = trySimplify(asNode(fIn));
     const fc = compile(f, [v]);

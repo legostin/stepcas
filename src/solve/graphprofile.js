@@ -1,6 +1,6 @@
 // solve/graphprofile — count horizontal intersections from exact images of monotone intervals.
 
-import { add, containsVar, div, freeVars, mapNode, neg, nodeKey, nodeSome, num, numValue, substitute } from '../core/ast.js';
+import { add, containsVar, div, freeVars, mapNode, neg, nodeKey, nodeSome, num, numValue, rel, substitute, sym } from '../core/ast.js';
 import { collectTerms } from '../core/expand.js';
 import { Poly } from '../core/poly.js';
 import { N0, expd, simpOr } from './common.js';
@@ -173,7 +173,26 @@ function countImages(fixed, images) {
 }
 
 export function graphProfile(node, x, a) {
-    const graph = form(node, x, a);
+    return partition(form(node, x, a), node, x);
+}
+
+// A function has no parameter-only factors. Read its domain on the
+// original tree and keep it even if reduction gives a constant.
+export function functionProfile(node, x) {
+    if (freeVars(node).some((v) => v !== x)) return null;
+    const a = x === 'a' ? 'b' : 'a';
+    const root = radicalForm(rel('=', node, sym(a)), x, a);
+    if (root) return root.domain?.isEmpty() === false ? partition(root, node, x) : null;
+    if (nodeSome(node, (n) => (n.type === 'fn' && n.name !== 'abs') || (n.type === 'pow' && !numValue(n.exp)?.isInt()))) return null;
+    const domain = graphDomain(node, x);
+    if (!domain || domain.isEmpty()) return null;
+    if (nodeSome(node, (n) => n.type === 'fn')) return domain.isAll() ? partition(absolutePatches(node, x), node, x) : null;
+    const parts = ratParts(node, x);
+    const p = parts && rationalPatch(parts.N, parts.L, domain, x);
+    return p && partition({ expr: p.expr, patches: [p], domain, fixed: empty(), joins: empty() }, node, x);
+}
+
+function partition(graph, node, x) {
     if (!graph) return null;
     const { domain, patches, joins, fixed } = graph;
     const signs = { zero: empty(), positive: empty(), negative: empty() };
@@ -214,7 +233,7 @@ export function graphProfile(node, x, a) {
     pieces.sort((a, b) => {
         const left = a.region.parts[0].lo,
             right = b.region.parts[0].lo;
-        return left && right ? cmpEnd(left, right) : left ? -1 : right ? 1 : 0;
+        return left && right ? cmpEnd(left, right) : left ? 1 : right ? -1 : 0;
     });
     for (const [i, t] of joins.pointList.entries()) {
         const left = valueAt(patches[i].derivative, x, t.node),

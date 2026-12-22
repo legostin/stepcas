@@ -20,7 +20,7 @@ const LAYERS = [
     ['calculus/display'], //                        what every calculus module shares
     ['calculus/derivative'],
     ['calculus/limit'],
-    ['calculus/integral', 'calculus/series'],
+    ['calculus/integral', 'calculus/series', 'calculus/study'],
     ['calculus/extrema', 'calculus/ode'],
     ['problems', 'generate'], //                    composite school tasks, task generators
     ['api'], //                                     the public contract of the solvers

@@ -291,6 +291,7 @@ function display(row, result) {
             differentiation: row.differentiation,
             integration: row.integration,
             limiting: row.limiting,
+            study: row.study,
             join: row.join,
             branches: row.branches?.map((b) => b.written ?? b.node ?? b.set ?? b.branches?.map((item) => item.written ?? item.node)),
         },

@@ -135,7 +135,7 @@ export function radicalForm(node, x, a) {
     const rhs = expd(div(add(sym(a), neg(offset)), num(k)));
     if (!rhs) return null;
     const squared = rel('=', radicand, pow(rhs, num(2)));
-    const radical = { radicand, root, rhs, ends, inside, squared };
+    const radical = { radicand, root, rhs, ends, inside, squared, scale: k, offset };
     // t is a bijective coordinate only for a nonconstant affine radicand.
     if (R.degree === 1) {
         const inverse = expd(div(add(pow(sym(name), num(2)), num(R.coeff(0).neg())), num(R.lead)));

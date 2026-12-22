@@ -2,7 +2,7 @@
 
 Run `npm run bench:student` to grade the suite. Regenerate this file with `npm run bench:student -- --write`.
 
-The suite uses 653 hand-labelled templates, eight choices of constants per template and both English and Russian input.
+The suite uses 696 hand-labelled templates, eight choices of constants per template and both English and Russian input.
 These are synthetic submissions. Translations and parameter variations share mathematical structure.
 The results measure regression coverage on these examples. They do not estimate accuracy on classroom work.
 
@@ -124,8 +124,13 @@ The results measure regression coverage on these examples. They do not estimate 
 | One-sided calculations | 160/160 | 160/160 | 496/496 | 80/80 |
 | Growth and oscillation | 80/80 | 80/80 | 128/128 | 32/32 |
 | Limits beyond machine precision | 80/80 | 80/80 | 144/144 | 32/32 |
+| Function variation | 160/160 | 160/160 | 736/736 | 112/112 |
+| Inflections | 128/128 | 128/128 | 512/512 | 80/80 |
+| Function discontinuities | 160/160 | 160/160 | 480/480 | 128/128 |
+| Corners and flat intervals | 128/128 | 128/128 | 624/624 | 80/80 |
+| Semicircles | 112/112 | 112/112 | 320/320 | 96/96 |
 | Unsupported work | 16/16 | 16/16 | 16/16 | — |
-| **Total** | 10448/10448 | 10448/10448 | 47424/47424 | 5824/5824 |
+| **Total** | 11136/11136 | 11136/11136 | 50096/50096 | 6320/6320 |
 
 - A full match requires every step, the final verdict and the first issue line to agree with the labels.
 - The final verdict includes validity and whether the solution is complete. A valid intermediate result can still need work.

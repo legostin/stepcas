@@ -49,6 +49,7 @@ const SOLVE = {
         return opt(f.a) && opt(f.b) ? E.integrateDefinite(f.q, v, opt(f.a), opt(f.b)) : E.integrate(f.q, v);
     },
     limit: (f) => E.limit(f.q, opt(f.v) ?? 'x', opt(f.at) ?? '0', { side: opt(f.side) }),
+    study: (f, lang) => E.studyFunction(f.q, opt(f.v) ?? 'x', { lang }),
     extremum: (f) => {
         const v = opt(f.v) ?? 'x';
         return opt(f.a) && opt(f.b) ? E.extremeOnSegment(f.q, v, opt(f.a), opt(f.b), { kind: opt(f.kind) ?? 'max' }) : E.extremePoints(f.q, v);
@@ -310,7 +311,7 @@ export function run(modeId, fields, lang = 'en') {
         ms,
         read: null,
     };
-    if (view.ok && modeId === 'parameter') view.plot = levelPlot(r, f, lang);
+    if (view.ok && (modeId === 'parameter' || modeId === 'study')) view.plot = levelPlot(r, f, lang);
     const needExact = modeId === 'integral' || modeId === 'limit';
     if (view.ok && !(needExact && (r.kind === 'approx' || r.method === 'numeric'))) {
         const input = practiceInput(modeId, modeId === 'equation' || modeId === 'inequality' ? { ...f, v: r.v } : f, lang);
@@ -359,7 +360,7 @@ export function randomTask(modeId, seed, topicId, lang = 'en') {
     if (!mode?.families?.length) return null;
     const topic = modeId === 'check' ? TOPICS.find((t) => t.id === topicId) : null;
     const family = topic?.family ?? mode.families[seed % mode.families.length];
-    const level = topic?.level ?? 1 + ((modeId === 'check' || modeId === 'system' ? Math.floor(seed / mode.families.length) : seed) % 3);
+    const level = topic?.level ?? 1 + ((modeId === 'check' || modeId === 'system' || modeId === 'study' ? Math.floor(seed / mode.families.length) : seed) % 3);
     const t = E.generateTask(family, { seed, level });
     const s = (x) => (x == null ? '' : typeof x === 'string' ? x : E.toText(E.asNode(x), { lang: 'en' }));
     const f = { q: t.task };
@@ -372,6 +373,7 @@ export function randomTask(modeId, seed, topicId, lang = 'en') {
     if (t.segment) [f.a, f.b, f.kind] = [s(t.segment[0]), s(t.segment[1]), t.kind];
     if (t.bounds) [f.a, f.b] = [s(t.bounds[0]), s(t.bounds[1])];
     if (t.at != null) f.at = s(t.at);
+    if (t.op === 'study' && modeId === 'check') return { fields: { q: practiceInput('study', f, lang) }, prompt: E.localize(t.prompt, lang) };
     if (t.op === 'limit') {
         if (t.side) f.side = t.side;
         if (modeId === 'check') return { fields: { q: practiceInput('limit', f, lang) }, prompt: E.localize(t.prompt, lang) };

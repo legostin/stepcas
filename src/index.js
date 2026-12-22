@@ -5,7 +5,7 @@
 //   i18n        messages in catalogs, languages, notation
 //   core        numbers (Q), expressions (AST), parse, print, simplify, polynomials, steps
 //   domains     numbers (theory, numerics) < linalg < algebra < solve < calculus (derivative < limit < integral,
-//               series < extrema, ode)
+//               series, study < extrema, ode)
 //   tasks       problems (composite school tasks) · generate (task generators)
 //   api         the solvers with one contract: {ok, kind, answer, steps, reason, …}
 // Every exported name is unique (a test checks), so the star re-exports never collide.

@@ -45,11 +45,12 @@ function locate(p, y, f, unit) {
 
 function makePlot(result, x, a, lang) {
     const data = (rule) => result.steps.find((s) => s.rule === rule)?.data;
-    const { expr, domain } = data('parameter-function');
-    const images = result.steps.find((s) => s.rule === 'parameter-images');
-    if (!images) return null;
-    const pieces = images.sub.map((s) => branch(s.data));
-    const points = data('parameter-heights')?.points ?? [];
+    const study = result.kind === 'study';
+    const { expr, domain } = study ? result : data('parameter-function');
+    const images = study ? result.pieces : result.steps.find((s) => s.rule === 'parameter-images')?.sub.map((s) => s.data);
+    if (!images?.length) return null;
+    const pieces = images.map(branch);
+    const points = study ? result.points : (data('parameter-heights')?.points ?? []);
     const fixed = data('parameter-fixed')?.fixed.pointList ?? [];
     const ends = IntervalSet.points(pieces.flatMap((p) => [p.image.parts[0].lo, p.image.parts[0].hi]).filter(Boolean)).pointList;
     if (ends.length > 10 || pieces.length > 16) return null;
@@ -88,7 +89,15 @@ function makePlot(result, x, a, lang) {
         for (const p of points) if (p.image.contains(t)) dots.push({ x: evaluate(p.at), label: toText(p.at, { lang }), extremum: p.extremum });
         for (const e of fixed) dots.push({ x: e.x, label: toText(e.node, { lang }), fixed: true });
         if ((segments.length ? Infinity : dots.length) !== count) return null;
-        states.push({ value: y, label: toText(t, { lang }), tex: toTex(t, { lang }), count, dots, segments, answer: result.set.contains(t) });
+        states.push({
+            value: y,
+            label: toText(t, { lang }),
+            tex: toTex(t, { lang }),
+            count,
+            dots,
+            segments,
+            answer: (study ? result.range : result.set).contains(t),
+        });
     }
 
     const bounds = [...cuts, ...states.flatMap((s) => s.dots.map((d) => d.x))];
@@ -122,14 +131,15 @@ function makePlot(result, x, a, lang) {
         if (curve.some(([u, v]) => !Number.isFinite(u) || !Number.isFinite(v) || v > ymax + span * 1e-5 || v < ymin - span * 1e-5)) return null;
         curves.push(curve);
     }
-    const start = states.findIndex((s) => s.answer);
-    return { x, a, xmin, xmax, ymin, ymax, curves, holes, states, start: start < 0 ? Math.floor(states.length / 2) : start };
+    const start = study ? states.findIndex((s) => s.dots.some((d) => d.extremum)) : states.findIndex((s) => s.answer);
+    return { study, x, a, xmin, xmax, ymin, ymax, curves, holes, states, start: start < 0 ? Math.floor(states.length / 2) : start };
 }
 
 export function levelPlot(result, fields, lang) {
-    if (!result.steps.some((s) => s.rule === 'parameter-function')) return null;
+    if (result.kind !== 'study' && !result.steps.some((s) => s.rule === 'parameter-function')) return null;
     try {
-        return makePlot(result, fields.v?.trim() || 'x', fields.param?.trim() || 'a', lang);
+        const x = fields.v?.trim() || 'x';
+        return makePlot(result, x, fields.param?.trim() || (x === 'a' ? 'b' : 'a'), lang);
     } catch {
         // A plot is optional. Never lose the symbolic solution to a display limit.
         return null;

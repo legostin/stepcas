@@ -1050,6 +1050,73 @@ def exact_cubic_practice(t, ans):
     return ('ok', None) if check_key() else ('MISMATCH', 'cubic practice key')
 
 
+def verify_study(t, v):
+    """Reconstruct each key using SymPy without consulting the solver."""
+    from sympy.calculus.util import continuous_domain
+    f = ev(t['task'])
+    excluded = Union(*(solveset(ev(d), v, S.Reals) for d in t['denominators']))
+    domain = continuous_domain(f, v, S.Reals) - excluded
+    # singularities also finds removable discontinuities before cancellation.
+    poles = sp.singularities(sp.cancel(f), v)
+    got = {'domain': domain, 'poles': poles, 'holes': excluded - poles}
+    cuts = set(domain.boundary)
+    for arg in f.atoms(Abs):
+        cuts.update(solveset(arg.args[0], v, S.Reals))
+    branches, signs = [], {}
+    values = EmptySet
+    edges = [-oo] + sorted(cuts) + [oo]
+
+    def interior(lo, hi):
+        if lo == -oo:
+            return hi-1 if hi != oo else S.Zero
+        return lo+1 if hi == oo else (lo+hi)/2
+
+    for lo, hi in zip(edges, edges[1:]):
+        point = interior(lo, hi)
+        if point not in domain:
+            continue
+        local = f.replace(Abs, lambda a: a * sign(a.subs(v, point)))
+        d = diff(local, v)
+        stationary = solveset(d, v, Interval.open(lo, hi)) if d != 0 else EmptySet
+        if stationary != EmptySet and not isinstance(stationary, FiniteSet):
+            return 'unverified', str(stationary)
+        cuts.update(stationary)
+        pieces = [lo] + sorted(stationary) + [hi]
+        for left, right in zip(pieces, pieces[1:]):
+            slope = sign(d.subs(v, interior(left, right)))
+            a = limit(local, v, left, '+')
+            b = limit(local, v, right, '-')
+            values = Union(values, FiniteSet(a) if slope == 0 else Interval.open(min(a,b), max(a,b)))
+            signs.setdefault(left, {})['right'] = slope
+            signs.setdefault(right, {})['left'] = slope
+            branches.append((left, right, slope))
+
+    maxs, mins = [], []
+    for c in cuts:
+        if c not in domain:
+            continue
+        values = Union(values, FiniteSet(f.subs(v, c)))
+        s = signs.get(c, {})
+        if s == {'left': 1, 'right': -1}:
+            maxs.append(c)
+        if s == {'left': -1, 'right': 1}:
+            mins.append(c)
+    got.update(range=values, maxima=FiniteSet(*maxs), minima=FiniteSet(*mins))
+    for name, slope in [('increasing', 1), ('decreasing', -1), ('constant', 0)]:
+        intervals = [Interval.open(a, b) for a, b, s in branches if s == slope]
+        bridges = [c for c in cuts if c in domain and signs.get(c) == {'left': slope, 'right': slope}]
+        got[name] = Union(FiniteSet(*bridges), *intervals)
+    if 'inflections' in t['answer']:
+        d2 = diff(f, v, 2)
+        got['inflections'] = FiniteSet(*(c for c in solveset(d2, v, domain)
+                                          if limit(sign(d2), v, c, '-') * limit(sign(d2), v, c, '+') == -1))
+    for name, raw in t['answer'].items():
+        expected = EmptySet if raw == '∅' else parse_set(raw)
+        if got[name].symmetric_difference(expected) != EmptySet:
+            return 'MISMATCH', f'{name} {got[name]} vs {expected}'
+    return 'ok', None
+
+
 def check(t):
     op = t['op']
     ans = t.get('answer', {})
@@ -1192,6 +1259,8 @@ def check(t):
             if not all(value == expected or simplify(value - expected) == 0 for value in values):
                 return 'MISMATCH', f'{label}: {values} vs {expected}'
         return 'ok', None
+    if op == 'study':
+        return verify_study(t, v)
     if op == 'extremum':
         f = ev(t['task'])
         lo, hi = [ev(s) for s in t['segment']]

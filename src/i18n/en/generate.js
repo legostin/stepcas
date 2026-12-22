@@ -1,6 +1,7 @@
 // English messages of generate/ (keys generate.<module>.<message>).
 export default {
     tasks: {
+        study: 'Find the domain, intervals of increase, decrease and constancy, strict local extrema and range',
         three_roots: 'For which a are there three distinct real roots?',
         four_roots: 'For which a are there four distinct real roots?',
         solve_equation: 'Solve the equation',

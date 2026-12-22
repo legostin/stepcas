@@ -69,7 +69,7 @@ export const MODES = [
         label: 'Check steps',
         families: PRACTICE_FAMILIES,
         fields: [{ key: 'q', label: 'Problem first, then one step per line', placeholder: '2x + 3 = 7\n2x = 4\nx = 2', main: true, lines: 6, noPreview: true }],
-        note: 'Use f(x)=x² for derivatives, int(2x, x, 0, 1) for integrals and lim(1/x, x, 0+) for limits. Join equations with “and” and cases with “or”. Indent after x=2: or 1). Blank lines are welcome. For one real root, write ax²+2x+1=0; N=1.',
+        note: 'Use f(x)=x² for derivatives, int(2x, x, 0, 1) for integrals, lim(1/x, x, 0+) for limits and study(x³−3x, x) for a function study. Join equations with “and” and cases with “or”. Indent after x=2: or 1). Blank lines are welcome. For one real root, write ax²+2x+1=0; N=1.',
     },
     {
         id: 'inequality',
@@ -260,6 +260,13 @@ export const MODES = [
             'lim-series',
         ],
         note: 'The point may be a number, inf or -inf.',
+    },
+    {
+        id: 'study',
+        label: 'Function study',
+        fields: [{ key: 'q', label: 'Function', placeholder: 'x^3 - 3x', main: true }, V],
+        families: ['study-turns', 'study-bend', 'study-poles', 'study-hole', 'study-abs', 'study-root'],
+        note: 'Use maximal open intervals. Only strict interior extrema count. Move the horizontal line to explore the range.',
     },
     {
         id: 'extremum',

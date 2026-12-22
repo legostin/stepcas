@@ -894,6 +894,46 @@ string or an array of strings and AST nodes. The first nonblank line is the prob
 but count toward the one-based line numbers. Options include `v` (otherwise inferred), `lang` for parsing and
 `steps: false` to omit the display steps. Use `localize(result, lang)` to render messages.
 
+<a id="checking-function-studies"></a>
+**Checking a function study** uses `study(expression, x)` or `исследовать(expression, x)`.
+The default variable is x. The first step stores the original `{q, v}` in `data.study`.
+See [worked examples](../README.md#checking-a-function-study).
+
+| Claim | English | Russian |
+|---|---|---|
+| Domain | `D(f) = x!=1` | `ОДЗ: x!=1` |
+| Derivative domain | `D(f') = x!=0` | `D(f') = x!=0` |
+| Zeros | `zeros = {-2;2}` | `нули = {-2;2}` |
+| Derivative sign | `f'>0: x<-1 or x>1` | `f'>0: x<-1 или x>1` |
+| Stationary points | `stationary = {0}` | `стационарные точки = {0}` |
+| Critical points | `critical = {-1;0;1}` | `критические точки = {-1;0;1}` |
+| Variation | `increasing: x>0`, `decreasing: x<0` | `возрастает: x>0`, `убывает: x<0` |
+| Flat intervals | `constant: (-1;1)` | `постоянна: (-1;1)` |
+| Strict extrema | `max = ∅`, `min = {0}` | `максимум = ∅`, `минимум = {0}` |
+| Inflections | `inflections = {0}` | `перегибы = {0}` |
+| Breaks | `holes = {1}`, `poles = {2}` | `выколоты = {1}`, `полюсы = {2}` |
+| Rational asymptote at both infinities | `asymptote: y=x+1` | `асимптота: y=x+1` |
+| Range | `E(f) = [0, 1)` | `E(f) = [0; 1)` |
+
+These rows are separate examples. Write one claim per line. The checker accepts
+`f(x)`, `f'(x)`, `f''(x)` or their shorter names for formulas, and `f(1)=2`,
+`f'(1)=0`, `max(1)=2` or `min(1)=2` for point values. A header like `x<0:`
+limits the indented formulas below it to that branch. A branch alone cannot
+satisfy any global completion requirement.
+
+Use `f'(x)=0` on its own to start a sign query. Follow with equations,
+inequalities or a set, one per line. Each must have the requested solution set.
+The shorter `f'=0` asserts that the derivative is identically zero.
+Signs of f and f″ use the same syntax. A mismatch returns `lost` and `added`
+sets. If the exact chart is unavailable the claim is unsupported.
+
+Completion requires D(f), increasing and decreasing intervals, constant intervals
+if present, the sets of both kinds of extrema, and E(f). The order is free.
+The arrows ↗, ↘ and → also work. Use maximal open intervals and strict extrema
+at interior points. An isolated zero of f′ or a corner with no change of direction
+does not split an interval of increase or decrease. All submitted extra claims
+are checked, including claims after an incorrect line.
+
 <a id="checking-limits"></a>
 **Checking limits** uses the same `checkSolution` and `checkStep` interface.
 See the [bilingual examples](../README.md#checking-limits).
@@ -1573,11 +1613,40 @@ one base or to primes, a power of a power, rational powers, roots (products, squ
 (degrees stay degrees), co-functions, the double angle, lowering the power; arithmetic one layer at a time. A
 step that would change the value is never taken; the value is always the engine's exact one.
 
+### calculus/study
+
+`studyFunction(f, v = 'x', {steps, lang})` returns `kind: 'study'` for a supported real
+function in one variable. The result has the following fields.
+
+- `domain`, `range`, `increasing`, `decreasing`, `constant`, `maxima`, `minima`,
+  `holes`, `poles`, `slopeDomain`, `stationary` and `critical` are exact `IntervalSet` values.
+  Critical points here include stationary points and domain points without
+  a finite two-sided derivative. Strict local extrema exclude endpoints.
+- `signs`, `derivativeSigns` and `secondSigns` have `negative`, `zero` and `positive` sets.
+  `inflections` requires a change of concavity at a point with finite derivative.
+  Optional charts and inflections are `null` if unavailable. The steps flag missing charts.
+- `derivative` and `secondDerivative` are nodes when a single formula is available.
+  For piecewise formulas see the steps. `asymptote` is the polynomial quotient for
+  a rational function with a nonzero remainder and a quotient of degree at most one,
+  otherwise `null`. This field does not cover separate asymptotes of radical branches.
+- `pieces` hold `region`, `image`, `slope` (−1, 0 or 1) and `flat`.
+  `points` hold `at`, `value`, `image` and `extremum`. Each `rootCounts` entry
+  assigns a count to a set of horizontal levels, including infinity on flat pieces.
+
+Supported expressions include rational functions with rational coefficients,
+polynomial absolute-value branches and certain sums of an affine expression and
+a square root of a linear or quadratic polynomial, or two such roots with constant
+coefficients. The exact chart method requires supported real factors and comparable
+endpoint values. It can refuse even a low-degree polynomial. There is no numeric
+fallback for grading. The demo samples only the optional drawing.
+
 ### calculus/extrema.js
 
 - `extremeOnSegment(f, v, a, b, {kind})` → `{kind, value, at, max, min, candidates, steps, tex}` — the greatest
   or least value on [a; b]: the derivative, critical points (corners of |u| too), the table of values.
 - `extremePoints(f, v)` → `{max, min, critical, steps, derivative}` — points of extremum by the sign of f′.
+  Without a search window, supported studies use exact adjacent signs and expose the full `criticalSet`, including flat intervals.
+  Other inputs retain the earlier search methods. Supported segment studies check exclusions before simplification.
 - `exactGuess(x)` — a float back to p/q, pπ/q, √n/q, e^(p/q), ln n/d when it is one.
 
 ### algebra/transform.js — polynomials in one variable
@@ -1731,13 +1800,13 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `lim-cancel`, `lim-root`, `lim-infinity`, `lim-equiv`, `lim-power`, `lim-hopital`,
   `lim-sides`, `lim-squeeze`, `lim-growth` and `lim-series` extend `limit`. Each uses
   `op: 'limit'`, `at`, an optional `side` and `answer.value`.
-- `TASK_KINDS` includes 130 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `TASK_KINDS` includes 136 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, exponential and logarithmic systems,
   fourteen families of three-variable systems (Viète, Newton sums, powers, products, spheres, plane sections,
   denominator restrictions, higher power sums, polynomial identities, coupled products, mixed symmetric equations,
   coefficient signs, symmetric squares and three irrational cubic roots), factoring,
-  reducing fractions, ODEs, geometric series, parameters, limits, derivatives.
+  reducing fractions, ODEs, geometric series, parameters, limits, derivatives and six families of function studies.
 - `generateTask(kind, {seed, level})` → `{family, level, seed, op, task, prompt (a message), answer, …}` — built
   backwards from the answer (roots → equation), never through the solver; the same seed gives the same task.
   Level 1: small integers; 2: wider ranges and the usual traps; 3: fractions.
@@ -1763,6 +1832,7 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 | `limit` | `value`, `infinite`, `dne`, `approx` | the limit |
 | `taylorPolynomial` | `polynomial` | the polynomial |
 | `extremeOnSegment` | `value` (the kind asked for is in `extremum`) | the value |
+| `studyFunction` | `study` | domain, variation, strict extrema and range |
 | `extremePoints` | `points` | x_max, x_min |
 | `solveOde` | `solution`, `general` | y = … |
 | `sumSeries` | `value`, `diverges`, `approx` | the sum |

@@ -39,6 +39,7 @@ import {
 } from './calculus/derivative/index.js';
 import { integralWork, integrate as integrate0, integrateDefinite as integrateDefinite0, areaBetween as areaBetween0 } from './calculus/integral/index.js';
 import { limitWork, limit as limit0, taylorPolynomial as taylorPolynomial0 } from './calculus/limit/index.js';
+import { studyFunction as studyFunction0, studyWork } from './calculus/study/index.js';
 import { extremeOnSegment as extremeOnSegment0, extremePoints as extremePoints0 } from './calculus/extrema.js';
 import { solveOde as solveOde0 } from './calculus/ode.js';
 import { sumSeries as sumSeries0 } from './calculus/series.js';
@@ -275,6 +276,11 @@ export const taylorPolynomial = solver(taylorPolynomial0, {
     answer: (r) => ({ tex: r.tex, text: textOf(r.poly) }),
 });
 /**
+ * Study a real function using exact images of its monotone intervals.
+ * @type {(f: Input, v?: string, opts?: Options & {lang?: string}) => Result<'study', {domain:IntervalSet,range:IntervalSet,increasing:IntervalSet,decreasing:IntervalSet,constant:IntervalSet,maxima:IntervalSet,minima:IntervalSet,stationary:IntervalSet,critical:IntervalSet,inflections:IntervalSet|null,derivative:Node|null,secondDerivative:Node|null,holes:IntervalSet,poles:IntervalSet,asymptote:Node|null}>}
+ */
+export const studyFunction = solver(studyFunction0, { opts: 2, ok: notUnsupported, kind: () => 'study' });
+/**
  * The greatest or least value on a segment; the kind asked for stays in `extremum`.
  * @type {(f: Input, v: string, a: Input | number, b: Input | number, opts?: Options & {kind?: 'max' | 'min'}) => Result<'value', {value: Node, at: Node, extremum: string}>}
  */
@@ -358,7 +364,7 @@ export const simplifySteps = solver(simplifySteps0, expressionSpec);
  * @typedef {import('./solve/index.js').SolutionCheck} SolutionCheck
  * @typedef {import('./solve/index.js').CheckOptions} CheckOptions
  */
-const readCalculus = (items, opts) => derivativeWork(items, opts) ?? integralWork(items, opts) ?? limitWork(items, opts);
+const readCalculus = (items, opts) => derivativeWork(items, opts) ?? integralWork(items, opts) ?? limitWork(items, opts) ?? studyWork(items, opts);
 /** @type {(input: string | readonly Input[], opts?: CheckOptions) => SolutionCheck} */
 export const checkSolution = (input, opts) => checkSolution0(input, opts, readCalculus);
 /** @type {(before: Input, after: Input, opts?: CheckOptions) => SolutionCheck} */

@@ -185,11 +185,27 @@ function fill(fields) {
 
 // ---------------------------------------------------------------- examples
 
+const studyTerms = {
+    study: 'исследовать',
+    increasing: 'возрастает',
+    decreasing: 'убывает',
+    constant: 'постоянна',
+    inflections: 'перегиб',
+    poles: 'полюсы',
+    holes: 'выколотые точки',
+    stationary: 'стационарные точки',
+    zeros: 'нули',
+    asymptote: 'асимптота',
+};
 function exampleFields(f, id = state.mode) {
     if (id === 'check' && state.lang === 'ru')
         return {
             ...f,
             q: f.q
+                .replace(
+                    /^(\s*)(study|increasing|decreasing|constant|inflections|poles|holes|stationary|zeros|asymptote)(?=\s*[:=(])/gm,
+                    (_, space, key) => space + studyTerms[key],
+                )
                 .replaceAll(' or ', ' или ')
                 .replaceAll(' and ', ' и ')
                 .replaceAll('let ', 'пусть ')
@@ -414,7 +430,7 @@ function renderResult(res, fields) {
             <div class="card-label">${bilingual('Answer', 'Ответ')} ${meta}</div>
             <div class="answer-tex">${v.answerTex ? displayMath(v.answerTex) : escape(v.answerText ?? '')}</div>
             ${v.extras.map((x) => `<div class="extra"><span>${escape(x.label)}</span>${tex(x.tex, false)}</div>`).join('')}
-            ${v.answerText ? `<div class="plain"><code>${escape(v.answerText)}</code><button type="button" class="copy small" data-text="${escape(v.answerText)}">${bilingual('Copy', 'Копировать')}</button></div>` : ''}
+            ${v.answerText ? `<div class="plain${v.kind === 'study' ? ' study-copy' : ''}"><code>${escape(v.answerText)}</code><button type="button" class="copy small" data-text="${escape(v.answerText)}">${bilingual('Copy', 'Копировать')}</button></div>` : ''}
             ${practiceLink(v.practice)}
         </div>
         ${stepsHtml(v.steps)}`;

@@ -332,6 +332,24 @@ const choices = [
     ['diff-tangent', 'Tangent to a parabola', 'Касательная к параболе', 1],
     ['diff-tangent', 'Tangent to a square root graph', 'Касательная к графику квадратного корня', 2],
     ['diff-tangent', 'Tangent to a product with an exponential', 'Касательная к графику с экспонентой', 3],
+    ['study-turns', 'Vertex of a translated parabola', 'Вершина сдвинутой параболы', 1],
+    ['study-turns', 'A cubic with two turning points', 'Кубическая функция с двумя экстремумами', 2],
+    ['study-turns', 'Two minima at one height', 'Два минимума на одной высоте', 3],
+    ['study-bend', 'A stationary inflection', 'Стационарная точка перегиба', 1],
+    ['study-bend', 'Zero curvature at a minimum', 'Нулевая вторая производная в минимуме', 2],
+    ['study-bend', 'Inflection with a nonzero slope', 'Перегиб с ненулевым наклоном', 3],
+    ['study-poles', 'Two decreasing branches', 'Две убывающие ветви', 1],
+    ['study-poles', 'An oblique asymptote and a gap in the range', 'Наклонная асимптота и разрыв области значений', 2],
+    ['study-poles', 'A bounded rational function', 'Ограниченная рациональная функция', 3],
+    ['study-hole', 'An omitted point on a line', 'Выколотая точка на прямой', 1],
+    ['study-hole', 'A missing vertex', 'Выколотая вершина параболы', 2],
+    ['study-hole', 'A hole with a second preimage', 'Второй прообраз выколотой точки', 3],
+    ['study-abs', 'A minimum at a corner', 'Минимум в угловой точке', 1],
+    ['study-abs', 'A whole interval of minima', 'Минимум на целом промежутке', 2],
+    ['study-abs', 'A corner between two smooth minima', 'Угловая точка между двумя гладкими минимумами', 3],
+    ['study-root', 'A square root at the boundary', 'Квадратный корень на границе', 1],
+    ['study-root', 'Range of a semicircle', 'Область значений полуокружности', 2],
+    ['study-root', 'A height approached at infinity', 'Предельное значение на бесконечности', 3],
 ];
 
 export const TOPICS = choices.map(([family, en, ru, level]) => ({ id: level ? family + '-' + level : family, family, en, ru, level }));
@@ -344,6 +362,7 @@ export function workedProblem(check, input) {
     if (first?.kind !== 'start' || first.header || first.index) return null;
     const q = input.split(/\r\n?|\n/)[first.line - 1]?.trim();
     if (!q) return null;
+    if (first.study) return { mode: 'study', fields: first.study };
     if (first.limiting) {
         const { q, v, at, side } = first.limiting;
         return { mode: 'limit', fields: { q, v, at, side: side === 'both' ? '' : side } };
@@ -395,6 +414,7 @@ export function systemLines(input) {
 }
 
 export function practiceInput(mode, fields, lang) {
+    if (mode === 'study') return 'study(' + fields.q.trim() + ', ' + (fields.v?.trim() || 'x') + ')';
     if (mode === 'limit') {
         const at = fields.at?.trim() || '0';
         const sign = /^(?:[+-]?inf|[+-]?∞)$/i.test(at) ? '' : fields.side === 'left' ? '-' : fields.side === 'right' ? '+' : '';

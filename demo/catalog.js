@@ -57,6 +57,13 @@ function indexEntry(mode, example, index) {
     if ((mode.id === 'inequality' || mode.id === 'check') && /[<>≤≥]/.test(f.q.split('\n')[0]) && f.q.split('\n')[0].includes('sqrt'))
         names.push('radical inequality squaring domain sign case split иррациональное неравенство корень одз возведение в квадрат знаки случаи');
     const task = f.q.split('\n')[0];
+    if (mode.id === 'study' || (mode.id === 'check' && /^study\(/.test(task))) {
+        names.push(
+            'function study graph range monotonicity extrema derivative исследование функции график область значений монотонность экстремумы производная',
+        );
+        if (f.q.includes("f''") || f.q.includes('inflection')) names.push('curvature concavity inflection перегиб выпуклость');
+        if (/holes|poles|asymptote/.test(f.q)) names.push('asymptote hole pole асимптота полюс выколотая точка');
+    }
     const differentiating = mode.id === 'derivative' || (mode.id === 'check' && (/^f\(/.test(task) || /dy\/dx/.test(f.q)));
     if (differentiating) {
         names.push('derivative differentiate differentiation calculus производная производные дифференцирование');
