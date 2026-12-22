@@ -66,7 +66,7 @@ function gradeQuadratic(n, name, info) {
     return { kind: 'correct', code: 'vieta-quadratic', feedback: msg('solve.systems.vietaQuadratic'), discriminant };
 }
 
-function checkChain(items, ops, constants) {
+export function checkChain(items, ops, constants) {
     for (const [i, op] of ops.entries()) {
         const sign = radicalSign(substitute(delta(items[i], items[i + 1]), constants));
         if (sign === null) return null;

@@ -69,6 +69,14 @@ function indexEntry(mode, example, index) {
             names.push('symmetric system sum product vieta viète viete симметрическая система теорема виета сумма произведение');
         if (quadratic && /\n\s*D=/.test(f.q)) names.push('discriminant дискриминант');
     }
+    if (['equation', 'inequality', 'check'].includes(mode.id) && !task.includes(' and ')) {
+        if ((/\^4/.test(task) && /\^3/.test(task)) || /\bx\s*[+-]\s*\d+\s*\/x/.test(task))
+            names.push('reciprocal quartic substitution fourth degree возвратное уравнение четвертой степени обратная замена');
+        if (/\n\s*(?:D|Δ)\s*[=<>/]/.test(f.q) || (/\^2/.test(task) && !/\^[3456789]|sin|cos|log/.test(task)))
+            names.push('quadratic discriminant delta quadratic formula квадратное дискриминант формула корней');
+        if (/[a-z](?:_[12]|[₁₂])/.test(f.q)) names.push('indexed roots named roots индексы корней корни с индексами');
+        if (/viète/i.test(tag) || /\n\s*(?:S|P|[a-z]_1\s*[*+]?x_2)\s*=/.test(f.q)) names.push('vieta viete viète теорема виета');
+    }
     if (/log_(?:x|\([^)]*x)/.test(task))
         names.push('variable base logarithm rationalization change of base domain логарифм переменное основание рационализация переход к основанию одз');
     if (/(?:\bx|\([^)]*x[^)]*\))\^(?:x|log_|\([^)]*x)/.test(task))

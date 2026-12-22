@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 918 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 1000 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -115,7 +115,7 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 181 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 199 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
 From a supported equation, inequality or system, **Try this problem in Check steps** opens a fresh attempt
@@ -262,6 +262,70 @@ The checker also verifies identities. For example, `tan(x)cos(x)` simplifies to
 `sin(x); cos(x)!=0`. Dropping that restriction introduces values where the original expression
 was undefined. See [потеря ограничения](https://legostin.github.io/stepcas/#m=check&lang=ru&q=tan%28x%29cos%28x%29%0Asin%28x%29) and
 [a counterexample to a wrong double-angle formula](https://legostin.github.io/stepcas/#m=check&lang=en&q=sin%282x%29%0Asin%28x%29cos%28x%29).
+
+**Checking the discriminant.** You can show the intermediate arithmetic. If you change `25-24`
+to `25-22`, the checker flags line 3 even when the last two lines give the right roots.
+
+```text
+x^2-5x+6=0
+a=1, b=-5, c=6
+D=b^2-4ac=25-24=1>0
+x_1=(-b-sqrt(D))/(2a)=2
+x_2=(-b+sqrt(D))/(2a)=3
+```
+
+Try [the calculation in English](https://legostin.github.io/stepcas/#m=check&lang=en&topic=quad-work-eq-2&q=x%5E2-5x%2B6%3D0%0Aa%3D1%2C%20b%3D-5%2C%20c%3D6%0AD%3Db%5E2-4ac%3D25-24%3D1%3E0%0Ax_1%3D%28-b-sqrt%28D%29%29%2F%282a%29%3D2%0Ax_2%3D%28-b%2Bsqrt%28D%29%29%2F%282a%29%3D3) or [дискриминант по шагам](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=quad-work-eq-2&q=x%5E2-5x%2B6%3D0%0Aa%3D1%2C%20b%3D-5%2C%20c%3D6%0AD%3Db%5E2-4ac%3D25-24%3D1%3E0%0Ax_1%3D%28-b-sqrt%28D%29%29%2F%282a%29%3D2%0Ax_2%3D%28-b%2Bsqrt%28D%29%29%2F%282a%29%3D3).
+You can also write `x₁,₂ = (5 ± √D) / 2`. For an inequality, follow the roots with an interval,
+as in [this example](https://legostin.github.io/stepcas/#m=check&lang=en&topic=quad-work-ineq-2&q=x%5E2-5x%2B6%3C%3D0%0Ax%5E2-5x%2B6%3D0%0AD%3D1%0Ax_1%3D2%0Ax_2%3D3%0A%5Bx_1%3Bx_2%5D).
+
+**Finding y for each x.** Number the equations you change, then start a case for each root.
+Names such as `x_1` refer to the values you computed. Indent the steps below each case heading.
+You can use spaces or tabs and leave blank lines anywhere.
+
+```text
+x+y=5 and xy=6
+1) y=5-x
+2) x^2-5x+6=0
+D=25-24=1
+x_1=2
+x_2=3
+
+x=x_1:
+  y=3
+x=x_2:
+  y=2
+```
+
+Open [the system in English](https://legostin.github.io/stepcas/#m=check&lang=en&topic=quad-work-eq-2&q=x%2By%3D5%20and%20xy%3D6%0A1%29%20y%3D5-x%0A2%29%20x%5E2-5x%2B6%3D0%0AD%3D25-24%3D1%0Ax_1%3D2%0Ax_2%3D3%0A%0Ax%3Dx_1%3A%0A%20%20y%3D3%0Ax%3Dx_2%3A%0A%20%20y%3D2) or [систему на русском](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=quad-work-eq-2&q=x%2By%3D5%20%D0%B8%20xy%3D6%0A1%29%20y%3D5-x%0A2%29%20x%5E2-5x%2B6%3D0%0AD%3D25-24%3D1%0Ax_1%3D2%0Ax_2%3D3%0A%0Ax%3Dx_1%3A%0A%20%20y%3D3%0Ax%3Dx_2%3A%0A%20%20y%3D2).
+
+**Scaled reciprocal quartics.** In `x^4-5x^3+7x^2-10x+4=0`, zero cannot be a root.
+Divide by `x^2` and use `t=x+2/x`. Each value of `t` gives a new quadratic in `x` with its own
+discriminant. The first case has no real roots. The second has two.
+
+```text
+x^4-5x^3+7x^2-10x+4=0
+
+x^2+4/x^2-5(x+2/x)+7=0
+t=x+2/x
+t^2-5t+3=0
+D=25-12=13
+t_1=(5-sqrt(D))/2
+t_2=(5+sqrt(D))/2
+
+t=t_1:
+  x^2-t_1*x+2=0
+  D=t_1^2-8<0
+  ∅
+
+t=t_2:
+  x^2-t_2*x+2=0
+  D=t_2^2-8>0
+  x_1=(t_2-sqrt(D))/2
+  x_2=(t_2+sqrt(D))/2
+```
+
+Try [both branches](https://legostin.github.io/stepcas/#m=check&lang=en&topic=quad-reciprocal-eq-2&q=x%5E4-5x%5E3%2B7x%5E2-10x%2B4%3D0%0A%0Ax%5E2%2B4%2Fx%5E2-5%28x%2B2%2Fx%29%2B7%3D0%0At%3Dx%2B2%2Fx%0At%5E2-5t%2B3%3D0%0AD%3D25-12%3D13%0At_1%3D%285-sqrt%28D%29%29%2F2%0At_2%3D%285%2Bsqrt%28D%29%29%2F2%0A%0At%3Dt_1%3A%0A%20%20x%5E2-t_1*x%2B2%3D0%0A%20%20D%3Dt_1%5E2-8%3C0%0A%20%20%E2%88%85%0A%0At%3Dt_2%3A%0A%20%20x%5E2-t_2*x%2B2%3D0%0A%20%20D%3Dt_2%5E2-8%3E0%0A%20%20x_1%3D%28t_2-sqrt%28D%29%29%2F2%0A%20%20x_2%3D%28t_2%2Bsqrt%28D%29%29%2F2), [обе ветви на русском](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=quad-reciprocal-eq-2&q=x%5E4-5x%5E3%2B7x%5E2-10x%2B4%3D0%0A%0Ax%5E2%2B4%2Fx%5E2-5%28x%2B2%2Fx%29%2B7%3D0%0At%3Dx%2B2%2Fx%0At%5E2-5t%2B3%3D0%0AD%3D25-12%3D13%0At_1%3D%285-sqrt%28D%29%29%2F2%0At_2%3D%285%2Bsqrt%28D%29%29%2F2%0A%0At%3Dt_1%3A%0A%20%20x%5E2-t_1*x%2B2%3D0%0A%20%20D%3Dt_1%5E2-8%3C0%0A%20%20%E2%88%85%0A%0At%3Dt_2%3A%0A%20%20x%5E2-t_2*x%2B2%3D0%0A%20%20D%3Dt_2%5E2-8%3E0%0A%20%20x_1%3D%28t_2-sqrt%28D%29%29%2F2%0A%20%20x_2%3D%28t_2%2Bsqrt%28D%29%29%2F2)
+or [найдите ошибку в вычислении дискриминанта](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=quad-reciprocal-eq-2&q=x%5E4-5x%5E3%2B7x%5E2-10x%2B4%3D0%0A%0Ax%5E2%2B4%2Fx%5E2-5%28x%2B2%2Fx%29%2B7%3D0%0At%3Dx%2B2%2Fx%0At%5E2-5t%2B3%3D0%0AD%3D25-12%3D13%0At_1%3D%285-sqrt%28D%29%29%2F2%0At_2%3D%285%2Bsqrt%28D%29%29%2F2%0A%0At%3Dt_1%3A%0A%20%20x%5E2-t_1*x%2B2%3D0%0A%20%20D%3Dt_1%5E2-9%3C0%0A%20%20%E2%88%85%0A%0At%3Dt_2%3A%0A%20%20x%5E2-t_2*x%2B2%3D0%0A%20%20D%3Dt_2%5E2-8%3E0%0A%20%20x_1%3D%28t_2-sqrt%28D%29%29%2F2%0A%20%20x_2%3D%28t_2%2Bsqrt%28D%29%29%2F2).
 
 Try [substitution in English](https://legostin.github.io/stepcas/#m=check&lang=en&topic=shifted-power-eq-1&q=x%5E4-5x%5E2%2B4%3D0%0Alet%20t%3Dx%5E2%0At%5E2-5t%2B4%3D0%0A%28t-1%29%28t-4%29%3D0%0At%3D1%20or%20t%3D4%0A%0At%3D1%3A%0A%20%20x%5E2%3D1%0A%20%20x%3D%C2%B11%0A%0At%3D4%3A%0A%20%20x%5E2%3D4%0A%20%20x%3D%C2%B12)
 or [замена переменной на русском](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=shifted-power-eq-1&q=x%5E4-5x%5E2%2B4%3D0%0A%D0%BF%D1%83%D1%81%D1%82%D1%8C%20t%3Dx%5E2%0At%5E2-5t%2B4%3D0%0A%28t-1%29%28t-4%29%3D0%0At%3D1%20%D0%B8%D0%BB%D0%B8%20t%3D4%0A%0At%3D1%3A%0A%20%20x%5E2%3D1%0A%20%20x%3D%C2%B11%0A%0At%3D4%3A%0A%20%20x%5E2%3D4%0A%20%20x%3D%C2%B12).
@@ -985,7 +1049,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-There are 83 families of exam-style tasks. The generators construct the expected answers independently
+There are 89 families of exam-style tasks. The generators construct the expected answers independently
 of the solver. The same seed gives the same task with a given generator version.
 
 ```js
@@ -1025,7 +1089,7 @@ with SymPy and flags cases it cannot verify. The benchmark uses numeric toleranc
 including system answers. Separate tests check exact signs, equivalence and case coverage.
 The [report](bench/REPORT.md) measures this corpus only.
 
-The 3000 generated cases include 2988 reproducible tasks and 12 earlier power exercises preserved
+The 3216 generated cases include 3204 reproducible tasks and 12 earlier power exercises preserved
 in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
 writing files. This check is part of `npm run check`.
 
@@ -1038,6 +1102,14 @@ For the 180 generated exponential, logarithmic and mixed systems, run
 SymPy derives inverse maps from the first equation, solves the polynomial system exactly
 and checks every pair against the original equations. Run `node --test test/coordinates.test.cjs`
 to check 1800 additional seed and level combinations in both languages.
+
+Run `node bench/quadratic.mjs` for 216 generated equations and inequalities from six families.
+All 216 answers match the exact roots or interval endpoints and pass the checker in both
+languages. Running `node bench/quadratic.mjs /path/to/previous/checkout` on commit `859f762`
+with the same input gives 168 exact and 48 approximate answers. For a separate SymPy check, run
+`node bench/prep-verify.mjs && python3 bench/verify.py --prefix gen-quad- --all`.
+This includes 36 older tasks. Run `node --test test/quadraticwork.test.cjs` for a wider
+sweep of 2160 combinations of seed, family and difficulty.
 
 For the 216 generated systems with higher powers and Viète’s formulas, run
 `node bench/prep-verify.mjs && python3 bench/verify.py --prefix gen-vieta- --all`.
@@ -1095,7 +1167,7 @@ It checks each quadrant separately and excludes the original poles.
 | ОГЭ | 54 | 100% | 0 | 100% |
 | ЕНТ | 67 | 100% | 0 | 100% |
 | First-year course | 190 | 100% | 0 | 100% |
-| Generated | 3000 | 100% | 0 | 100% |
+| Generated | 3216 | 100% | 0 | 100% |
 
 A wrong answer counts against the engine. A refusal only counts as unsolved. Separate tests check
 the printed solutions, including whether the checker accepts the solver's own answers.
@@ -1107,11 +1179,11 @@ The suite checks each transition, the first issue line and whether a derivation 
 It includes a wrong intermediate step followed by the right answer, a missing case and a squaring
 step that needs a later check. The expected verdicts are specified independently of the solver.
 
-On the same 355 synthetic templates with eight choices of constants in two languages,
-[the previous version](https://github.com/legostin/stepcas/commit/84f7de7186d849745f42463e8563babb93741736)
-matched 5104 of 5680 submissions. With the new system checks, the checker matches
-all 5680, grades all 26784 transitions as labelled and locates the first error in all 3184 incorrect
-submissions. The templates share structure across constants and languages. Classroom accuracy
+On the same 402 synthetic templates with eight choices of constants in two languages,
+[the previous version](https://github.com/legostin/stepcas/commit/859f7621e7a4c29d7afa44e077560afbe0b9a98c)
+matched 5680 of 6432 submissions. The current checker matches all 6432, grades all 29952 transitions
+as labelled and locates the first error in all 3552 incorrect submissions.
+The templates share structure across constants and languages. Classroom accuracy
 and performance relative to other checkers remain unmeasured.
 
 ## How it compares
@@ -1125,7 +1197,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 3543 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 3759 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 

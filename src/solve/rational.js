@@ -1,6 +1,7 @@
 // solve/rational — equations with fractions of polynomials; algebraic equations with irrational coefficients.
 
 import { pow, num, mul, substitute, div, neg, nodeKey, summands } from '../core/ast.js';
+import { reciprocalTerms } from './reciprocal.js';
 import { collectTerms } from '../core/expand.js';
 import { numDen } from '../core/fractions.js';
 import { Poly } from '../core/poly.js';
@@ -119,6 +120,10 @@ export function solveNodePoly(E, ctx) {
     }
     if (!ct) return null;
     const degs = [...ct.keys()];
+    if (ct.has(4) || ct.has(-1) || ct.has(-2)) {
+        const r = reciprocalTerms(ct, ctx);
+        if (r) return { kind: r.roots.length ? 'roots' : 'none', roots: r.roots, steps: r.steps, numeric: false, type: r.pole ? 'rational' : 'polynomial' };
+    }
     if (!degs.length || degs.some((d) => !Number.isInteger(d) || d < 0 || d > 2)) return null;
     for (const c of ct.values()) if (!isConstNode(c)) return null;
     const c2 = ct.get(2) ?? N0;

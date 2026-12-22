@@ -1,5 +1,6 @@
 // solve/polynomial — linear, quadratic and higher-degree equations, school style; «a product equals zero».
 
+import { reciprocalPolynomial } from './reciprocal.js';
 import { radicalSign } from './surd.js';
 import { Q, rootExtract, bigGcd, bigLcm } from '../core/rational.js';
 import { Poly } from '../core/poly.js';
@@ -581,6 +582,11 @@ function highSolve(P, ctx) {
         return { roots, cplx, steps, numeric };
     }
 
+    if (deg === 4) {
+        const scaled = reciprocalPolynomial(P, ctx);
+        if (scaled) return scaled;
+    }
+
     // 4. reciprocal (symmetric) quartic: a x^4 + b x^3 + c x^2 + b x + a
     if (deg === 4 && P.coeff(4).eq(P.coeff(0)) && P.coeff(3).eq(P.coeff(1)) && !P.coeff(1).isZero()) {
         const a = P.coeff(4);
@@ -794,11 +800,12 @@ export function nodeQuadRoots(aN, bN, cN, ctx) {
         );
         return { roots, cplx, steps };
     }
-    if (Math.abs(d) <= 1e-12 * Math.max(1, Math.abs(approxOf(bN)) ** 2) && exactZero(D) !== false) {
+    const direction = cx ? null : radicalSign(D);
+    if (direction === 0 || (direction === null && Math.abs(d) <= 1e-12 * Math.max(1, Math.abs(approxOf(bN)) ** 2) && exactZero(D) !== false)) {
         const r = simpOr(div(neg(bN), two));
         roots.push(mkRoot(r, { mult: 2 }));
         steps.push(step({ title: msg('solve.polynomial.one_root'), tex: eachLanguage((l) => `${v} = ${tex(r, l)}`) }));
-    } else if (d > 0) {
+    } else if (direction === 1 || (direction === null && d > 0)) {
         const s = simpOr(pow(D, num(Q.HALF)));
         for (const sg of [-1, 1]) roots.push(mkRoot(simpOr(div(add(neg(bN), sg < 0 ? neg(s) : s), two))));
         roots.sort(cmpRoots);

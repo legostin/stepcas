@@ -1,6 +1,7 @@
 // solve/blocks — preserve physical line numbers while checking indented cases and numbered sections.
 
 import { eachLanguage, inLanguage, msg, wordsPattern } from '../i18n/index.js';
+import { quadraticLine } from './quadraticwork.js';
 import { excludedCase, exclusionLine, vietaLine } from './vietawork.js';
 import { definitionOf } from './bindings.js';
 import { mergeCases, workLine } from './branches.js';
@@ -169,10 +170,16 @@ function restrict(row, region) {
 export function readWork(items, ctx, compare) {
     const entries = [];
     let missing;
+    function localNames(previous, scope) {
+        const q = previous?.quadratic;
+        if (q) return { ...scope.names, ...q.constants, ...q.assigned };
+        const roots = previous?.auxiliary?.assigned;
+        return roots ? { ...scope.names, ...roots } : scope.names;
+    }
     function read(item, previous, scope) {
         ctx.afterRelation = !!(previous?.set || previous?.arcs || previous?.periodic);
         ctx.periodic = !!(previous?.arcs || previous?.periodic || ctx.range);
-        const names = previous?.auxiliary?.assigned ? { ...scope.names, ...previous.auxiliary.assigned } : scope.names;
+        const names = localNames(previous, scope);
         const row = workLine(item.value, names ? { ...ctx, names } : ctx, previous, scope);
         // An explicitly stated domain still applies to intermediate systems.
         // Never silently remove a forbidden pair from a proposed answer.
@@ -197,7 +204,8 @@ export function readWork(items, ctx, compare) {
         return current;
     }
     function cases(items, base, scope, next) {
-        if (base.auxiliary?.assigned) scope = { ...scope, names: { ...scope.names, ...base.auxiliary.assigned } };
+        if (base.auxiliary?.assigned || base.quadratic)
+            scope = { ...scope, names: { ...scope.names, ...base.auxiliary?.assigned, ...base.quadratic?.assigned } };
         const headers = [];
         const ends = [];
         let issue = false;
@@ -272,7 +280,8 @@ export function readWork(items, ctx, compare) {
                 previous = emit(item, declaration.row, previous, scope, declaration.result);
                 continue;
             }
-            const fact = !item.header && !scope.part && vietaLine(item.value, previous, ctx, scope.names);
+            const fact =
+                !item.header && (quadraticLine(item.value, previous, ctx, scope) ?? (!scope.part && vietaLine(item.value, previous, ctx, scope.names)));
             if (fact) {
                 previous = emit(item, fact.row, previous, scope, fact.result);
                 continue;

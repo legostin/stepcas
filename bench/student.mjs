@@ -241,6 +241,7 @@ function submissions(a, lang) {
     baseOrderSubmissions(a, lang, or, and, add);
     coordinateSubmissions(a, lang, or, and, add);
     vietaSubmissions(a, or, and, add);
+    quadraticSubmissions(a, or, and, add);
     add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=pi/4', kind: 'unsupported' });
     return tasks;
 }
@@ -891,6 +892,91 @@ function vietaSubmissions(k, or, and, add) {
     add(reject, 'incorrect', P, names, neg, V, wrong('  t^2-' + 7 * k + 't+' + 18 * k ** 2 + '=0'), none, ...others);
     add(reject, 'incorrect', P, names, neg, V, T, wrong(negative.text.replace('<0', '>0')), none, ...others);
     add(reject, 'incorrect', P, names, neg, V, T, wrong('  D=' + 49 * k ** 2 + '-' + 71 * k ** 2 + '=' + -23 * k ** 2), none, ...others);
+}
+
+function quadraticSubmissions(a, or, and, add) {
+    const b = a + 2,
+        S = a + b,
+        P = a * b;
+    const problem = 'x^2-' + S + 'x+' + P + '=0',
+        first = 'x_1=' + a,
+        second = 'x_2=' + b;
+    const direct = 'x=' + a + ' ' + or + ' x=' + b;
+    const coefficients = 'a=1, b=-' + S + ', c=' + P;
+    const D = 'D=b^2-4ac=' + S * S + '-' + 4 * P + '=4>0';
+    const d = 'D=4',
+        lo = 'x_1=(-b-sqrt(D))/(2a)=' + a,
+        hi = 'x_2=(-b+sqrt(D))/(2a)=' + b;
+    const marks = (...steps) => steps.map(pass);
+    const record = (topic, kind, task, ...steps) => add(topic, kind, task, ...steps.map((s) => (typeof s === 'string' ? pass(s) : s)));
+    const label = 'Quadratic coefficients and discriminants';
+    record(label, 'progress', problem, coefficients);
+    record(label, 'progress', problem, D);
+    record(label, 'incorrect', problem, wrong(coefficients.replace('b=-', 'b=')), direct);
+    record(label, 'incorrect', problem, wrong('a=1, b=-' + S + ', c=' + (P + 1)), direct);
+    record(label, 'incorrect', problem, coefficients, wrong('D=b^2+4ac=4'), direct);
+    record(label, 'incorrect', problem, wrong('D=' + S * S + '-' + (4 * P - 1) + '=4'), direct);
+    record(label, 'incorrect', problem, wrong('Δ=4<0'), direct);
+    record(label, 'finished', problem, 'D/4=' + (S / 2) ** 2 + '-' + P + '=1', first, second);
+    const twice = '2x^2-' + 2 * S + 'x+' + 2 * P + '=0';
+    record(label, 'finished', twice, 'D=16', first, second);
+    record(label, 'incorrect', twice, wrong(d), direct);
+    record(label, 'finished', twice, 'D=16', problem, d, first, second);
+    const indexes = 'Root formulas and Viète checks';
+    record(indexes, 'finished', problem, coefficients, D, lo, hi);
+    record(indexes, 'progress', problem, d, lo);
+    record(indexes, 'finished', problem, 'x₂=' + a + ', x₁=' + b);
+    record(indexes, 'finished', problem, first + ' ' + and + ' ' + second);
+    record(indexes, 'finished', problem, 'x_1+x_2=-b/a=' + S, 'x_1*x_2=c/a=' + P, first, second);
+    record(indexes, 'finished', problem, 'S=' + S, 'P=' + P, first, second);
+    record(indexes, 'incorrect', problem, wrong('S=-' + S), direct);
+    record(indexes, 'incorrect', problem, wrong('x_1x_2=-' + P), direct);
+    record(indexes, 'incorrect', problem, d, wrong(lo.replace('-sqrt', '+sqrt')), hi);
+    record(indexes, 'incorrect', problem, d, lo, wrong('x_2=' + a));
+    record(indexes, 'incorrect', problem, first, wrong('x_1=' + b));
+    record(indexes, 'incorrect', problem, d, wrong('x_1=' + a + '+1=' + a), direct);
+    const special = 'Repeated roots and negative discriminants';
+    const twiceRoot = 'x^2-' + 2 * a + 'x+' + a * a + '=0';
+    record(special, 'finished', twiceRoot, 'D=0', 'x_1=x_2=' + a);
+    record(special, 'finished', twiceRoot, 'D=0', 'x_1=-b/(2a)=' + a);
+    record(special, 'incorrect', twiceRoot, 'D=0', wrong('x_1=x_2=' + b));
+    const none = 'x^2-' + 2 * a + 'x+' + (a * a + 1) + '=0';
+    record(special, 'finished', none, 'D=-4<0', '∅');
+    record(special, 'progress', none, 'D=-4', 'D<0');
+    record(special, 'incorrect', none, 'D=-4', wrong(first));
+    record(special, 'incorrect', none, wrong('D=4'), '∅');
+    const bounds = 'Zeros used for interval selection';
+    const inequality = problem.replace('=0', '<=0');
+    record(bounds, 'progress', inequality, problem, d, first, second);
+    record(bounds, 'finished', inequality, problem, d, first, second, '[x_1;x_2]');
+    record(bounds, 'finished', inequality, problem, d, direct, '[' + a + ';' + b + ']');
+    record(bounds, 'incorrect', inequality, problem, wrong('x=' + a));
+    record(bounds, 'incorrect', inequality, problem, first, second, wrong('(x_1;x_2)'));
+    record(bounds, 'incorrect', inequality, problem, first, wrong('x_2=' + a));
+    record(bounds, 'finished', problem.replace('=0', '>0'), d, first, second, '(-inf;x_1) U (x_2;+inf)');
+    const sub = 'Indexed roots before back-substitution';
+    const fourth = 'x^4-' + (a * a + b * b) + 'x^2+' + P * P + '=0';
+    const initial = marks('t=x^2', 't^2-' + (a * a + b * b) + 't+' + P * P + '=0', 'D=' + (a * a - b * b) ** 2, 't_1=' + a * a, 't_2=' + b * b);
+    record(sub, 'progress', fourth, ...initial);
+    record(sub, 'finished', fourth, ...initial, 't=t_1:', '  x=±' + a, 't=t_2:', '  x=±' + b);
+    record(sub, 'incorrect', fourth, ...initial, 't=t_1:', '  x=±' + a, 't=t_2:', wrong('  x=' + b));
+    const system = 'x+y=' + S + ' ' + and + ' xy=' + P;
+    const prefix = marks('1) y=' + S + '-x', '2) ' + problem, d, first, second);
+    record(sub, 'progress', system, ...prefix);
+    record(sub, 'finished', system, ...prefix, 'x=x_1:', '  y=' + b, 'x=x_2:', '  y=' + a);
+    record(sub, 'incorrect', system, ...prefix, 'x=x_1:', '  y=' + b, 'x=x_2:', wrong('  y=' + b));
+    // t=1 has no real preimage since a*b>1. The other root is a+b.
+    const k = P,
+        change = 't=x+' + k + '/x';
+    const initialQ = marks(change, 't^2-' + (S + 1) + 't+' + S + '=0', 'D=' + (S - 1) ** 2, 't_1=1', 't_2=' + S);
+    const q = 'x^4-' + (S + 1) + 'x^3+' + (2 * k + S) + 'x^2-' + (S + 1) * k + 'x+' + k * k + '=0';
+    const rejected = marks('t=t_1:', '  x^2-x+' + k + '=0', '  D=1-' + 4 * k + '<0', '  ∅');
+    const valid = marks('t=t_2:', '  ' + problem, '  ' + d, '  ' + lo, '  ' + hi);
+    const reciprocal = 'Reciprocal equations with local discriminants';
+    record(reciprocal, 'finished', q, ...initialQ, ...rejected, ...valid);
+    record(reciprocal, 'incorrect', q, ...initialQ, ...rejected.slice(0, 2), wrong('  D=1-' + (4 * k + 1) + '<0'), '  ∅', ...valid);
+    record(reciprocal, 'incorrect', q, ...initialQ, ...rejected, ...valid.slice(0, 2), wrong('  D=' + (S - 1) ** 2), '  ' + direct);
+    record(reciprocal, 'incorrect', q, ...initialQ, ...rejected, ...valid.slice(0, -1), wrong('  x_2=' + a));
 }
 
 const outcomes = {

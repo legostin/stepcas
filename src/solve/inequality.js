@@ -35,6 +35,7 @@ import { analyzeLog } from './logarithmic.js';
 import { polyTex, quadSolve, solveAnyPoly } from './polynomial.js';
 import { radicalDomain, radicalOrder } from './radicalorder.js';
 import { hasRadical, splitRadicalTerm } from './radical.js';
+import { reciprocalExpression, reciprocalPolynomial } from './reciprocal.js';
 import { factoredNode } from './rational.js';
 import { solvePeriodicInequality, trigRelation } from './trigineq.js';
 import { mergeRoots, rootsTex, toIntervalOpt } from './roots.js';
@@ -237,6 +238,31 @@ function ineqConst(E, op, steps) {
     return { set: ok ? IntervalSet.all() : IntervalSet.empty(), steps, type: 'identity' };
 }
 
+function reciprocalInequality(proof, op, v) {
+    const { roots, lead, pole } = proof;
+    const points = roots.map((r) => ({ node: r.node, approx: r.approx, kind: 'zero', mN: r.mult, mL: 0 }));
+    if (pole) points.push({ node: N0, approx: 0, kind: 'pole', mN: 0, mL: pole });
+    points.sort((a, b) => a.approx - b.approx);
+    const signs = [lead];
+    for (const p of [...points].reverse()) signs.unshift((p.mN + p.mL) % 2 ? -signs[0] : signs[0]);
+    const chart = { points, signs };
+    const set = setFromChart(chart, op);
+    const steps = [
+        step({ title: msg('solve.reciprocal.zeros'), tex: eachLanguage((l) => rootsTex(roots, v, l)), sub: proof.steps, rule: 'reciprocal-zeros' }),
+        step({
+            title: msg('solve.inequality.put_signs_on_intervals'),
+            tex: eachLanguage((l) => signsTex(chart, l)),
+            text: msg('solve.reciprocal.signs'),
+            rule: 'reciprocal-signs',
+        }),
+        step({
+            title: msg('solve.inequality.take_intervals_with', { p: op.startsWith('>') ? '+' : '−' }),
+            tex: eachLanguage((l) => v + ' \\in ' + intervalTex(set, l)),
+        }),
+    ];
+    return { set, steps, chart: chartOut(chart), type: pole ? 'rational' : 'polynomial' };
+}
+
 /** f op g with steps → {set, steps, chart?, type} or {set: null, reason}. */
 function ineqCore(lhs, op, rhs, ctx) {
     const v = ctx.v;
@@ -249,6 +275,8 @@ function ineqCore(lhs, op, rhs, ctx) {
     }
     if (!containsVar(E, v)) return ineqConst(E, op, []);
     const P = Poly.fromNode(rel('=', lhs, rhs), v);
+    const proof = P ? reciprocalPolynomial(P, ctx) : reciprocalExpression(E, ctx);
+    if (proof) return reciprocalInequality(proof, op, v);
     if (P && P.degree >= 1) {
         if (P.degree === 1) {
             const A = Poly.fromNode(lhs, v);

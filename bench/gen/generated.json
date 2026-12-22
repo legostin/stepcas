@@ -48434,5 +48434,2933 @@
     ]
    ]
   }
+ },
+ {
+  "id": "gen-quad-work-eq-1-01",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 1,
+  "seed": 84100,
+  "op": "solve",
+  "task": "-7x^2 - 14x - 7 = 0",
+  "answer": {
+   "roots": [
+    "-1"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-1-02",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 1,
+  "seed": 84101,
+  "op": "solve",
+  "task": "-7x^2 + 112x - 448 = 0",
+  "answer": {
+   "roots": [
+    "8"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-1-03",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 1,
+  "seed": 84103,
+  "op": "solve",
+  "task": "-7x^2 + 28x - 28 = 0",
+  "answer": {
+   "roots": [
+    "2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-1-04",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 1,
+  "seed": 84104,
+  "op": "solve",
+  "task": "-2x^2 - 12x - 18 = 0",
+  "answer": {
+   "roots": [
+    "-3"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-1-05",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 1,
+  "seed": 84105,
+  "op": "solve",
+  "task": "-7x^2 - 56x - 112 = 0",
+  "answer": {
+   "roots": [
+    "-4"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-1-06",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 1,
+  "seed": 84106,
+  "op": "solve",
+  "task": "-7x^2 - 126x - 567 = 0",
+  "answer": {
+   "roots": [
+    "-9"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-1-07",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 1,
+  "seed": 84107,
+  "op": "solve",
+  "task": "-5x^2 - 70x - 245 = 0",
+  "answer": {
+   "roots": [
+    "-7"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-1-08",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 1,
+  "seed": 84108,
+  "op": "solve",
+  "task": "-5x^2 + 30x - 45 = 0",
+  "answer": {
+   "roots": [
+    "3"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-1-09",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 1,
+  "seed": 84109,
+  "op": "solve",
+  "task": "-5x^2 - 60x - 180 = 0",
+  "answer": {
+   "roots": [
+    "-6"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-1-10",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 1,
+  "seed": 84111,
+  "op": "solve",
+  "task": "-7x^2 + 98x - 343 = 0",
+  "answer": {
+   "roots": [
+    "7"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-1-11",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 1,
+  "seed": 84112,
+  "op": "solve",
+  "task": "-5x^2 + 60x - 180 = 0",
+  "answer": {
+   "roots": [
+    "6"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-1-12",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 1,
+  "seed": 84113,
+  "op": "solve",
+  "task": "-5x^2 + 40x - 80 = 0",
+  "answer": {
+   "roots": [
+    "4"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-2-01",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 2,
+  "seed": 84200,
+  "op": "solve",
+  "task": "-10x^2 + 13x + 3 = 0",
+  "answer": {
+   "roots": [
+    "-1/5",
+    "3/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-2-02",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 2,
+  "seed": 84201,
+  "op": "solve",
+  "task": "56x^2 + 13x - 30 = 0",
+  "answer": {
+   "roots": [
+    "-6/7",
+    "5/8"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-2-03",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 2,
+  "seed": 84202,
+  "op": "solve",
+  "task": "3x^2 + 4x - 15 = 0",
+  "answer": {
+   "roots": [
+    "-3",
+    "5/3"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-2-04",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 2,
+  "seed": 84203,
+  "op": "solve",
+  "task": "-12x^2 - 5x + 72 = 0",
+  "answer": {
+   "roots": [
+    "-8/3",
+    "9/4"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-2-05",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 2,
+  "seed": 84204,
+  "op": "solve",
+  "task": "-15x^2 - 19x + 8 = 0",
+  "answer": {
+   "roots": [
+    "-8/5",
+    "1/3"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-2-06",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 2,
+  "seed": 84205,
+  "op": "solve",
+  "task": "15x^2 - 4x - 4 = 0",
+  "answer": {
+   "roots": [
+    "-2/5",
+    "2/3"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-2-07",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 2,
+  "seed": 84206,
+  "op": "solve",
+  "task": "-6x^2 - 5x + 56 = 0",
+  "answer": {
+   "roots": [
+    "-7/2",
+    "8/3"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-2-08",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 2,
+  "seed": 84207,
+  "op": "solve",
+  "task": "-30x^2 - 13x + 56 = 0",
+  "answer": {
+   "roots": [
+    "-8/5",
+    "7/6"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-2-09",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 2,
+  "seed": 84208,
+  "op": "solve",
+  "task": "-6x^2 - 17x + 45 = 0",
+  "answer": {
+   "roots": [
+    "-9/2",
+    "5/3"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-2-10",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 2,
+  "seed": 84209,
+  "op": "solve",
+  "task": "6x^2 + 11x - 10 = 0",
+  "answer": {
+   "roots": [
+    "-5/2",
+    "2/3"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-2-11",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 2,
+  "seed": 84210,
+  "op": "solve",
+  "task": "10x^2 + 9x - 7 = 0",
+  "answer": {
+   "roots": [
+    "-7/5",
+    "1/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-2-12",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 2,
+  "seed": 84211,
+  "op": "solve",
+  "task": "15x^2 - x - 6 = 0",
+  "answer": {
+   "roots": [
+    "-3/5",
+    "2/3"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-3-01",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 3,
+  "seed": 84300,
+  "op": "solve",
+  "task": "9x^2 + 6x - 5 = 0",
+  "answer": {
+   "roots": [
+    "(-1-sqrt(6))/3",
+    "(-1+sqrt(6))/3"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-3-02",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 3,
+  "seed": 84301,
+  "op": "solve",
+  "task": "9x^2 - 12x - 3 = 0",
+  "answer": {
+   "roots": [
+    "(2-sqrt(7))/3",
+    "(2+sqrt(7))/3"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-3-03",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 3,
+  "seed": 84302,
+  "op": "solve",
+  "task": "4x^2 - 36x + 62 = 0",
+  "answer": {
+   "roots": [
+    "(9-sqrt(19))/2",
+    "(9+sqrt(19))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-3-04",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 3,
+  "seed": 84303,
+  "op": "solve",
+  "task": "25x^2 - 30x - 5 = 0",
+  "answer": {
+   "roots": [
+    "(3-sqrt(14))/5",
+    "(3+sqrt(14))/5"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-3-05",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 3,
+  "seed": 84304,
+  "op": "solve",
+  "task": "9x^2 + 24x + 11 = 0",
+  "answer": {
+   "roots": [
+    "(-4-sqrt(5))/3",
+    "(-4+sqrt(5))/3"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-3-06",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 3,
+  "seed": 84305,
+  "op": "solve",
+  "task": "9x^2 + 48x + 50 = 0",
+  "answer": {
+   "roots": [
+    "(-8-sqrt(14))/3",
+    "(-8+sqrt(14))/3"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-3-07",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 3,
+  "seed": 84306,
+  "op": "solve",
+  "task": "4x^2 - 12x + 7 = 0",
+  "answer": {
+   "roots": [
+    "(3-sqrt(2))/2",
+    "(3+sqrt(2))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-3-08",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 3,
+  "seed": 84307,
+  "op": "solve",
+  "task": "25x^2 + 40x + 14 = 0",
+  "answer": {
+   "roots": [
+    "(-4-sqrt(2))/5",
+    "(-4+sqrt(2))/5"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-3-09",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 3,
+  "seed": 84308,
+  "op": "solve",
+  "task": "25x^2 - 20x - 2 = 0",
+  "answer": {
+   "roots": [
+    "(2-sqrt(6))/5",
+    "(2+sqrt(6))/5"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-3-10",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 3,
+  "seed": 84309,
+  "op": "solve",
+  "task": "25x^2 + 50x + 15 = 0",
+  "answer": {
+   "roots": [
+    "(-5-sqrt(10))/5",
+    "(-5+sqrt(10))/5"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-3-11",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 3,
+  "seed": 84310,
+  "op": "solve",
+  "task": "9x^2 - 48x + 45 = 0",
+  "answer": {
+   "roots": [
+    "(8-sqrt(19))/3",
+    "(8+sqrt(19))/3"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-eq-3-12",
+  "source": "generated",
+  "topic": "quad-work-eq",
+  "level": 3,
+  "seed": 84311,
+  "op": "solve",
+  "task": "25x^2 - 60x + 19 = 0",
+  "answer": {
+   "roots": [
+    "(6-sqrt(17))/5",
+    "(6+sqrt(17))/5"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-1-01",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 1,
+  "seed": 85100,
+  "op": "solve",
+  "task": "x^2 - 2sqrt(14)x - 67 = 0",
+  "answer": {
+   "roots": [
+    "sqrt(14)-9",
+    "sqrt(14)+9"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-1-02",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 1,
+  "seed": 85101,
+  "op": "solve",
+  "task": "x^2 - 2sqrt(14)x + 10 = 0",
+  "answer": {
+   "roots": [
+    "sqrt(14)-2",
+    "sqrt(14)+2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-1-03",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 1,
+  "seed": 85102,
+  "op": "solve",
+  "task": "x^2 - 2sqrt(13)x + 4 = 0",
+  "answer": {
+   "roots": [
+    "sqrt(13)-3",
+    "sqrt(13)+3"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-1-04",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 1,
+  "seed": 85103,
+  "op": "solve",
+  "task": "x^2 - 2sqrt(6)x + 5 = 0",
+  "answer": {
+   "roots": [
+    "sqrt(6)-1",
+    "sqrt(6)+1"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-1-05",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 1,
+  "seed": 85104,
+  "op": "solve",
+  "task": "x^2 - 2sqrt(6)x - 58 = 0",
+  "answer": {
+   "roots": [
+    "sqrt(6)-8",
+    "sqrt(6)+8"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-1-06",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 1,
+  "seed": 85105,
+  "op": "solve",
+  "task": "x^2 - 2sqrt(21)x + 17 = 0",
+  "answer": {
+   "roots": [
+    "sqrt(21)-2",
+    "sqrt(21)+2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-1-07",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 1,
+  "seed": 85106,
+  "op": "solve",
+  "task": "x^2 - 2sqrt(15)x + 14 = 0",
+  "answer": {
+   "roots": [
+    "sqrt(15)-1",
+    "sqrt(15)+1"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-1-08",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 1,
+  "seed": 85107,
+  "op": "solve",
+  "task": "x^2 - 2sqrt(11)x - 38 = 0",
+  "answer": {
+   "roots": [
+    "sqrt(11)-7",
+    "sqrt(11)+7"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-1-09",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 1,
+  "seed": 85108,
+  "op": "solve",
+  "task": "x^2 - 2sqrt(13)x - 36 = 0",
+  "answer": {
+   "roots": [
+    "sqrt(13)-7",
+    "sqrt(13)+7"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-1-10",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 1,
+  "seed": 85109,
+  "op": "solve",
+  "task": "x^2 - 2sqrt(11)x - 25 = 0",
+  "answer": {
+   "roots": [
+    "sqrt(11)-6",
+    "sqrt(11)+6"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-1-11",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 1,
+  "seed": 85110,
+  "op": "solve",
+  "task": "x^2 - 2sqrt(3)x - 78 = 0",
+  "answer": {
+   "roots": [
+    "sqrt(3)-9",
+    "sqrt(3)+9"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-1-12",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 1,
+  "seed": 85111,
+  "op": "solve",
+  "task": "x^2 - 2sqrt(19)x - 30 = 0",
+  "answer": {
+   "roots": [
+    "sqrt(19)-7",
+    "sqrt(19)+7"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-2-01",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 2,
+  "seed": 85200,
+  "op": "solve",
+  "task": "sqrt(3)x^2 - 26x + 56sqrt(3) = 0",
+  "answer": {
+   "roots": [
+    "4*sqrt(3)",
+    "14/sqrt(3)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-2-02",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 2,
+  "seed": 85201,
+  "op": "solve",
+  "task": "sqrt(14)x^2 - 233x + 968sqrt(14) = 0",
+  "answer": {
+   "roots": [
+    "8*sqrt(14)",
+    "121/sqrt(14)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-2-03",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 2,
+  "seed": 85202,
+  "op": "solve",
+  "task": "sqrt(17)x^2 - 73x + 78sqrt(17) = 0",
+  "answer": {
+   "roots": [
+    "2*sqrt(17)",
+    "39/sqrt(17)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-2-04",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 2,
+  "seed": 85203,
+  "op": "solve",
+  "task": "sqrt(10)x^2 - 182x + 828sqrt(10) = 0",
+  "answer": {
+   "roots": [
+    "9*sqrt(10)",
+    "92/sqrt(10)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-2-05",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 2,
+  "seed": 85204,
+  "op": "solve",
+  "task": "sqrt(19)x^2 - 123x + 198sqrt(19) = 0",
+  "answer": {
+   "roots": [
+    "3*sqrt(19)",
+    "66/sqrt(19)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-2-06",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 2,
+  "seed": 85205,
+  "op": "solve",
+  "task": "sqrt(17)x^2 - 142x + 296sqrt(17) = 0",
+  "answer": {
+   "roots": [
+    "4*sqrt(17)",
+    "74/sqrt(17)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-2-07",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 2,
+  "seed": 85206,
+  "op": "solve",
+  "task": "sqrt(3)x^2 - 40x + 132sqrt(3) = 0",
+  "answer": {
+   "roots": [
+    "6*sqrt(3)",
+    "22/sqrt(3)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-2-08",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 2,
+  "seed": 85207,
+  "op": "solve",
+  "task": "sqrt(19)x^2 - 85x + 94sqrt(19) = 0",
+  "answer": {
+   "roots": [
+    "2*sqrt(19)",
+    "47/sqrt(19)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-2-09",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 2,
+  "seed": 85208,
+  "op": "solve",
+  "task": "sqrt(19)x^2 - 231x + 702sqrt(19) = 0",
+  "answer": {
+   "roots": [
+    "6*sqrt(19)",
+    "117/sqrt(19)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-2-10",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 2,
+  "seed": 85209,
+  "op": "solve",
+  "task": "sqrt(5)x^2 - 84x + 352sqrt(5) = 0",
+  "answer": {
+   "roots": [
+    "8*sqrt(5)",
+    "44/sqrt(5)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-2-11",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 2,
+  "seed": 85210,
+  "op": "solve",
+  "task": "sqrt(17)x^2 - 109x + 174sqrt(17) = 0",
+  "answer": {
+   "roots": [
+    "3*sqrt(17)",
+    "58/sqrt(17)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-2-12",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 2,
+  "seed": 85211,
+  "op": "solve",
+  "task": "sqrt(21)x^2 - 89x + 94sqrt(21) = 0",
+  "answer": {
+   "roots": [
+    "2*sqrt(21)",
+    "47/sqrt(21)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-3-01",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 3,
+  "seed": 85300,
+  "op": "solve",
+  "task": "x^2 - (sqrt(14)+sqrt(7))x + sqrt(98) = 0",
+  "answer": {
+   "roots": [
+    "sqrt(14)",
+    "sqrt(7)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-3-02",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 3,
+  "seed": 85301,
+  "op": "solve",
+  "task": "x^2 - (sqrt(2)+sqrt(19))x + sqrt(38) = 0",
+  "answer": {
+   "roots": [
+    "sqrt(2)",
+    "sqrt(19)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-3-03",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 3,
+  "seed": 85302,
+  "op": "solve",
+  "task": "x^2 - (sqrt(7)+sqrt(5))x + sqrt(35) = 0",
+  "answer": {
+   "roots": [
+    "sqrt(7)",
+    "sqrt(5)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-3-04",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 3,
+  "seed": 85303,
+  "op": "solve",
+  "task": "x^2 - (sqrt(3)+sqrt(21))x + sqrt(63) = 0",
+  "answer": {
+   "roots": [
+    "sqrt(3)",
+    "sqrt(21)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-3-05",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 3,
+  "seed": 85304,
+  "op": "solve",
+  "task": "x^2 - (sqrt(5)+sqrt(10))x + sqrt(50) = 0",
+  "answer": {
+   "roots": [
+    "sqrt(5)",
+    "sqrt(10)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-3-06",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 3,
+  "seed": 85305,
+  "op": "solve",
+  "task": "x^2 - (sqrt(7)+sqrt(13))x + sqrt(91) = 0",
+  "answer": {
+   "roots": [
+    "sqrt(7)",
+    "sqrt(13)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-3-07",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 3,
+  "seed": 85306,
+  "op": "solve",
+  "task": "x^2 - (sqrt(11)+sqrt(10))x + sqrt(110) = 0",
+  "answer": {
+   "roots": [
+    "sqrt(11)",
+    "sqrt(10)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-3-08",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 3,
+  "seed": 85307,
+  "op": "solve",
+  "task": "x^2 - (sqrt(14)+sqrt(3))x + sqrt(42) = 0",
+  "answer": {
+   "roots": [
+    "sqrt(14)",
+    "sqrt(3)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-3-09",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 3,
+  "seed": 85308,
+  "op": "solve",
+  "task": "x^2 - (sqrt(7)+sqrt(14))x + sqrt(98) = 0",
+  "answer": {
+   "roots": [
+    "sqrt(7)",
+    "sqrt(14)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-3-10",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 3,
+  "seed": 85309,
+  "op": "solve",
+  "task": "x^2 - (sqrt(10)+sqrt(21))x + sqrt(210) = 0",
+  "answer": {
+   "roots": [
+    "sqrt(10)",
+    "sqrt(21)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-3-11",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 3,
+  "seed": 85310,
+  "op": "solve",
+  "task": "x^2 - (sqrt(15)+sqrt(5))x + sqrt(75) = 0",
+  "answer": {
+   "roots": [
+    "sqrt(15)",
+    "sqrt(5)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-surd-eq-3-12",
+  "source": "generated",
+  "topic": "quad-surd-eq",
+  "level": 3,
+  "seed": 85311,
+  "op": "solve",
+  "task": "x^2 - (sqrt(5)+sqrt(2))x + sqrt(10) = 0",
+  "answer": {
+   "roots": [
+    "sqrt(5)",
+    "sqrt(2)"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-1-01",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 1,
+  "seed": 86100,
+  "op": "ineq",
+  "task": "-7x^2 + 70x - 175 >= 0",
+  "answer": {
+   "set": "{5}"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-1-02",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 1,
+  "seed": 86101,
+  "op": "ineq",
+  "task": "-3x^2 + 54x - 243 >= 0",
+  "answer": {
+   "set": "{9}"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-1-03",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 1,
+  "seed": 86102,
+  "op": "ineq",
+  "task": "-5x^2 - 40x - 80 >= 0",
+  "answer": {
+   "set": "{-4}"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-1-04",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 1,
+  "seed": 86103,
+  "op": "ineq",
+  "task": "-7x^2 - 14x - 7 >= 0",
+  "answer": {
+   "set": "{-1}"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-1-05",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 1,
+  "seed": 86105,
+  "op": "ineq",
+  "task": "-3x^2 - 42x - 147 >= 0",
+  "answer": {
+   "set": "{-7}"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-1-06",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 1,
+  "seed": 86107,
+  "op": "ineq",
+  "task": "-5x^2 + 60x - 180 >= 0",
+  "answer": {
+   "set": "{6}"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-1-07",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 1,
+  "seed": 86108,
+  "op": "ineq",
+  "task": "-7x^2 - 126x - 567 >= 0",
+  "answer": {
+   "set": "{-9}"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-1-08",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 1,
+  "seed": 86109,
+  "op": "ineq",
+  "task": "-3x^2 + 6x - 3 >= 0",
+  "answer": {
+   "set": "{1}"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-1-09",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 1,
+  "seed": 86110,
+  "op": "ineq",
+  "task": "-2x^2 + 28x - 98 >= 0",
+  "answer": {
+   "set": "{7}"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-1-10",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 1,
+  "seed": 86111,
+  "op": "ineq",
+  "task": "-5x^2 - 50x - 125 >= 0",
+  "answer": {
+   "set": "{-5}"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-1-11",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 1,
+  "seed": 86112,
+  "op": "ineq",
+  "task": "-2x^2 - 16x - 32 >= 0",
+  "answer": {
+   "set": "{-4}"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-1-12",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 1,
+  "seed": 86113,
+  "op": "ineq",
+  "task": "-5x^2 - 80x - 320 >= 0",
+  "answer": {
+   "set": "{-8}"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-2-01",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 2,
+  "seed": 86200,
+  "op": "ineq",
+  "task": "-3x^2 + 6x + 39 <= 0",
+  "answer": {
+   "set": "(-inf; 1-sqrt(14)] U [1+sqrt(14); +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-2-02",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 2,
+  "seed": 86201,
+  "op": "ineq",
+  "task": "-7x^2 - 14x + 98 <= 0",
+  "answer": {
+   "set": "(-inf; -1-sqrt(15)] U [-1+sqrt(15); +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-2-03",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 2,
+  "seed": 86202,
+  "op": "ineq",
+  "task": "-7x^2 - 126x - 462 <= 0",
+  "answer": {
+   "set": "(-inf; -9-sqrt(15)] U [-9+sqrt(15); +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-2-04",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 2,
+  "seed": 86203,
+  "op": "ineq",
+  "task": "-5x^2 - 90x - 370 <= 0",
+  "answer": {
+   "set": "(-inf; -9-sqrt(7)] U [-9+sqrt(7); +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-2-05",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 2,
+  "seed": 86204,
+  "op": "ineq",
+  "task": "-2x^2 + 24x - 42 <= 0",
+  "answer": {
+   "set": "(-inf; 6-sqrt(15)] U [6+sqrt(15); +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-2-06",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 2,
+  "seed": 86205,
+  "op": "ineq",
+  "task": "-5x^2 + 80x - 225 <= 0",
+  "answer": {
+   "set": "(-inf; 8-sqrt(19)] U [8+sqrt(19); +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-2-07",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 2,
+  "seed": 86206,
+  "op": "ineq",
+  "task": "-2x^2 + 36x - 136 <= 0",
+  "answer": {
+   "set": "(-inf; 9-sqrt(13)] U [9+sqrt(13); +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-2-08",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 2,
+  "seed": 86207,
+  "op": "ineq",
+  "task": "-7x^2 - 84x - 238 <= 0",
+  "answer": {
+   "set": "(-inf; -6-sqrt(2)] U [-6+sqrt(2); +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-2-09",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 2,
+  "seed": 86208,
+  "op": "ineq",
+  "task": "-7x^2 - 112x - 427 <= 0",
+  "answer": {
+   "set": "(-inf; -8-sqrt(3)] U [-8+sqrt(3); +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-2-10",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 2,
+  "seed": 86209,
+  "op": "ineq",
+  "task": "-5x^2 - 90x - 395 <= 0",
+  "answer": {
+   "set": "(-inf; -9-sqrt(2)] U [-9+sqrt(2); +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-2-11",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 2,
+  "seed": 86210,
+  "op": "ineq",
+  "task": "-3x^2 - 12x + 21 <= 0",
+  "answer": {
+   "set": "(-inf; -2-sqrt(11)] U [-2+sqrt(11); +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-2-12",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 2,
+  "seed": 86211,
+  "op": "ineq",
+  "task": "-5x^2 - 80x - 290 <= 0",
+  "answer": {
+   "set": "(-inf; -8-sqrt(6)] U [-8+sqrt(6); +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-3-01",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 3,
+  "seed": 86300,
+  "op": "ineq",
+  "task": "x^2 - 2sqrt(7)x + 2 < 0",
+  "answer": {
+   "set": "(sqrt(7)-sqrt(5); sqrt(7)+sqrt(5))"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-3-02",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 3,
+  "seed": 86301,
+  "op": "ineq",
+  "task": "x^2 - 2sqrt(5)x - 6 < 0",
+  "answer": {
+   "set": "(sqrt(5)-sqrt(11); sqrt(5)+sqrt(11))"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-3-03",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 3,
+  "seed": 86302,
+  "op": "ineq",
+  "task": "x^2 - 2sqrt(17)x + 15 < 0",
+  "answer": {
+   "set": "(sqrt(17)-sqrt(2); sqrt(17)+sqrt(2))"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-3-04",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 3,
+  "seed": 86303,
+  "op": "ineq",
+  "task": "x^2 - 2sqrt(2)x - 15 < 0",
+  "answer": {
+   "set": "(sqrt(2)-sqrt(17); sqrt(2)+sqrt(17))"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-3-05",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 3,
+  "seed": 86304,
+  "op": "ineq",
+  "task": "x^2 - 2sqrt(21)x + 4 < 0",
+  "answer": {
+   "set": "(sqrt(21)-sqrt(17); sqrt(21)+sqrt(17))"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-3-06",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 3,
+  "seed": 86305,
+  "op": "ineq",
+  "task": "x^2 - 2sqrt(14)x + 9 < 0",
+  "answer": {
+   "set": "(sqrt(14)-sqrt(5); sqrt(14)+sqrt(5))"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-3-07",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 3,
+  "seed": 86306,
+  "op": "ineq",
+  "task": "x^2 - 2sqrt(21)x + 18 < 0",
+  "answer": {
+   "set": "(sqrt(21)-sqrt(3); sqrt(21)+sqrt(3))"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-3-08",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 3,
+  "seed": 86307,
+  "op": "ineq",
+  "task": "x^2 - 2sqrt(14)x + 8 < 0",
+  "answer": {
+   "set": "(sqrt(14)-sqrt(6); sqrt(14)+sqrt(6))"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-3-09",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 3,
+  "seed": 86308,
+  "op": "ineq",
+  "task": "x^2 - 2sqrt(10)x - 7 < 0",
+  "answer": {
+   "set": "(sqrt(10)-sqrt(17); sqrt(10)+sqrt(17))"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-3-10",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 3,
+  "seed": 86309,
+  "op": "ineq",
+  "task": "x^2 - 2sqrt(13)x - 6 < 0",
+  "answer": {
+   "set": "(sqrt(13)-sqrt(19); sqrt(13)+sqrt(19))"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-3-11",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 3,
+  "seed": 86311,
+  "op": "ineq",
+  "task": "x^2 - 2sqrt(3)x - 8 < 0",
+  "answer": {
+   "set": "(sqrt(3)-sqrt(11); sqrt(3)+sqrt(11))"
+  }
+ },
+ {
+  "id": "gen-quad-work-ineq-3-12",
+  "source": "generated",
+  "topic": "quad-work-ineq",
+  "level": 3,
+  "seed": 86312,
+  "op": "ineq",
+  "task": "x^2 - 2sqrt(7)x - 12 < 0",
+  "answer": {
+   "set": "(sqrt(7)-sqrt(19); sqrt(7)+sqrt(19))"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-1-01",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 1,
+  "seed": 87100,
+  "op": "solve",
+  "task": "x^4 - 19x^3 + 148x^2 - 1235x + 4225 = 0",
+  "answer": {
+   "roots": [
+    "5",
+    "13"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-1-02",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 1,
+  "seed": 87101,
+  "op": "solve",
+  "task": "x^4 - 15x^3 + 110x^2 - 720x + 2304 = 0",
+  "answer": {
+   "roots": [
+    "6",
+    "8"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-1-03",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 1,
+  "seed": 87102,
+  "op": "solve",
+  "task": "x^4 - 23x^3 + 256x^2 - 2691x + 13689 = 0",
+  "answer": {
+   "roots": [
+    "9",
+    "13"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-1-04",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 1,
+  "seed": 87103,
+  "op": "solve",
+  "task": "x^4 - 14x^3 + 93x^2 - 560x + 1600 = 0",
+  "answer": {
+   "roots": [
+    "5",
+    "8"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-1-05",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 1,
+  "seed": 87105,
+  "op": "solve",
+  "task": "x^4 - 16x^3 + 123x^2 - 864x + 2916 = 0",
+  "answer": {
+   "roots": [
+    "6",
+    "9"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-1-06",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 1,
+  "seed": 87106,
+  "op": "solve",
+  "task": "x^4 - 22x^3 + 229x^2 - 2288x + 10816 = 0",
+  "answer": {
+   "roots": [
+    "8",
+    "13"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-1-07",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 1,
+  "seed": 87107,
+  "op": "solve",
+  "task": "x^4 - 15x^3 + 94x^2 - 600x + 1600 = 0",
+  "answer": {
+   "roots": [
+    "4",
+    "10"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-1-08",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 1,
+  "seed": 87108,
+  "op": "solve",
+  "task": "x^4 - 19x^3 + 178x^2 - 1520x + 6400 = 0",
+  "answer": {
+   "roots": [
+    "8",
+    "10"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-1-09",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 1,
+  "seed": 87109,
+  "op": "solve",
+  "task": "x^4 - 20x^3 + 199x^2 - 1800x + 8100 = 0",
+  "answer": {
+   "roots": [
+    "9",
+    "10"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-1-10",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 1,
+  "seed": 87110,
+  "op": "solve",
+  "task": "x^4 - 20x^3 + 159x^2 - 1400x + 4900 = 0",
+  "answer": {
+   "roots": [
+    "5",
+    "14"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-1-11",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 1,
+  "seed": 87111,
+  "op": "solve",
+  "task": "x^4 - 24x^3 + 263x^2 - 2880x + 14400 = 0",
+  "answer": {
+   "roots": [
+    "8",
+    "15"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-1-12",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 1,
+  "seed": 87112,
+  "op": "solve",
+  "task": "x^4 - 26x^3 + 313x^2 - 3744x + 20736 = 0",
+  "answer": {
+   "roots": [
+    "9",
+    "16"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-2-01",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 2,
+  "seed": 87200,
+  "op": "solve",
+  "task": "x^4 - 12x^3 + 44x^2 - 108x + 81 = 0",
+  "answer": {
+   "roots": [
+    "(6+sqrt(10)-sqrt((6+sqrt(10))^2 - 36))/2",
+    "(6+sqrt(10)+sqrt((6+sqrt(10))^2 - 36))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-2-02",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 2,
+  "seed": 87201,
+  "op": "solve",
+  "task": "x^4 - 12x^3 + 48x^2 - 108x + 81 = 0",
+  "answer": {
+   "roots": [
+    "(6+sqrt(6)-sqrt((6+sqrt(6))^2 - 36))/2",
+    "(6+sqrt(6)+sqrt((6+sqrt(6))^2 - 36))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-2-03",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 2,
+  "seed": 87202,
+  "op": "solve",
+  "task": "x^4 - 12x^3 + 41x^2 - 96x + 64 = 0",
+  "answer": {
+   "roots": [
+    "(6+sqrt(11)-sqrt((6+sqrt(11))^2 - 32))/2",
+    "(6+sqrt(11)+sqrt((6+sqrt(11))^2 - 32))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-2-04",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 2,
+  "seed": 87204,
+  "op": "solve",
+  "task": "x^4 - 12x^3 + 41x^2 - 108x + 81 = 0",
+  "answer": {
+   "roots": [
+    "(6+sqrt(13)-sqrt((6+sqrt(13))^2 - 36))/2",
+    "(6+sqrt(13)+sqrt((6+sqrt(13))^2 - 36))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-2-05",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 2,
+  "seed": 87205,
+  "op": "solve",
+  "task": "x^4 - 6x^3 + 8x^2 - 12x + 4 = 0",
+  "answer": {
+   "roots": [
+    "(3+sqrt(5)-sqrt((3+sqrt(5))^2 - 8))/2",
+    "(3+sqrt(5)+sqrt((3+sqrt(5))^2 - 8))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-2-06",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 2,
+  "seed": 87206,
+  "op": "solve",
+  "task": "x^4 - 8x^3 + 12x^2 - 24x + 9 = 0",
+  "answer": {
+   "roots": [
+    "(4+sqrt(10)-sqrt((4+sqrt(10))^2 - 12))/2",
+    "(4+sqrt(10)+sqrt((4+sqrt(10))^2 - 12))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-2-07",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 2,
+  "seed": 87207,
+  "op": "solve",
+  "task": "x^4 - 12x^3 + 46x^2 - 96x + 64 = 0",
+  "answer": {
+   "roots": [
+    "(6+sqrt(6)-sqrt((6+sqrt(6))^2 - 32))/2",
+    "(6+sqrt(6)+sqrt((6+sqrt(6))^2 - 32))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-2-08",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 2,
+  "seed": 87208,
+  "op": "solve",
+  "task": "x^4 - 10x^3 + 34x^2 - 60x + 36 = 0",
+  "answer": {
+   "roots": [
+    "(5+sqrt(3)-sqrt((5+sqrt(3))^2 - 24))/2",
+    "(5+sqrt(3)+sqrt((5+sqrt(3))^2 - 24))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-2-09",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 2,
+  "seed": 87209,
+  "op": "solve",
+  "task": "x^4 - 10x^3 + 33x^2 - 50x + 25 = 0",
+  "answer": {
+   "roots": [
+    "(5+sqrt(2)-sqrt((5+sqrt(2))^2 - 20))/2",
+    "(5+sqrt(2)+sqrt((5+sqrt(2))^2 - 20))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-2-10",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 2,
+  "seed": 87210,
+  "op": "solve",
+  "task": "x^4 - 8x^3 + 19x^2 - 32x + 16 = 0",
+  "answer": {
+   "roots": [
+    "(4+sqrt(5)-sqrt((4+sqrt(5))^2 - 16))/2",
+    "(4+sqrt(5)+sqrt((4+sqrt(5))^2 - 16))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-2-11",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 2,
+  "seed": 87211,
+  "op": "solve",
+  "task": "x^4 - 8x^3 + 21x^2 - 32x + 16 = 0",
+  "answer": {
+   "roots": [
+    "(4+sqrt(3)-sqrt((4+sqrt(3))^2 - 16))/2",
+    "(4+sqrt(3)+sqrt((4+sqrt(3))^2 - 16))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-2-12",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 2,
+  "seed": 87212,
+  "op": "solve",
+  "task": "x^4 - 10x^3 + 32x^2 - 50x + 25 = 0",
+  "answer": {
+   "roots": [
+    "(5+sqrt(3)-sqrt((5+sqrt(3))^2 - 20))/2",
+    "(5+sqrt(3)+sqrt((5+sqrt(3))^2 - 20))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-3-01",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 3,
+  "seed": 87300,
+  "op": "solve",
+  "task": "x^4 - 2x^3 - 22x^2 + 10x + 25 = 0",
+  "answer": {
+   "roots": [
+    "(1-sqrt(13)-sqrt((1-sqrt(13))^2 + 20))/2",
+    "(1+sqrt(13)-sqrt((1+sqrt(13))^2 + 20))/2",
+    "(1-sqrt(13)+sqrt((1-sqrt(13))^2 + 20))/2",
+    "(1+sqrt(13)+sqrt((1+sqrt(13))^2 + 20))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-3-02",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 3,
+  "seed": 87301,
+  "op": "solve",
+  "task": "x^4 - 10x^3 - 6x^2 + 90x + 81 = 0",
+  "answer": {
+   "roots": [
+    "(5-sqrt(13)-sqrt((5-sqrt(13))^2 + 36))/2",
+    "(5+sqrt(13)-sqrt((5+sqrt(13))^2 + 36))/2",
+    "(5-sqrt(13)+sqrt((5-sqrt(13))^2 + 36))/2",
+    "(5+sqrt(13)+sqrt((5+sqrt(13))^2 + 36))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-3-03",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 3,
+  "seed": 87302,
+  "op": "solve",
+  "task": "x^4 - 10x^3 + 14x^2 + 40x + 16 = 0",
+  "answer": {
+   "roots": [
+    "(5-sqrt(3)-sqrt((5-sqrt(3))^2 + 16))/2",
+    "(5+sqrt(3)-sqrt((5+sqrt(3))^2 + 16))/2",
+    "(5-sqrt(3)+sqrt((5-sqrt(3))^2 + 16))/2",
+    "(5+sqrt(3)+sqrt((5+sqrt(3))^2 + 16))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-3-04",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 3,
+  "seed": 87303,
+  "op": "solve",
+  "task": "x^4 - 8x^3 + 5x^2 + 32x + 16 = 0",
+  "answer": {
+   "roots": [
+    "(4-sqrt(3)-sqrt((4-sqrt(3))^2 + 16))/2",
+    "(4+sqrt(3)-sqrt((4+sqrt(3))^2 + 16))/2",
+    "(4-sqrt(3)+sqrt((4-sqrt(3))^2 + 16))/2",
+    "(4+sqrt(3)+sqrt((4+sqrt(3))^2 + 16))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-3-05",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 3,
+  "seed": 87304,
+  "op": "solve",
+  "task": "x^4 - 4x^3 - 13x^2 + 28x + 49 = 0",
+  "answer": {
+   "roots": [
+    "(2-sqrt(3)-sqrt((2-sqrt(3))^2 + 28))/2",
+    "(2+sqrt(3)-sqrt((2+sqrt(3))^2 + 28))/2",
+    "(2-sqrt(3)+sqrt((2-sqrt(3))^2 + 28))/2",
+    "(2+sqrt(3)+sqrt((2+sqrt(3))^2 + 28))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-3-06",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 3,
+  "seed": 87305,
+  "op": "solve",
+  "task": "x^4 - 18x^3 + 52x^2 + 162x + 81 = 0",
+  "answer": {
+   "roots": [
+    "(9-sqrt(11)-sqrt((9-sqrt(11))^2 + 36))/2",
+    "(9+sqrt(11)-sqrt((9+sqrt(11))^2 + 36))/2",
+    "(9-sqrt(11)+sqrt((9-sqrt(11))^2 + 36))/2",
+    "(9+sqrt(11)+sqrt((9+sqrt(11))^2 + 36))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-3-07",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 3,
+  "seed": 87306,
+  "op": "solve",
+  "task": "x^4 - 12x^3 + 15x^2 + 60x + 25 = 0",
+  "answer": {
+   "roots": [
+    "(6-sqrt(11)-sqrt((6-sqrt(11))^2 + 20))/2",
+    "(6+sqrt(11)-sqrt((6+sqrt(11))^2 + 20))/2",
+    "(6-sqrt(11)+sqrt((6-sqrt(11))^2 + 20))/2",
+    "(6+sqrt(11)+sqrt((6+sqrt(11))^2 + 20))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-3-08",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 3,
+  "seed": 87307,
+  "op": "solve",
+  "task": "x^4 - 12x^3 + 21x^2 + 24x + 4 = 0",
+  "answer": {
+   "roots": [
+    "(6-sqrt(11)-sqrt((6-sqrt(11))^2 + 8))/2",
+    "(6+sqrt(11)-sqrt((6+sqrt(11))^2 + 8))/2",
+    "(6-sqrt(11)+sqrt((6-sqrt(11))^2 + 8))/2",
+    "(6+sqrt(11)+sqrt((6+sqrt(11))^2 + 8))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-3-09",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 3,
+  "seed": 87308,
+  "op": "solve",
+  "task": "x^4 - 6x^3 - 16x^2 + 54x + 81 = 0",
+  "answer": {
+   "roots": [
+    "(3-sqrt(7)-sqrt((3-sqrt(7))^2 + 36))/2",
+    "(3+sqrt(7)-sqrt((3+sqrt(7))^2 + 36))/2",
+    "(3-sqrt(7)+sqrt((3-sqrt(7))^2 + 36))/2",
+    "(3+sqrt(7)+sqrt((3+sqrt(7))^2 + 36))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-3-10",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 3,
+  "seed": 87309,
+  "op": "solve",
+  "task": "x^4 - 16x^3 + 31x^2 + 96x + 36 = 0",
+  "answer": {
+   "roots": [
+    "(8-sqrt(21)-sqrt((8-sqrt(21))^2 + 24))/2",
+    "(8+sqrt(21)-sqrt((8+sqrt(21))^2 + 24))/2",
+    "(8-sqrt(21)+sqrt((8-sqrt(21))^2 + 24))/2",
+    "(8+sqrt(21)+sqrt((8+sqrt(21))^2 + 24))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-3-11",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 3,
+  "seed": 87310,
+  "op": "solve",
+  "task": "x^4 - 6x^3 - 16x^2 + 36x + 36 = 0",
+  "answer": {
+   "roots": [
+    "(3-sqrt(13)-sqrt((3-sqrt(13))^2 + 24))/2",
+    "(3+sqrt(13)-sqrt((3+sqrt(13))^2 + 24))/2",
+    "(3-sqrt(13)+sqrt((3-sqrt(13))^2 + 24))/2",
+    "(3+sqrt(13)+sqrt((3+sqrt(13))^2 + 24))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-eq-3-12",
+  "source": "generated",
+  "topic": "quad-reciprocal-eq",
+  "level": 3,
+  "seed": 87311,
+  "op": "solve",
+  "task": "x^4 - 14x^3 + 34x^2 + 28x + 4 = 0",
+  "answer": {
+   "roots": [
+    "(7-sqrt(11)-sqrt((7-sqrt(11))^2 + 8))/2",
+    "(7+sqrt(11)-sqrt((7+sqrt(11))^2 + 8))/2",
+    "(7-sqrt(11)+sqrt((7-sqrt(11))^2 + 8))/2",
+    "(7+sqrt(11)+sqrt((7+sqrt(11))^2 + 8))/2"
+   ]
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-1-01",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 1,
+  "seed": 88100,
+  "op": "ineq",
+  "task": "2x^4 - 70x^3 + 784x^2 - 3430x + 4802 < 0",
+  "answer": {
+   "set": "((21-7*sqrt(5))/2; 7) U (7; (21+7*sqrt(5))/2)"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-1-02",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 1,
+  "seed": 88101,
+  "op": "ineq",
+  "task": "5x^4 - 350x^3 + 7840x^2 - 68600x + 192080 < 0",
+  "answer": {
+   "set": "((42-14*sqrt(5))/2; 14) U (14; (42+14*sqrt(5))/2)"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-1-03",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 1,
+  "seed": 88102,
+  "op": "ineq",
+  "task": "3x^4 - 90x^3 + 864x^2 - 3240x + 3888 < 0",
+  "answer": {
+   "set": "((18-6*sqrt(5))/2; 6) U (6; (18+6*sqrt(5))/2)"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-1-04",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 1,
+  "seed": 88103,
+  "op": "ineq",
+  "task": "3x^4 - 105x^3 + 1176x^2 - 5145x + 7203 < 0",
+  "answer": {
+   "set": "((21-7*sqrt(5))/2; 7) U (7; (21+7*sqrt(5))/2)"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-1-05",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 1,
+  "seed": 88105,
+  "op": "ineq",
+  "task": "7x^4 - 420x^3 + 8064x^2 - 60480x + 145152 < 0",
+  "answer": {
+   "set": "((36-12*sqrt(5))/2; 12) U (12; (36+12*sqrt(5))/2)"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-1-06",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 1,
+  "seed": 88106,
+  "op": "ineq",
+  "task": "5x^4 - 275x^3 + 4840x^2 - 33275x + 73205 < 0",
+  "answer": {
+   "set": "((33-11*sqrt(5))/2; 11) U (11; (33+11*sqrt(5))/2)"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-1-07",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 1,
+  "seed": 88107,
+  "op": "ineq",
+  "task": "7x^4 - 385x^3 + 6776x^2 - 46585x + 102487 < 0",
+  "answer": {
+   "set": "((33-11*sqrt(5))/2; 11) U (11; (33+11*sqrt(5))/2)"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-1-08",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 1,
+  "seed": 88109,
+  "op": "ineq",
+  "task": "7x^4 - 140x^3 + 896x^2 - 2240x + 1792 < 0",
+  "answer": {
+   "set": "((12-4*sqrt(5))/2; 4) U (4; (12+4*sqrt(5))/2)"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-1-09",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 1,
+  "seed": 88110,
+  "op": "ineq",
+  "task": "5x^4 - 400x^3 + 10240x^2 - 102400x + 327680 < 0",
+  "answer": {
+   "set": "((48-16*sqrt(5))/2; 16) U (16; (48+16*sqrt(5))/2)"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-1-10",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 1,
+  "seed": 88111,
+  "op": "ineq",
+  "task": "3x^4 - 165x^3 + 2904x^2 - 19965x + 43923 < 0",
+  "answer": {
+   "set": "((33-11*sqrt(5))/2; 11) U (11; (33+11*sqrt(5))/2)"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-1-11",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 1,
+  "seed": 88112,
+  "op": "ineq",
+  "task": "3x^4 - 120x^3 + 1536x^2 - 7680x + 12288 < 0",
+  "answer": {
+   "set": "((24-8*sqrt(5))/2; 8) U (8; (24+8*sqrt(5))/2)"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-1-12",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 1,
+  "seed": 88114,
+  "op": "ineq",
+  "task": "7x^4 - 595x^3 + 16184x^2 - 171955x + 584647 < 0",
+  "answer": {
+   "set": "((51-17*sqrt(5))/2; 17) U (17; (51+17*sqrt(5))/2)"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-2-01",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 2,
+  "seed": 88200,
+  "op": "ineq",
+  "task": "x^4 - 10x^3 + 29x^2 - 50x + 25 <= 0",
+  "answer": {
+   "set": "[(5+sqrt(6)-sqrt((5+sqrt(6))^2 - 20))/2; (5+sqrt(6)+sqrt((5+sqrt(6))^2 - 20))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-2-02",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 2,
+  "seed": 88201,
+  "op": "ineq",
+  "task": "x^4 - 8x^3 + 19x^2 - 24x + 9 <= 0",
+  "answer": {
+   "set": "[(4+sqrt(3)-sqrt((4+sqrt(3))^2 - 12))/2; (4+sqrt(3)+sqrt((4+sqrt(3))^2 - 12))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-2-03",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 2,
+  "seed": 88202,
+  "op": "ineq",
+  "task": "x^4 - 8x^3 + 11x^2 - 24x + 9 <= 0",
+  "answer": {
+   "set": "[(4+sqrt(11)-sqrt((4+sqrt(11))^2 - 12))/2; (4+sqrt(11)+sqrt((4+sqrt(11))^2 - 12))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-2-04",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 2,
+  "seed": 88204,
+  "op": "ineq",
+  "task": "x^4 - 10x^3 + 24x^2 - 60x + 36 <= 0",
+  "answer": {
+   "set": "[(5+sqrt(13)-sqrt((5+sqrt(13))^2 - 24))/2; (5+sqrt(13)+sqrt((5+sqrt(13))^2 - 24))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-2-05",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 2,
+  "seed": 88205,
+  "op": "ineq",
+  "task": "x^4 - 10x^3 + 28x^2 - 50x + 25 <= 0",
+  "answer": {
+   "set": "[(5+sqrt(7)-sqrt((5+sqrt(7))^2 - 20))/2; (5+sqrt(7)+sqrt((5+sqrt(7))^2 - 20))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-2-06",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 2,
+  "seed": 88206,
+  "op": "ineq",
+  "task": "x^4 - 14x^3 + 63x^2 - 140x + 100 <= 0",
+  "answer": {
+   "set": "[(7+sqrt(6)-sqrt((7+sqrt(6))^2 - 40))/2; (7+sqrt(6)+sqrt((7+sqrt(6))^2 - 40))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-2-07",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 2,
+  "seed": 88207,
+  "op": "ineq",
+  "task": "x^4 - 6x^3 - 12x + 4 <= 0",
+  "answer": {
+   "set": "[(3+sqrt(13)-sqrt((3+sqrt(13))^2 - 8))/2; (3+sqrt(13)+sqrt((3+sqrt(13))^2 - 8))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-2-08",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 2,
+  "seed": 88208,
+  "op": "ineq",
+  "task": "x^4 - 6x^3 + 7x^2 - 12x + 4 <= 0",
+  "answer": {
+   "set": "[(3+sqrt(6)-sqrt((3+sqrt(6))^2 - 8))/2; (3+sqrt(6)+sqrt((3+sqrt(6))^2 - 8))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-2-09",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 2,
+  "seed": 88209,
+  "op": "ineq",
+  "task": "x^4 - 8x^3 + 13x^2 - 32x + 16 <= 0",
+  "answer": {
+   "set": "[(4+sqrt(11)-sqrt((4+sqrt(11))^2 - 16))/2; (4+sqrt(11)+sqrt((4+sqrt(11))^2 - 16))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-2-10",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 2,
+  "seed": 88210,
+  "op": "ineq",
+  "task": "x^4 - 14x^3 + 66x^2 - 140x + 100 <= 0",
+  "answer": {
+   "set": "[(7+sqrt(3)-sqrt((7+sqrt(3))^2 - 40))/2; (7+sqrt(3)+sqrt((7+sqrt(3))^2 - 40))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-2-11",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 2,
+  "seed": 88212,
+  "op": "ineq",
+  "task": "x^4 - 8x^3 + 12x^2 - 24x + 9 <= 0",
+  "answer": {
+   "set": "[(4+sqrt(10)-sqrt((4+sqrt(10))^2 - 12))/2; (4+sqrt(10)+sqrt((4+sqrt(10))^2 - 12))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-2-12",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 2,
+  "seed": 88213,
+  "op": "ineq",
+  "task": "x^4 - 6x^3 + 3x^2 - 12x + 4 <= 0",
+  "answer": {
+   "set": "[(3+sqrt(10)-sqrt((3+sqrt(10))^2 - 8))/2; (3+sqrt(10)+sqrt((3+sqrt(10))^2 - 8))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-3-01",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 3,
+  "seed": 88300,
+  "op": "ineq",
+  "task": "x^4 - 2x^3 - 8x^2 + 6x + 9 <= 0",
+  "answer": {
+   "set": "[(1-sqrt(3)-sqrt((1-sqrt(3))^2 + 12))/2; (1+sqrt(3)-sqrt((1+sqrt(3))^2 + 12))/2] U [(1-sqrt(3)+sqrt((1-sqrt(3))^2 + 12))/2; (1+sqrt(3)+sqrt((1+sqrt(3))^2 + 12))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-3-02",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 3,
+  "seed": 88301,
+  "op": "ineq",
+  "task": "x^4 - 8x^3 + 2x^2 + 48x + 36 <= 0",
+  "answer": {
+   "set": "[(4-sqrt(2)-sqrt((4-sqrt(2))^2 + 24))/2; (4+sqrt(2)-sqrt((4+sqrt(2))^2 + 24))/2] U [(4-sqrt(2)+sqrt((4-sqrt(2))^2 + 24))/2; (4+sqrt(2)+sqrt((4+sqrt(2))^2 + 24))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-3-03",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 3,
+  "seed": 88302,
+  "op": "ineq",
+  "task": "x^4 - 16x^3 + 47x^2 + 112x + 49 <= 0",
+  "answer": {
+   "set": "[(8-sqrt(3)-sqrt((8-sqrt(3))^2 + 28))/2; (8+sqrt(3)-sqrt((8+sqrt(3))^2 + 28))/2] U [(8-sqrt(3)+sqrt((8-sqrt(3))^2 + 28))/2; (8+sqrt(3)+sqrt((8+sqrt(3))^2 + 28))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-3-04",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 3,
+  "seed": 88303,
+  "op": "ineq",
+  "task": "x^4 - 6x^3 - 24x^2 + 48x + 64 <= 0",
+  "answer": {
+   "set": "[(3-sqrt(17)-sqrt((3-sqrt(17))^2 + 32))/2; (3+sqrt(17)-sqrt((3+sqrt(17))^2 + 32))/2] U [(3-sqrt(17)+sqrt((3-sqrt(17))^2 + 32))/2; (3+sqrt(17)+sqrt((3+sqrt(17))^2 + 32))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-3-05",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 3,
+  "seed": 88304,
+  "op": "ineq",
+  "task": "x^4 - 8x^3 - 13x^2 + 32x + 16 <= 0",
+  "answer": {
+   "set": "[(4-sqrt(21)-sqrt((4-sqrt(21))^2 + 16))/2; (4+sqrt(21)-sqrt((4+sqrt(21))^2 + 16))/2] U [(4-sqrt(21)+sqrt((4-sqrt(21))^2 + 16))/2; (4+sqrt(21)+sqrt((4+sqrt(21))^2 + 16))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-3-06",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 3,
+  "seed": 88305,
+  "op": "ineq",
+  "task": "x^4 - 16x^3 + 41x^2 + 128x + 64 <= 0",
+  "answer": {
+   "set": "[(8-sqrt(7)-sqrt((8-sqrt(7))^2 + 32))/2; (8+sqrt(7)-sqrt((8+sqrt(7))^2 + 32))/2] U [(8-sqrt(7)+sqrt((8-sqrt(7))^2 + 32))/2; (8+sqrt(7)+sqrt((8+sqrt(7))^2 + 32))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-3-07",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 3,
+  "seed": 88306,
+  "op": "ineq",
+  "task": "x^4 - 16x^3 + 39x^2 + 48x + 9 <= 0",
+  "answer": {
+   "set": "[(8-sqrt(19)-sqrt((8-sqrt(19))^2 + 12))/2; (8+sqrt(19)-sqrt((8+sqrt(19))^2 + 12))/2] U [(8-sqrt(19)+sqrt((8-sqrt(19))^2 + 12))/2; (8+sqrt(19)+sqrt((8+sqrt(19))^2 + 12))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-3-08",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 3,
+  "seed": 88307,
+  "op": "ineq",
+  "task": "x^4 - 12x^3 + 9x^2 + 36x + 9 <= 0",
+  "answer": {
+   "set": "[(6-sqrt(21)-sqrt((6-sqrt(21))^2 + 12))/2; (6+sqrt(21)-sqrt((6+sqrt(21))^2 + 12))/2] U [(6-sqrt(21)+sqrt((6-sqrt(21))^2 + 12))/2; (6+sqrt(21)+sqrt((6+sqrt(21))^2 + 12))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-3-09",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 3,
+  "seed": 88308,
+  "op": "ineq",
+  "task": "x^4 - 8x^3 - 7x^2 + 72x + 81 <= 0",
+  "answer": {
+   "set": "[(4-sqrt(5)-sqrt((4-sqrt(5))^2 + 36))/2; (4+sqrt(5)-sqrt((4+sqrt(5))^2 + 36))/2] U [(4-sqrt(5)+sqrt((4-sqrt(5))^2 + 36))/2; (4+sqrt(5)+sqrt((4+sqrt(5))^2 + 36))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-3-10",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 3,
+  "seed": 88309,
+  "op": "ineq",
+  "task": "x^4 - 16x^3 + 41x^2 + 64x + 16 <= 0",
+  "answer": {
+   "set": "[(8-sqrt(15)-sqrt((8-sqrt(15))^2 + 16))/2; (8+sqrt(15)-sqrt((8+sqrt(15))^2 + 16))/2] U [(8-sqrt(15)+sqrt((8-sqrt(15))^2 + 16))/2; (8+sqrt(15)+sqrt((8+sqrt(15))^2 + 16))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-3-11",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 3,
+  "seed": 88310,
+  "op": "ineq",
+  "task": "x^4 - 10x^3 + 14x^2 + 30x + 9 <= 0",
+  "answer": {
+   "set": "[(5-sqrt(5)-sqrt((5-sqrt(5))^2 + 12))/2; (5+sqrt(5)-sqrt((5+sqrt(5))^2 + 12))/2] U [(5-sqrt(5)+sqrt((5-sqrt(5))^2 + 12))/2; (5+sqrt(5)+sqrt((5+sqrt(5))^2 + 12))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-reciprocal-ineq-3-12",
+  "source": "generated",
+  "topic": "quad-reciprocal-ineq",
+  "level": 3,
+  "seed": 88311,
+  "op": "ineq",
+  "task": "x^4 - 8x^3 - 23x^2 + 72x + 81 <= 0",
+  "answer": {
+   "set": "[(4-sqrt(21)-sqrt((4-sqrt(21))^2 + 36))/2; (4+sqrt(21)-sqrt((4+sqrt(21))^2 + 36))/2] U [(4-sqrt(21)+sqrt((4-sqrt(21))^2 + 36))/2; (4+sqrt(21)+sqrt((4+sqrt(21))^2 + 36))/2]"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-1-01",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 1,
+  "seed": 89100,
+  "op": "ineq",
+  "task": "x + 36/x < 13",
+  "answer": {
+   "set": "(-inf; 0) U (4; 9)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-1-02",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 1,
+  "seed": 89101,
+  "op": "ineq",
+  "task": "x + 120/x < 23",
+  "answer": {
+   "set": "(-inf; 0) U (8; 15)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-1-03",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 1,
+  "seed": 89102,
+  "op": "ineq",
+  "task": "x + 136/x < 25",
+  "answer": {
+   "set": "(-inf; 0) U (8; 17)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-1-04",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 1,
+  "seed": 89103,
+  "op": "ineq",
+  "task": "x + 77/x < 18",
+  "answer": {
+   "set": "(-inf; 0) U (7; 11)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-1-05",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 1,
+  "seed": 89104,
+  "op": "ineq",
+  "task": "x + 70/x < 19",
+  "answer": {
+   "set": "(-inf; 0) U (5; 14)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-1-06",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 1,
+  "seed": 89105,
+  "op": "ineq",
+  "task": "x + 45/x < 14",
+  "answer": {
+   "set": "(-inf; 0) U (5; 9)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-1-07",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 1,
+  "seed": 89106,
+  "op": "ineq",
+  "task": "x + 105/x < 22",
+  "answer": {
+   "set": "(-inf; 0) U (7; 15)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-1-08",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 1,
+  "seed": 89107,
+  "op": "ineq",
+  "task": "x + 66/x < 17",
+  "answer": {
+   "set": "(-inf; 0) U (6; 11)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-1-09",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 1,
+  "seed": 89109,
+  "op": "ineq",
+  "task": "x + 60/x < 17",
+  "answer": {
+   "set": "(-inf; 0) U (5; 12)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-1-10",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 1,
+  "seed": 89110,
+  "op": "ineq",
+  "task": "x + 30/x < 11",
+  "answer": {
+   "set": "(-inf; 0) U (5; 6)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-1-11",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 1,
+  "seed": 89112,
+  "op": "ineq",
+  "task": "x + 90/x < 19",
+  "answer": {
+   "set": "(-inf; 0) U (9; 10)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-1-12",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 1,
+  "seed": 89113,
+  "op": "ineq",
+  "task": "x + 108/x < 21",
+  "answer": {
+   "set": "(-inf; 0) U (9; 12)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-2-01",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 2,
+  "seed": 89200,
+  "op": "ineq",
+  "task": "x - 44/x >= 7",
+  "answer": {
+   "set": "[-4; 0) U [11; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-2-02",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 2,
+  "seed": 89201,
+  "op": "ineq",
+  "task": "x - 60/x >= 4",
+  "answer": {
+   "set": "[-6; 0) U [10; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-2-03",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 2,
+  "seed": 89202,
+  "op": "ineq",
+  "task": "x - 6/x >= 1",
+  "answer": {
+   "set": "[-2; 0) U [3; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-2-04",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 2,
+  "seed": 89203,
+  "op": "ineq",
+  "task": "x - 72/x >= 1",
+  "answer": {
+   "set": "[-8; 0) U [9; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-2-05",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 2,
+  "seed": 89204,
+  "op": "ineq",
+  "task": "x - 7/x >= 6",
+  "answer": {
+   "set": "[-1; 0) U [7; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-2-06",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 2,
+  "seed": 89205,
+  "op": "ineq",
+  "task": "x - 117/x >= 4",
+  "answer": {
+   "set": "[-9; 0) U [13; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-2-07",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 2,
+  "seed": 89207,
+  "op": "ineq",
+  "task": "x - 55/x >= 6",
+  "answer": {
+   "set": "[-5; 0) U [11; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-2-08",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 2,
+  "seed": 89208,
+  "op": "ineq",
+  "task": "x - 104/x >= 5",
+  "answer": {
+   "set": "[-8; 0) U [13; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-2-09",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 2,
+  "seed": 89209,
+  "op": "ineq",
+  "task": "x - 135/x >= 6",
+  "answer": {
+   "set": "[-9; 0) U [15; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-2-10",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 2,
+  "seed": 89210,
+  "op": "ineq",
+  "task": "x - 99/x >= 2",
+  "answer": {
+   "set": "[-9; 0) U [11; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-2-11",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 2,
+  "seed": 89211,
+  "op": "ineq",
+  "task": "x - 84/x >= 8",
+  "answer": {
+   "set": "[-6; 0) U [14; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-2-12",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 2,
+  "seed": 89212,
+  "op": "ineq",
+  "task": "x - 126/x >= 5",
+  "answer": {
+   "set": "[-9; 0) U [14; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-3-01",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 3,
+  "seed": 89300,
+  "op": "ineq",
+  "task": "x + 30/x >= 11 + sqrt(15)",
+  "answer": {
+   "set": "(0; (11 + sqrt(15)-sqrt((11 + sqrt(15))^2 - 120))/2] U [(11 + sqrt(15)+sqrt((11 + sqrt(15))^2 - 120))/2; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-3-02",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 3,
+  "seed": 89301,
+  "op": "ineq",
+  "task": "x + 14/x >= 8 + sqrt(2)",
+  "answer": {
+   "set": "(0; (8 + sqrt(2)-sqrt((8 + sqrt(2))^2 - 56))/2] U [(8 + sqrt(2)+sqrt((8 + sqrt(2))^2 - 56))/2; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-3-03",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 3,
+  "seed": 89302,
+  "op": "ineq",
+  "task": "x + 28/x >= 11 + sqrt(10)",
+  "answer": {
+   "set": "(0; (11 + sqrt(10)-sqrt((11 + sqrt(10))^2 - 112))/2] U [(11 + sqrt(10)+sqrt((11 + sqrt(10))^2 - 112))/2; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-3-04",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 3,
+  "seed": 89303,
+  "op": "ineq",
+  "task": "x + 33/x >= 12 + sqrt(15)",
+  "answer": {
+   "set": "(0; (12 + sqrt(15)-sqrt((12 + sqrt(15))^2 - 132))/2] U [(12 + sqrt(15)+sqrt((12 + sqrt(15))^2 - 132))/2; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-3-05",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 3,
+  "seed": 89304,
+  "op": "ineq",
+  "task": "x + 70/x >= 17 + sqrt(15)",
+  "answer": {
+   "set": "(0; (17 + sqrt(15)-sqrt((17 + sqrt(15))^2 - 280))/2] U [(17 + sqrt(15)+sqrt((17 + sqrt(15))^2 - 280))/2; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-3-06",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 3,
+  "seed": 89305,
+  "op": "ineq",
+  "task": "x + 35/x >= 12 + sqrt(6)",
+  "answer": {
+   "set": "(0; (12 + sqrt(6)-sqrt((12 + sqrt(6))^2 - 140))/2] U [(12 + sqrt(6)+sqrt((12 + sqrt(6))^2 - 140))/2; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-3-07",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 3,
+  "seed": 89306,
+  "op": "ineq",
+  "task": "x + 144/x >= 24 + sqrt(7)",
+  "answer": {
+   "set": "(0; (24 + sqrt(7)-sqrt((24 + sqrt(7))^2 - 576))/2] U [(24 + sqrt(7)+sqrt((24 + sqrt(7))^2 - 576))/2; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-3-08",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 3,
+  "seed": 89307,
+  "op": "ineq",
+  "task": "x + 80/x >= 18 + sqrt(19)",
+  "answer": {
+   "set": "(0; (18 + sqrt(19)-sqrt((18 + sqrt(19))^2 - 320))/2] U [(18 + sqrt(19)+sqrt((18 + sqrt(19))^2 - 320))/2; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-3-09",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 3,
+  "seed": 89308,
+  "op": "ineq",
+  "task": "x + 5/x >= 5 + sqrt(15)",
+  "answer": {
+   "set": "(0; (5 + sqrt(15)-sqrt((5 + sqrt(15))^2 - 20))/2] U [(5 + sqrt(15)+sqrt((5 + sqrt(15))^2 - 20))/2; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-3-10",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 3,
+  "seed": 89309,
+  "op": "ineq",
+  "task": "x + 72/x >= 17 + sqrt(3)",
+  "answer": {
+   "set": "(0; (17 + sqrt(3)-sqrt((17 + sqrt(3))^2 - 288))/2] U [(17 + sqrt(3)+sqrt((17 + sqrt(3))^2 - 288))/2; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-3-11",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 3,
+  "seed": 89310,
+  "op": "ineq",
+  "task": "x + 104/x >= 21 + sqrt(19)",
+  "answer": {
+   "set": "(0; (21 + sqrt(19)-sqrt((21 + sqrt(19))^2 - 416))/2] U [(21 + sqrt(19)+sqrt((21 + sqrt(19))^2 - 416))/2; +inf)"
+  }
+ },
+ {
+  "id": "gen-quad-inverse-ineq-3-12",
+  "source": "generated",
+  "topic": "quad-inverse-ineq",
+  "level": 3,
+  "seed": 89311,
+  "op": "ineq",
+  "task": "x + 96/x >= 20 + sqrt(17)",
+  "answer": {
+   "set": "(0; (20 + sqrt(17)-sqrt((20 + sqrt(17))^2 - 384))/2] U [(20 + sqrt(17)+sqrt((20 + sqrt(17))^2 - 384))/2; +inf)"
+  }
  }
 ]

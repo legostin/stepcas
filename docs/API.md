@@ -615,6 +615,13 @@ Classes and methods (steps say what we do and why):
 - degree ≥ 3: xᵏ out of brackets, xⁿ = c, trinomials t = xᵐ (biquadratic), reciprocal quartics
   (t = x + 1/x), grouping, rational root theorem (candidate list) + Horner tables, factoring into
   quadratics, then numeric roots with a note on Cardano / Ferrari / Abel–Ruffini; multiplicities;
+- for real equations and inequalities of the form `a*x^4+b*x^3+c*x^2+k*b*x+a*k^2` compared with zero,
+  the solver can use `t=x+k/x` for nonzero `a`, `b` and `k`. This includes fractional and negative
+  `k`. Dividing by `x^2` gives `a*t^2+b*t+c-2*a*k=0` for the zeros. For each real `t`, the inverse
+  equation is `x^2-t*x+k=0`. A negative discriminant rules out just that branch. The same method
+  applies to the corresponding Laurent expression with powers from −2 to 2. In that form zero
+  remains excluded. The inequality solver tracks root multiplicities and the order of the pole.
+  The exact path requires certified signs and ordering in the supported square-root expressions.
 - for real polynomials of even degree 4 through 12, a rational shift and rescaling can turn an expanded
   polynomial into a quadratic in a power. For example, `(x^2+2x)^2-5(x^2+2x)+2=0` with `z=x+1` becomes
   `z^4-7z^2+8=0`. The solver checks the coefficients exactly, solves in `z` and returns to `x`.
@@ -1081,6 +1088,22 @@ The resulting `v` is the parameter being solved for. The first step's
 - Write cases with `or`, `или` or `∨`. Write simultaneous conditions with `and`, `и` or `∧`. Use spaces
   around the words. For one real variable, cases give a union and simultaneous
   conditions give an intersection. A semicolon between equations still denotes alternatives.
+- For a quadratic in one real variable, show the signed coefficients on a line such as
+  `a=1, b=-5, c=6`. These are the coefficients of the current left side minus the right side.
+  Uppercase `A`, `B`, `C` work too. You can use `D`, `Δ`, `Delta` or `D/4`, and check chains such
+  as `D=b^2-4ac=25-24=1>0`. Each comparison must hold. Use `S` and `P` or `x_1+x_2` and
+  `x_1*x_2` to check Viète’s formulas. A shorthand cannot override a variable in the original task.
+- Give the roots in either order, for example `x_1=(-b-sqrt(D))/(2a)=2` and `x₂=3` on separate
+  lines, or `x_{1,2}=(5±sqrt(D))/2` on one line. An ordinary equation requires all distinct
+  real roots. For a negative discriminant, write `∅` explicitly. An inequality can include
+  the corresponding boundary equation, followed by its roots and the answer `[x_1;x_2]`.
+  Finding zeros alone leaves interval selection open. After squaring, any outstanding check
+  against the original equation still applies.
+- When a numbered system equation becomes quadratic in one variable, use the same arithmetic
+  and start a case such as `x=x_1:` for each value. For a substitution use `t_1`, `t_2` and
+  headings such as `t=t_1:`. In each branch, the next quadratic has its own coefficients,
+  discriminant and root labels. Finish in the original variables. Integer and rational values
+  and supported nested square roots are compared exactly.
 - After a relation in one real variable or a system with a nonempty finite set of real pairs, define a
   fresh Latin letter on its own line, e.g. `let t=x^2`, `пусть t=x^2` or `t=x^2`. A declaration is a
   `substitution` check. A result of `substitution-domain` identifies the values or pairs lost by the
@@ -1468,6 +1491,10 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
   combines the two inverse maps. Each family has three levels.
 - `generateTask('absolute-system', {level, seed})` starts with a shifted absolute value, then uses two
   absolute values giving four sign choices, then a circle with eight intersections.
+- `quad-work-eq`, `quad-surd-eq` and `quad-work-ineq` provide practice with discriminants, roots with
+  radicals and interval selection. `quad-reciprocal-eq` and `quad-reciprocal-ineq` use fourth-degree
+  polynomials with the substitution `t=x+k/x`. `quad-inverse-ineq` includes the pole at zero.
+  All six support `generateTask(kind, {level, seed})` with levels 1 through 3.
 - `generateTask('shifted-power-eq', {level, seed})` covers biquadratics, shifted squares with one
   inadmissible value and four roots with nested radicals. `generateTask('function-substitution-eq', {level, seed})`
   covers quadratics in a square root, an exponential and a logarithm.
@@ -1517,7 +1544,7 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `base-log`, `base-compare`, `base-inverse`, `base-power`, `base-exponent`
   and `base-surd` provide three levels each of logarithmic or exponential
   inequalities. `base-equation` covers equality of powers and logarithmic substitutions.
-- `TASK_KINDS` includes 83 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `TASK_KINDS` includes 89 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, exponential and logarithmic systems, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.

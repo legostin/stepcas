@@ -766,6 +766,86 @@ function baseTask(g, level, kind) {
     return equation(power + ' = ' + p * p + u, shift(1, p), h + p * p);
 }
 
+// Separate the arithmetic of a quadratic from the sign chart and from
+// the inverse map. Keys are constructed from chosen roots and intervals.
+function quadraticPractice(g, level, kind) {
+    const [m, n] = g.distinct(2, 1, 9);
+    const h = g.nz(-9, 9),
+        scale = g.pick([2, 3, 5, 7]);
+    const radicands = [2, 3, 5, 6, 7, 10, 11, 13, 14, 15, 17, 19, 21];
+    const p = g.pick(radicands),
+        s = g.pick(radicands.filter((d) => d !== p));
+    const root = (d) => 'sqrt(' + d + ')';
+    const equation = (expr, ...roots) => ({ op: 'solve', task: expr + ' = 0', answer: { roots: roots.map(String) }, prompt: SOLVE });
+    const inequality = (task, set) => ({ op: 'ineq', task, answer: { set }, prompt: msg('generate.tasks.solve_inequality') });
+    if (kind === 'work') {
+        if (level === 1) return equation(poly(fromRoots([h, h], -scale)), h);
+        if (level === 2) {
+            const a = q(-m).div(q(scale)),
+                b = q(n).div(q(scale + 1));
+            return equation(poly(fromRoots([a, b], g.pick([-1, 1]))), a, b);
+        }
+        const expr = poly([scale * scale, -2 * h * scale, h * h - p]);
+        return equation(expr, ...['-', '+'].map((sign) => '(' + h + sign + root(p) + ')/' + scale));
+    }
+    if (kind === 'surd') {
+        if (level === 1) return equation('x^2 - 2' + root(p) + 'x' + sumTail(p - m * m), root(p) + '-' + m, root(p) + '+' + m);
+        if (level === 2) {
+            const b = m * p + n;
+            return equation(root(p) + 'x^2 - ' + (m * p + b) + 'x + ' + m * b + root(p), m + '*' + root(p), b + '/' + root(p));
+        }
+        return equation('x^2 - (' + root(p) + '+' + root(s) + ')x + ' + root(p * s), root(p), root(s));
+    }
+    if (kind === 'work-ineq') {
+        if (level === 1) return inequality(poly(fromRoots([h, h], -scale)) + ' >= 0', '{' + h + '}');
+        if (level === 2)
+            return inequality(
+                poly([-scale, 2 * scale * h, scale * (p - h * h)]) + ' <= 0',
+                '(-inf; ' + h + '-' + root(p) + '] U [' + h + '+' + root(p) + '; +inf)',
+            );
+        return inequality('x^2 - 2' + root(p) + 'x' + sumTail(p - s) + ' < 0', '(' + root(p) + '-' + root(s) + '; ' + root(p) + '+' + root(s) + ')');
+    }
+    // For negative k, x+k/x is strictly increasing on each side of zero.
+    // For positive k, only the larger of the two chosen t values is in range.
+    const inverse = (t, k) => ['-', '+'].map((sign) => '(' + t + sign + 'sqrt((' + t + ')^2' + sumTail(-4 * k) + '))/2');
+    if (kind === 'inverse') {
+        const a = m,
+            b = m + n,
+            k = a * b;
+        if (level === 1) return inequality('x + ' + k + '/x < ' + (a + b), '(-inf; 0) U (' + a + '; ' + b + ')');
+        if (level === 2) return inequality('x - ' + k + '/x >= ' + (b - a), '[' + -a + '; 0) U [' + b + '; +inf)');
+        const t = Math.ceil(2 * Math.sqrt(k)) + ' + ' + root(p);
+        const [l, r] = inverse(t, k);
+        return inequality('x + ' + k + '/x >= ' + t, '(0; ' + l + '] U [' + r + '; +inf)');
+    }
+    if (level === 1) {
+        if (kind === 'reciprocal') {
+            const a = m,
+                b = m + n,
+                k = a * b;
+            return equation(poly([1, -(1 + a + b), a + b + 2 * k, -(1 + a + b) * k, k * k]), a, b);
+        }
+        const a = m + n + 1,
+            k = a * a;
+        const l = '(' + 3 * a + '-' + a + '*sqrt(5))/2',
+            r = '(' + 3 * a + '+' + a + '*sqrt(5))/2';
+        const expr = poly([scale, -5 * a * scale, 8 * k * scale, -5 * a * k * scale, k * k * scale]);
+        return inequality(expr + ' < 0', '(' + l + '; ' + a + ') U (' + a + '; ' + r + ')');
+    }
+    const k = (level === 2 ? 1 : -1) * (m + 1);
+    const center = level === 2 ? Math.ceil(2 * Math.sqrt(k)) : n;
+    const d = level === 2 ? g.pick([2, 3, 5, 6, 7, 10, 11, 13]) : p;
+    const expr = poly([1, -2 * center, center ** 2 - d + 2 * k, -2 * center * k, k * k]);
+    const [a, b] = inverse(center + '-' + root(d), k);
+    const [c, e] = inverse(center + '+' + root(d), k);
+    if (kind === 'reciprocal') return level === 2 ? equation(expr, c, e) : equation(expr, a, c, b, e);
+    return inequality(expr + ' <= 0', level === 2 ? '[' + c + '; ' + e + ']' : '[' + a + '; ' + c + '] U [' + b + '; ' + e + ']');
+}
+
+function sumTail(v) {
+    return v === 0 ? '' : v > 0 ? ' + ' + v : ' - ' + -v;
+}
+
 const GEN = {
     'linear-eq'(g, level) {
         const r = level >= 3 ? q(g.nz(-9, 9)).div(q(g.pick([2, 3, 4, 5]))) : q(g.int(-9, 9));
@@ -1813,6 +1893,12 @@ const GEN = {
     'vieta-domain-system': (g, level) => vietaSystem(g, level, 'domain'),
     'vieta-cases-system': (g, level) => vietaSystem(g, level, 'cases'),
     'vieta-independent-system': (g, level) => vietaSystem(g, level, 'independent'),
+    'quad-work-eq': (g, level) => quadraticPractice(g, level, 'work'),
+    'quad-surd-eq': (g, level) => quadraticPractice(g, level, 'surd'),
+    'quad-work-ineq': (g, level) => quadraticPractice(g, level, 'work-ineq'),
+    'quad-reciprocal-eq': (g, level) => quadraticPractice(g, level, 'reciprocal'),
+    'quad-reciprocal-ineq': (g, level) => quadraticPractice(g, level, 'reciprocal-ineq'),
+    'quad-inverse-ineq': (g, level) => quadraticPractice(g, level, 'inverse'),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

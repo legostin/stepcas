@@ -44,6 +44,9 @@ export const MODES = [
         families: [
             'linear-eq',
             'quadratic-eq',
+            'quad-work-eq',
+            'quad-surd-eq',
+            'quad-reciprocal-eq',
             'exp-eq',
             'log-eq',
             'base-equation',
@@ -77,6 +80,9 @@ export const MODES = [
         families: [
             'linear-ineq',
             'quad-ineq',
+            'quad-work-ineq',
+            'quad-reciprocal-ineq',
+            'quad-inverse-ineq',
             'rat-ineq',
             'root-ineq-sign',
             'root-ineq-pair',

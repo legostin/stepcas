@@ -76,6 +76,18 @@ function unsafe(n) {
 }
 
 function setNotation(s, afterRelation) {
+    // A list of radical roots can start and end with parentheses too,
+    // for instance (1-sqrt(5))/2, (3+sqrt(7)). Its separator is outside
+    // the first pair of brackets. Only an interior one denotes an interval.
+    if (afterRelation && /^\s*\(.*[,;].*[)\]]\s*$/.test(s) && !/[∪∈]|\\cup|\sU\s/.test(s)) {
+        let depth = 0;
+        for (const ch of s) {
+            if (ch === '(') depth++;
+            if ((ch === ')' || ch === ']') && --depth === 0) break;
+            if (depth === 1 && (ch === ',' || ch === ';')) return true;
+        }
+        return false;
+    }
     return (
         /[∈∪∅ℝ]|^\s*[a-zA-Z]\s+in\b|^\s*[{[]|\\(?:in\b|cup|emptyset|varnothing|mathbb)/.test(s) ||
         (afterRelation && /^\s*\(.*[,;].*[)\]]\s*$/.test(s)) ||

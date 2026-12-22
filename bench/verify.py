@@ -884,11 +884,51 @@ def system_solutions(eqs, vs):
     return [dict(zip(vs, p)) for p in points]
 
 
+def exact_quadratic_practice(t, v, ans):
+    """Verify the list of real zeros and poles on the original polynomial.
+    None of the keys here need approximating or solving a reciprocal equation.
+    The inequalities in these families expose every zero or pole as a boundary.
+    """
+    relation = ev(t['task'])
+    numerator, denominator = sp.together(relation.lhs - relation.rhs).as_numer_denom()
+    if t['op'] == 'solve':
+        key = FiniteSet(*(ev(root) for root in ans['roots']))
+    else:
+        key = parse_set(ans['set'])
+    boundary = sorted(key.boundary, key=lambda x: N(x, 30))
+    if any(sp.expand(b - a).is_positive is not True for a, b in zip(boundary, boundary[1:])):
+        return 'unverified', 'boundary ordering'
+    for part in [numerator, denominator]:
+        polynomial = sp.Poly(part, v, extension=True)
+        count = polynomial.sqf_part().count_roots(-oo, oo) if polynomial.degree() else 0
+        hits = sum(sp.expand(part.subs(v, endpoint)) == 0 for endpoint in boundary)
+        if hits != count:
+            return 'MISMATCH', f'{hits} boundaries coincide with zeros of {part}, expected {count}'
+    for value in boundary:
+        defined = sp.expand(denominator.subs(v, value)) != 0
+        if defined and sp.expand(numerator.subs(v, value)) != 0:
+            return 'MISMATCH', f'unexpected boundary at {value}'
+        included = defined and relation.rel_op in ['==', '<=', '>=']
+        if included != (value in key):
+            return 'MISMATCH', f'check endpoint at {value}'
+    if t['op'] == 'ineq':
+        for a, b in zip([-oo] + boundary, boundary + [oo]):
+            sample = b - 1 if a == -oo else a + 1 if b == oo else (a+b)/2
+            point = Rational(N(sample, 30))
+            if not a < point < b:
+                return 'unverified', 'could not separate endpoints'
+            if bool(relation.subs(v, point)) != (point in key):
+                return 'MISMATCH', f'wrong sign at {point}'
+    return 'ok', None
+
+
 def check(t):
     op = t['op']
     ans = t.get('answer', {})
     v = Symbol(t.get('v', 'x'), real=True)
     NS[t.get('v', 'x')] = v
+    if t['id'].startswith(('gen-quad-work-', 'gen-quad-surd-', 'gen-quad-inverse-', 'gen-quad-reciprocal-')):
+        return exact_quadratic_practice(t, v, ans)
     if t['id'].startswith('gen-base-'):
         return base_order_check(t, v, ans)
     if t['id'].startswith('gen-phase-trig-'):

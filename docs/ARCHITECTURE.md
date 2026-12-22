@@ -249,6 +249,15 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   For a higher-degree projection, the solver can exclude a residual factor by a Sturm chain
   with equal sign variations at both infinities. The discriminant of `t²-ut+s v` determines
   how many orders to test. Both input equations select the surviving orders.
+  `solve/reciprocal.js` recognises scaled reciprocal quartics by setting `k=d/b` and
+  checking `e=a*k^2` for coefficients in descending order. It solves a quadratic in
+  `t=x+k/x` and one inverse quadratic per real value of `t`. Exact signs certify the
+  discriminants, residuals and root ordering. Multiplicities multiply through the
+  substitution. The sign chart uses them together with the leading sign and pole order.
+  `solve/quadraticwork.js` reads coefficients from the written relation before normalisation.
+  Its local calculations reuse the real quadratic solver. Assigning a root label preserves
+  the active equation, inequality or set of pairs and any outstanding domain checks. Labels
+  are resolved in case headings and answers, with a fresh scope for each branch.
   `solve/vietawork.js` checks the auxiliary quadratic and indexed roots without changing the
   active set of pairs. A certified negative discriminant supplies the values for checking
   an excluded case. Comparing empty sets alone would mask mistakes inside that branch.

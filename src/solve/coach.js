@@ -11,6 +11,7 @@ import { trigAtom } from './trigexact.js';
 import { harmonicForm } from './trigphase.js';
 import { orderInput, varyingPower, varyingLog } from './logorder.js';
 import { variableSquareRoot } from './radicalorder.js';
+import { reciprocalHint } from './reciprocal.js';
 import { radicalSign } from './surd.js';
 import { hasVariableDenominator, isGuard, squareCondition } from './systemdomain.js';
 
@@ -27,6 +28,7 @@ function isolated(n) {
 
 // Look at the student's notation. The engine knows the set even for a completely unsolved equation.
 function explicit(row) {
+    if (row.quadratic) return row.quadratic.finished;
     if (row.definition || row.using || row.domainClaim || row.caseAssumption || row.limited) return false;
     if (row.branches) return row.branches.every(explicit);
     if (row.arcs) return !!row.explicitArcs;
@@ -39,6 +41,7 @@ function explicit(row) {
 }
 
 export function completed(row, vars) {
+    if (row.quadratic) return row.quadratic.finished;
     if (row.auxiliary || row.condition || row.definition || row.using || row.branches?.some((b) => b.using)) return false;
     if (row.system) {
         if (row.system.parametric) return true;
@@ -104,6 +107,10 @@ function suggest(n) {
         ]) {
             if (left.type === 'pow' && numValue(left.exp)?.eq(2) && variable(left.base) && radicalSign(right) === 1) return msg('solve.student.hint.bothSigns');
         }
+    }
+    if (nodeSome(n, (x) => x.type === 'pow' && numValue(x.exp)?.eq(4))) {
+        const hint = reciprocalHint(n, v);
+        if (hint) return hint;
     }
     const change = quadraticSubstitution(n);
     if (change) return change;
@@ -219,6 +226,13 @@ function trigHint(row) {
 
 export function nextHint(row, pending) {
     if (pending) return msg(row.system ? 'solve.student.hint.verifyPairs' : 'solve.student.hint.verify');
+    if (row.quadratic) {
+        const q = row.quadratic;
+        if (q.all || q.sign < 0) return msg(q.op !== '=' ? 'solve.quadraticWork.interval' : q.part ? 'solve.quadraticWork.pairs' : 'solve.quadraticWork.end');
+        if (Object.keys(q.assigned).length) return msg('solve.quadraticWork.next');
+        if (q.constants.D || q.constants.Delta) return msg(q.sign ? 'solve.quadraticWork.positive' : 'solve.quadraticWork.double');
+        return msg('solve.quadraticWork.start');
+    }
     if (row.auxiliary) return msg('solve.systems.vietaHint', { name: row.auxiliary.name });
     if (row.limited && isolated(row.node)) return msg('solve.student.intersectDomain');
     if (row.domainClaim && !row.system) return suggest(row.main);
