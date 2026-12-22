@@ -247,6 +247,16 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   square roots and compares opposite signs by reducing to earlier radicals. Over-budget comparisons
   give no verdict. `solve/elimination.js` explains each branch of the substitution and
   displays the rejected candidates. The system solver and checker share this exact analysis.
+  `solve/radicalorder.js` records each radicand and denominator before any cancellation.
+  It introduces symbols for square roots from the inside out. For the last symbol it
+  reduces the numerator to A + B√F, then compares B√F with −A. Opposite signs settle
+  the order immediately. Where both sides are nonnegative or both are negative, it
+  compares B²F with A² recursively, reversing the order for the negative case. The
+  comparison now involves one fewer root. `solve/blocks.js` keeps the original domain
+  and each case hypothesis separate from the solution set being checked.
+  `solve/signs.js` provides the same polynomial sign test to the inequality and
+  parameter solvers. A quartic symmetric about h reduces to a quadratic in (x−h)².
+  A root at the center has even multiplicity.
   `solve/paramroots.js` collects the coefficients of the unknown and restricts the parameter
   to the domain of the original equation. It classifies linear and constant cases separately.
   For polynomials that split into rational linear and quadratic factors, it starts with the

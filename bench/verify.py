@@ -18,6 +18,7 @@ from sympy import (E, Eq, I, Integer, Interval, Matrix, Rational, S, Symbol, Fin
                    asin, acos, atan, acot, sinh, cosh, tanh, coth, asinh, acosh, atanh, Abs, sign, floor, ceiling,
                    factorial, root, cbrt, Ne, And)
 from sympy.solvers.inequalities import solve_univariate_inequality
+from sympy.solvers.solvers import unrad
 
 HERE = Path(__file__).parent
 x, y, z, t, n, k, a, b, c = symbols('x y z t n k a b c', real=True)
@@ -442,6 +443,67 @@ def trig_inequality_check(t, rel, var, ans):
     return 'ok', None
 
 
+def radical_inequality_check(rel, var, key):
+    """Certify every boundary and open cell using the original real expressions."""
+    delta = rel.lhs - rel.rhs
+    if delta.has(sp.Float):
+        return 'unverified', 'inexact coefficients'
+    # A truth value can change only at an equality, a pole or a radicand
+    # zero. Elimination may add cuts, which we test in the original task.
+    guards = {}
+    for expr in (rel.lhs, rel.rhs):
+        for power in expr.atoms(sp.Pow):
+            if power.exp.is_negative:
+                guards[power.base, 'ne'] = None
+            if power.exp.is_Rational and power.exp.q == 2:
+                guards[power.base, 'ge'] = None
+    cuts = set()
+    for term in [delta, *(g for g, _ in guards)]:
+        if not term.has(var):
+            continue
+        expr = sp.together(term).as_numer_denom()[0]
+        equation = unrad(expr, var)
+        if equation is not None:
+            expr, auxiliary = equation
+            if auxiliary:
+                return 'unverified', 'auxiliary variable during elimination'
+        poly = sp.Poly(expr, var, domain=sp.QQ)
+        if poly.is_zero:
+            return 'unverified', 'elimination produced an identity'
+        cuts.update(poly.real_roots())
+    bounds = [-oo, *sorted(cuts), oo]
+    cells = [(at, FiniteSet(at)) for at in cuts]
+    for lo, hi in zip(bounds, bounds[1:]):
+        if lo == -oo:
+            at = S.Zero if hi == oo else hi - 1
+        else:
+            at = lo + 1 if hi == oo else (lo + hi) / 2
+        cells.append((at, Interval.open(lo, hi)))
+    actual = EmptySet
+    for at, cell in cells:
+        valid = []
+        for g, kind in guards:
+            value = g.subs(var, at)
+            valid.append(value.is_nonnegative if kind == 'ge' else value.is_nonzero)
+        if False in valid:
+            continue
+        if None in valid:
+            return 'unverified', f'undecided domain at {at}'
+        sign = {'>': 'is_positive', '<': 'is_negative', '>=': 'is_nonnegative', '<=': 'is_nonpositive'}[rel.rel_op]
+        residual = simplify(delta.subs(var, at))
+        holds = getattr(residual, sign)
+        if holds is None:
+            holds = getattr(sp.sqrtdenest(residual), sign)
+        if holds is None:
+            return 'unverified', f'undecided sign at {at}'
+        if holds:
+            actual = Union(actual, cell)
+    expected = parse_set(key)
+    if actual.symmetric_difference(expected) != EmptySet:
+        return 'MISMATCH', f'computed {actual}'
+    return 'ok', None
+
+
 def numeric_ineq_check(rel, var, want_set):
     f_l, f_r = num_fn(rel.lhs, var), num_fn(rel.rhs, var)
     op = type(rel).__name__
@@ -722,6 +784,8 @@ def check(t):
         return roots_verdict(eq, v, got, [fnum(q) for q in nodes], nodes)
     if op == 'ineq':
         rel = ev(t['task'])
+        if t['id'].startswith('gen-root-ineq-'):
+            return radical_inequality_check(rel, v, ans['set'])
         if 'period' in ans or 'interval' in t:
             return trig_inequality_check(t, rel, v, ans)
         want = parse_set(ans['set'])

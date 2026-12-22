@@ -1,10 +1,12 @@
 // solve/blocks — preserve physical line numbers while checking indented cases and numbered sections.
 
-import { msg } from '../i18n/index.js';
+import { eachLanguage, msg, wordsPattern } from '../i18n/index.js';
 import { definitionOf } from './bindings.js';
 import { mergeCases, workLine } from './branches.js';
 import { equalAtPair } from './pairs.js';
 import { showPairs } from './systemcheck.js';
+import { intervalTex } from './intervals.js';
+import { variableSquareRoot } from './radicalorder.js';
 import { comparable } from './student.js';
 
 const invalid = (code) => ({ kind: 'invalid', code, feedback: msg(`solve.student.${code}`) });
@@ -58,13 +60,56 @@ function isCase(item) {
     return item.header && item.section === null && !/^\s*\d+\)/.test(item.value);
 }
 
+// A domain declaration retains the current inequality. Later lines
+// may use that restriction, but an explicit answer must include it.
+const domainPrefix = new RegExp('^\\s*(?:' + wordsPattern('domain') + ')\\s*[:：]\\s*', 'i');
+function domainLine(item, previous, scope, ctx) {
+    if (!scope.rootDomain || scope.depth || item.header || typeof item.value !== 'string') return null;
+    const prefix = domainPrefix.exec(item.value);
+    if (!prefix) return null;
+    const claim = workLine(item.value.slice(prefix[0].length), { ...ctx, afterRelation: true });
+    if (claim.kind) return { row: claim, result: { ...claim, pos: claim.pos == null ? undefined : claim.pos + prefix[0].length } };
+    const expected = scope.rootDomain;
+    if (!claim.set || !comparable(expected, claim.set)) return { row: claim, result: unknown() };
+    const lost = expected.minus(claim.set),
+        added = claim.set.minus(expected);
+    const ok = lost.isEmpty() && added.isEmpty();
+    if (ok) scope.region = expected;
+    const result = ok
+        ? { kind: 'correct', code: 'stated-domain', feedback: msg('solve.student.domainAccepted') }
+        : {
+              kind: 'incorrect',
+              code: 'wrong-domain',
+              feedback: msg('solve.student.domainCorrection', { expected: (l) => ctx.v + ' \\in ' + intervalTex(expected, l) }),
+              lost,
+              added,
+          };
+    const row = { ...previous, formula: eachLanguage((l) => 'D = ' + intervalTex(claim.set, l)), domainClaim: true, written: claim.node };
+    return { row, result };
+}
+function restrict(row, region) {
+    if (!region || !row.set || row.kind) return row;
+    if (!comparable(region, row.set)) return { ...row, ...unknown() };
+    const set = region.intersect(row.set);
+    return {
+        ...row,
+        set,
+        domain: row.domain ? row.domain.intersect(region) : region,
+        limited: !row.set.minus(region).isEmpty(),
+        branches: row.branches?.map((b) => restrict(b, region)),
+    };
+}
+
 export function readWork(items, ctx, compare) {
     const entries = [];
     let missing;
     function read(item, previous, scope) {
         ctx.afterRelation = !!(previous?.set || previous?.arcs || previous?.periodic);
         ctx.periodic = !!(previous?.arcs || previous?.periodic || ctx.range);
-        return workLine(item.value, scope.names ? { ...ctx, names: scope.names } : ctx, previous, scope);
+        const row = workLine(item.value, scope.names ? { ...ctx, names: scope.names } : ctx, previous, scope);
+        // A written interval set is already a proposed answer. At the
+        // top level it must respect the domain without implicit clipping.
+        return !scope.depth && row.set && !row.node && !row.branches ? row : restrict(row, scope.region);
     }
     function emit(item, row, from, scope, result) {
         const current = { ...row, line: item.line, depth: scope.depth, caseLine: scope.caseLine, header: item.header || item.section !== null };
@@ -78,7 +123,14 @@ export function readWork(items, ctx, compare) {
         let lastHeader;
         for (const item of items) {
             const parsed = read(item, base, { names: scope.names, selecting: !!base.system?.pairs });
-            const selected = selectCase(base, parsed);
+            // A sign case (x<0, x>=0, ...) is a hypothesis, not an answer.
+            // Compare every child on this part of the original domain.
+            const limit = scope.region ?? scope.rootDomain;
+            const hypothesis = scope.rootDomain && parsed.set && !parsed.kind && comparable(parsed.set, limit) && comparable(parsed.set, base.set);
+            const region = hypothesis ? limit.intersect(parsed.set) : undefined;
+            const selected = hypothesis
+                ? { ...restrict(base, region), formula: parsed.formula, written: parsed.node, caseAssumption: true }
+                : selectCase(base, parsed);
             let result = selected.kind ? selected : caseStart();
             if (!selected.kind) {
                 // A case can narrow the parent, but can never invent solutions.
@@ -87,11 +139,19 @@ export function readWork(items, ctx, compare) {
                 if (check.kind !== 'correct') result = check;
                 headers.push(selected);
             }
+            if (hypothesis && !item.children.length) result = invalid('indent');
             if (selected.condition && !item.children.length && item === items.at(-1) && next && !isCase(next)) result = invalid('indent');
             if (result.kind !== 'correct') issue = true;
             const head = emit(item, { ...parsed, ...selected }, base, scope, result);
             lastHeader = entries.at(-1);
-            const inner = { names: scope.names, depth: scope.depth + 1, caseLine: item.line, condition: selected.condition };
+            const inner = {
+                rootDomain: scope.rootDomain,
+                region,
+                names: scope.names,
+                depth: scope.depth + 1,
+                caseLine: item.line,
+                condition: selected.condition,
+            };
             ends.push(visit(item.children, head, inner));
         }
         const last = ends.at(-1);
@@ -117,6 +177,11 @@ export function readWork(items, ctx, compare) {
         for (let i = 0; i < items.length; i++) {
             const item = items[i];
             const target = scope.part && previous?.join === 'or' ? previous.branches[scope.part - 1] : previous;
+            const declaration = domainLine(item, previous, scope, ctx);
+            if (declaration) {
+                previous = emit(item, declaration.row, previous, scope, declaration.result);
+                continue;
+            }
             const binding = definitionOf(item.value, target, ctx, scope.names);
             if (binding) {
                 const { formula, written, definition, names, result } = binding;
@@ -143,6 +208,9 @@ export function readWork(items, ctx, compare) {
                 continue;
             }
             const row = read(item, previous, scope);
+            if (!previous && row.set && row.domain && row.main?.type === 'rel' && row.main.op !== '=' && variableSquareRoot(row.main, ctx.v)) {
+                scope = { ...scope, rootDomain: row.domain };
+            }
             previous = emit(item, row, previous, scope);
             if (item.children.length) previous = visit(item.children, previous, { ...scope, part: row.part ?? scope.part, depth: scope.depth + 1 });
         }

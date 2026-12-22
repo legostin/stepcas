@@ -5,9 +5,8 @@ import { collectTerms } from '../core/expand.js';
 import { Poly } from '../core/poly.js';
 import { N0, expd, simpOr } from './common.js';
 import { IntervalSet, endOf, cmpEnd } from './intervals.js';
-import { polynomialSigns } from './paramroots.js';
 import { radicalForm } from './radicalgraph.js';
-import { ratParts } from './signs.js';
+import { ratParts, polynomialSigns } from './signs.js';
 import { radicalSign } from './surd.js';
 
 const empty = IntervalSet.empty;

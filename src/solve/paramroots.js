@@ -1,9 +1,10 @@
 // solve/paramroots — count distinct real roots of equations of degree at most two in x, including exceptional parameters.
 
-import { add, containsVar, div, freeVars, mul, neg, nodeSome, num, numValue, rel } from '../core/ast.js';
+import { add, containsVar, freeVars, mul, neg, nodeSome, num, numValue, rel } from '../core/ast.js';
 import { collectTerms } from '../core/expand.js';
 import { Poly } from '../core/poly.js';
-import { N0, expd, simpOr, sq } from './common.js';
+import { polynomialSigns } from './signs.js';
+import { N0, expd } from './common.js';
 import { IntervalSet } from './intervals.js';
 import { domainSet } from './inequality.js';
 import { solutions } from './student.js';
@@ -11,40 +12,6 @@ import { radicalSign } from './surd.js';
 
 const all = IntervalSet.all;
 const empty = IntervalSet.empty;
-
-// Starting at +infinity, the sign changes at exactly the roots of odd multiplicity.
-// Toggle an entire half-line at once. No sampling between nearby roots.
-export function polynomialSigns(p) {
-    if (p.degree > 16) return null;
-    if (p.isZero()) return { zero: all(), positive: empty() };
-    let positive = p.lead.isPos() ? all() : empty();
-    const roots = [];
-    const factors = p.degree <= 2 ? [{ poly: p, mult: 1 }] : p.factor().factors;
-    for (const { poly, mult } of factors) {
-        if (!poly.degree) continue;
-        let values;
-        if (poly.degree === 1) values = [num(poly.coeff(0).neg().div(poly.lead))];
-        else if (poly.degree === 2) {
-            const d = poly.discriminant();
-            if (d.isNeg()) continue;
-            const center = num(poly.coeff(1).neg().div(poly.lead.mul(2)));
-            if (d.isZero()) {
-                roots.push(center);
-                continue;
-            }
-            const delta = div(sq(num(d)), num(poly.lead.mul(2)));
-            values = [simpOr(add(center, neg(delta))), simpOr(add(center, delta))];
-        } else return null;
-        roots.push(...values);
-        if (mult % 2)
-            for (const v of values) {
-                const below = IntervalSet.below(v);
-                positive = positive.minus(below).union(below.minus(positive));
-            }
-    }
-    const zero = IntervalSet.points(roots);
-    return { zero, positive: positive.minus(zero) };
-}
 
 function signs(node, a, needPositive = false) {
     const poly = Poly.fromNode(node, a);

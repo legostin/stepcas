@@ -4,8 +4,9 @@ import { notation } from '../i18n/index.js';
 import { numDen } from '../core/fractions.js';
 import { Poly } from '../core/poly.js';
 import { Q } from '../core/rational.js';
-import { containsVar, summands } from '../core/ast.js';
-import { approxNode, approxOf, simp, tex, texB, relHoldsNum } from './common.js';
+import { add, div, neg, num, containsVar, summands } from '../core/ast.js';
+import { approxNode, approxOf, simpOr, sq, simp, tex, texB, relHoldsNum } from './common.js';
+import { radicalSign } from './surd.js';
 import { IntervalSet, endOf } from './intervals.js';
 import { solveAnyPoly } from './polynomial.js';
 import { polyLcm } from './rational.js';
@@ -152,4 +153,64 @@ export function signSet(expr, op, v) {
               )
             : null;
     return setFromChart(chartOf(rp.N, rp.L.degree >= 1 ? rp.L : null, v), op);
+}
+
+// A quartic symmetric about h is quadratic in (x-h)². Only positive
+// values yield two simple preimages. A zero at the center has even order.
+function symmetricQuartic(poly) {
+    const h = poly.coeff(3).neg().div(poly.lead.mul(4));
+    const shifted = poly.c.reduceRight((acc, c) => acc.mul(new Poly([h, 1])).add(new Poly([c])), new Poly([]));
+    if (!shifted.coeff(1).isZero() || !shifted.coeff(3).isZero()) return null;
+    const lower = polynomialSigns(new Poly([shifted.coeff(0), shifted.coeff(2), shifted.coeff(4)]));
+    const odd = [],
+        even = [];
+    for (const { node } of lower.zero.pointList) {
+        const s = radicalSign(node);
+        if (s === null) return null;
+        if (s < 0) continue;
+        if (!s) even.push(num(h));
+        else {
+            const list = lower.zero.pointList.length === 1 ? even : odd;
+            list.push(simpOr(add(num(h), neg(sq(node)))), simpOr(add(num(h), sq(node))));
+        }
+    }
+    return { odd, even };
+}
+// Starting at +infinity, the sign changes at exactly the roots of odd multiplicity.
+// Toggle an entire half-line at once. No sampling between nearby roots.
+export function polynomialSigns(p) {
+    if (p.degree > 16) return null;
+    if (p.isZero()) return { zero: IntervalSet.all(), positive: IntervalSet.empty() };
+    let positive = p.lead.isPos() ? IntervalSet.all() : IntervalSet.empty();
+    const roots = [];
+    const factors = p.degree <= 2 ? [{ poly: p, mult: 1 }] : p.factor().factors;
+    for (const { poly, mult } of factors) {
+        if (!poly.degree) continue;
+        let values;
+        if (poly.degree === 1) values = [num(poly.coeff(0).neg().div(poly.lead))];
+        else if (poly.degree === 2) {
+            const d = poly.discriminant();
+            if (d.isNeg()) continue;
+            const center = num(poly.coeff(1).neg().div(poly.lead.mul(2)));
+            if (d.isZero()) {
+                roots.push(center);
+                continue;
+            }
+            const delta = div(sq(num(d)), num(poly.lead.mul(2)));
+            values = [simpOr(add(center, neg(delta))), simpOr(add(center, delta))];
+        } else if (poly.degree === 4) {
+            const pair = symmetricQuartic(poly);
+            if (!pair) return null;
+            roots.push(...pair.even);
+            values = pair.odd;
+        } else return null;
+        roots.push(...values);
+        if (mult % 2)
+            for (const v of values) {
+                const below = IntervalSet.below(v);
+                positive = positive.minus(below).union(below.minus(positive));
+            }
+    }
+    const zero = IntervalSet.points(roots);
+    return { zero, positive: positive.minus(zero) };
 }

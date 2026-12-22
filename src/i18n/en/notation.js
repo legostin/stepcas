@@ -19,6 +19,7 @@ export default {
         infiniteRoots: ['infinitely many roots', 'infinitely many solutions'],
         none: ['no solutions', 'no solution', 'no roots', 'none', 'empty'],
         all: ['all real numbers', 'any number', 'all reals', 'all real', 'all', 'any'],
+        domain: ['domain'],
         let: ['let'],
         and: ['and'],
         or: ['or'],

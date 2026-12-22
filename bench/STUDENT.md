@@ -2,7 +2,7 @@
 
 Run `npm run bench:student` to grade the suite. Regenerate this file with `npm run bench:student -- --write`.
 
-The suite uses 231 hand-labelled templates, eight choices of constants per template and both English and Russian input.
+The suite uses 260 hand-labelled templates, eight choices of constants per template and both English and Russian input.
 These are synthetic submissions. Translations and parameter variations share mathematical structure.
 The results measure regression coverage on these examples. They do not estimate accuracy on classroom work.
 
@@ -62,8 +62,13 @@ The results measure regression coverage on these examples. They do not estimate 
 | Nested inverse substitution | 144/144 | 144/144 | 2016/2016 | 96/96 |
 | Two successive squares | 224/224 | 224/224 | 1392/1392 | 96/96 |
 | Two radical graphs | 96/96 | 96/96 | 768/768 | 64/64 |
+| Signs before squaring | 160/160 | 160/160 | 528/528 | 80/80 |
+| Variable radical factors | 80/80 | 80/80 | 624/624 | 48/48 |
+| Compare two radicals | 96/96 | 96/96 | 272/272 | 32/32 |
+| Radical denominator | 64/64 | 64/64 | 320/320 | 48/48 |
+| Nested radical inequalities | 64/64 | 64/64 | 304/304 | 48/48 |
 | Unsupported work | 16/16 | 16/16 | 16/16 | — |
-| **Total** | 3696/3696 | 3696/3696 | 16560/16560 | 2016/2016 |
+| **Total** | 4160/4160 | 4160/4160 | 18608/18608 | 2272/2272 |
 
 - A full match requires every step, the final verdict and the first issue line to agree with the labels.
 - The final verdict includes validity and whether the solution is complete. A valid intermediate result can still need work.

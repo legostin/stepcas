@@ -9,6 +9,7 @@ import { symbolicTurn } from './turns.js';
 import { angle } from './periods.js';
 import { trigAtom } from './trigexact.js';
 import { harmonicForm } from './trigphase.js';
+import { variableSquareRoot } from './radicalorder.js';
 import { radicalSign } from './surd.js';
 import { hasVariableDenominator, isGuard, squareCondition } from './systemdomain.js';
 
@@ -25,7 +26,7 @@ function isolated(n) {
 
 // Look at the student's notation. The engine knows the set even for a completely unsolved equation.
 function explicit(row) {
-    if (row.definition || row.using) return false;
+    if (row.definition || row.using || row.domainClaim || row.caseAssumption || row.limited) return false;
     if (row.branches) return row.branches.every(explicit);
     if (row.arcs) return !!row.explicitArcs;
     if (row.restrictedArcs) return false;
@@ -87,6 +88,7 @@ function suggest(n) {
     if (n.type === 'chain') return msg('solve.student.hint.chain');
     if (n.type !== 'rel') return msg('solve.student.hint.answer');
     const eq = n.op === '=';
+    if (!eq && variableSquareRoot(n, freeVars(n)[0])) return msg('solve.student.rootOrderHint');
     if (eq && ((product(n.lhs) && numValue(n.rhs)?.isZero()) || (product(n.rhs) && numValue(n.lhs)?.isZero()))) return msg('solve.student.hint.product');
     if (nodeSome(n, (x) => x.type === 'div' && !constant(x.den))) return msg('solve.student.hint.denominator');
     if (nodeSome(n, (x) => x.type === 'fn' && x.name === 'abs')) return msg('solve.student.hint.absolute');
@@ -212,6 +214,8 @@ function trigHint(row) {
 
 export function nextHint(row, pending) {
     if (pending) return msg(row.system ? 'solve.student.hint.verifyPairs' : 'solve.student.hint.verify');
+    if (row.limited && isolated(row.node)) return msg('solve.student.intersectDomain');
+    if (row.domainClaim) return msg('solve.student.rootOrderHint');
     if (row.definition?.lhs.name === 'R') return msg('solve.trigIneq.phaseHint');
     if (row.definition?.lhs.type === 'fn') return msg('solve.trigIneq.coordinate');
     if (row.definition) return msg('solve.student.hint.rewrite', { name: texB(row.definition.lhs) });

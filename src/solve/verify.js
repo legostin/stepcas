@@ -77,6 +77,12 @@ function squared(a, b) {
     return equal(d, diff(b.lhs, b.rhs)) || equal(d, diff(b.rhs, b.lhs));
 }
 
+function squaredOrder(a, b) {
+    if (!single(a) || !single(b) || !reverse[a.op] || ![a.op, reverse[a.op]].includes(b.op)) return false;
+    const delta = diff(pow(a.lhs, 2), pow(a.rhs, 2));
+    return equal(delta, a.op === b.op ? diff(b.lhs, b.rhs) : diff(b.rhs, b.lhs));
+}
+
 function missedSign(a, kept, lost) {
     if (!equation(a) || !kept.isFinite() || !lost.isFinite() || kept.parts.length !== 1 || lost.parts.length !== 1) return false;
     const square = (n) => n.type === 'pow' && n.base.type === 'sym' && equal(n.exp, num(2));
@@ -114,6 +120,7 @@ function relations(a, b, v, required) {
     const p = { lost: show(lost, v), added: show(added, v) };
     const changes = { lost, added };
     if (!lost.isEmpty()) {
+        if (squaredOrder(a.main, b.main)) return fail('unsafe-square', msg('solve.student.lostBySquare', p), changes);
         if (single(a.main) && reverse[a.main.op] && single(b.main) && reverse[b.main.op] && b.node === b.main && !required) {
             const op = reverse[b.main.op];
             const flipped = solutions(rel(op, b.main.lhs, b.main.rhs), v)?.intersect(b.domain);
@@ -127,6 +134,10 @@ function relations(a, b, v, required) {
         return fail('lost-solutions', msg('solve.student.lost', p), changes);
     }
     if (!added.isEmpty()) {
+        if (squaredOrder(a.main, b.main)) {
+            b.pendingHint = msg('solve.student.checkOrder');
+            return { kind: 'conditional', code: 'squared', feedback: msg('solve.student.extraBySquare', p), added };
+        }
         const excluded = a.domain && added.minus(a.domain);
         if (excluded && !excluded.isEmpty()) return fail('outside-domain', msg('solve.student.outside', { excluded: show(excluded, v) }), changes);
         if (squared(a.main, b.main)) return { kind: 'conditional', code: 'squared', feedback: msg('solve.student.squared', p), added };
@@ -206,7 +217,8 @@ function compareRows(a, b, v, required) {
             if (!required || local.kind !== 'correct') return local;
             // Only the whole line can discharge the outstanding check.
         }
-        if (a.node && nodeEquals(a.node, b.node)) return pass('unchanged', msg('solve.student.unchanged'));
+        // A case header can retain the same equation while narrowing its solution set.
+        if (a.node && nodeEquals(a.node, b.node) && (!a.set || a.set.equals(b.set))) return pass('unchanged', msg('solve.student.unchanged'));
         return a.set ? relations(a, b, v, required) : expressions(a, b, v);
     } catch {
         return unknown();

@@ -678,6 +678,21 @@ exclude their zeros. Irrational numeric bounds are decimals with `approx: true`.
 `signChart = {points: [{x, tex, kind: 'zero' | 'pole', included, mult, approx}], signs: ['+', '-', …]}`
 (signs.length = points.length + 1) — what the «метод интервалов» widget draws.
 
+For radical inequalities such as `x*sqrt(x+1)>=2x`, the sign method returns
+`type: 'radical'`, `approx: false` and the original real domain in `odz.set`. The
+`radical-domain` step exposes `data.domain`. A `radical-compare` step stores the transformed
+`comparison` and its `region` in `data`. Under it, `radical-sign-case` marks a region
+with a known order using `{scope, keep}`. The steps `radical-square-positive` (including
+zero) and `radical-square-negative` record `{scope, condition, set}`. The latter reverses
+the order. A `radical-quotient` splits by the sign of the denominator. With a nonempty
+domain, `radical-union` gives the final `data.set`.
+
+This method accepts up to three distinct square roots over rational expressions, including
+nested roots. Constant radicals and absolute values count towards the limit. The polynomial
+sign test handles degrees up to 16 when the factors it finds are linear, quadratic or
+biquadratic after translation. Size and recursion limits also apply. Other methods can
+still handle some inputs outside these limits.
+
 For a repeating answer the result has `kind: 'periodic'`, `set: null` and
 `periodic: {period: Node, base: IntervalSet}`. The period T and the endpoints are in radians.
 Translate every piece of the base set on [0, T) by kT for all integers k. A connected interval
@@ -769,7 +784,7 @@ inequalities passed to `solveEquation` and vice versa, systems passed to `solveE
 trigonometric equations with unrelated arguments or other structures (cubic in sin with mixed terms,
 sin 3x + sin x + cos x = 0) and mixed algebraic–transcendental equations (they go to the
 numeric fallback), trigonometric inequalities without a certified sign chart or substitution (such as `sin(x)>pi/4`),
-radical inequalities beyond √f ≶ c and nonlinear systems with no supported exact elimination or substitution.
+radical inequalities requiring unsupported polynomial factors and nonlinear systems with no supported exact elimination or substitution.
 
 ### Checking student work
 
@@ -777,6 +792,21 @@ radical inequalities beyond √f ≶ c and nonlinear systems with no supported e
 string or an array of strings and AST nodes. The first nonblank line is the problem. Blank lines are ignored
 but count toward the one-based line numbers. Options include `v` (otherwise inferred), `lang` for parsing and
 `steps: false` to omit the display steps. Use `localize(result, lang)` to render messages.
+
+For **radical inequalities**, an optional top-level line such as `Domain: x>=0 and x!=4`
+or `ОДЗ: x>=0 и x!=4` is checked against the domain of the original problem. A match
+(`stated-domain`) allows subsequent steps to use that restriction. A mismatch
+(`wrong-domain`) reports `lost` and `added`. Each case header, such as `x<0:`, `x=0:`
+or `x>0:`, limits its indented steps to that part of the domain. Cases can nest.
+A missing part of the solution gives `missing-cases`. See the
+[worked example](../README.md#when-division-can-change-the-order).
+
+Squaring that loses solutions gives `incorrect` with code `unsafe-square`. Adding only
+extra candidates gives `conditional` with code `squared` until a later check removes
+exactly those candidates (`verified`). Under a stated domain, a line such as `x<1`
+can be correct yet have `complete: false` if it relies on that domain. Write the full
+intersection in the final answer. A proposed interval extending outside the original
+domain can trigger `outside-domain`.
 
 For a **parameter problem** use a first line such as `ax^2+2x+1=0; N=1`.
 The suffix counts distinct real roots in `x`. It also accepts `N=0`, `N=2`, `N=3`, `N=4`, `N>=1`, `N=∞`,
@@ -1388,7 +1418,10 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `param-pair-sum`, `param-pair-difference` and `param-pair-ray` use two affine
   radicands. Their nine levels include quarter circles, asymmetric endpoints,
   a reflected graph, a finite limit and a minimum on a half-line.
-- `TASK_KINDS` includes 60 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `root-ineq-sign`, `root-ineq-pair`, `root-ineq-product`, `root-ineq-fraction` and
+  `root-ineq-nested` each provide three levels of radical inequalities. They cover
+  sign changes, two roots, variable factors, poles and nested domains.
+- `TASK_KINDS` includes 65 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.

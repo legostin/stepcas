@@ -34538,5 +34538,2165 @@
   "answer": {
    "set": "(65; 70]"
   }
+ },
+ {
+  "id": "gen-root-ineq-sign-1-01",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 1,
+  "seed": 61100,
+  "op": "ineq",
+  "task": "sqrt(x + 31) > (x + 1)",
+  "answer": {
+   "set": "[-31; 5)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-1-02",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 1,
+  "seed": 61101,
+  "op": "ineq",
+  "task": "sqrt(x + 12) > (x + 6)",
+  "answer": {
+   "set": "[-12; -3)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-1-03",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 1,
+  "seed": 61102,
+  "op": "ineq",
+  "task": "sqrt(x + 27) > (x + 7)",
+  "answer": {
+   "set": "[-27; -2)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-1-04",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 1,
+  "seed": 61103,
+  "op": "ineq",
+  "task": "sqrt(x - 5) > (x - 7)",
+  "answer": {
+   "set": "[5; 9)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-1-05",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 1,
+  "seed": 61104,
+  "op": "ineq",
+  "task": "sqrt(x + 12) > (x - 8)",
+  "answer": {
+   "set": "[-12; 13)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-1-06",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 1,
+  "seed": 61105,
+  "op": "ineq",
+  "task": "sqrt(x + 15) > (x - 5)",
+  "answer": {
+   "set": "[-15; 10)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-1-07",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 1,
+  "seed": 61106,
+  "op": "ineq",
+  "task": "sqrt(x + 5) > (x - 1)",
+  "answer": {
+   "set": "[-5; 4)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-1-08",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 1,
+  "seed": 61107,
+  "op": "ineq",
+  "task": "sqrt(x + 23) > (x + 3)",
+  "answer": {
+   "set": "[-23; 2)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-1-09",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 1,
+  "seed": 61108,
+  "op": "ineq",
+  "task": "sqrt(x + 5) > (x - 7)",
+  "answer": {
+   "set": "[-5; 11)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-1-10",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 1,
+  "seed": 61109,
+  "op": "ineq",
+  "task": "sqrt(x + 19) > (x + 7)",
+  "answer": {
+   "set": "[-19; -3)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-1-11",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 1,
+  "seed": 61110,
+  "op": "ineq",
+  "task": "sqrt(x + 3) > (x + 1)",
+  "answer": {
+   "set": "[-3; 1)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-1-12",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 1,
+  "seed": 61111,
+  "op": "ineq",
+  "task": "sqrt(x + 25) > (x + 5)",
+  "answer": {
+   "set": "[-25; 0)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-2-01",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 2,
+  "seed": 61200,
+  "op": "ineq",
+  "task": "sqrt(x + 31) <= (x + 1)",
+  "answer": {
+   "set": "[5; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-2-02",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 2,
+  "seed": 61201,
+  "op": "ineq",
+  "task": "sqrt(x + 23) <= (x - 7)",
+  "answer": {
+   "set": "[13; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-2-03",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 2,
+  "seed": 61202,
+  "op": "ineq",
+  "task": "sqrt(x + 29) <= (x - 1)",
+  "answer": {
+   "set": "[7; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-2-04",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 2,
+  "seed": 61203,
+  "op": "ineq",
+  "task": "sqrt(x + 18) <= (x - 2)",
+  "answer": {
+   "set": "[7; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-2-05",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 2,
+  "seed": 61204,
+  "op": "ineq",
+  "task": "sqrt(x + 21) <= (x - 9)",
+  "answer": {
+   "set": "[15; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-2-06",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 2,
+  "seed": 61205,
+  "op": "ineq",
+  "task": "sqrt(x + 9) <= (x + 3)",
+  "answer": {
+   "set": "[0; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-2-07",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 2,
+  "seed": 61206,
+  "op": "ineq",
+  "task": "sqrt(x + 22) <= (x - 8)",
+  "answer": {
+   "set": "[14; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-2-08",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 2,
+  "seed": 61207,
+  "op": "ineq",
+  "task": "sqrt(x - 3) <= (x - 5)",
+  "answer": {
+   "set": "[7; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-2-09",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 2,
+  "seed": 61208,
+  "op": "ineq",
+  "task": "sqrt(x + 5) <= (x - 7)",
+  "answer": {
+   "set": "[11; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-2-10",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 2,
+  "seed": 61209,
+  "op": "ineq",
+  "task": "sqrt(x + 13) <= (x + 7)",
+  "answer": {
+   "set": "[-4; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-2-11",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 2,
+  "seed": 61210,
+  "op": "ineq",
+  "task": "sqrt(x + 24) <= (x + 4)",
+  "answer": {
+   "set": "[1; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-2-12",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 2,
+  "seed": 61212,
+  "op": "ineq",
+  "task": "sqrt(x + 22) <= (x + 2)",
+  "answer": {
+   "set": "[3; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-3-01",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 3,
+  "seed": 61300,
+  "op": "ineq",
+  "task": "sqrt((x - 1)^2 - 25) >= x - 2",
+  "answer": {
+   "set": "(-inf; -4] U [14; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-3-02",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 3,
+  "seed": 61301,
+  "op": "ineq",
+  "task": "sqrt((x + 9)^2 - 9) >= x + 8",
+  "answer": {
+   "set": "(-inf; -12] U [-4; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-3-03",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 3,
+  "seed": 61302,
+  "op": "ineq",
+  "task": "sqrt((x + 3)^2 - 121) >= x + 2",
+  "answer": {
+   "set": "(-inf; -14] U [58; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-3-04",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 3,
+  "seed": 61303,
+  "op": "ineq",
+  "task": "sqrt((x - 7)^2 - 121) >= x - 8",
+  "answer": {
+   "set": "(-inf; -4] U [68; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-3-05",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 3,
+  "seed": 61304,
+  "op": "ineq",
+  "task": "sqrt((x + 2)^2 - 49) >= x + 1",
+  "answer": {
+   "set": "(-inf; -9] U [23; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-3-06",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 3,
+  "seed": 61305,
+  "op": "ineq",
+  "task": "sqrt((x - 8)^2 - 25) >= x - 9",
+  "answer": {
+   "set": "(-inf; 3] U [21; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-3-07",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 3,
+  "seed": 61306,
+  "op": "ineq",
+  "task": "sqrt((x - 3)^2 - 9) >= x - 4",
+  "answer": {
+   "set": "(-inf; 0] U [8; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-3-08",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 3,
+  "seed": 61307,
+  "op": "ineq",
+  "task": "sqrt((x)^2 - 9) >= x - 1",
+  "answer": {
+   "set": "(-inf; -3] U [5; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-3-09",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 3,
+  "seed": 61308,
+  "op": "ineq",
+  "task": "sqrt((x + 9)^2 - 49) >= x + 8",
+  "answer": {
+   "set": "(-inf; -16] U [16; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-3-10",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 3,
+  "seed": 61309,
+  "op": "ineq",
+  "task": "sqrt((x - 4)^2 - 81) >= x - 5",
+  "answer": {
+   "set": "(-inf; -5] U [45; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-3-11",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 3,
+  "seed": 61310,
+  "op": "ineq",
+  "task": "sqrt((x + 5)^2 - 9) >= x + 4",
+  "answer": {
+   "set": "(-inf; -8] U [0; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-sign-3-12",
+  "source": "generated",
+  "topic": "root-ineq-sign",
+  "level": 3,
+  "seed": 61311,
+  "op": "ineq",
+  "task": "sqrt((x - 8)^2 - 81) >= x - 9",
+  "answer": {
+   "set": "(-inf; -1] U [49; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-1-01",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 1,
+  "seed": 62100,
+  "op": "ineq",
+  "task": "sqrt(x - 7) <= sqrt(-x + 23)",
+  "answer": {
+   "set": "[7; 15]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-1-02",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 1,
+  "seed": 62101,
+  "op": "ineq",
+  "task": "sqrt(x + 1) <= sqrt(-x + 7)",
+  "answer": {
+   "set": "[-1; 3]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-1-03",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 1,
+  "seed": 62102,
+  "op": "ineq",
+  "task": "sqrt(x + 3) <= sqrt(-x + 7)",
+  "answer": {
+   "set": "[-3; 2]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-1-04",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 1,
+  "seed": 62103,
+  "op": "ineq",
+  "task": "sqrt(x - 1) <= sqrt(-x + 13)",
+  "answer": {
+   "set": "[1; 7]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-1-05",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 1,
+  "seed": 62104,
+  "op": "ineq",
+  "task": "sqrt(x + 5) <= sqrt(-x + 1)",
+  "answer": {
+   "set": "[-5; -2]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-1-06",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 1,
+  "seed": 62106,
+  "op": "ineq",
+  "task": "sqrt(x + 4) <= sqrt(-x + 6)",
+  "answer": {
+   "set": "[-4; 1]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-1-07",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 1,
+  "seed": 62107,
+  "op": "ineq",
+  "task": "sqrt(x + 4) <= sqrt(-x + 12)",
+  "answer": {
+   "set": "[-4; 4]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-1-08",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 1,
+  "seed": 62108,
+  "op": "ineq",
+  "task": "sqrt(x + 9) <= sqrt(-x + 9)",
+  "answer": {
+   "set": "[-9; 0]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-1-09",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 1,
+  "seed": 62109,
+  "op": "ineq",
+  "task": "sqrt(x - 2) <= sqrt(-x + 18)",
+  "answer": {
+   "set": "[2; 10]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-1-10",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 1,
+  "seed": 62110,
+  "op": "ineq",
+  "task": "sqrt(x + 5) <= sqrt(-x + 3)",
+  "answer": {
+   "set": "[-5; -1]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-1-11",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 1,
+  "seed": 62111,
+  "op": "ineq",
+  "task": "sqrt(x - 8) <= sqrt(-x + 26)",
+  "answer": {
+   "set": "[8; 17]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-1-12",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 1,
+  "seed": 62112,
+  "op": "ineq",
+  "task": "sqrt(x - 4) <= sqrt(-x + 20)",
+  "answer": {
+   "set": "[4; 12]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-2-01",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 2,
+  "seed": 62200,
+  "op": "ineq",
+  "task": "sqrt(x + 7) + sqrt(-x + 22) >= 7",
+  "answer": {
+   "set": "[-3; 18]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-2-02",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 2,
+  "seed": 62201,
+  "op": "ineq",
+  "task": "sqrt(x - 6) + sqrt(-x + 19) >= 5",
+  "answer": {
+   "set": "[10; 15]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-2-03",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 2,
+  "seed": 62202,
+  "op": "ineq",
+  "task": "sqrt(x + 8) + sqrt(-x + 26) >= 8",
+  "answer": {
+   "set": "[1; 17]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-2-04",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 2,
+  "seed": 62203,
+  "op": "ineq",
+  "task": "sqrt(x + 3) + sqrt(-x + 26) >= 7",
+  "answer": {
+   "set": "[1; 22]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-2-05",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 2,
+  "seed": 62204,
+  "op": "ineq",
+  "task": "sqrt(x - 7) + sqrt(-x + 36) >= 7",
+  "answer": {
+   "set": "[11; 32]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-2-06",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 2,
+  "seed": 62205,
+  "op": "ineq",
+  "task": "sqrt(x - 3) + sqrt(-x + 139) >= 16",
+  "answer": {
+   "set": "[39; 103]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-2-07",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 2,
+  "seed": 62206,
+  "op": "ineq",
+  "task": "sqrt(x + 5) + sqrt(-x + 112) >= 15",
+  "answer": {
+   "set": "[31; 76]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-2-08",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 2,
+  "seed": 62207,
+  "op": "ineq",
+  "task": "sqrt(x - 8) + sqrt(-x + 144) >= 16",
+  "answer": {
+   "set": "[44; 108]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-2-09",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 2,
+  "seed": 62208,
+  "op": "ineq",
+  "task": "sqrt(x + 6) + sqrt(-x + 14) >= 6",
+  "answer": {
+   "set": "[-2; 10]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-2-10",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 2,
+  "seed": 62209,
+  "op": "ineq",
+  "task": "sqrt(x - 1) + sqrt(-x + 59) >= 10",
+  "answer": {
+   "set": "[10; 50]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-2-11",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 2,
+  "seed": 62210,
+  "op": "ineq",
+  "task": "sqrt(x + 2) + sqrt(-x + 11) >= 5",
+  "answer": {
+   "set": "[2; 7]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-2-12",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 2,
+  "seed": 62211,
+  "op": "ineq",
+  "task": "sqrt(x + 3) + sqrt(-x + 38) >= 9",
+  "answer": {
+   "set": "[13; 22]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-3-01",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 3,
+  "seed": 62300,
+  "op": "ineq",
+  "task": "sqrt(x - 4) - sqrt(-x + 121) < -3",
+  "answer": {
+   "set": "[4; 40)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-3-02",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 3,
+  "seed": 62301,
+  "op": "ineq",
+  "task": "sqrt(x + 8) - sqrt(-x + 109) < -3",
+  "answer": {
+   "set": "[-8; 28)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-3-03",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 3,
+  "seed": 62302,
+  "op": "ineq",
+  "task": "sqrt(x + 6) - sqrt(-x + 35) < -1",
+  "answer": {
+   "set": "[-6; 10)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-3-04",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 3,
+  "seed": 62303,
+  "op": "ineq",
+  "task": "sqrt(x + 1) - sqrt(-x + 24) < -1",
+  "answer": {
+   "set": "[-1; 8)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-3-05",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 3,
+  "seed": 62304,
+  "op": "ineq",
+  "task": "sqrt(x - 1) - sqrt(-x + 26) < -1",
+  "answer": {
+   "set": "[1; 10)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-3-06",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 3,
+  "seed": 62305,
+  "op": "ineq",
+  "task": "sqrt(x - 4) - sqrt(-x + 93) < -3",
+  "answer": {
+   "set": "[4; 29)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-3-07",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 3,
+  "seed": 62306,
+  "op": "ineq",
+  "task": "sqrt(x - 3) - sqrt(-x + 77) < -2",
+  "answer": {
+   "set": "[3; 28)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-3-08",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 3,
+  "seed": 62307,
+  "op": "ineq",
+  "task": "sqrt(x - 8) - sqrt(-x + 125) < -3",
+  "answer": {
+   "set": "[8; 44)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-3-09",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 3,
+  "seed": 62308,
+  "op": "ineq",
+  "task": "sqrt(x - 3) - sqrt(-x + 44) < -1",
+  "answer": {
+   "set": "[3; 19)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-3-10",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 3,
+  "seed": 62309,
+  "op": "ineq",
+  "task": "sqrt(x + 4) - sqrt(-x + 25) < -3",
+  "answer": {
+   "set": "[-4; 0)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-3-11",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 3,
+  "seed": 62310,
+  "op": "ineq",
+  "task": "sqrt(x + 9) - sqrt(-x + 36) < -3",
+  "answer": {
+   "set": "[-9; 0)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-pair-3-12",
+  "source": "generated",
+  "topic": "root-ineq-pair",
+  "level": 3,
+  "seed": 62311,
+  "op": "ineq",
+  "task": "sqrt(x - 8) - sqrt(-x + 42) < -2",
+  "answer": {
+   "set": "[8; 17)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-1-01",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 1,
+  "seed": 63100,
+  "op": "ineq",
+  "task": "(x + 1) sqrt(x + 10) >= 0",
+  "answer": {
+   "set": "{-10} U [-1; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-1-02",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 1,
+  "seed": 63101,
+  "op": "ineq",
+  "task": "(x + 3) sqrt(x + 8) >= 0",
+  "answer": {
+   "set": "{-8} U [-3; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-1-03",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 1,
+  "seed": 63102,
+  "op": "ineq",
+  "task": "(x - 7) sqrt(x - 2) >= 0",
+  "answer": {
+   "set": "{2} U [7; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-1-04",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 1,
+  "seed": 63103,
+  "op": "ineq",
+  "task": "(x - 8) sqrt(x - 4) >= 0",
+  "answer": {
+   "set": "{4} U [8; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-1-05",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 1,
+  "seed": 63104,
+  "op": "ineq",
+  "task": "(x - 5) sqrt(x) >= 0",
+  "answer": {
+   "set": "{0} U [5; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-1-06",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 1,
+  "seed": 63105,
+  "op": "ineq",
+  "task": "(x - 5) sqrt(x - 1) >= 0",
+  "answer": {
+   "set": "{1} U [5; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-1-07",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 1,
+  "seed": 63106,
+  "op": "ineq",
+  "task": "(x - 5) sqrt(x + 2) >= 0",
+  "answer": {
+   "set": "{-2} U [5; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-1-08",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 1,
+  "seed": 63107,
+  "op": "ineq",
+  "task": "(x + 9) sqrt(x + 16) >= 0",
+  "answer": {
+   "set": "{-16} U [-9; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-1-09",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 1,
+  "seed": 63108,
+  "op": "ineq",
+  "task": "(x + 1) sqrt(x + 9) >= 0",
+  "answer": {
+   "set": "{-9} U [-1; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-1-10",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 1,
+  "seed": 63109,
+  "op": "ineq",
+  "task": "(x + 9) sqrt(x + 15) >= 0",
+  "answer": {
+   "set": "{-15} U [-9; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-1-11",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 1,
+  "seed": 63110,
+  "op": "ineq",
+  "task": "(x + 6) sqrt(x + 16) >= 0",
+  "answer": {
+   "set": "{-16} U [-6; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-1-12",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 1,
+  "seed": 63111,
+  "op": "ineq",
+  "task": "(x + 2) sqrt(x + 8) >= 0",
+  "answer": {
+   "set": "{-8} U [-2; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-2-01",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 2,
+  "seed": 63200,
+  "op": "ineq",
+  "task": "(x + 2) sqrt(x + 9) >= 3(x + 2)",
+  "answer": {
+   "set": "[-9; -2] U [0; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-2-02",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 2,
+  "seed": 63201,
+  "op": "ineq",
+  "task": "(x + 6) sqrt(x + 7) >= 3(x + 6)",
+  "answer": {
+   "set": "[-7; -6] U [2; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-2-03",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 2,
+  "seed": 63202,
+  "op": "ineq",
+  "task": "(x + 7) sqrt(x + 13) >= 3(x + 7)",
+  "answer": {
+   "set": "[-13; -7] U [-4; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-2-04",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 2,
+  "seed": 63203,
+  "op": "ineq",
+  "task": "(x + 5) sqrt(x + 16) >= 4(x + 5)",
+  "answer": {
+   "set": "[-16; -5] U [0; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-2-05",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 2,
+  "seed": 63204,
+  "op": "ineq",
+  "task": "(x + 9) sqrt(x + 10) >= 6(x + 9)",
+  "answer": {
+   "set": "[-10; -9] U [26; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-2-06",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 2,
+  "seed": 63205,
+  "op": "ineq",
+  "task": "(x - 7) sqrt(x + 3) >= 4(x - 7)",
+  "answer": {
+   "set": "[-3; 7] U [13; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-2-07",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 2,
+  "seed": 63206,
+  "op": "ineq",
+  "task": "(x - 5) sqrt(x + 29) >= 6(x - 5)",
+  "answer": {
+   "set": "[-29; 5] U [7; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-2-08",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 2,
+  "seed": 63207,
+  "op": "ineq",
+  "task": "(x - 7) sqrt(x + 8) >= 4(x - 7)",
+  "answer": {
+   "set": "[-8; 7] U [8; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-2-09",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 2,
+  "seed": 63208,
+  "op": "ineq",
+  "task": "(x + 9) sqrt(x + 21) >= 5(x + 9)",
+  "answer": {
+   "set": "[-21; -9] U [4; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-2-10",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 2,
+  "seed": 63209,
+  "op": "ineq",
+  "task": "(x + 7) sqrt(x + 9) >= 3(x + 7)",
+  "answer": {
+   "set": "[-9; -7] U [0; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-2-11",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 2,
+  "seed": 63210,
+  "op": "ineq",
+  "task": "(x + 2) sqrt(x + 5) >= 2(x + 2)",
+  "answer": {
+   "set": "[-5; -2] U [-1; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-2-12",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 2,
+  "seed": 63211,
+  "op": "ineq",
+  "task": "(x - 1) sqrt(x + 2) >= 2(x - 1)",
+  "answer": {
+   "set": "[-2; 1] U [2; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-3-01",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 3,
+  "seed": 63300,
+  "op": "ineq",
+  "task": "(x - 4) sqrt(x + 32) < 5(x - 4)",
+  "answer": {
+   "set": "(-7; 4)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-3-02",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 3,
+  "seed": 63301,
+  "op": "ineq",
+  "task": "(x - 6) sqrt(x + 19) < 4(x - 6)",
+  "answer": {
+   "set": "(-3; 6)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-3-03",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 3,
+  "seed": 63302,
+  "op": "ineq",
+  "task": "(x + 6) sqrt(x + 12) < 2(x + 6)",
+  "answer": {
+   "set": "(-8; -6)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-3-04",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 3,
+  "seed": 63303,
+  "op": "ineq",
+  "task": "(x - 4) sqrt(x + 41) < 5(x - 4)",
+  "answer": {
+   "set": "(-16; 4)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-3-05",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 3,
+  "seed": 63304,
+  "op": "ineq",
+  "task": "(x + 7) sqrt(x + 19) < 3(x + 7)",
+  "answer": {
+   "set": "(-10; -7)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-3-06",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 3,
+  "seed": 63305,
+  "op": "ineq",
+  "task": "(x - 7) sqrt(x) < 2(x - 7)",
+  "answer": {
+   "set": "(4; 7)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-3-07",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 3,
+  "seed": 63306,
+  "op": "ineq",
+  "task": "(x - 9) sqrt(x + 27) < 5(x - 9)",
+  "answer": {
+   "set": "(-2; 9)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-3-08",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 3,
+  "seed": 63307,
+  "op": "ineq",
+  "task": "(x + 4) sqrt(x + 19) < 3(x + 4)",
+  "answer": {
+   "set": "(-10; -4)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-3-09",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 3,
+  "seed": 63308,
+  "op": "ineq",
+  "task": "(x + 6) sqrt(x + 25) < 4(x + 6)",
+  "answer": {
+   "set": "(-9; -6)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-3-10",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 3,
+  "seed": 63309,
+  "op": "ineq",
+  "task": "(x - 1) sqrt(x + 65) < 6(x - 1)",
+  "answer": {
+   "set": "(-29; 1)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-3-11",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 3,
+  "seed": 63310,
+  "op": "ineq",
+  "task": "(x - 1) sqrt(x + 60) < 6(x - 1)",
+  "answer": {
+   "set": "(-24; 1)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-product-3-12",
+  "source": "generated",
+  "topic": "root-ineq-product",
+  "level": 3,
+  "seed": 63311,
+  "op": "ineq",
+  "task": "(x - 5) sqrt(x + 61) < 6(x - 5)",
+  "answer": {
+   "set": "(-25; 5)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-1-01",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 1,
+  "seed": 64100,
+  "op": "ineq",
+  "task": "5 / sqrt(x - 9) <= 1",
+  "answer": {
+   "set": "[34; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-1-02",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 1,
+  "seed": 64101,
+  "op": "ineq",
+  "task": "2 / sqrt(x + 6) <= 1",
+  "answer": {
+   "set": "[-2; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-1-03",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 1,
+  "seed": 64102,
+  "op": "ineq",
+  "task": "2 / sqrt(x - 8) <= 1",
+  "answer": {
+   "set": "[12; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-1-04",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 1,
+  "seed": 64103,
+  "op": "ineq",
+  "task": "5 / sqrt(x - 7) <= 1",
+  "answer": {
+   "set": "[32; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-1-05",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 1,
+  "seed": 64104,
+  "op": "ineq",
+  "task": "4 / sqrt(x - 3) <= 1",
+  "answer": {
+   "set": "[19; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-1-06",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 1,
+  "seed": 64106,
+  "op": "ineq",
+  "task": "2 / sqrt(x + 2) <= 1",
+  "answer": {
+   "set": "[2; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-1-07",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 1,
+  "seed": 64107,
+  "op": "ineq",
+  "task": "4 / sqrt(x + 3) <= 1",
+  "answer": {
+   "set": "[13; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-1-08",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 1,
+  "seed": 64108,
+  "op": "ineq",
+  "task": "5 / sqrt(x - 3) <= 1",
+  "answer": {
+   "set": "[28; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-1-09",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 1,
+  "seed": 64109,
+  "op": "ineq",
+  "task": "4 / sqrt(x - 5) <= 1",
+  "answer": {
+   "set": "[21; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-1-10",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 1,
+  "seed": 64110,
+  "op": "ineq",
+  "task": "3 / sqrt(x - 7) <= 1",
+  "answer": {
+   "set": "[16; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-1-11",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 1,
+  "seed": 64111,
+  "op": "ineq",
+  "task": "4 / sqrt(x + 6) <= 1",
+  "answer": {
+   "set": "[10; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-1-12",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 1,
+  "seed": 64112,
+  "op": "ineq",
+  "task": "6 / sqrt(x + 7) <= 1",
+  "answer": {
+   "set": "[29; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-2-01",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 2,
+  "seed": 64200,
+  "op": "ineq",
+  "task": "(sqrt(x + 3) - 6) / (sqrt(x + 3) - 8) <= 0",
+  "answer": {
+   "set": "[33; 61)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-2-02",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 2,
+  "seed": 64201,
+  "op": "ineq",
+  "task": "(sqrt(x - 8) - 4) / (sqrt(x - 8) - 6) <= 0",
+  "answer": {
+   "set": "[24; 44)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-2-03",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 2,
+  "seed": 64202,
+  "op": "ineq",
+  "task": "(sqrt(x + 3) - 3) / (sqrt(x + 3) - 6) <= 0",
+  "answer": {
+   "set": "[6; 33)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-2-04",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 2,
+  "seed": 64203,
+  "op": "ineq",
+  "task": "(sqrt(x + 1) - 2) / (sqrt(x + 1) - 6) <= 0",
+  "answer": {
+   "set": "[3; 35)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-2-05",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 2,
+  "seed": 64204,
+  "op": "ineq",
+  "task": "(sqrt(x + 1) - 3) / (sqrt(x + 1) - 6) <= 0",
+  "answer": {
+   "set": "[8; 35)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-2-06",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 2,
+  "seed": 64205,
+  "op": "ineq",
+  "task": "(sqrt(x + 3) - 6) / (sqrt(x + 3) - 7) <= 0",
+  "answer": {
+   "set": "[33; 46)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-2-07",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 2,
+  "seed": 64206,
+  "op": "ineq",
+  "task": "(sqrt(x + 6) - 2) / (sqrt(x + 6) - 4) <= 0",
+  "answer": {
+   "set": "[-2; 10)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-2-08",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 2,
+  "seed": 64207,
+  "op": "ineq",
+  "task": "(sqrt(x - 1) - 3) / (sqrt(x - 1) - 7) <= 0",
+  "answer": {
+   "set": "[10; 50)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-2-09",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 2,
+  "seed": 64208,
+  "op": "ineq",
+  "task": "(sqrt(x - 4) - 5) / (sqrt(x - 4) - 7) <= 0",
+  "answer": {
+   "set": "[29; 53)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-2-10",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 2,
+  "seed": 64209,
+  "op": "ineq",
+  "task": "(sqrt(x + 7) - 2) / (sqrt(x + 7) - 4) <= 0",
+  "answer": {
+   "set": "[-3; 9)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-2-11",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 2,
+  "seed": 64210,
+  "op": "ineq",
+  "task": "(sqrt(x + 6) - 3) / (sqrt(x + 6) - 7) <= 0",
+  "answer": {
+   "set": "[3; 43)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-2-12",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 2,
+  "seed": 64211,
+  "op": "ineq",
+  "task": "(sqrt(x - 8) - 3) / (sqrt(x - 8) - 5) <= 0",
+  "answer": {
+   "set": "[17; 33)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-3-01",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 3,
+  "seed": 64300,
+  "op": "ineq",
+  "task": "4 sqrt(x - 2) / (x - 14) >= 1",
+  "answer": {
+   "set": "(14; 38]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-3-02",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 3,
+  "seed": 64301,
+  "op": "ineq",
+  "task": "1 sqrt(x + 5) / (x - 37) >= 1",
+  "answer": {
+   "set": "(37; 44]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-3-03",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 3,
+  "seed": 64302,
+  "op": "ineq",
+  "task": "4 sqrt(x - 9) / (x - 30) >= 1",
+  "answer": {
+   "set": "(30; 58]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-3-04",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 3,
+  "seed": 64303,
+  "op": "ineq",
+  "task": "3 sqrt(x - 5) / (x - 23) >= 1",
+  "answer": {
+   "set": "(23; 41]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-3-05",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 3,
+  "seed": 64304,
+  "op": "ineq",
+  "task": "4 sqrt(x + 4) / (x - 41) >= 1",
+  "answer": {
+   "set": "(41; 77]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-3-06",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 3,
+  "seed": 64305,
+  "op": "ineq",
+  "task": "3 sqrt(x) / (x - 54) >= 1",
+  "answer": {
+   "set": "(54; 81]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-3-07",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 3,
+  "seed": 64306,
+  "op": "ineq",
+  "task": "2 sqrt(x + 9) / (x - 39) >= 1",
+  "answer": {
+   "set": "(39; 55]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-3-08",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 3,
+  "seed": 64307,
+  "op": "ineq",
+  "task": "2 sqrt(x - 5) / (x - 13) >= 1",
+  "answer": {
+   "set": "(13; 21]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-3-09",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 3,
+  "seed": 64308,
+  "op": "ineq",
+  "task": "2 sqrt(x + 8) / (x - 7) >= 1",
+  "answer": {
+   "set": "(7; 17]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-3-10",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 3,
+  "seed": 64309,
+  "op": "ineq",
+  "task": "1 sqrt(x - 8) / (x - 28) >= 1",
+  "answer": {
+   "set": "(28; 33]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-3-11",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 3,
+  "seed": 64310,
+  "op": "ineq",
+  "task": "4 sqrt(x - 7) / (x - 52) >= 1",
+  "answer": {
+   "set": "(52; 88]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-fraction-3-12",
+  "source": "generated",
+  "topic": "root-ineq-fraction",
+  "level": 3,
+  "seed": 64311,
+  "op": "ineq",
+  "task": "4 sqrt(x + 7) / (x - 5) >= 1",
+  "answer": {
+   "set": "(5; 29]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-1-01",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 1,
+  "seed": 65100,
+  "op": "ineq",
+  "task": "sqrt(sqrt(x - 6) + 4) <= 8",
+  "answer": {
+   "set": "[6; 3606]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-1-02",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 1,
+  "seed": 65101,
+  "op": "ineq",
+  "task": "sqrt(sqrt(x - 6) + 5) <= 7",
+  "answer": {
+   "set": "[6; 1942]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-1-03",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 1,
+  "seed": 65102,
+  "op": "ineq",
+  "task": "sqrt(sqrt(x + 1) + 3) <= 7",
+  "answer": {
+   "set": "[-1; 2115]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-1-04",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 1,
+  "seed": 65103,
+  "op": "ineq",
+  "task": "sqrt(sqrt(x - 3) + 3) <= 7",
+  "answer": {
+   "set": "[3; 2119]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-1-05",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 1,
+  "seed": 65104,
+  "op": "ineq",
+  "task": "sqrt(sqrt(x - 3) + 3) <= 6",
+  "answer": {
+   "set": "[3; 1092]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-1-06",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 1,
+  "seed": 65105,
+  "op": "ineq",
+  "task": "sqrt(sqrt(x - 7) + 3) <= 6",
+  "answer": {
+   "set": "[7; 1096]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-1-07",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 1,
+  "seed": 65106,
+  "op": "ineq",
+  "task": "sqrt(sqrt(x - 7) + 6) <= 8",
+  "answer": {
+   "set": "[7; 3371]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-1-08",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 1,
+  "seed": 65107,
+  "op": "ineq",
+  "task": "sqrt(sqrt(x - 8) + 5) <= 9",
+  "answer": {
+   "set": "[8; 5784]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-1-09",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 1,
+  "seed": 65108,
+  "op": "ineq",
+  "task": "sqrt(sqrt(x - 1) + 4) <= 5",
+  "answer": {
+   "set": "[1; 442]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-1-10",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 1,
+  "seed": 65109,
+  "op": "ineq",
+  "task": "sqrt(sqrt(x + 1) + 3) <= 5",
+  "answer": {
+   "set": "[-1; 483]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-1-11",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 1,
+  "seed": 65110,
+  "op": "ineq",
+  "task": "sqrt(sqrt(x + 7) + 2) <= 5",
+  "answer": {
+   "set": "[-7; 522]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-1-12",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 1,
+  "seed": 65111,
+  "op": "ineq",
+  "task": "sqrt(sqrt(x - 4) + 3) <= 7",
+  "answer": {
+   "set": "[4; 2120]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-2-01",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 2,
+  "seed": 65200,
+  "op": "ineq",
+  "task": "sqrt((x) - 6sqrt(x)) <= sqrt(7)",
+  "answer": {
+   "set": "{0} U [36; 49]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-2-02",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 2,
+  "seed": 65201,
+  "op": "ineq",
+  "task": "sqrt((x - 6) - 4sqrt(x - 6)) <= sqrt(32)",
+  "answer": {
+   "set": "{6} U [22; 70]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-2-03",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 2,
+  "seed": 65202,
+  "op": "ineq",
+  "task": "sqrt((x + 7) - 4sqrt(x + 7)) <= sqrt(5)",
+  "answer": {
+   "set": "{-7} U [9; 18]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-2-04",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 2,
+  "seed": 65203,
+  "op": "ineq",
+  "task": "sqrt((x + 8) - 12sqrt(x + 8)) <= sqrt(64)",
+  "answer": {
+   "set": "{-8} U [136; 248]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-2-05",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 2,
+  "seed": 65204,
+  "op": "ineq",
+  "task": "sqrt((x + 5) - 8sqrt(x + 5)) <= sqrt(20)",
+  "answer": {
+   "set": "{-5} U [59; 95]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-2-06",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 2,
+  "seed": 65205,
+  "op": "ineq",
+  "task": "sqrt((x - 4) - 4sqrt(x - 4)) <= sqrt(21)",
+  "answer": {
+   "set": "{4} U [20; 53]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-2-07",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 2,
+  "seed": 65206,
+  "op": "ineq",
+  "task": "sqrt((x - 2) - 4sqrt(x - 2)) <= sqrt(32)",
+  "answer": {
+   "set": "{2} U [18; 66]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-2-08",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 2,
+  "seed": 65207,
+  "op": "ineq",
+  "task": "sqrt((x + 5) - 12sqrt(x + 5)) <= sqrt(64)",
+  "answer": {
+   "set": "{-5} U [139; 251]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-2-09",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 2,
+  "seed": 65208,
+  "op": "ineq",
+  "task": "sqrt((x + 1) - 6sqrt(x + 1)) <= sqrt(40)",
+  "answer": {
+   "set": "{-1} U [35; 99]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-2-10",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 2,
+  "seed": 65209,
+  "op": "ineq",
+  "task": "sqrt((x) - 6sqrt(x)) <= sqrt(40)",
+  "answer": {
+   "set": "{0} U [36; 100]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-2-11",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 2,
+  "seed": 65210,
+  "op": "ineq",
+  "task": "sqrt((x - 4) - 6sqrt(x - 4)) <= sqrt(7)",
+  "answer": {
+   "set": "{4} U [40; 53]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-2-12",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 2,
+  "seed": 65211,
+  "op": "ineq",
+  "task": "sqrt((x + 2) - 10sqrt(x + 2)) <= sqrt(56)",
+  "answer": {
+   "set": "{-2} U [98; 194]"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-3-01",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 3,
+  "seed": 65300,
+  "op": "ineq",
+  "task": "sqrt((x - 3) - 12sqrt(x - 3) + 36) > 2",
+  "answer": {
+   "set": "[3; 19) U (67; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-3-02",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 3,
+  "seed": 65301,
+  "op": "ineq",
+  "task": "sqrt((x + 2) - 12sqrt(x + 2) + 36) > 4",
+  "answer": {
+   "set": "[-2; 2) U (98; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-3-03",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 3,
+  "seed": 65302,
+  "op": "ineq",
+  "task": "sqrt((x + 3) - 6sqrt(x + 3) + 9) > 2",
+  "answer": {
+   "set": "[-3; -2) U (22; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-3-04",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 3,
+  "seed": 65303,
+  "op": "ineq",
+  "task": "sqrt((x - 4) - 10sqrt(x - 4) + 25) > 3",
+  "answer": {
+   "set": "[4; 8) U (68; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-3-05",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 3,
+  "seed": 65304,
+  "op": "ineq",
+  "task": "sqrt((x + 9) - 14sqrt(x + 9) + 49) > 4",
+  "answer": {
+   "set": "[-9; 0) U (112; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-3-06",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 3,
+  "seed": 65305,
+  "op": "ineq",
+  "task": "sqrt((x - 6) - 16sqrt(x - 6) + 64) > 4",
+  "answer": {
+   "set": "[6; 22) U (150; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-3-07",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 3,
+  "seed": 65306,
+  "op": "ineq",
+  "task": "sqrt((x - 2) - 18sqrt(x - 2) + 81) > 6",
+  "answer": {
+   "set": "[2; 11) U (227; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-3-08",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 3,
+  "seed": 65307,
+  "op": "ineq",
+  "task": "sqrt((x + 5) - 12sqrt(x + 5) + 36) > 5",
+  "answer": {
+   "set": "[-5; -4) U (116; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-3-09",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 3,
+  "seed": 65308,
+  "op": "ineq",
+  "task": "sqrt((x - 5) - 12sqrt(x - 5) + 36) > 2",
+  "answer": {
+   "set": "[5; 21) U (69; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-3-10",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 3,
+  "seed": 65309,
+  "op": "ineq",
+  "task": "sqrt((x) - 10sqrt(x) + 25) > 2",
+  "answer": {
+   "set": "[0; 9) U (49; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-3-11",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 3,
+  "seed": 65310,
+  "op": "ineq",
+  "task": "sqrt((x + 2) - 12sqrt(x + 2) + 36) > 5",
+  "answer": {
+   "set": "[-2; -1) U (119; +inf)"
+  }
+ },
+ {
+  "id": "gen-root-ineq-nested-3-12",
+  "source": "generated",
+  "topic": "root-ineq-nested",
+  "level": 3,
+  "seed": 65311,
+  "op": "ineq",
+  "task": "sqrt((x - 9) - 12sqrt(x - 9) + 36) > 4",
+  "answer": {
+   "set": "[9; 13) U (109; +inf)"
+  }
  }
 ]

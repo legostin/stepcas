@@ -498,6 +498,53 @@ function radicalParameter(g, level, kind) {
     return task(left, y + ' + ' + u, 0, setText([iv(null, c - r), iv(c, c + r, true)]));
 }
 
+// Generate boundaries directly. Write u=x-h and t=sqrt(u), t>=0.
+function rootInequality(g, level, kind) {
+    const h = g.int(-9, 9),
+        p = g.int(2, 6),
+        r = p + g.int(1, 4);
+    const u = '(' + lin(h) + ')',
+        root = 'sqrt' + u;
+    const task = (expression, ...parts) => ({ op: 'ineq', task: expression, answer: { set: setText(parts) }, prompt: msg('generate.tasks.solve_inequality') });
+    if (kind === 'sign') {
+        // u²-u-p(p-1) has one nonnegative root, p.
+        const c = p * (p - 1),
+            lhs = 'sqrt(' + lin(h - c) + ')';
+        if (level === 1) return task(lhs + ' > ' + u, iv(h - c, h + p, true));
+        if (level === 2) return task(lhs + ' <= ' + u, iv(h + p, null, true));
+        const radius = 2 * p - 1;
+        return task('sqrt(' + u + '^2 - ' + radius ** 2 + ') >= ' + lin(h + 1), iv(null, h - radius, false, true), iv(h + (radius ** 2 + 1) / 2, null, true));
+    }
+    if (kind === 'pair') {
+        const right = (d) => 'sqrt(' + poly([-1, h + d]) + ')';
+        if (level === 1) return task(root + ' <= ' + right(2 * r), iv(h, h + r, true, true));
+        // The circle meets the sum line at (p,r) and (r,p).
+        // The difference is strictly increasing on the whole arc.
+        const other = right(p * p + r * r);
+        if (level === 2) return task(root + ' + ' + other + ' >= ' + (p + r), iv(h + p * p, h + r * r, true, true));
+        return task(root + ' - ' + other + ' < ' + (p - r), iv(h, h + p * p, true));
+    }
+    if (kind === 'product') {
+        const d = g.int(1, p * p - 1),
+            c = level === 1 ? r : level === 2 ? p * p - d : p * p + d;
+        const lhs = u + ' sqrt(' + lin(h - c) + ')';
+        if (level === 1) return task(lhs + ' >= 0', '{' + (h - c) + '}', iv(h, null, true));
+        if (level === 2) return task(lhs + ' >= ' + p + u, iv(h - c, h, true, true), iv(h + d, null, true));
+        return task(lhs + ' < ' + p + u, iv(h - d, h));
+    }
+    if (kind === 'fraction') {
+        if (level === 1) return task(p + ' / ' + root + ' <= 1', iv(h + p * p, null, true));
+        if (level === 2) return task('(' + root + ' - ' + p + ') / (' + root + ' - ' + r + ') <= 0', iv(h + p * p, h + r * r, true));
+        // Beyond the pole the condition becomes (t-r)(t+p)<=0.
+        return task(r - p + ' ' + root + ' / (' + lin(h + p * r) + ') >= 1', iv(h + p * r, h + r * r, false, true));
+    }
+    if (level === 1) return task('sqrt(' + root + ' + ' + p + ') <= ' + r, iv(h, h + (r * r - p) ** 2, true, true));
+    // t(t-2p)>=0 leaves the isolated point t=0 as well as t>=2p.
+    if (level === 2)
+        return task('sqrt(' + u + ' - ' + 2 * p + root + ') <= sqrt(' + (r * r - p * p) + ')', '{' + h + '}', iv(h + 4 * p * p, h + (p + r) ** 2, true, true));
+    return task('sqrt(' + u + ' - ' + 2 * r + root + ' + ' + r * r + ') > ' + p, iv(h, h + (r - p) ** 2, true), iv(h + (r + p) ** 2, null));
+}
+
 const GEN = {
     'linear-eq'(g, level) {
         const r = level >= 3 ? q(g.nz(-9, 9)).div(q(g.pick([2, 3, 4, 5]))) : q(g.int(-9, 9));
@@ -1522,6 +1569,11 @@ const GEN = {
     'param-pair-sum': (g, level) => radicalParameter(g, level, 'pair-sum'),
     'param-pair-difference': (g, level) => radicalParameter(g, level, 'pair-difference'),
     'param-pair-ray': (g, level) => radicalParameter(g, level, 'pair-ray'),
+    'root-ineq-sign': (g, level) => rootInequality(g, level, 'sign'),
+    'root-ineq-pair': (g, level) => rootInequality(g, level, 'pair'),
+    'root-ineq-product': (g, level) => rootInequality(g, level, 'product'),
+    'root-ineq-fraction': (g, level) => rootInequality(g, level, 'fraction'),
+    'root-ineq-nested': (g, level) => rootInequality(g, level, 'nested'),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

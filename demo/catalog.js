@@ -54,6 +54,8 @@ function indexEntry(mode, example, index) {
     const names = [mode.label, tabsRu[mode.id], tag, exampleName(mode.id, example, 'ru'), ...options, ...options.map((k) => labelsRu[k])];
     const formula = math(normal(mode.id === 'system' ? f.q.replaceAll('\n', ';') : f.q));
     if (mode.id === 'check' && /\n\s*(?:let\s+)?[a-w]\s*=[^\n]*[xy]/i.test(f.q)) names.push('substitution change of variable замена переменной пусть let');
+    if ((mode.id === 'inequality' || mode.id === 'check') && /[<>≤≥]/.test(f.q.split('\n')[0]) && f.q.split('\n')[0].includes('sqrt'))
+        names.push('radical inequality squaring domain sign case split иррациональное неравенство корень одз возведение в квадрат знаки случаи');
     if (formula.includes('sqrt')) names.push('root roots radical корень корни корня квадратный');
     if (/sqrt\([^)]*a(?![a-wyz])/.test(formula.split(';')[0]) && (mode.id === 'parameter' || (mode.id === 'check' && formula.includes(';n'))))
         names.push('parameter inside square root under the radical параметр под корнем подкоренное выражение');

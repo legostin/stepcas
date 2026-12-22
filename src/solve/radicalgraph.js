@@ -6,7 +6,7 @@ import { numDen } from '../core/fractions.js';
 import { Poly } from '../core/poly.js';
 import { N0, expd, simpOr, sq } from './common.js';
 import { IntervalSet } from './intervals.js';
-import { polynomialSigns } from './paramroots.js';
+import { polynomialSigns } from './signs.js';
 import { rootPairForm, rootPairIdentity } from './rootpair.js';
 import { radicalSign } from './surd.js';
 

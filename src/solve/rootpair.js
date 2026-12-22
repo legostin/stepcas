@@ -6,7 +6,7 @@ import { numDen } from '../core/fractions.js';
 import { Poly } from '../core/poly.js';
 import { N0, expd, simpOr, sq } from './common.js';
 import { IntervalSet } from './intervals.js';
-import { polynomialSigns } from './paramroots.js';
+import { polynomialSigns } from './signs.js';
 
 // On the open domain multiply by the positive 2 sqrt(R S).
 // A sqrt(S) + B sqrt(R) has the common sign if A and B agree.

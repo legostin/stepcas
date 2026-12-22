@@ -237,6 +237,7 @@ function submissions(a, lang) {
     radicalParameterSubmissions(a, lang, or, add);
     innerParameterSubmissions(a, or, add);
     rootPairSubmissions(a, or, add);
+    radicalOrderSubmissions(a, lang, or, and, add);
     add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=pi/4', kind: 'unsupported' });
     return tasks;
 }
@@ -574,6 +575,87 @@ function rootPairSubmissions(k, or, add) {
     const chain = [pass('-' + once), pass('a^2<=' + w), pass(twice), pass('-' + k + '<=a<=' + k)];
     add(graph, 'finished', diff, domain, guard, ...chain);
     add(graph, 'incorrect', diff, domain, wrong('a(2x-' + w + ')<=0'), ...chain.slice(-1));
+}
+
+function radicalOrderSubmissions(k, lang, or, and, add) {
+    const domain = lang === 'ru' ? 'ОДЗ: ' : 'Domain: ';
+    const order = 'Signs before squaring';
+    const c = k * (k - 1),
+        root = 'sqrt(x+' + c + ')';
+    const q = root + '>x',
+        limit = pass(domain + 'x>=-' + c);
+    const left = pass('x<0:'),
+        right = pass('x>=0:');
+    const negative = pass('  -' + c + '<=x<0'),
+        positive = pass('  0<=x<' + k);
+    const square = 'x+' + c + '>x^2',
+        answer = pass('-' + c + '<=x<' + k);
+    add(order, 'finished', q, limit, left, negative, right, pass('  ' + square), positive, answer);
+    add(order, 'progress', q, limit);
+    add(order, 'conditional', q, limit, pending(right.text), pass('  ' + square), positive, answer);
+    add(order, 'incorrect', q, wrong(domain + 'x>-' + c), answer);
+    // Restoring a lost interval by simply writing the correct final answer
+    // also changes the set on that transition. Both lines are marked.
+    add(order, 'incorrect', q, wrong(square), wrong(answer.text));
+    add(order, 'incorrect', q, limit, left, negative, right, wrong('  x+' + c + '<x^2'), wrong(answer.text));
+    add(order, 'incorrect', q, limit, wrong('[-' + c + ';' + k + ']'));
+    const less = root + '<=x',
+        unsafe = pending('x+' + c + '<=x^2');
+    const candidates = pass('x<=' + (1 - k) + ' ' + or + ' x>=' + k);
+    add(order, 'conditional', less, unsafe, candidates);
+    add(order, 'finished', less, unsafe, candidates, pass('x>=' + k));
+    add(order, 'incorrect', less, unsafe, candidates, wrong('x>' + k));
+
+    const weighted = 'Variable radical factors';
+    const w = 'x*sqrt(x+' + c + ')>=' + k + 'x';
+    const minus = [left, pass('  ' + root + '<=' + k), negative];
+    const plus = [pass('x>0:'), pass('  ' + root + '>=' + k), pass('  x>=' + k)];
+    const zero = [pass('x=0:'), pass('  x=0')];
+    const whole = pass('-' + c + '<=x<=0 ' + or + ' x>=' + k);
+    add(weighted, 'finished', w, limit, ...minus, ...zero, ...plus, whole);
+    add(weighted, 'incorrect', w, limit, left, wrong('  ' + root + '>=' + k), ...zero, ...plus);
+    add(weighted, 'conditional', w, limit, ...minus, pending('x>0:'), ...plus.slice(1), whole);
+    add(weighted, 'incorrect', w, limit, wrong(root + '>=' + k), wrong(whole.text));
+    add(weighted, 'incorrect', w, limit, ...minus, ...zero, ...plus, wrong('-' + c + '<=x<0 ' + or + ' x>=' + k));
+
+    const pair = 'Compare two radicals';
+    const p = 'sqrt(x)<sqrt(' + 2 * k + '-x)',
+        bounds = pass(domain + '0<=x<=' + 2 * k);
+    const compare = 'x<' + 2 * k + '-x',
+        end = pass('0<=x<' + k);
+    add(pair, 'finished', p, bounds, pass(compare), pass('x<' + k), end);
+    add(pair, 'progress', p, bounds, pass(compare), pass('x<' + k));
+    add(pair, 'conditional', p, pending(compare), pass('x<' + k));
+    add(pair, 'finished', p, pending(compare), end);
+    add(pair, 'incorrect', p, bounds, wrong('x>' + 2 * k + '-x'), wrong(end.text));
+    add(pair, 'incorrect', p, bounds, pass(compare), wrong('[-1;' + k + ')'));
+
+    const fraction = 'Radical denominator';
+    const f = '(sqrt(x)-1)/(sqrt(x)-' + k + ')<=0';
+    const d = pass(domain + 'x>=0 ' + and + ' x!=' + k * k);
+    const first = [pass('x<' + k * k + ':'), pass('  sqrt(x)>=1'), pass('  1<=x<' + k * k)];
+    const last = [pass('x>' + k * k + ':'), pass('  sqrt(x)<=1'), pass('  ∅')];
+    add(fraction, 'finished', f, d, ...first, ...last, pass('[1;' + k * k + ')'));
+    add(fraction, 'incorrect', f, wrong(domain + 'x>=0'));
+    add(fraction, 'incorrect', f, d, first[0], wrong('  sqrt(x)<=1'));
+    add(fraction, 'incorrect', f, d, ...first, ...last, wrong('[1;' + k * k + ']'));
+
+    const nested = 'Nested radical inequalities';
+    const n = 'sqrt(x-' + 2 * k + 'sqrt(x))<=sqrt(' + (2 * k + 1) + ')';
+    const lower = 4 * k * k,
+        upper = (2 * k + 1) ** 2;
+    const substitution = [
+        pass(domain + 'x=0 ' + or + ' x>=' + lower),
+        pass('t=sqrt(x)'),
+        pass('sqrt(t^2-' + 2 * k + 't)<=sqrt(' + (2 * k + 1) + ')'),
+        pass('t^2-' + 2 * k + 't<=' + (2 * k + 1)),
+    ];
+    const range = pass('0<=t<=' + (2 * k + 1)),
+        back = pass('{0} U [' + lower + ';' + upper + ']');
+    add(nested, 'finished', n, ...substitution, range, back);
+    add(nested, 'incorrect', n, ...substitution, wrong('0<t<=' + (2 * k + 1)), wrong(back.text));
+    add(nested, 'incorrect', n, ...substitution, range, wrong('[' + lower + ';' + upper + ']'));
+    add(nested, 'incorrect', n, wrong(domain + 'x>=' + lower));
 }
 
 const outcomes = {
