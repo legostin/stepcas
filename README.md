@@ -1264,6 +1264,12 @@ The suite checks each transition, the first issue line and whether a derivation 
 It includes a wrong intermediate step followed by the right answer, a missing case and a squaring
 step that needs a later check. The expected verdicts are specified independently of the solver.
 
+Run `node --test test/systemanswers.test.cjs` for a separate test of the 972 generated
+systems. It submits each answer key in English and Russian, adds an extra point, then
+starts from the key again and removes one solution. Removing the only solution leaves
+`∅`. Across 1944 complete and 3888 altered answers, the test checks the verdict, the
+line number of each error and the coordinates reported as lost or added.
+
 On the same 446 synthetic templates with eight choices of constants in two languages,
 [the previous version](https://github.com/legostin/stepcas/commit/fea4be7999946419aee2b14032a1eea59b1019c5)
 matched 6432 of 7136 submissions. The current checker matches all 7136, grades all 33616 transitions
