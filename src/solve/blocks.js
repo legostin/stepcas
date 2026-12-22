@@ -1,6 +1,7 @@
 // solve/blocks — preserve physical line numbers while checking indented cases and numbered sections.
 
 import { eachLanguage, inLanguage, msg, wordsPattern } from '../i18n/index.js';
+import { tripleLine } from './triplework.js';
 import { quadraticLine } from './quadraticwork.js';
 import { excludedCase, exclusionLine, vietaLine } from './vietawork.js';
 import { definitionOf } from './bindings.js';
@@ -47,6 +48,19 @@ export function outline(input) {
 // in the displayed work. Each indented equation must recover exactly the selected pairs.
 function selectCase(base, row) {
     if (row.kind) return row;
+    if (
+        base.system?.pairs &&
+        row.join === 'and' &&
+        row.branches.length === 2 &&
+        Object.keys(base.system.pairs[0] ?? {}).length === 3 &&
+        row.branches.every((b) => b.node.op === '=' && freeVars(b.node).length === 1)
+    ) {
+        const matches = base.system.pairs.map((p) => row.branches.map((b) => equalAtPair(b.node, p)));
+        if (matches.flat().includes(null)) return unknown();
+        const pairs = base.system.pairs.filter((_, i) => matches[i].every(Boolean));
+        if (!pairs.length) return { kind: 'incorrect', code: 'empty-case', feedback: msg('solve.student.emptyCase') };
+        return { ...row, condition: row.branches[0], conditions: row.branches.map((b) => b.node), system: { pairs, empty: false, nonlinear: true } };
+    }
     if (base.system?.pairs && row.join === 'and' && row.branches.length === 1) {
         const condition = row.branches[0].node;
         if (condition.type !== 'rel' || condition.op !== '=') return unknown();
@@ -171,6 +185,7 @@ export function readWork(items, ctx, compare) {
     const entries = [];
     let missing;
     function localNames(previous, scope) {
+        if (previous?.cubic) return { ...scope.names, ...previous.cubic.constants, ...previous.cubic.assigned };
         const q = previous?.quadratic;
         if (q) return { ...scope.names, ...q.constants, ...q.assigned };
         const roots = previous?.auxiliary?.assigned;
@@ -204,8 +219,8 @@ export function readWork(items, ctx, compare) {
         return current;
     }
     function cases(items, base, scope, next) {
-        if (base.auxiliary?.assigned || base.quadratic)
-            scope = { ...scope, names: { ...scope.names, ...base.auxiliary?.assigned, ...base.quadratic?.assigned } };
+        if (base.auxiliary?.assigned || base.quadratic || base.cubic)
+            scope = { ...scope, names: { ...scope.names, ...base.auxiliary?.assigned, ...base.quadratic?.assigned, ...base.cubic?.assigned } };
         const headers = [];
         const ends = [];
         let issue = false;
@@ -242,6 +257,10 @@ export function readWork(items, ctx, compare) {
                 depth: scope.depth + 1,
                 caseLine: item.line,
                 condition: selected.condition,
+                anchors:
+                    ctx.vars?.length === 3 && selected.condition
+                        ? [...(scope.anchors ?? []), ...(selected.conditions ?? [selected.condition.node])]
+                        : scope.anchors,
                 declaredGuards: scope.declaredGuards,
             };
             ends.push(visit(item.children, head, inner));
@@ -281,7 +300,10 @@ export function readWork(items, ctx, compare) {
                 continue;
             }
             const fact =
-                !item.header && (quadraticLine(item.value, previous, ctx, scope) ?? (!scope.part && vietaLine(item.value, previous, ctx, scope.names)));
+                !item.header &&
+                ((!scope.part && ctx.vars?.length === 3 ? tripleLine(item.value, previous, ctx, scope.names) : null) ??
+                    quadraticLine(item.value, previous, ctx, scope) ??
+                    (!scope.part && vietaLine(item.value, previous, ctx, scope.names)));
             if (fact) {
                 previous = emit(item, fact.row, previous, scope, fact.result);
                 continue;

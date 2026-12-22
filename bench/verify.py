@@ -859,6 +859,37 @@ def exact_power_system(eqs, vs, ans):
     return 'ok', None
 
 
+def exact_triples(eqs, vs, ans):
+    """Solve the original polynomial ideal, keeping all real orders exactly."""
+    rows = [eq.lhs - eq.rhs for eq in eqs]
+    terms = [sp.together(row).as_numer_denom() for row in rows]
+    denominator = sp.prod(d for _, d in terms)
+    # A reciprocal variable excludes poles without filtering the answer key.
+    variables = list(vs)
+    polys = [p for p, _ in terms]
+    if denominator.free_symbols:
+        inv = sp.Dummy('inv')
+        variables.append(inv)
+        polys.append(inv * denominator - 1)
+    solutions = sp.solve_poly_system(polys, *variables, strict=True)
+    actual = set()
+    for point in solutions or []:
+        point = point[:len(vs)]
+        if any(value.is_real is False for value in point):
+            continue
+        if any(value.is_real is None for value in point):
+            return 'unverified', 'undecidable real coordinate'
+        actual.add(tuple(sp.expand(v) for v in point))
+    expected = [tuple(sp.expand(ev(q)) for q in p) for p in ans.get('solutions', [])]
+    if len(actual) != len(expected) or actual != set(expected):
+        return 'MISMATCH', f'real triples {actual}, expected {expected}'
+    for point in expected:
+        env = dict(zip(vs, point))
+        if any(sp.expand(row.subs(env)) != 0 for row in rows):
+            return 'MISMATCH', f'failed substitution of {point}'
+    return 'ok', None
+
+
 def system_solutions(eqs, vs):
     # SymPy can fail in Piecewise substitution for e.g. |x|+|y|=5, |x|-|y|=1.
     # Enumerate signs independently of the engine's squaring method. Require
@@ -1042,6 +1073,8 @@ def check(t):
         for q, s in zip(t['vars'], vs):
             NS[q] = s
         eqs = [ev(s) for s in t['task']]
+        if t['id'].startswith('gen-triple-'):
+            return exact_triples(eqs, vs, ans)
         if t['id'].startswith('gen-coord-'):
             return exact_coordinate_system(eqs, vs, ans)
         if t['id'].startswith(('gen-power-system-', 'gen-shifted-power-system-', 'gen-vieta-')):

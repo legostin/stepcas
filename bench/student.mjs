@@ -242,6 +242,7 @@ function submissions(a, lang) {
     coordinateSubmissions(a, lang, or, and, add);
     vietaSubmissions(a, or, and, add);
     quadraticSubmissions(a, or, and, add);
+    tripleSubmissions(a, or, and, add);
     add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=pi/4', kind: 'unsupported' });
     return tasks;
 }
@@ -977,6 +978,119 @@ function quadraticSubmissions(a, or, and, add) {
     record(reciprocal, 'incorrect', q, ...initialQ, ...rejected.slice(0, 2), wrong('  D=1-' + (4 * k + 1) + '<0'), '  ∅', ...valid);
     record(reciprocal, 'incorrect', q, ...initialQ, ...rejected, ...valid.slice(0, 2), wrong('  D=' + (S - 1) ** 2), '  ' + direct);
     record(reciprocal, 'incorrect', q, ...initialQ, ...rejected, ...valid.slice(0, -1), wrong('  x_2=' + a));
+}
+
+// Independent labels for finite triples. In particular, a cubic does not
+// finish a system and one value of x may require two separate y branches.
+function tripleSubmissions(a, or, and, add) {
+    const b = a + 1,
+        c = a + 2,
+        S = a + b + c,
+        P = a * b + a * c + b * c,
+        Q = a * b * c;
+    const sep = ' ' + and + ' ',
+        alt = ' ' + or + ' ';
+    const record = (topic, kind, task, ...steps) => add(topic, kind, task, ...steps.map((s) => (typeof s === 'string' ? pass(s) : s)));
+    const tuple = (...p) => '(' + p.join('; ') + ')';
+    const sets = [
+        [a, b, c],
+        [a, c, b],
+        [b, a, c],
+        [b, c, a],
+        [c, a, b],
+        [c, b, a],
+    ].map((row) => tuple(...row));
+    const all = sets.join(alt);
+    const sym = ['x+y+z=' + S, 'xy+xz+yz=' + P, 'xyz=' + Q].join(sep);
+    const sum2 = a * a + b * b + c * c,
+        sum3 = a ** 3 + b ** 3 + c ** 3;
+    const power = ['x+y+z=' + S, 'x^2+y^2+z^2=' + sum2, 'x^3+y^3+z^3=' + sum3].join(sep);
+    const cubic = 't^3-' + S + 't^2+' + P + 't-' + Q + '=0';
+    const factors = '(t-' + a + ')(t-' + b + ')(t-' + c + ')=0';
+    const roots = [a, b, c].map((v, i) => 't_' + (i + 1) + '=' + v);
+    const totals = ['S=x+y+z=' + S, 'P=(S^2-' + sum2 + ')/2=' + P, 'Q=(' + sum3 + '-S^3+3SP)/3=' + Q];
+    const vieta = 'A cubic for three unknowns';
+    record(vieta, 'progress', sym, cubic, factors, ...roots);
+    record(vieta, 'finished', sym, cubic, factors, ...roots, all);
+    record(vieta, 'finished', sym, cubic, roots.join(sep), all);
+    record(vieta, 'finished', power, ...totals, 't^3-S*t^2+P*t-Q=0', factors, [a, b, c].map((x) => 't=' + x).join(alt), all);
+    record(vieta, 'incorrect', power, totals[0], wrong(totals[1].replace('S^2-', 'S^2+')));
+    record(vieta, 'incorrect', power, ...totals.slice(0, 2), wrong(totals[2].replace('3SP', '2SP')));
+    record(vieta, 'incorrect', sym, wrong(cubic.replace('+' + P, '-' + P)), all);
+    record(vieta, 'incorrect', sym, cubic, wrong(factors.replace('(t-' + a + ')', '(t-' + b + ')')));
+    record(vieta, 'incorrect', sym, cubic, roots[0], wrong('t_2=' + a));
+    record(vieta, 'incorrect', sym, cubic, wrong('t=' + a + alt + 't=' + c));
+    record(vieta, 'incorrect', sym, cubic, wrong('t_1=' + a + '=' + (a + 1)));
+    record(vieta, 'incorrect', sym, wrong(sets.slice(1).join(alt)));
+    const double = ['x+y+z=' + (2 * a + b), 'xy+xz+yz=' + (a * a + 2 * a * b), 'xyz=' + a * a * b].join(sep);
+    const twice = '(t-' + a + ')^2(t-' + b + ')=0';
+    record(vieta, 'finished', double, twice, 't_1=t_2=' + a, 't_3=' + b, [tuple(a, a, b), tuple(a, b, a), tuple(b, a, a)].join(alt));
+    record(vieta, 'incorrect', double, twice, wrong('t_1=t_2=' + b));
+    const nested = 'Nested cases for ordered triples';
+    const group = (x, y, z) => ['x=' + x + ':', '  y+z=' + (y + z) + sep + 'yz=' + y * z, '  y=' + y + ':', '    z=' + z, '  y=' + z + ':', '    z=' + y];
+    const first = group(a, b, c),
+        second = group(b, a, c),
+        third = group(c, a, b);
+    const pair = (x, y, z) => ['x=' + x + ':', '  ' + tuple(y, z) + alt + tuple(z, y)];
+    record(nested, 'finished', sym, ...first, ...second, ...third);
+    record(nested, 'finished', sym, ...pair(a, b, c), ...pair(b, a, c), ...pair(c, a, b));
+    record(nested, 'conditional', sym, ...first, pending(second[0]), ...second.slice(1));
+    record(nested, 'conditional', sym, ...first, ...second, ...third.slice(0, 2), pending(third[2]), third[3]);
+    record(nested, 'incorrect', sym, ...first, ...second, ...third.slice(0, -1), wrong('    z=' + b));
+    const prefix = [first[0], first[1], '  1) z=' + (b + c) + '-y', '  2) y^2-' + (b + c) + 'y+' + b * c + '=0'];
+    record(nested, 'finished', sym, ...prefix, '  D=1', '  y_1=' + b, '  y_2=' + c, '  y=y_1:', first[3], '  y=y_2:', first[5], ...second, ...third);
+    record(nested, 'incorrect', sym, ...prefix, wrong('  D=4'), ...first.slice(2), ...second, ...third);
+    record(nested, 'incorrect', sym, wrong('x=' + (a + 3) + ':'));
+    const products = 'Signs and pairwise products';
+    const prod = ['xy=' + a * b, 'xz=' + a * c, 'yz=' + b * c].join(sep);
+    const yes = tuple(a, b, c) + alt + tuple(-a, -b, -c);
+    const find = 'x^2=' + a * b + '*' + a * c + '/' + b * c + '=' + a * a;
+    const plus = ['x=' + a + ':', '  y=' + b, '  z=' + c],
+        minus = ['x=-' + a + ':', '  y=-' + b, '  z=-' + c];
+    record(products, 'finished', prod, find, ...plus, ...minus);
+    record(products, 'finished', prod, '1) y=' + a * b + '/x', '2) z=' + a * c + '/x', '3) ' + a * a * b * c + '/x^2=' + b * c, '3) x^2=' + a * a, yes);
+    record(products, 'progress', prod, ...plus.slice(0, 2), ...minus.slice(0, 2));
+    record(products, 'conditional', prod, pending(plus[0]), ...plus.slice(1));
+    record(products, 'incorrect', prod, wrong('x=±' + a + sep + 'y=±' + b + sep + 'z=±' + c));
+    record(products, 'incorrect', prod, find, ...plus, ...minus.slice(0, 2), wrong('  z=' + c));
+    record(products, 'incorrect', prod, wrong('x^2=' + a * b + '*' + a * c + '/' + (b * c + 1) + '=' + a * a), yes);
+    const impossible = prod.replace('yz=', 'yz=-');
+    record(products, 'finished', impossible, 'x^2=-' + a * a + '<0', '∅');
+    record(products, 'incorrect', impossible, wrong('x^2=-' + (a * a + 1) + '<0'), '∅');
+    const squares = 'Three independent signs';
+    const [m, n, p] = [a * a + b * b, b * b + c * c, a * a + c * c];
+    const sq = ['x^2+y^2=' + m, 'y^2+z^2=' + n, 'x^2+z^2=' + p].join(sep);
+    const calc = ['x^2=(' + m + '+' + p + '-' + n + ')/2=' + a * a, 'y^2=' + m + '-' + a * a + '=' + b * b, 'z^2=' + n + '-' + b * b + '=' + c * c];
+    const every = ['x=±' + a, 'y=±' + b, 'z=±' + c].join(sep);
+    record(squares, 'finished', sq, ...calc, every);
+    record(squares, 'progress', sq, ...calc);
+    record(
+        squares,
+        'finished',
+        sq,
+        'u=x^2',
+        'v=y^2',
+        'w=z^2',
+        'u+v=' + m + sep + 'v+w=' + n + sep + 'u+w=' + p,
+        'u=' + a * a + sep + 'v=' + b * b + sep + 'w=' + c * c,
+        every,
+    );
+    record(squares, 'incorrect', sq, wrong(calc[0].replace('-' + n, '+' + n)), every);
+    record(squares, 'incorrect', sq, ...calc, wrong(every.replace('z=±', 'z=')));
+    record(squares, 'incorrect', sq, wrong(yes));
+    const spheres = 'Three spheres';
+    const ball = ['x^2+y^2+z^2=' + sum2, '(x-' + 2 * a + ')^2+y^2+z^2=' + sum2, 'x^2+(y-' + 2 * b + ')^2+z^2=' + sum2].join(sep);
+    const rows = ['2) x=' + a, '3) y=' + b, '1) z^2=' + c * c];
+    record(spheres, 'finished', ball, ...rows, '1) z=±' + c);
+    record(spheres, 'incorrect', ball, ...rows, wrong('1) z=' + c));
+    record(spheres, 'incorrect', ball, wrong('2) x=-' + a));
+    const domain = 'Denominators in three variables';
+    const guarded = sym.replace('x+y+z=' + S, '(x+y+z-' + S + ')/(x-' + a + ')=0');
+    const restriction = (and === 'и' ? 'ОДЗ: ' : 'Domain: ') + 'x!=' + a;
+    record(domain, 'finished', guarded, restriction, '1) x+y+z=' + S, sets.slice(2).join(alt));
+    record(domain, 'incorrect', guarded, wrong('1) x+y+z=' + S));
+    record(domain, 'incorrect', guarded, wrong(restriction.replace('=' + a, '=' + b)));
+    record(domain, 'incorrect', guarded, restriction, '1) x+y+z=' + S, wrong(all));
 }
 
 const outcomes = {

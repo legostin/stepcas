@@ -10,6 +10,8 @@ import { approxOf, close, exactZero, simpOr, tex, monoNode, sumNode } from './co
 import { sideValue } from './domain.js';
 import { hasVariableDenominator, polynomialEquation, squareCondition, systemPairs } from './systemdomain.js';
 import { hasCoordinates } from './coordinates.js';
+import { systemTriples } from './triples.js';
+import { tripleSteps } from './triplesteps.js';
 import { eliminationSteps } from './elimination.js';
 import { solveEquation } from './equation.js';
 import { solveLinearSchool } from './polynomial.js';
@@ -416,6 +418,15 @@ export function solveLinearSystem(input, vars = null, opts = {}) {
  * solutions: [{x: node, y: node}], steps, check, answer, reason?}
  */
 export function solveSystem2(input, vars = null, opts = {}) {
+    return finiteSystem(input, vars, opts, 2);
+}
+
+/** Three polynomial equations in three unknowns, with exact finite real solutions. */
+export function solveSystem3(input, vars = null, opts = {}) {
+    return finiteSystem(input, vars, opts, 3);
+}
+
+function finiteSystem(input, vars, opts, count) {
     const rels = relsOf(input, vars ?? []);
     const withSteps = opts.steps !== false;
     if (!vars) vars = sortVars(new Set(rels.flatMap((r) => freeVars(r))));
@@ -447,7 +458,9 @@ export function solveSystem2(input, vars = null, opts = {}) {
         if (!withSteps) out.steps = [];
         return out;
     };
-    if (rels.length !== 2 || vars.length !== 2 || rels.some((n) => n.type !== 'rel' || n.op !== '='))
+    if (count === 3 && (rels.length !== 3 || vars.length !== 3 || new Set(vars).size !== 3 || rels.some((n) => n.type !== 'rel' || n.op !== '=')))
+        return done({ kind: 'unsupported', reason: msg('solve.triples.shape') });
+    if (count === 2 && (rels.length !== 2 || vars.length !== 2 || rels.some((n) => n.type !== 'rel' || n.op !== '=')))
         return done({ kind: 'unsupported', reason: msg('solve.systems.two_equations_in_two_unknowns_are') });
     const rows = linearRows(rels, vars);
     if (rows.every(Boolean)) {
@@ -455,6 +468,19 @@ export function solveSystem2(input, vars = null, opts = {}) {
         if (r.kind === 'unique') return done({ kind: 'solutions', solutions: [r.solution], steps: r.steps.slice(0, -1), check: r.check });
         if (r.kind === 'none') return done({ kind: 'none', steps: r.steps.slice(0, -1) });
         return done({ kind: 'unsupported', reason: msg('solve.systems.infinitely_many_solutions_see_linear_system'), steps: r.steps.slice(0, -1) });
+    }
+    if (count === 3) {
+        const plan = systemTriples(rels, vars);
+        if (!plan) return done({ kind: 'unsupported', reason: msg('solve.triples.unknown') });
+        const steps = withSteps ? tripleSteps(plan, solveLinearSystem) : [];
+        const sorted = plan.pairs.sort((a, b) => {
+            for (const v of vars) {
+                const d = approxOf(a[v]) - approxOf(b[v]);
+                if (d) return d;
+            }
+            return 0;
+        });
+        return done({ ...checkedPairs(rels, vars, sorted, steps, true), method: plan.method });
     }
     const li = rows.findIndex(Boolean);
     const needsElimination = li < 0 || rels.some(hasVariableDenominator);

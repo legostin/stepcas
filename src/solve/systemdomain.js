@@ -56,6 +56,19 @@ function clearEquation(n, variables) {
     return polynomialEquation(result, variables) ? result : null;
 }
 
+// Record every original polynomial denominator before any simplification.
+export function rationalSystemRows(nodes, variables) {
+    const restrictions = new Map();
+    const equations = [];
+    for (const n of nodes) {
+        if (n?.op !== '=' || !allowed(n, variables, restrictions)) return null;
+        const row = hasVariableDenominator(n) ? clearEquation(n, variables) : n;
+        if (!row) return null;
+        equations.push(row);
+    }
+    return { equations, restrictions: [...restrictions.values()] };
+}
+
 export function squareCondition(n, variables) {
     return radicalPlan(n, variables, allowed);
 }

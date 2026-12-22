@@ -23,6 +23,7 @@ import {
     solveInequality as solveInequality0,
     solveLinearSystem as solveLinearSystem0,
     solveSystem2 as solveSystem20,
+    solveSystem3 as solveSystem30,
     checkRoot as checkRoot0,
 } from './solve/index.js';
 import { solveWithParameter as solveWithParameter0 } from './problems/parameter.js';
@@ -143,6 +144,11 @@ export const solveLinearSystem = solver(solveLinearSystem0, { opts: 2, ok: notUn
  * @type {(rels: Input | Input[], vars?: string[] | null, opts?: Options) => Result<'solutions' | 'none', {solutions: Record<string, Node>[]}>}
  */
 export const solveSystem2 = solver(solveSystem20, { opts: 2, ok: notUnsupported });
+/**
+ * Three equations in three variables with a finite exact set of real solutions.
+ * @type {(rels: Input | Input[], vars?: string[] | null, opts?: Options) => Result<'solutions' | 'none', {vars:string[],solutions: Record<string, Node>[], method?:string}>}
+ */
+export const solveSystem3 = solver(solveSystem30, { opts: 2, ok: notUnsupported });
 /**
  * Is value a root? Substitution with steps; the verdict is isRoot, and why says what failed ('mismatch', 'odz', …).
  * @type {(rel: Input, v: string, value: Input | number, opts?: Options & {complex?: boolean}) => Result<'root' | 'not-root', {isRoot: boolean, why: string | null}>}

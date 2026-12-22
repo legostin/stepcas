@@ -2,6 +2,7 @@
 import {
     solveEquation,
     solveInequality,
+    solveSystem3,
     solveWithParameter,
     parseIntervalSet,
     integrate,
@@ -17,6 +18,12 @@ import {
     type Node,
     type Result,
 } from '../../types/index.js';
+
+const triples = solveSystem3('x+y+z=6; xy+xz+yz=11; xyz=6');
+if (triples.ok && triples.kind === 'solutions') {
+    const z: Node = triples.solutions[0].z;
+    void [z, triples.vars];
+}
 
 const r = solveEquation('x^2 = 4');
 if (r.ok) {

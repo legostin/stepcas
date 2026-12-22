@@ -210,6 +210,11 @@ export const labelsRu = {
 };
 
 export const methodsRu = {
+    symmetric: 'симметрические суммы',
+    powers: 'замена степеней',
+    products: 'попарные произведения',
+    isolate: 'выражение переменной',
+    split: 'разбор случаев',
     polynomial: 'многочлен',
     product: 'произведение',
     abs: 'модуль',

@@ -2,7 +2,7 @@
 
 Run `npm run bench:student` to grade the suite. Regenerate this file with `npm run bench:student -- --write`.
 
-The suite uses 402 hand-labelled templates, eight choices of constants per template and both English and Russian input.
+The suite uses 446 hand-labelled templates, eight choices of constants per template and both English and Russian input.
 These are synthetic submissions. Translations and parameter variations share mathematical structure.
 The results measure regression coverage on these examples. They do not estimate accuracy on classroom work.
 
@@ -86,8 +86,14 @@ The results measure regression coverage on these examples. They do not estimate 
 | Zeros used for interval selection | 112/112 | 112/112 | 416/416 | 48/48 |
 | Indexed roots before back-substitution | 96/96 | 96/96 | 736/736 | 32/32 |
 | Reciprocal equations with local discriminants | 64/64 | 64/64 | 880/880 | 48/48 |
+| A cubic for three unknowns | 224/224 | 224/224 | 704/704 | 144/144 |
+| Nested cases for ordered triples | 128/128 | 128/128 | 1840/1840 | 48/48 |
+| Signs and pairwise products | 144/144 | 144/144 | 528/528 | 64/64 |
+| Three independent signs | 96/96 | 96/96 | 320/320 | 48/48 |
+| Three spheres | 48/48 | 48/48 | 144/144 | 32/32 |
+| Denominators in three variables | 64/64 | 64/64 | 128/128 | 48/48 |
 | Unsupported work | 16/16 | 16/16 | 16/16 | — |
-| **Total** | 6432/6432 | 6432/6432 | 29952/29952 | 3552/3552 |
+| **Total** | 7136/7136 | 7136/7136 | 33616/33616 | 3936/3936 |
 
 - A full match requires every step, the final verdict and the first issue line to agree with the labels.
 - The final verdict includes validity and whether the solution is complete. A valid intermediate result can still need work.

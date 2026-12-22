@@ -842,6 +842,125 @@ function quadraticPractice(g, level, kind) {
     return inequality(expr + ' <= 0', level === 2 ? '[' + c + '; ' + e + ']' : '[' + a + '; ' + c + '] U [' + b + '; ' + e + ']');
 }
 
+// Build the triples first. The keys do not depend on the elimination
+// order or on the polynomial solver used to check a student's work.
+function tripleTask(g, level, kind) {
+    const vars = ['x', 'y', 'z'];
+    const task = (rows, points) => ({ ...pairTask(rows.join('; '), points), vars });
+    const [m, n, p] = g.distinct(3, 1, 8);
+    const [a, b, c] = g.distinct(3, -7, 7, [0]);
+    const d = g.pick([2, 3, 5, 6, 7, 10, 11, 13]);
+    const root = 'sqrt(' + d + ')';
+    const conjugates = [a + ' - ' + root, a + ' + ' + root];
+    const square = (v, h) => (h ? '(' + lin(h, v) + ')^2' : v + '^2');
+    if (kind === 'domain') {
+        if (level === 1)
+            return task(
+                ['(' + lin(a) + ')(' + lin(b) + ')/(' + lin(a) + ') = 0', 'y+z = ' + (m + n), 'yz = ' + m * n],
+                [
+                    [b, m, n],
+                    [b, n, m],
+                ],
+            );
+        const sum = m + n + p,
+            pair = m * n + m * p + n * p,
+            product = m * n * p;
+        const first = level === 2 ? '(x+y+z - ' + sum + ')/(' + lin(m) + ') = 0' : 'x+y+z = ' + sum;
+        const last = level === 2 ? 'xyz = ' + product : '(xyz - ' + product + ')/(x+y - ' + (m + n) + ') = 0';
+        const points = [
+            [m, n, p],
+            [m, p, n],
+            [n, m, p],
+            [n, p, m],
+            [p, m, n],
+            [p, n, m],
+        ].filter(([x, y]) => (level === 2 ? x !== m : x + y !== m + n));
+        return task([first, 'xy+xz+yz = ' + pair, last], points);
+    }
+    if (kind === 'vieta' || kind === 'newton') {
+        const repeat = kind === 'vieta' && level === 2;
+        const irr = level === 3;
+        const [x, y, z] = repeat ? [a, a, b] : [a, b, c];
+        const roots = irr ? [b, ...conjugates] : [x, y, z];
+        const sum = irr ? b + 2 * a : x + y + z;
+        const product = irr ? b * (a * a - d) : x * y * z;
+        const pair = irr ? 2 * a * b + a * a - d : x * y + x * z + y * z;
+        const squares = irr ? b * b + 2 * (a * a + d) : x * x + y * y + z * z;
+        const cubes = irr ? b ** 3 + 2 * a ** 3 + 6 * a * d : x ** 3 + y ** 3 + z ** 3;
+        const orders = repeat
+            ? [
+                  [a, a, b],
+                  [a, b, a],
+                  [b, a, a],
+              ]
+            : [
+                  [0, 1, 2],
+                  [1, 0, 2],
+                  [2, 0, 1],
+                  [0, 2, 1],
+                  [1, 2, 0],
+                  [2, 1, 0],
+              ].map((order) => order.map((i) => roots[i]));
+        return task(
+            [
+                'x+y+z = ' + sum,
+                kind === 'vieta' ? 'xy+xz+yz = ' + pair : 'x^2+y^2+z^2 = ' + squares,
+                kind === 'newton' && level > 1 ? 'x^3+y^3+z^3 = ' + cubes : 'xyz = ' + product,
+            ],
+            orders,
+        );
+    }
+    if (kind === 'products') {
+        const scale = level === 3 ? d : 1;
+        const [x, y, z] = level === 1 ? [m, n, p] : [m, -n, p];
+        const points = [1, -1].map((sign) => [x, y, z].map((v) => (scale === 1 ? sign * v : sign * v + '*' + root)));
+        return task(['xy = ' + x * y * scale, 'xz = ' + x * z * scale, 'yz = ' + y * z * scale], points);
+    }
+    if (kind === 'powers') {
+        const [h, j, k] = level === 2 ? [a, b, c] : [0, 0, 0];
+        const odd = level === 3;
+        const u = odd ? 'x^3' : square('x', h),
+            v = square('y', j),
+            w = square('z', k);
+        const x = odd ? a ** 3 : m * m,
+            y = n * n,
+            z = p * p;
+        const points = [];
+        for (const t of odd ? [a] : [h - m, h + m]) for (const r of [j - n, j + n]) for (const s of [k - p, k + p]) points.push([t, r, s]);
+        return task([u + ' + ' + v + ' = ' + (x + y), v + ' + ' + w + ' = ' + (y + z), u + ' + ' + w + ' = ' + (x + z)], points);
+    }
+    if (kind === 'spheres') {
+        const height = level === 1 ? p * p : level === 2 ? 0 : d;
+        const center = level === 3 ? a : 0;
+        const z = square('z', center);
+        const sphere = (u, v) => [square('x', u), square('y', v), z].join(' + ') + ' = ' + ((b - u) ** 2 + (c - v) ** 2 + height);
+        const values = level === 1 ? [-p, p] : level === 2 ? [0] : conjugates;
+        return task(
+            [sphere(0, 0), sphere(m, 0), sphere(0, n)],
+            values.map((val) => [b, c, val]),
+        );
+    }
+    if (level === 1)
+        return task(
+            ['x+y = ' + (m + n), 'xy = ' + m * n, 'x-y+z = ' + a],
+            [
+                [m, n, a - m + n],
+                [n, m, a - n + m],
+            ],
+        );
+    const k = level === 2 ? 1 : d;
+    const points = [];
+    for (const [x, y] of [
+        [m, n],
+        [n, m],
+    ])
+        for (const sign of [-1, 1]) {
+            const val = (t) => (k === 1 ? t : t + '*' + root);
+            points.push([val(sign * x), val(sign * y), val(-sign * (x + y))]);
+        }
+    return task(['x+y+z = 0', 'x^2+y^2 = ' + (m * m + n * n) * k, 'xy = ' + m * n * k], points);
+}
+
 function sumTail(v) {
     return v === 0 ? '' : v > 0 ? ' + ' + v : ' - ' + -v;
 }
@@ -1899,6 +2018,13 @@ const GEN = {
     'quad-reciprocal-eq': (g, level) => quadraticPractice(g, level, 'reciprocal'),
     'quad-reciprocal-ineq': (g, level) => quadraticPractice(g, level, 'reciprocal-ineq'),
     'quad-inverse-ineq': (g, level) => quadraticPractice(g, level, 'inverse'),
+    'triple-vieta-system': (g, level) => tripleTask(g, level, 'vieta'),
+    'triple-newton-system': (g, level) => tripleTask(g, level, 'newton'),
+    'triple-powers-system': (g, level) => tripleTask(g, level, 'powers'),
+    'triple-products-system': (g, level) => tripleTask(g, level, 'products'),
+    'triple-spheres-system': (g, level) => tripleTask(g, level, 'spheres'),
+    'triple-plane-system': (g, level) => tripleTask(g, level, 'plane'),
+    'triple-domain-system': (g, level) => tripleTask(g, level, 'domain'),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

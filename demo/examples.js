@@ -100,6 +100,243 @@ export const EXAMPLES = {
     ],
     check: [
         {
+            tag: 'For each x find y, then z',
+            ru: 'Для каждого x найдём y, затем z',
+            f: {
+                q: 'x+y+z=6 and xy+xz+yz=11 and xyz=6\n\nx=1:\n  y+z=5 and yz=6\n  1) z=5-y\n  2) y^2-5y+6=0\n  D=25-24=1\n  y_1=2\n  y_2=3\n  y=y_1:\n    z=5-2\n    z=3\n  y=y_2:\n    z=5-3\n    z=2\n\nx=2:\n  y+z=4 and yz=3\n  (1, 3) or (3, 1)\n\nx=3:\n  y+z=3 and yz=2\n  y=1:\n    z=2\n  y=2:\n    z=1',
+            },
+        },
+        {
+            tag: 'Viète and Newton with three indexed roots',
+            ru: 'Формулы Виета и Ньютона с тремя индексами',
+            f: {
+                q: 'x+y+z=6 and x^2+y^2+z^2=14 and x^3+y^3+z^3=36\nS=x+y+z=6\nP=(S^2-14)/2=11\nQ=(36-S^3+3SP)/3=6\nt^3-S*t^2+P*t-Q=0\n(t-1)(t-2)(t-3)=0\nt_1=1, t_2=2, t_3=3\n\nx=t_1:\n  (2, 3) or (3, 2)\n\nx=t_2:\n  (1, 3) or (3, 1)\n\nx=t_3:\n  (1, 2) or (2, 1)',
+            },
+        },
+        {
+            tag: 'Three roots and six orders',
+            ru: 'Три корня и шесть перестановок',
+            f: {
+                q: 'x+y+z=6 and xy+xz+yz=11 and xyz=6\nS=6, P=11, Q=6\nt^3-S*t^2+P*t-Q=0\n(t-1)(t-2)(t-3)=0\nt=1 or t=2 or t=3\n(1, 2, 3), (1, 3, 2), (2, 1, 3), (2, 3, 1), (3, 1, 2), (3, 2, 1)',
+            },
+        },
+        {
+            tag: 'Count a repeated factor twice',
+            ru: 'Учитываем двойной множитель дважды',
+            f: { q: 'x+y+z=4 and xy+xz+yz=5 and xyz=2\nt^3-4t^2+5t-2=0\n(t-1)^2(t-2)=0\nt_1=t_2=1\nt_3=2\n(1,1,2), (1,2,1), (2,1,1)' },
+        },
+        {
+            tag: 'Only one order for a triple root',
+            ru: 'У тройного корня одна перестановка',
+            f: { q: 'x+y+z=3 and xy+xz+yz=3 and xyz=1\nt^3-3t^2+3t-1=0\n(t-1)^3=0\nt_1=t_2=t_3=1\n(1,1,1)' },
+        },
+        {
+            tag: 'Eliminate z and keep both remaining conditions',
+            ru: 'Исключаем z и сохраняем оба оставшихся условия',
+            f: {
+                q: 'x+y+z=6 and xy+xz+yz=11 and xyz=6\n1) z=6-x-y\n2) xy+(x+y)(6-x-y)=11\n3) xy(6-x-y)=6\n(1, 2, 3), (1, 3, 2), (2, 1, 3), (2, 3, 1), (3, 1, 2), (3, 2, 1)',
+            },
+        },
+        {
+            tag: 'Two assignments inside each case',
+            ru: 'Два значения на отдельных строках в каждой ветви',
+            f: { q: 'xy=2 and xz=3 and yz=6\nx^2=2*3/6=1\nx=±1\n\nx=1:\n  y=2/x=2/1=2\n  z=3/x=3/1=3\n\nx=-1:\n  y=2/x=2/(-1)=-2\n  z=3/x=3/(-1)=-3' },
+        },
+        {
+            tag: 'Three squares and all eight triples',
+            ru: 'Три квадрата и все восемь троек',
+            f: { q: 'x^2+y^2=5 and y^2+z^2=13 and x^2+z^2=10\nx^2=(5+10-13)/2=1\ny^2=5-1=4\nz^2=13-4=9\nx=±1 and y=±2 and z=±3' },
+        },
+        {
+            tag: 'Three separate power substitutions',
+            ru: 'Три отдельные замены степеней',
+            f: { q: 'x^2+y^2=5 and y^2+z^2=13 and x^2+z^2=10\nu=x^2\nv=y^2\nw=z^2\nu+v=5 and v+w=13 and u+w=10\nu=1 and v=4 and w=9\nx=±1 and y=±2 and z=±3' },
+        },
+        {
+            tag: 'Use a fourth power for every axis',
+            ru: 'Четвёртая степень по каждой оси',
+            f: { q: 'x^4+y^4=17 and y^4+z^4=97 and x^4+z^4=82\nx^4=1 and y^4=16 and z^4=81\nx=±1 and y=±2 and z=±3' },
+        },
+        {
+            tag: 'Undo shifts in all three squares',
+            ru: 'Снимаем сдвиги во всех трёх квадратах',
+            f: { q: '(x-1)^2+(y+1)^2=5 and (y+1)^2+z^2=13 and (x-1)^2+z^2=10\n(x-1)^2=1 and (y+1)^2=4 and z^2=9\n(x=0 or x=2) and (y=-3 or y=1) and z=±3' },
+        },
+        {
+            tag: 'One fixed sign and two free signs',
+            ru: 'Один заданный знак и два свободных',
+            f: { q: 'x^3+y^2=-4 and y^2+z^2=13 and x^3+z^2=1\nx^3=-8 and y^2=4 and z^2=9\nx=-2 and y=±2 and z=±3' },
+        },
+        {
+            tag: 'A zero square and four triples',
+            ru: 'Нулевой квадрат и четыре тройки',
+            f: { q: 'x^2+y^2=4 and y^2+z^2=13 and x^2+z^2=9\nx^2=0 and y^2=4 and z^2=9\nx=0 and y=±2 and z=±3' },
+        },
+        {
+            tag: 'No real value for a square',
+            ru: 'Нет действительного значения для квадрата',
+            f: { q: 'x^2+y^2=1 and y^2+z^2=5 and x^2+z^2=2\nx^2=(1+2-5)/2=-1<0\n∅' },
+        },
+        {
+            tag: 'Two sign cases after division',
+            ru: 'Две ветви знаков после деления',
+            f: { q: 'xy=2 and xz=3 and yz=6\n1) y=2/x\n2) z=3/x\n3) 6/x^2=6\n3) x^2=1\nx=1:\n  y=2\n  z=3\nx=-1:\n  y=-2\n  z=-3' },
+        },
+        {
+            tag: 'Fix two coordinates in a case heading',
+            ru: 'Две координаты в заголовке ветви',
+            f: { q: 'xy=2 and xz=3 and yz=6\nx=1 and y=2:\n  z=3\nx=-1 and y=-2:\n  z=-3' },
+        },
+        {
+            tag: 'Keep the same sign of all three radicals',
+            ru: 'Сохраняем общий знак трёх радикалов',
+            f: { q: 'xy=1 and xz=2 and yz=3\n1) x^2=2/3\n(-sqrt(6)/3, -sqrt(6)/2, -sqrt(6)) or (sqrt(6)/3, sqrt(6)/2, sqrt(6))' },
+        },
+        {
+            tag: 'Pairwise products with no real values',
+            ru: 'Попарные произведения без действительных решений',
+            f: { q: 'xy=6 and xz=10 and yz=-15\nx^2=6*10/(-15)=-4<0\n∅' },
+        },
+        {
+            tag: 'Subtract spheres one row at a time',
+            ru: 'Вычитаем уравнения сфер по одному',
+            f: { q: 'x^2+y^2+z^2=14 and (x-2)^2+y^2+z^2=14 and x^2+(y-4)^2+z^2=14\n2) x=1\n3) y=2\n1) z^2=9\n1) z=±3' },
+        },
+        {
+            tag: 'A single point of intersection',
+            ru: 'Единственная точка пересечения',
+            f: { q: 'x^2+y^2+z^2=5 and (x-2)^2+y^2+z^2=5 and x^2+(y-4)^2+z^2=5\n2) x=1\n3) y=2\n1) z^2=0\n(1,2,0)' },
+        },
+        {
+            tag: 'Two heights with nested radicals',
+            ru: 'Две высоты с квадратным корнем',
+            f: { q: 'x^2+y^2+(z-3)^2=7 and (x-2)^2+y^2+(z-3)^2=7 and x^2+(y-4)^2+(z-3)^2=7\n2) x=1\n3) y=2\n1) (z-3)^2=2\n(1,2,3-sqrt(2)) or (1,2,3+sqrt(2))' },
+        },
+        {
+            tag: 'A plane gives the last coordinate',
+            ru: 'Последняя координата из уравнения плоскости',
+            f: { q: 'x+y+z=0 and x^2+y^2=5 and xy=2\n1) z=-x-y\n(-2,-1,3),(-1,-2,3),(1,2,-3),(2,1,-3)' },
+        },
+        {
+            tag: 'An excluded root in the first coordinate',
+            ru: 'Исключаем корень для первой координаты',
+            f: { q: '(x-1)(x-2)/(x-1)=0 and y+z=4 and yz=3\nDomain: x!=1\n1) x=2\n(2,1,3),(2,3,1)' },
+        },
+        {
+            tag: 'Restrict x before restoring all orders',
+            ru: 'Ограничиваем x перед перестановками',
+            f: { q: '(x+y+z-6)/(x-1)=0 and xy+xz+yz=11 and xyz=6\nDomain: x!=1\n1) x+y+z=6\n(2,1,3),(2,3,1),(3,1,2),(3,2,1)' },
+        },
+        {
+            tag: 'Keep a restriction on the sum',
+            ru: 'Сохраняем ограничение на сумму',
+            f: { q: 'x+y+z=6 and xy+xz+yz=11 and (xyz-6)/(x+y-3)=0\nDomain: x+y!=3\n3) xyz=6\n(1,3,2),(2,3,1),(3,1,2),(3,2,1)' },
+        },
+        {
+            tag: 'A wrong coefficient in the cubic',
+            ru: 'Ошибка в коэффициенте кубического уравнения',
+            f: {
+                q: 'x+y+z=6 and x^2+y^2+z^2=14 and x^3+y^3+z^3=36\nS=x+y+z=6\nP=(S^2-14)/2=11\nQ=(36-S^3+3SP)/3=6\nt^3-S*t^2-P*t-Q=0\n(t-1)(t-2)(t-3)=0\nt_1=1, t_2=2, t_3=3\n\nx=t_1:\n  (2, 3) or (3, 2)\n\nx=t_2:\n  (1, 3) or (3, 1)\n\nx=t_3:\n  (1, 2) or (2, 1)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A wrong sign in a power sum',
+            ru: 'Ошибка знака в сумме степеней',
+            f: {
+                q: 'x+y+z=6 and x^2+y^2+z^2=14 and x^3+y^3+z^3=36\nS=x+y+z=6\nP=(S^2-14)/2=11\nQ=(36-S^3-3SP)/3=6\nt^3-S*t^2+P*t-Q=0\n(t-1)(t-2)(t-3)=0\nt_1=1, t_2=2, t_3=3\n\nx=t_1:\n  (2, 3) or (3, 2)\n\nx=t_2:\n  (1, 3) or (3, 1)\n\nx=t_3:\n  (1, 2) or (2, 1)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A root used too many times',
+            ru: 'Корень использован слишком много раз',
+            f: {
+                q: 'x+y+z=6 and x^2+y^2+z^2=14 and x^3+y^3+z^3=36\nS=x+y+z=6\nP=(S^2-14)/2=11\nQ=(36-S^3+3SP)/3=6\nt^3-S*t^2+P*t-Q=0\n(t-1)(t-2)(t-3)=0\nt_1=1, t_2=1, t_3=3\n\nx=t_1:\n  (2, 3) or (3, 2)\n\nx=t_2:\n  (1, 3) or (3, 1)\n\nx=t_3:\n  (1, 2) or (2, 1)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'The last root is missing',
+            ru: 'Пропущен последний корень',
+            f: { q: 'x+y+z=6 and xy+xz+yz=11 and xyz=6\nt^3-6t^2+11t-6=0\nt=1 or t=3' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A misplaced coordinate in a triple',
+            ru: 'Координата не на своём месте',
+            f: { q: 'x+y+z=6 and xy+xz+yz=11 and xyz=6\n(1, 2, 3), (1, 3, 2), (2, 1, 3), (2, 3, 1), (3, 1, 2), (3, 2, 2)' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'An error inside a second-level case',
+            ru: 'Ошибка внутри вложенной ветви',
+            f: {
+                q: 'x+y+z=6 and xy+xz+yz=11 and xyz=6\n\nx=1:\n  y+z=5 and yz=6\n  1) z=5-y\n  2) y^2-5y+6=0\n  D=25-24=1\n  y_1=2\n  y_2=3\n  y=y_1:\n    z=5-1\n    z=3\n  y=y_2:\n    z=5-3\n    z=2\n\nx=2:\n  y+z=4 and yz=3\n  (1, 3) or (3, 1)\n\nx=3:\n  y+z=3 and yz=2\n  y=1:\n    z=2\n  y=2:\n    z=1',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Incorrect local discriminant',
+            ru: 'Неверный дискриминант в ветви',
+            f: {
+                q: 'x+y+z=6 and xy+xz+yz=11 and xyz=6\n\nx=1:\n  y+z=5 and yz=6\n  1) z=5-y\n  2) y^2-5y+6=0\n  D=25-20=1\n  y_1=2\n  y_2=3\n  y=y_1:\n    z=5-2\n    z=3\n  y=y_2:\n    z=5-3\n    z=2\n\nx=2:\n  y+z=4 and yz=3\n  (1, 3) or (3, 1)\n\nx=3:\n  y+z=3 and yz=2\n  y=1:\n    z=2\n  y=2:\n    z=1',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A lost sign of z',
+            ru: 'Потерян знак z',
+            f: { q: 'x^2+y^2+z^2=14 and (x-2)^2+y^2+z^2=14 and x^2+(y-4)^2+z^2=14\n2) x=1\n3) y=2\n1) z^2=9\n1) z=3' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'These signs cannot be chosen independently',
+            ru: 'Эти знаки нельзя выбирать независимо',
+            f: { q: 'xy=2 and xz=3 and yz=6\nx=±1 and y=±2 and z=±3' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Wrong coordinate before a correct final answer',
+            ru: 'Ошибочная координата перед верным ответом',
+            f: { q: 'xy=2 and xz=3 and yz=6\n(1,2,4),(-1,-2,-3)\n(1,2,3),(-1,-2,-3)' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'The pole was forgotten',
+            ru: 'Забыто ограничение знаменателя',
+            f: { q: '(x+y+z-6)/(x-1)=0 and xy+xz+yz=11 and xyz=6\n1) x+y+z=6' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'The wrong sum was excluded',
+            ru: 'Исключена неверная сумма',
+            f: { q: 'x+y+z=6 and xy+xz+yz=11 and (xyz-6)/(x+y-3)=0\nDomain: x+y!=4\n3) xyz=6\n(1,3,2),(2,3,1),(3,1,2),(3,2,1)' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Missing one value of x',
+            ru: 'Не разобрано одно значение x',
+            f: {
+                q: 'x+y+z=6 and xy+xz+yz=11 and xyz=6\n\nx=1:\n  y+z=5 and yz=6\n  1) z=5-y\n  2) y^2-5y+6=0\n  D=25-24=1\n  y_1=2\n  y_2=3\n  y=y_1:\n    z=5-2\n    z=3\n  y=y_2:\n    z=5-3\n    z=2\n\nx=2:\n  y+z=4 and yz=3\n  (1, 3) or (3, 1)',
+            },
+            review: 'conditional',
+        },
+        {
+            tag: 'A missing case within a case',
+            ru: 'Пропуск во вложенном разборе',
+            f: {
+                q: 'x+y+z=6 and xy+xz+yz=11 and xyz=6\n\nx=1:\n  y+z=5 and yz=6\n  1) z=5-y\n  2) y^2-5y+6=0\n  D=25-24=1\n  y_1=2\n  y_2=3\n  y=y_1:\n    z=5-2\n    z=3\n  y=y_2:\n    z=5-3\n    z=2\n\nx=2:\n  y+z=4 and yz=3\n  (1, 3) or (3, 1)\n\nx=3:\n  y+z=3 and yz=2\n  y=1:\n    z=2',
+            },
+            review: 'conditional',
+        },
+        {
+            tag: 'The other sign is still needed',
+            ru: 'Нужен второй знак',
+            f: { q: 'xy=2 and xz=3 and yz=6\n1) x^2=1\n\nx=1:\n  y=2\n  z=3' },
+            review: 'conditional',
+        },
+        {
             tag: 'The discriminant and both root formulas',
             ru: 'Дискриминант и формулы обоих корней',
             f: { q: 'x^2-5x+6=0\na=1, b=-5, c=6\nD=b^2-4ac=25-24=1>0\nx_1=(-b-sqrt(D))/(2a)=2\nx_2=(-b+sqrt(D))/(2a)=3' },
@@ -2407,6 +2644,50 @@ export const EXAMPLES = {
         { tag: 'radical', f: { q: 'sqrt(x + 2) > x' } },
     ],
     system: [
+        { tag: 'Three numbers from their symmetric expressions', ru: 'Три числа по симметрическим выражениям', f: { q: 'x+y+z=6\nxy+xz+yz=11\nxyz=6' } },
+        {
+            tag: 'Recover three numbers from three power sums',
+            ru: 'Восстанавливаем три числа по трём суммам степеней',
+            f: { q: 'x+y+z=6\nx^2+y^2+z^2=14\nx^3+y^3+z^3=36' },
+        },
+        { tag: 'A double root gives three distinct orders', ru: 'Двойной корень даёт три перестановки', f: { q: 'x+y+z=4\nxy+xz+yz=5\nxyz=2' } },
+        { tag: 'A triple root gives one ordered triple', ru: 'Тройной корень даёт одну тройку', f: { q: 'x+y+z=3\nxy+xz+yz=3\nxyz=1' } },
+        { tag: 'Two irrational roots and a zero', ru: 'Два иррациональных корня и нуль', f: { q: 'x+y+z=0\nxy+xz+yz=-2\nxyz=0' } },
+        { tag: 'Two nonreal roots rule out a triple', ru: 'Два невещественных корня исключают тройку', f: { q: 'x+y+z=0\nxy+xz+yz=1\nxyz=1' } },
+        { tag: 'A cube with mixed signs', ru: 'Сумма кубов с разными знаками', f: { q: 'x+y+z=2\nx^2+y^2+z^2=14\nx^3+y^3+z^3=20' } },
+        { tag: 'Sum, sum of squares and product', ru: 'Сумма, сумма квадратов и произведение', f: { q: 'x+y+z=8\nx^2+y^2+z^2=26\nxyz=12' } },
+        { tag: 'Eight triples from independent squares', ru: 'Восемь троек из независимых квадратов', f: { q: 'x^2+y^2=5\ny^2+z^2=13\nx^2+z^2=10' } },
+        { tag: 'Three translated squares', ru: 'Три квадрата со сдвигами', f: { q: '(x-1)^2+(y+1)^2=5\n(y+1)^2+z^2=13\n(x-1)^2+z^2=10' } },
+        { tag: 'One odd power fixes a sign', ru: 'Нечётная степень определяет один знак', f: { q: 'x^3+y^2=-4\ny^2+z^2=13\nx^3+z^2=1' } },
+        { tag: 'A zero coordinate has one sign choice', ru: 'У нулевой координаты один вариант', f: { q: 'x^2+y^2=4\ny^2+z^2=13\nx^2+z^2=9' } },
+        { tag: 'An impossible square in the reduced system', ru: 'Отрицательный квадрат после замены', f: { q: 'x^2+y^2=1\ny^2+z^2=5\nx^2+z^2=2' } },
+        { tag: 'Three products with linked signs', ru: 'Три произведения со связанными знаками', f: { q: 'xy=2\nxz=3\nyz=6' } },
+        { tag: 'A radical shared by all coordinates', ru: 'Общий радикал всех трёх координат', f: { q: 'xy=1\nxz=2\nyz=3' } },
+        { tag: 'Two negative products', ru: 'Два отрицательных произведения', f: { q: 'xy=-6\nyz=-15\nzx=10' } },
+        { tag: 'A negative product of the three products', ru: 'Отрицательный результат перемножения трёх произведений', f: { q: 'xy=6\nxz=10\nyz=-15' } },
+        {
+            tag: 'Two intersection points of three spheres',
+            ru: 'Две точки пересечения трёх сфер',
+            f: { q: 'x^2+y^2+z^2=14\n(x-2)^2+y^2+z^2=14\nx^2+(y-4)^2+z^2=14' },
+        },
+        { tag: 'Three spheres meet in one point', ru: 'Три сферы с одной общей точкой', f: { q: 'x^2+y^2+z^2=5\n(x-2)^2+y^2+z^2=5\nx^2+(y-4)^2+z^2=5' } },
+        { tag: 'Three spheres with no common point', ru: 'Три сферы без общей точки', f: { q: 'x^2+y^2+z^2=4\n(x-2)^2+y^2+z^2=4\nx^2+(y-4)^2+z^2=4' } },
+        {
+            tag: 'Two possible heights above and below a centre',
+            ru: 'Две высоты относительно центра',
+            f: { q: 'x^2+y^2+(z-3)^2=7\n(x-2)^2+y^2+(z-3)^2=7\nx^2+(y-4)^2+(z-3)^2=7' },
+        },
+        { tag: 'A plane and four triples', ru: 'Четыре тройки на плоскости', f: { q: 'x+y+z=0\nx^2+y^2=5\nxy=2' } },
+        { tag: 'Solve for a product before recovering x and y', ru: 'Сначала произведение, затем x и y', f: { q: 'z=x*y\nx^2+y^2=5\nz=2' } },
+        { tag: 'A chain of squares', ru: 'Цепочка квадратов', f: { q: 'x^2=1\ny^2=x\nz^2=y' } },
+        { tag: 'A fourth power, a square and a line', ru: 'Четвёртая степень, квадрат и прямая', f: { q: 'x^4=16\ny^2=x+2\nz=x+y' } },
+        { tag: 'A line and a circle in a plane', ru: 'Прямая и окружность на плоскости', f: { q: 'x+y=3\nx^2+y^2=5\n2x-y+z=6' } },
+        { tag: 'An excluded first coordinate', ru: 'Запрещённая первая координата', f: { q: '(x-1)(x-2)/(x-1)=0\ny+z=4\nyz=3' } },
+        { tag: 'Remove two orders at a pole', ru: 'Отбрасываем две перестановки в точке разрыва', f: { q: '(x+y+z-6)/(x-1)=0\nxy+xz+yz=11\nxyz=6' } },
+        { tag: 'The denominator depends on x and y', ru: 'Знаменатель зависит от x и y', f: { q: 'x+y+z=6\nxy+xz+yz=11\n(xyz-6)/(x+y-3)=0' } },
+        { tag: 'Three fractions and back-substitution', ru: 'Три дроби и обратная подстановка', f: { q: 'y=2/x\nz=3/x\n6/x^2=6' } },
+        { tag: 'Negative signs and two possible x values', ru: 'Отрицательные знаки и два значения x', f: { q: 'x^2=4\nxy=-10\nxz=12' } },
+        { tag: 'Three fourth powers', ru: 'Три четвёртые степени', f: { q: 'x^4+y^4=17\ny^4+z^4=97\nx^4+z^4=82' } },
         { tag: 'Sum of cubes and product', ru: 'Сумма кубов и произведение', f: { q: 'x^3+y^3=35\nxy=6' } },
         { tag: 'A third sum does not give real roots', ru: 'Третья сумма не даёт действительных корней', f: { q: 'x^3+y^3=35\nx^2+y^2=13' } },
         { tag: 'Difference of cubes with fixed product', ru: 'Разность кубов при заданном произведении', f: { q: 'x^3-y^3=-19\nxy=6' } },

@@ -836,8 +836,33 @@ keeps both `(4,2)` and `(-4,-2)`. Equality of two same-base logarithms retains b
 positive-argument restrictions.
 For fractions, the solver records nonzero denominators before cancellation and clears the equations.
 For example, `x^2/x=y; x+y=0` has no solution because the only candidate makes the original denominator zero.
-`solveLinearSystem` declines variable denominators even if they cancel. Use `solveSystem2` or automatic mode.
+`solveLinearSystem` declines variable denominators even if they cancel. Use `solveSystem2`, `solveSystem3` or automatic mode.
 `{steps: false}` omits the explanation. See the polynomial limits under [Checking student work](#checking-student-work).
+
+`solveSystem3(rels, vars?, opts?)` takes three equalities in three real variables. Pass a list
+of equations or a single string such as `'xy=2; xz=3; yz=6'`. The result has `kind: 'solutions'`
+or `'none'`, with `vars`, `solutions`, `answer`, `steps` and `check`. Each solution is a record of
+expression nodes keyed by variable name. The example gives `(-1, -2, -3)` and `(1, 2, 3)` in
+the default order. Pass an explicit array of names to choose the coordinate order.
+Use `{steps: false}` as the third argument to omit the explanation.
+
+A nonlinear result identifies its reduction in `method`.
+
+- `symmetric` uses the sum, pairwise sum and product as coefficients of a monic cubic.
+  It can recover the latter two from sums of squares and cubes. It counts repeated roots
+  and checks every distinct permutation. A negative cubic discriminant rules out real triples.
+- `products` derives a square from the three nonzero pairwise products. The other signs
+  then follow from the first coordinate. Exactly one zero product gives a contradiction.
+- `powers` solves a linear system in powers of the coordinates, including squares with
+  consistent shifts. It inverts each substitution over the reals and combines the results.
+- `isolate` expresses one unknown using a constant nonzero coefficient, sometimes after
+  subtracting multiples of two equations. `split` enumerates the roots of a one-variable
+  equation. Both require a complete solution of each resulting two-variable system.
+
+The solver retains nonzero denominators and checks candidate triples in the input equations.
+It returns `unsupported` if the reductions cannot establish a complete exact finite set,
+including some cubics with three irrational real roots. Use `solveLinearSystem` for a
+parametric linear answer. The demo selects the three-variable solver in automatic mode.
 
 **Refusals** (`ok: false`, `kind: 'unsupported'` with a reason): letters besides the unknown (parameters),
 inequalities passed to `solveEquation` and vice versa, systems passed to `solveEquation`,
@@ -1163,6 +1188,23 @@ The resulting `v` is the parameter being solved for. The first step's
   Leave `v` unset. `vars` gives the inferred variable names. A numbered edit may use the other equations
   as long as it preserves the common solution set. Thus `1) 2x=6` works here. Writing only `2x=6`
   would lose an independent equation. Row equivalence uses exact rational arithmetic.
+- For a supported three-variable system, use a heading such as `x=1:` and indent the
+  calculations for that case. A local `y+z=5 and yz=6` gives two equations numbered
+  `1)` and `2)`. You can finish with `(2, 3) or (3, 2)`, or indent a separate calculation
+  of `z` under each of `y=2:` and `y=3:`. Fixed coordinates carry through nested cases.
+  Blank lines do not end a case. Dedent to start its sibling. The fields `lostPairs`
+  and `addedPairs` can contain triples. A line like `x=±1 and y=±2 and z=±3` represents
+  all eight combinations. Check whether the equations actually allow independent signs.
+- For symmetric systems you can write `S=x+y+z=6`, `P=xy+xz+yz=11`, `Q=xyz=6` and
+  `t^3-S*t^2+P*t-Q=0` on separate lines. The checker tests each equality, including
+  arithmetic in chains, and compares the monic cubic after expansion. It accepts
+  `t_1=1, t_2=2, t_3=3` and enforces root multiplicities. The auxiliary roots alone
+  leave the work unfinished. Use e.g. `x=t_1:` and give every allowed order.
+  For systems reducible by powers or products, intermediate steps such as
+  `x^2=2*3/6=1` preserve the original equations. Give both roots as `x=±1`, `x=1 or x=-1`
+  or indexed assignments. In a case like `x=-1:` the checker can use the fixed coordinate
+  in a chain such as `y=2/x=2/(-1)=-2`. A `Domain:` or `ОДЗ:` line can record
+  restrictions before clearing denominators.
 - For two polynomial equations in two variables the checker compares finite sets of real pairs. After
   `x+y=5 and xy=6`, the edit `2) x=2 or x=3` keeps the first equation in force. An equivalent full line is
   `x+y=5 and (x=2 or x=3)`. Finish with `(x=2 and y=3) or (x=3 and y=2)`. In a line of complete cases
@@ -1546,9 +1588,10 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `base-log`, `base-compare`, `base-inverse`, `base-power`, `base-exponent`
   and `base-surd` provide three levels each of logarithmic or exponential
   inequalities. `base-equation` covers equality of powers and logarithmic substitutions.
-- `TASK_KINDS` includes 89 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `TASK_KINDS` includes 96 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
-  powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, exponential and logarithmic systems, factoring,
+  powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, exponential and logarithmic systems,
+  seven families of three-variable systems (Viète, Newton sums, powers, pairwise products, spheres, a plane and two curves, denominator restrictions), factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.
 - `generateTask(kind, {seed, level})` → `{family, level, seed, op, task, prompt (a message), answer, …}` — built
   backwards from the answer (roots → equation), never through the solver; the same seed gives the same task.
@@ -1563,6 +1606,7 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 | `solveInequality` | `set`, `periodic` | an interval set or a base set with its period |
 | `solveLinearSystem` | `unique`, `none`, `infinite` | `(x; y) = (…)` or the general solution |
 | `solveSystem2` | `solutions`, `none` | the pairs |
+| `solveSystem3` | `solutions`, `none` | the triples |
 | `checkStep`, `checkSolution` | `correct`, `incorrect`, `conditional` | verdict, `valid`, `complete`, `hint`, `checks`, `firstIssueLine` |
 | `checkRoot` | `root`, `not-root` | the substitution; `isRoot`, `why` |
 | `solveWithParameter` | `set` | the values of the parameter |

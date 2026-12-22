@@ -37,10 +37,15 @@ function resolve(n, scope) {
 function source(row, ctx, scope, part) {
     if (!row || row.kind || row.definition || row.auxiliary) return null;
     if (row.quadratic && (!part || row.quadratic.part === part)) return row.quadratic;
+    if (row.powerClaim && !part) {
+        const [v] = freeVars(row.powerClaim);
+        const co = coefficients(row.powerClaim, v);
+        return co && { ...co, v, op: '=', power: true, constants: {}, assigned: {} };
+    }
     let target = row;
     if (row.system) {
         if (row.join !== 'and') return null;
-        part ??= row.part ?? (scope.condition ? 2 : undefined);
+        part ??= row.part ?? (scope.condition && ctx.vars?.length === 2 ? 2 : undefined);
         const options = part ? [part] : row.branches.map((_, i) => i + 1);
         const hits = options.filter((i) => {
             const r = row.branches[i - 1],
@@ -149,7 +154,7 @@ function checkClaim(n, q, scope) {
         const chosen = valid[tests.indexOf(true)];
         for (const item of items) if (item.type === 'sym' && q.keys.includes(item.name)) q.assigned[item.name] = chosen[item.name];
         q.all = q.roots.length === 1 || q.keys.every((k) => q.assigned[k]);
-        return success('indexed-root', !q.all ? 'next' : q.op !== '=' ? 'interval' : q.part ? 'pairs' : scope.names?.[q.v] ? 'restore' : 'roots');
+        return success('indexed-root', !q.all ? 'next' : q.op !== '=' ? 'interval' : q.part || q.power ? 'pairs' : scope.names?.[q.v] ? 'restore' : 'roots');
     }
     if (!delta && ops.some((op) => op !== '=')) return null;
     if (items.slice(1).some((i) => freeVars(i).includes(field))) return uncertain();
@@ -184,11 +189,13 @@ export function quadraticLine(input, previous, ctx, scope) {
     const text = marker ? input.slice(marker[0].length) : input;
     const part = marker ? Number(marker[1]) : scope.part;
     const calculation = /^\s*(?:[abcABCDSPΔ]|\\?Delta)\s*[=<>!≤≥≠/]|^\s*[a-zA-Z](?:_[{]?[12]|[₁₂])/.test(text);
-    if (!calculation && !previous.quadratic?.boundary && !(previous.main?.op && previous.main.op !== '=' && /[\^²(]/.test(text))) return null;
+    if (!calculation && !previous.powerClaim && !previous.quadratic?.boundary && !(previous.main?.op && previous.main.op !== '=' && /[\^²(]/.test(text)))
+        return null;
     try {
         const basis = source(previous, ctx, scope, part);
         if (!basis) return null;
-        const interim = basis.boundary && !basis.all && new RegExp('^\\s*' + basis.v + '\\s*=').test(text);
+        const interim = (basis.power || (basis.boundary && !basis.all)) && new RegExp('^\\s*' + basis.v + '\\s*=').test(text);
+        if (interim && new RegExp('\\s+(?:' + wordsPattern('and') + ')\\s+|∧', 'i').test(text)) return null;
         const pieces = interim
             ? text.split(new RegExp('\\s+(?:' + wordsPattern('or') + ')\\s+|∨', 'i'))
             : text.split(new RegExp('\\s+(?:' + wordsPattern('and') + ')\\s+|∧', 'i'));
@@ -207,7 +214,7 @@ export function quadraticLine(input, previous, ctx, scope) {
         const written = rows.length === 1 ? rows[0] : list(rows);
         // A system can itself have an unknown called a, D or S.
         // A coefficient calculation must never shadow one of its axes.
-        if (ctx.vars?.some((name) => freeVars(written).includes(name))) return null;
+        if (ctx.vars?.some((name) => freeVars(written).includes(name) && !(interim && basis.power && name === basis.v))) return null;
         const fact = boundary(written, basis);
         let q = fact ?? (basis.expected ? basis : compute(basis));
         if (!q) return null;
@@ -219,7 +226,8 @@ export function quadraticLine(input, previous, ctx, scope) {
             const given = rows.map((r) => substitute(resolve(r.rhs, scope), q.constants));
             if (given.some((r) => radicalSign(r) === null)) return null;
             const ok = q.roots.every((r) => given.some((g) => equal(g, r))) && given.every((g) => q.roots.some((r) => equal(g, r)));
-            result = ok ? success('boundary-roots', 'interval') : failure('wrong-boundaries', 'wrongBoundaries');
+            if (q.power) result = ok ? success('power-roots', 'pairs') : failure('wrong-power-roots', 'wrongPowerRoots');
+            else result = ok ? success('boundary-roots', 'interval') : failure('wrong-boundaries', 'wrongBoundaries');
             q.all = ok;
         } else
             for (const n of rows) {

@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 1000 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 1072 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -115,7 +115,7 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 199 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 220 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
 From a supported equation, inequality or system, **Try this problem in Check steps** opens a fresh attempt
@@ -262,6 +262,76 @@ The checker also verifies identities. For example, `tan(x)cos(x)` simplifies to
 `sin(x); cos(x)!=0`. Dropping that restriction introduces values where the original expression
 was undefined. See [потеря ограничения](https://legostin.github.io/stepcas/#m=check&lang=ru&q=tan%28x%29cos%28x%29%0Asin%28x%29) and
 [a counterexample to a wrong double-angle formula](https://legostin.github.io/stepcas/#m=check&lang=en&q=sin%282x%29%0Asin%28x%29cos%28x%29).
+
+**Three unknowns, one case at a time.** Start with all three equations on one line. After
+`x=1:` only `y` and `z` are still free. You can show the algebra for this case, then use
+shorter answers for the other values of `x`. A pair under a heading lists the remaining
+coordinates in order. The checker restores the fixed coordinate.
+
+```text
+x+y+z=6 and xy+xz+yz=11 and xyz=6
+
+x=1:
+  y+z=5 and yz=6
+  1) z=5-y
+  2) y^2-5y+6=0
+  D=25-24=1
+  y_1=2
+  y_2=3
+  y=y_1:
+    z=5-2
+    z=3
+  y=y_2:
+    z=5-3
+    z=2
+
+x=2:
+  y+z=4 and yz=3
+  (1, 3) or (3, 1)
+
+x=3:
+  y+z=3 and yz=2
+  y=1:
+    z=2
+  y=2:
+    z=1
+```
+
+This gives six ordered triples. Omitting the last case loses `(3, 2, 1)`. Changing
+`z=5-2` to `z=5-1` makes line 11 incorrect even if the next line says `z=3`.
+Try [the complete work](https://legostin.github.io/stepcas/#m=check&lang=en&topic=triple-vieta-system-1&q=x%2By%2Bz%3D6%20and%20xy%2Bxz%2Byz%3D11%20and%20xyz%3D6%0A%0Ax%3D1%3A%0A%20%20y%2Bz%3D5%20and%20yz%3D6%0A%20%201%29%20z%3D5-y%0A%20%202%29%20y%5E2-5y%2B6%3D0%0A%20%20D%3D25-24%3D1%0A%20%20y_1%3D2%0A%20%20y_2%3D3%0A%20%20y%3Dy_1%3A%0A%20%20%20%20z%3D5-2%0A%20%20%20%20z%3D3%0A%20%20y%3Dy_2%3A%0A%20%20%20%20z%3D5-3%0A%20%20%20%20z%3D2%0A%0Ax%3D2%3A%0A%20%20y%2Bz%3D4%20and%20yz%3D3%0A%20%20%281%2C%203%29%20or%20%283%2C%201%29%0A%0Ax%3D3%3A%0A%20%20y%2Bz%3D3%20and%20yz%3D2%0A%20%20y%3D1%3A%0A%20%20%20%20z%3D2%0A%20%20y%3D2%3A%0A%20%20%20%20z%3D1),
+[an error inside a case](https://legostin.github.io/stepcas/#m=check&lang=en&topic=triple-vieta-system-1&q=x%2By%2Bz%3D6%20and%20xy%2Bxz%2Byz%3D11%20and%20xyz%3D6%0A%0Ax%3D1%3A%0A%20%20y%2Bz%3D5%20and%20yz%3D6%0A%20%201%29%20z%3D5-y%0A%20%202%29%20y%5E2-5y%2B6%3D0%0A%20%20D%3D25-24%3D1%0A%20%20y_1%3D2%0A%20%20y_2%3D3%0A%20%20y%3Dy_1%3A%0A%20%20%20%20z%3D5-1%0A%20%20%20%20z%3D3%0A%20%20y%3Dy_2%3A%0A%20%20%20%20z%3D5-3%0A%20%20%20%20z%3D2%0A%0Ax%3D2%3A%0A%20%20y%2Bz%3D4%20and%20yz%3D3%0A%20%20%281%2C%203%29%20or%20%283%2C%201%29%0A%0Ax%3D3%3A%0A%20%20y%2Bz%3D3%20and%20yz%3D2%0A%20%20y%3D1%3A%0A%20%20%20%20z%3D2%0A%20%20y%3D2%3A%0A%20%20%20%20z%3D1),
+[все шесть троек](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=triple-vieta-system-1&q=x%2By%2Bz%3D6%20%D0%B8%20xy%2Bxz%2Byz%3D11%20%D0%B8%20xyz%3D6%0A%0Ax%3D1%3A%0A%20%20y%2Bz%3D5%20%D0%B8%20yz%3D6%0A%20%201%29%20z%3D5-y%0A%20%202%29%20y%5E2-5y%2B6%3D0%0A%20%20D%3D25-24%3D1%0A%20%20y_1%3D2%0A%20%20y_2%3D3%0A%20%20y%3Dy_1%3A%0A%20%20%20%20z%3D5-2%0A%20%20%20%20z%3D3%0A%20%20y%3Dy_2%3A%0A%20%20%20%20z%3D5-3%0A%20%20%20%20z%3D2%0A%0Ax%3D2%3A%0A%20%20y%2Bz%3D4%20%D0%B8%20yz%3D3%0A%20%20%281%2C%203%29%20%D0%B8%D0%BB%D0%B8%20%283%2C%201%29%0A%0Ax%3D3%3A%0A%20%20y%2Bz%3D3%20%D0%B8%20yz%3D2%0A%20%20y%3D1%3A%0A%20%20%20%20z%3D2%0A%20%20y%3D2%3A%0A%20%20%20%20z%3D1) or
+[ошибку во вложенном случае](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=triple-vieta-system-1&q=x%2By%2Bz%3D6%20%D0%B8%20xy%2Bxz%2Byz%3D11%20%D0%B8%20xyz%3D6%0A%0Ax%3D1%3A%0A%20%20y%2Bz%3D5%20%D0%B8%20yz%3D6%0A%20%201%29%20z%3D5-y%0A%20%202%29%20y%5E2-5y%2B6%3D0%0A%20%20D%3D25-24%3D1%0A%20%20y_1%3D2%0A%20%20y_2%3D3%0A%20%20y%3Dy_1%3A%0A%20%20%20%20z%3D5-1%0A%20%20%20%20z%3D3%0A%20%20y%3Dy_2%3A%0A%20%20%20%20z%3D5-3%0A%20%20%20%20z%3D2%0A%0Ax%3D2%3A%0A%20%20y%2Bz%3D4%20%D0%B8%20yz%3D3%0A%20%20%281%2C%203%29%20%D0%B8%D0%BB%D0%B8%20%283%2C%201%29%0A%0Ax%3D3%3A%0A%20%20y%2Bz%3D3%20%D0%B8%20yz%3D2%0A%20%20y%3D1%3A%0A%20%20%20%20z%3D2%0A%20%20y%3D2%3A%0A%20%20%20%20z%3D1).
+
+You can also recover the three numbers from the sums of their first three powers.
+Write the sum `S`, sum of pairwise products `P` and product `Q` separately. The checker
+verifies each equality, the cubic, its factorisation and the multiplicity of each indexed
+root. Finish by giving all distinct orders allowed by the original system.
+
+```text
+x+y+z=6 and x^2+y^2+z^2=14 and x^3+y^3+z^3=36
+S=x+y+z=6
+P=(S^2-14)/2=11
+Q=(36-S^3+3SP)/3=6
+t^3-S*t^2+P*t-Q=0
+(t-1)(t-2)(t-3)=0
+t_1=1, t_2=2, t_3=3
+
+x=t_1:
+  (2, 3) or (3, 2)
+
+x=t_2:
+  (1, 3) or (3, 1)
+
+x=t_3:
+  (1, 2) or (2, 1)
+```
+
+Open [the cubic](https://legostin.github.io/stepcas/#m=check&lang=en&topic=triple-newton-system-2&q=x%2By%2Bz%3D6%20and%20x%5E2%2By%5E2%2Bz%5E2%3D14%20and%20x%5E3%2By%5E3%2Bz%5E3%3D36%0AS%3Dx%2By%2Bz%3D6%0AP%3D%28S%5E2-14%29%2F2%3D11%0AQ%3D%2836-S%5E3%2B3SP%29%2F3%3D6%0At%5E3-S*t%5E2%2BP*t-Q%3D0%0A%28t-1%29%28t-2%29%28t-3%29%3D0%0At_1%3D1%2C%20t_2%3D2%2C%20t_3%3D3%0A%0Ax%3Dt_1%3A%0A%20%20%282%2C%203%29%20or%20%283%2C%202%29%0A%0Ax%3Dt_2%3A%0A%20%20%281%2C%203%29%20or%20%283%2C%201%29%0A%0Ax%3Dt_3%3A%0A%20%20%281%2C%202%29%20or%20%282%2C%201%29) or [решение через суммы степеней](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=triple-newton-system-2&q=x%2By%2Bz%3D6%20%D0%B8%20x%5E2%2By%5E2%2Bz%5E2%3D14%20%D0%B8%20x%5E3%2By%5E3%2Bz%5E3%3D36%0AS%3Dx%2By%2Bz%3D6%0AP%3D%28S%5E2-14%29%2F2%3D11%0AQ%3D%2836-S%5E3%2B3SP%29%2F3%3D6%0At%5E3-S*t%5E2%2BP*t-Q%3D0%0A%28t-1%29%28t-2%29%28t-3%29%3D0%0At_1%3D1%2C%20t_2%3D2%2C%20t_3%3D3%0A%0Ax%3Dt_1%3A%0A%20%20%282%2C%203%29%20%D0%B8%D0%BB%D0%B8%20%283%2C%202%29%0A%0Ax%3Dt_2%3A%0A%20%20%281%2C%203%29%20%D0%B8%D0%BB%D0%B8%20%283%2C%201%29%0A%0Ax%3Dt_3%3A%0A%20%20%281%2C%202%29%20%D0%B8%D0%BB%D0%B8%20%282%2C%201%29).
+For `xy=2 and xz=3 and yz=6` there are only two triples. The sign of `x` fixes the signs
+of both `y` and `z`. After `x^2=2*3/6=1` write `x=±1` and start two cases.
+Inside `x=-1:` you can show `y=2/x=2/(-1)=-2` on one line. See [linked signs](https://legostin.github.io/stepcas/#m=check&lang=en&topic=triple-products-system-1&q=xy%3D2%20and%20xz%3D3%20and%20yz%3D6%0Ax%5E2%3D2*3%2F6%3D1%0Ax%3D%C2%B11%0A%0Ax%3D1%3A%0A%20%20y%3D2%2Fx%3D2%2F1%3D2%0A%20%20z%3D3%2Fx%3D3%2F1%3D3%0A%0Ax%3D-1%3A%0A%20%20y%3D2%2Fx%3D2%2F%28-1%29%3D-2%0A%20%20z%3D3%2Fx%3D3%2F%28-1%29%3D-3) and [два случая по знаку](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=triple-products-system-1&q=xy%3D2%20%D0%B8%20xz%3D3%20%D0%B8%20yz%3D6%0Ax%5E2%3D2*3%2F6%3D1%0Ax%3D%C2%B11%0A%0Ax%3D1%3A%0A%20%20y%3D2%2Fx%3D2%2F1%3D2%0A%20%20z%3D3%2Fx%3D3%2F1%3D3%0A%0Ax%3D-1%3A%0A%20%20y%3D2%2Fx%3D2%2F%28-1%29%3D-2%0A%20%20z%3D3%2Fx%3D3%2F%28-1%29%3D-3).
 
 **Checking the discriminant.** You can show the intermediate arithmetic. If you change `25-24`
 to `25-22`, the checker flags line 3 and shows where the two sides disagree. In that step
@@ -597,7 +667,9 @@ the product is nonzero. In `x+y=1 and xy=0`, writing `2) y=0/x` loses `(0, 1)`. 
 and keep its restriction, write a full line such as `x+y=1 and xy=0 and x!=0`.
 
 The checker covers real expressions, equations and inequalities in one variable, linear systems over the
-rationals and two equations in two variables when it can certify all real pairs exactly. These include
+rationals and selected nonlinear systems in two or three unknowns. It needs to certify the full finite
+set of real solutions for a nonlinear system. In three variables it handles symmetric sums, pairwise
+products, some systems linear in powers and reductions to two variables. Two-variable methods cover
 polynomial and rational systems, systems reducible by exponential or logarithmic substitutions,
 and some systems with up to two square roots or absolute values
 per equation. Restrictions still matter after cancellation. For example, `x=-1 and y=sqrt(x)^2` has
@@ -941,6 +1013,7 @@ Supply `{interval: '[0;2pi]'}` to get the selected intervals and isolated points
 |---|---|
 | `solveLinearSystem('x + y = 3; x - y = 1')` | `(2, 1)` |
 | `solveLinearSystem(['x + y + z = 6', '2x - y + z = 3', 'x + 2y - z = 2'], null, {method: 'gauss'})` | `(1, 2, 3)` |
+| `solveSystem3('xy=2; xz=3; yz=6')` | `(-1, -2, -3), (1, 2, 3)` |
 | `solveSystem2('x + y = 5; x y = 6')` | `(2, 3), (3, 2)` |
 | `solveSystem2('x^2 + y^2 = 25; x^2 - y^2 = 7')` | `(-4, -3), (-4, 3), (4, -3), (4, 3)` |
 | `solveSystem2('x^2 + y^2 = 5; xy = 2')` | `(-2, -1), (-1, -2), (1, 2), (2, 1)` |
@@ -1052,7 +1125,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-There are 89 families of exam-style tasks. The generators construct the expected answers independently
+There are 96 families of exam-style tasks. The generators construct the expected answers independently
 of the solver. The same seed gives the same task with a given generator version.
 
 ```js
@@ -1092,7 +1165,7 @@ with SymPy and flags cases it cannot verify. The benchmark uses numeric toleranc
 including system answers. Separate tests check exact signs, equivalence and case coverage.
 The [report](bench/REPORT.md) measures this corpus only.
 
-The 3216 generated cases include 3204 reproducible tasks and 12 earlier power exercises preserved
+The 3468 generated cases include 3456 reproducible tasks and 12 earlier power exercises preserved
 in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
 writing files. This check is part of `npm run check`.
 
@@ -1105,6 +1178,13 @@ For the 180 generated exponential, logarithmic and mixed systems, run
 SymPy derives inverse maps from the first equation, solves the polynomial system exactly
 and checks every pair against the original equations. Run `node --test test/coordinates.test.cjs`
 to check 1800 additional seed and level combinations in both languages.
+
+To recompute the 252 generated three-variable systems, run
+`node bench/prep-verify.mjs && python3 bench/verify.py --prefix gen-triple- --all`.
+SymPy solves the polynomial systems independently. An extra equation rules out poles in
+rational systems. Run `node --test test/triples.test.cjs` to test 1260 combinations of family,
+level and seed, including exact substitution and copying answers back into the checker in
+both languages.
 
 Run `node bench/quadratic.mjs` for 216 generated equations and inequalities from six families.
 All 216 answers match the exact roots or interval endpoints and pass the checker in both
@@ -1172,7 +1252,7 @@ It checks each quadrant separately and excludes the original poles.
 | ОГЭ | 54 | 100% | 0 | 100% |
 | ЕНТ | 67 | 100% | 0 | 100% |
 | First-year course | 190 | 100% | 0 | 100% |
-| Generated | 3216 | 100% | 0 | 100% |
+| Generated | 3468 | 100% | 0 | 100% |
 
 A wrong answer counts against the engine. A refusal only counts as unsolved. Separate tests check
 the printed solutions, including whether the checker accepts the solver's own answers.
@@ -1184,10 +1264,10 @@ The suite checks each transition, the first issue line and whether a derivation 
 It includes a wrong intermediate step followed by the right answer, a missing case and a squaring
 step that needs a later check. The expected verdicts are specified independently of the solver.
 
-On the same 402 synthetic templates with eight choices of constants in two languages,
-[the previous version](https://github.com/legostin/stepcas/commit/859f7621e7a4c29d7afa44e077560afbe0b9a98c)
-matched 5680 of 6432 submissions. The current checker matches all 6432, grades all 29952 transitions
-as labelled and locates the first error in all 3552 incorrect submissions.
+On the same 446 synthetic templates with eight choices of constants in two languages,
+[the previous version](https://github.com/legostin/stepcas/commit/fea4be7999946419aee2b14032a1eea59b1019c5)
+matched 6432 of 7136 submissions. The current checker matches all 7136, grades all 33616 transitions
+as labelled and locates the first error in all 3936 incorrect submissions.
 The templates share structure across constants and languages. Classroom accuracy
 and performance relative to other checkers remain unmeasured.
 
@@ -1202,7 +1282,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 3759 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 4011 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 

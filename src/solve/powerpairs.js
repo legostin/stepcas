@@ -116,7 +116,7 @@ function* reductions(nodes, variables, rows) {
         }
 }
 
-function restore(axis, value) {
+export function restore(axis, value) {
     if (axis.degree === 1) return [value];
     if (axis.degree % 2) {
         const q = numValue(value)?.exactRoot(axis.degree);

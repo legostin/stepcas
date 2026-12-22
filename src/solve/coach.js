@@ -42,7 +42,8 @@ function explicit(row) {
 
 export function completed(row, vars) {
     if (row.quadratic) return row.quadratic.finished;
-    if (row.auxiliary || row.condition || row.definition || row.using || row.branches?.some((b) => b.using)) return false;
+    if (row.powerClaim || row.carried || row.cubic || row.auxiliary || row.condition || row.definition || row.using || row.branches?.some((b) => b.using))
+        return false;
     if (row.system) {
         if (row.system.parametric) return true;
         if (row.system.empty) return !row.branches;
@@ -52,6 +53,7 @@ export function completed(row, vars) {
         const assigned = new Set(
             row.branches.filter(({ node }) => !isGuard(node)).flatMap(({ node }) => (node.type === 'list' ? node.items.map(isolated) : [isolated(node)])),
         );
+        for (const n of row.implied ?? []) assigned.add(isolated(n));
         return !assigned.has(null) && vars.every((v) => assigned.has(v));
     }
     if (row.periodic || row.arcs) return explicit(row);
@@ -225,13 +227,24 @@ function trigHint(row) {
 }
 
 export function nextHint(row, pending) {
+    const triple = Object.keys(row.system?.pairs?.[0] ?? {}).length === 3;
+    if (pending && triple) return msg('solve.triples.verify');
     if (pending) return msg(row.system ? 'solve.student.hint.verifyPairs' : 'solve.student.hint.verify');
     if (row.quadratic) {
         const q = row.quadratic;
-        if (q.all || q.sign < 0) return msg(q.op !== '=' ? 'solve.quadraticWork.interval' : q.part ? 'solve.quadraticWork.pairs' : 'solve.quadraticWork.end');
+        if (q.sign < 0 && (q.part || q.power)) return msg('solve.student.hint.contradiction');
+        if (q.all || q.sign < 0)
+            return msg(q.op !== '=' ? 'solve.quadraticWork.interval' : q.part || q.power ? 'solve.quadraticWork.pairs' : 'solve.quadraticWork.end');
         if (Object.keys(q.assigned).length) return msg('solve.quadraticWork.next');
         if (q.constants.D || q.constants.Delta) return msg(q.sign ? 'solve.quadraticWork.positive' : 'solve.quadraticWork.double');
         return msg('solve.quadraticWork.start');
+    }
+    if (row.powerClaim) return msg(row.system.empty ? 'solve.student.hint.contradiction' : 'solve.triples.complete');
+    if (row.carried) return msg('solve.triples.finish');
+    if (row.cubic?.name) {
+        if (row.system.empty) return msg('solve.student.hint.contradiction');
+        if (row.cubic.all) return msg('solve.triples.arrange');
+        return msg(Object.keys(row.cubic.assigned).length ? 'solve.triples.nextIndex' : 'solve.triples.cubicOk');
     }
     if (row.auxiliary) return msg('solve.systems.vietaHint', { name: row.auxiliary.name });
     if (row.limited && isolated(row.node)) return msg('solve.student.intersectDomain');
@@ -253,8 +266,13 @@ export function nextHint(row, pending) {
     if (row.condition || row.branches?.some((b) => b.condition)) return msg('solve.student.hint.indent');
     if (row.system) {
         if (row.system.empty) return msg('solve.student.hint.contradiction');
-        if (row.join === 'or') return msg('solve.student.hint.pairs');
+        if (row.join === 'or') return msg(triple ? 'solve.triples.complete' : 'solve.student.hint.pairs');
         if (row.system.rows && row.system.rows.length < row.system.variableCount) return msg('solve.student.hint.parameters');
+        if (row.system.triple?.restrictions.length && !row.domainClaim) return msg('solve.student.hint.denominator');
+        if (row.system.triple) {
+            const { method, v, index } = row.system.triple;
+            return msg(`solve.triples.hint${method}`, { v, i: index + 1 });
+        }
         if (row.system.symmetric)
             return msg('solve.systems.symmetricHint', { definitions: (l) => row.system.symmetric.map((n) => tex(n, l)).join(',\\quad ') });
         if (row.system.inversions) return msg('solve.systems.invertHint', { index: row.system.inversions.changes[0].index });

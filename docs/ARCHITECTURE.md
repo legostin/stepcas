@@ -249,6 +249,16 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   For a higher-degree projection, the solver can exclude a residual factor by a Sturm chain
   with equal sign variations at both infinities. The discriminant of `t²-ut+s v` determines
   how many orders to test. Both input equations select the surviving orders.
+  `solve/triples.js` reduces three equations to a cubic, three linked product constraints,
+  a linear system in powers, or complete two-variable subproblems. Special forms use
+  rational coefficients and at most 64 monomials per row of total degree up to eight.
+  The input budget is 192 nodes per row. Candidate lists above 48 entries or an uncertain
+  sign, residual or branch stop the reduction. Original denominator restrictions survive
+  clearing and every retained triple satisfies the input equations.
+  `solve/triplesteps.js` renders the same reduction with nested linear, cubic or pair
+  solutions. `solve/triplework.js` checks auxiliary calculations without replacing the
+  original solution set. Case blocks fix coordinates and restore them when comparing
+  the union of the branches. The checker reports differences as full tuples.
   `solve/reciprocal.js` recognises scaled reciprocal quartics by setting `k=d/b` and
   checking `e=a*k^2` for coefficients in descending order. It solves a quadratic in
   `t=x+k/x` and one inverse quadratic per real value of `t`. Exact signs certify the

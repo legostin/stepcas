@@ -17,7 +17,7 @@ const SOLVE = {
         const method = opt(f.method);
         const r = E.solveLinearSystem(rels, null, { method });
         // automatic: a system that is not linear goes to substitution or elimination
-        return r.ok || method || r.kind === 'invalid' ? r : E.solveSystem2(rels);
+        return r.ok || method || r.kind === 'invalid' ? r : rels.length === 3 ? E.solveSystem3(rels) : E.solveSystem2(rels);
     },
     parameter: (f) => {
         const want = /^\d+$/.test(f.want ?? '') ? Number(f.want) : (opt(f.want) ?? 'two-roots');

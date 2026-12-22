@@ -87,7 +87,7 @@ export function runTask(t) {
             const rels = t.task.split(';').map((s) => s.trim());
             const vars = t.vars || ['x', 'y'];
             const linear = rels.every((s) => E.linearForm(P(s), vars));
-            const r = linear ? E.solveLinearSystem(rels, vars, { steps: true }) : E.solveSystem2(rels, vars);
+            const r = linear ? E.solveLinearSystem(rels, vars, { steps: true }) : vars.length === 3 ? E.solveSystem3(rels, vars) : E.solveSystem2(rels, vars);
             if (r.kind === 'unsupported') return { status: 'refused', note: r.reason?.en };
             const sols = r.kind === 'unique' && r.solution ? [r.solution] : r.solutions || [];
             if (t.answer.none) return { status: r.kind === 'none' ? 'correct' : 'wrong', steps: stepsOf(r) };

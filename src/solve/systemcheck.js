@@ -7,6 +7,7 @@ import { matRref } from '../linalg/index.js';
 import { exactZero, tex } from './common.js';
 import { solutions } from './student.js';
 import { distinctPairs, includesPair } from './pairs.js';
+import { systemTriples } from './triples.js';
 import { radicalSign } from './surd.js';
 import { excludedBy, isGuard, polynomialEquation, squareCondition, systemPairs } from './systemdomain.js';
 
@@ -29,6 +30,18 @@ export function affineSystem(values, parameters, variables) {
 function simultaneous(nodes, variables) {
     const forms = nodes.map((n) => polynomialEquation(n, variables) && linearForm(n, variables));
     if (forms.some((f) => !f)) {
+        if (variables.length === 3) {
+            const plan = systemTriples(nodes, variables);
+            if (!plan) return null;
+            return {
+                pairs: plan.pairs,
+                guards: plan.guards,
+                empty: !plan.pairs.length,
+                nonlinear: true,
+                triple: plan,
+                coordinateDomain: plan.restrictions.length && nodes.length === 3 ? plan.restrictions : undefined,
+            };
+        }
         const result = systemPairs(nodes, variables);
         return (
             result && {
@@ -63,7 +76,8 @@ function simultaneous(nodes, variables) {
     const rows = reduced.matrix.a.slice(0, reduced.rank);
     const result = { rows, empty, variableCount: variables.length };
     if (empty) result.pairs = [];
-    else if (variables.length === 2 && rows.length === 2) result.pairs = [Object.fromEntries(variables.map((v, i) => [v, num(rows[i][2])]))];
+    else if ([2, 3].includes(variables.length) && rows.length === variables.length)
+        result.pairs = [Object.fromEntries(variables.map((v, i) => [v, num(rows[i][variables.length])]))];
     return result;
 }
 
@@ -92,6 +106,13 @@ export function systemOf(nodes, variables) {
         );
     const guards = nodes.filter(isGuard);
     const equations = choices.filter(([n]) => !isGuard(n));
+    if (variables.length === 3 && equations.length === 3 && nodes.length === guards.length + 3) {
+        if (equations.reduce((count, options) => count * options.length, 1) > 32) return null;
+        const parts = [];
+        for (const first of equations[0])
+            for (const second of equations[1]) for (const third of equations[2]) parts.push(simultaneous([first, second, third, ...guards], variables));
+        return unionSystems(parts);
+    }
     if (variables.length !== 2 || equations.length !== 2 || nodes.length !== guards.length + 2 || equations[0].length * equations[1].length > 32) return null;
     return unionSystems(equations[0].flatMap((a) => equations[1].map((b) => simultaneous([a, b, ...guards], variables))));
 }

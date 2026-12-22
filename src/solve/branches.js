@@ -1,9 +1,11 @@
 // solve/branches — alternatives, simultaneous conditions, and numbered edits that keep the other parts in place.
 
-import { freeVars, list, rel, sym } from '../core/ast.js';
+import { freeVars, list, rel, substitute, sym } from '../core/ast.js';
 import { parse } from '../core/parse.js';
 import { MathError } from '../core/rational.js';
 import { eachLanguage, inLanguage, msg, notation, wordsPattern } from '../i18n/index.js';
+import { checkChain } from './vietawork.js';
+import { equalAtPair } from './pairs.js';
 import { hasCoordinates } from './coordinates.js';
 import { affineSystem, systemOf, unionSystems } from './systemcheck.js';
 import { polynomialEquation } from './systemdomain.js';
@@ -83,7 +85,7 @@ function formulaOf(branches, join) {
     });
 }
 
-function systemRow(inputs, variables, names, selecting) {
+function systemRow(inputs, variables, names, selecting, anchors = []) {
     // Keep the spelling and expanded meaning of untouched numbered equations.
     const rows = inputs.map((n) => (n.node ? n : expandNames(n, names)));
     const nodes = rows.map((r) => r.node);
@@ -93,7 +95,10 @@ function systemRow(inputs, variables, names, selecting) {
         selecting &&
         nodes.length === 1 &&
         (polynomialEquation(nodes[0], variables) || ((rows[0].using || hasCoordinates(nodes[0])) && nodes[0].type === 'rel' && nodes[0].op === '='));
-    const system = filter ? null : systemOf(nodes, variables);
+    // Inside x=a: the two remaining equations are numbered 1 and 2.
+    // An explicit triple always stands on its own, including any wrong x.
+    const implied = variables.length === 3 && !filter && nodes.length + anchors.length === 3 ? anchors : [];
+    const system = filter ? null : systemOf([...implied, ...nodes], variables);
     if (!system && !filter) return unsupported();
     const branches = rows.map((row) => {
         if (row.formula) return row;
@@ -104,7 +109,7 @@ function systemRow(inputs, variables, names, selecting) {
         const items = node.items.map((n) => ({ node: n, formula: eachLanguage((l) => tex(n, l)) }));
         return { ...row, join: 'or', formula: formulaOf(items, 'or') };
     });
-    return { system, branches, join: 'and', formula: formulaOf(branches, 'and') };
+    return { system, implied, branches, join: 'and', formula: formulaOf(branches, 'and') };
 }
 
 function systemCases(branches) {
@@ -211,13 +216,46 @@ export function mergeCases(rows) {
     return rows[0].system ? systemCases(rows) : combine(rows, 'or');
 }
 
+// Inside a case substitute only coordinates the student has already fixed.
+// Checking every link prevents a correct last value from masking a bad division.
+function coordinateStep(written, ctx, previous, anchors) {
+    const n = expandNames(written, ctx.names).node;
+    if (n.op !== '=' && !(n.type === 'chain' && n.ops.every((op) => op === '='))) return null;
+    const [left, ...values] = n.items ?? [n.lhs, n.rhs];
+    const v = left.name;
+    if (left.type !== 'sym' || !ctx.vars.includes(v) || anchors.some((a) => freeVars(a).includes(v))) return null;
+    const carried = previous.carried ?? (anchors.length === 1 && previous.implied?.length === 2 ? previous.implied[1] : null);
+    const fixed = carried && carried.lhs?.name !== v ? [...anchors, carried] : anchors;
+    const known = {};
+    for (const eq of fixed) {
+        if (eq.op !== '=' || eq.lhs.type !== 'sym' || freeVars(eq.rhs).length) return null;
+        known[eq.lhs.name] = eq.rhs;
+    }
+    if (values.some((a) => freeVars(a).some((name) => !Object.hasOwn(known, name)))) return null;
+    const formula = eachLanguage((l) => tex(written, l));
+    const feedback = msg('solve.triples.coordinate', { v });
+    if (values.length > 1) {
+        const check = checkChain(values, n.ops.slice(1), known);
+        if (check.ok === null) return unsupported();
+        if (!check.ok) return { kind: 'incorrect', code: 'triple-arithmetic', feedback: check.explain(feedback), written, formula };
+    }
+    const fact = rel('=', left, substitute(values.at(-1), known));
+    if (fixed.length === 2) return { ...systemRow([fact], ctx.vars, null, false, fixed), written, formula };
+    // The first of two remaining coordinates must hold throughout the
+    // selected case. Do not silently narrow it to the first matching triple.
+    const matches = previous.system.pairs.map((p) => equalAtPair(fact, p));
+    if (matches.includes(null)) return unsupported();
+    if (matches.includes(false)) return { kind: 'incorrect', code: 'triple-coordinate', feedback, written, formula };
+    return { ...previous, carried: fact, written, formula };
+}
+
 export function workLine(input, ctx, previous, scope = {}) {
     const marker = typeof input === 'string' && /^\s*(\d+)\)\s*/.exec(input);
     const prefix = marker || scope.part;
     const part = marker ? Number(marker[1]) : scope.part;
     if (prefix && (!part || !previous?.branches?.[part - 1])) return badPart();
     const start = marker ? marker[0].length : 0;
-    const spec = split(marker ? input.slice(start) : input, !prefix && ctx.vars?.length === 2);
+    const spec = split(marker ? input.slice(start) : input, !prefix && [2, 3].includes(ctx.vars?.length));
     const join = prefix ? previous.join : spec.join;
     const branches = prefix ? [...previous.branches] : [];
     let offset = start;
@@ -240,7 +278,19 @@ export function workLine(input, ctx, previous, scope = {}) {
     function group(p) {
         const inner = unwrap(p);
         const rows = separate(inner.value, 'and');
-        if (rows.length === 1) return coordinates(p, ctx.vars, read, ctx.names);
+        if (rows.length === 1) {
+            const full = coordinates(p, ctx.vars, read, ctx.names);
+            if (full || ctx.vars?.length !== 3 || scope.anchors?.length !== 1) return full;
+            const [v] = freeVars(scope.anchors[0]);
+            return v && freeVars(scope.anchors[0]).length === 1
+                ? coordinates(
+                      p,
+                      ctx.vars.filter((w) => w !== v),
+                      read,
+                      ctx.names,
+                  )
+                : null;
+        }
         return rows.map((q) => equation({ value: q.value, offset: inner.offset + q.offset }));
     }
     try {
@@ -266,8 +316,8 @@ export function workLine(input, ctx, previous, scope = {}) {
                     return rows.find((r) => r.kind) ?? combine(rows, 'or');
                 }
                 const vars = ctx.vars ?? sortVars(new Set(groups.flat(1).flatMap(freeVars)));
-                if (vars.length !== 2 || ctx.v) return mixed();
-                const row = systemCases(groups.map((g) => systemRow(g, vars, ctx.names)));
+                if (![2, 3].includes(vars.length) || ctx.v) return mixed();
+                const row = systemCases(groups.map((g) => systemRow(g, vars, ctx.names, false, scope.anchors)));
                 if (!row.kind) ctx.vars = vars;
                 return row;
             }
@@ -279,24 +329,30 @@ export function workLine(input, ctx, previous, scope = {}) {
             if (prefix && previous.join === 'or') {
                 const nodes = group(full);
                 if (!nodes) return unsupported();
-                branches[part - 1] = systemRow(nodes, ctx.vars, ctx.names);
+                branches[part - 1] = systemRow(nodes, ctx.vars, ctx.names, false, scope.anchors);
                 return { ...systemCases(branches), part };
             }
-            if (!prefix && scope.condition && spec.join !== 'and' && !group(full)) {
+            if (ctx.vars?.length === 2 && !prefix && scope.condition && spec.join !== 'and' && !group(full)) {
                 const row = systemRow([scope.condition, equation(full)], ctx.vars, ctx.names);
                 if (row.system?.pairs) row.system.nonlinear = true;
                 return row;
             }
             if (!prefix && spec.join === 'or') {
                 const node = equation(full);
-                return freeVars(node).length === 1 ? systemRow([node], ctx.vars, ctx.names) : unsupported();
+                return freeVars(node).length === 1 ? systemRow([node], ctx.vars, ctx.names, false, scope.anchors) : unsupported();
             }
             if (prefix && spec.join === 'and') return badPart();
             const nodes = prefix ? branches : spec.join ? spec.parts.map(equation) : (group(full) ?? [read(full)]);
             if (prefix) nodes[part - 1] = equation(full);
             const vars = ctx.vars ?? sortVars(new Set(nodes.flatMap(freeVars)));
             if (vars.length > 1) {
-                const row = systemRow(nodes, vars, ctx.names, scope.selecting);
+                let anchors = scope.anchors;
+                if (vars.length === 3 && anchors?.length && nodes.length === 1 && !prefix && !scope.selecting && previous.system?.pairs?.length) {
+                    const calculation = coordinateStep(nodes[0], ctx, previous, anchors);
+                    if (calculation) return calculation;
+                    if (previous.carried) anchors = [...anchors, previous.carried];
+                }
+                const row = systemRow(nodes, vars, ctx.names, scope.selecting, anchors);
                 if (!row.kind) ctx.vars = vars;
                 return { ...row, part };
             }

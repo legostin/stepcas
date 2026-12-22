@@ -143,6 +143,13 @@ export const MODES = [
             'vieta-domain-system',
             'vieta-cases-system',
             'vieta-independent-system',
+            'triple-vieta-system',
+            'triple-newton-system',
+            'triple-powers-system',
+            'triple-products-system',
+            'triple-spheres-system',
+            'triple-plane-system',
+            'triple-domain-system',
         ],
     },
     {

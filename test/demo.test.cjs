@@ -436,6 +436,28 @@ test('each verdict filter agrees with the actual grading of every example in bot
     assert.equal(EXAMPLES.check[wrong[0].indices[0]].tag, 'Wrong division');
 });
 
+test('three-variable practice opens a worked system and accepts its exact answer in both languages', async () => {
+    const { TOPICS } = await import('../demo/practice.js');
+    const { searchExamples } = await import('../demo/catalog.js');
+    const topics = TOPICS.filter(({ family }) => family.startsWith('triple-'));
+    assert.equal(topics.length, 21);
+    const found = searchExamples('check', 'three unknowns');
+    assert.deepEqual(found, searchExamples('check', 'три неизвестных'));
+    assert.ok(found.find(({ id }) => id === 'check').indices.length >= 40);
+    for (const { id } of topics) {
+        for (const lang of ['ru', 'en']) {
+            const { fields } = randomTask('check', 43, id, lang);
+            const start = run('check', fields, lang);
+            assert.match(start.hint, lang === 'ru' ? /[а-яё]/i : /^[A-Z]/, id);
+            assert.equal(start.worked.mode, 'system', id);
+            const solution = run('system', start.worked.fields, lang);
+            assert.ok(solution.ok && solution.steps.length, id);
+            const result = run('check', { q: fields.q + '\n' + solution.answerText }, lang);
+            assert.equal(result.complete, true, id);
+        }
+    }
+});
+
 test('every mode has Russian controls, options, example labels and method labels', async () => {
     const { tabsRu, labelsRu, methodsRu } = await import('../demo/labels.js');
     const { exampleName } = await import('../demo/catalog.js');
