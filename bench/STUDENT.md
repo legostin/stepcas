@@ -2,7 +2,7 @@
 
 Run `npm run bench:student` to grade the suite. Regenerate this file with `npm run bench:student -- --write`.
 
-The suite uses 187 hand-labelled templates, eight choices of constants per template and both English and Russian input.
+The suite uses 211 hand-labelled templates, eight choices of constants per template and both English and Russian input.
 These are synthetic submissions. Translations and parameter variations share mathematical structure.
 The results measure regression coverage on these examples. They do not estimate accuracy on classroom work.
 
@@ -57,8 +57,11 @@ The results measure regression coverage on these examples. They do not estimate 
 | Guarded squaring | 96/96 | 96/96 | 448/448 | 48/48 |
 | Extraneous parameter roots | 64/64 | 64/64 | 464/464 | 32/32 |
 | Semicircle levels | 64/64 | 64/64 | 256/256 | 48/48 |
+| Inside the radical | 144/144 | 144/144 | 816/816 | 80/80 |
+| Fixed parameter roots | 96/96 | 96/96 | 704/704 | 64/64 |
+| Nested inverse substitution | 144/144 | 144/144 | 2016/2016 | 96/96 |
 | Unsupported work | 16/16 | 16/16 | 16/16 | — |
-| **Total** | 2992/2992 | 2992/2992 | 10864/10864 | 1616/1616 |
+| **Total** | 3376/3376 | 3376/3376 | 14400/14400 | 1856/1856 |
 
 - A full match requires every step, the final verdict and the first issue line to agree with the labels.
 - The final verdict includes validity and whether the solution is complete. A valid intermediate result can still need work.

@@ -411,9 +411,40 @@ function radicalParameter(g, level, kind) {
     const u = '(' + lin(h) + ')',
         y = lin(c, 'a');
     function task(lhs, rhs, count, set) {
-        const want = ['no-roots', 'one-root', 'two-roots'][count];
-        const key = ['generate.tasks.no_roots', 'generate.tasks.one_root', 'generate.tasks.for_which_are_there_two_roots'][count];
+        const want = count === 4 ? 4 : ['no-roots', 'one-root', 'two-roots'][count];
+        const key =
+            count === 4
+                ? 'generate.tasks.four_roots'
+                : ['generate.tasks.no_roots', 'generate.tasks.one_root', 'generate.tasks.for_which_are_there_two_roots'][count];
         return { op: 'param', task: lhs + ' = ' + rhs, param: 'a', want, answer: { set }, prompt: msg(key) };
+    }
+    // u=x-h, y=a-c. Completing the square gives both the turning
+    // height and the height at the end of the allowed half-line.
+    if (kind === 'inside') {
+        const linear = (r === 1 ? '' : r) + u;
+        if (level === 1) return task('sqrt(' + y + ' + ' + linear + ')', u, 2, iv(q(c).sub(q(r * r).div(4)), c, false, true));
+        if (level === 2) return task('sqrt(' + y + ' - ' + u + '^2)', lin(h - r), 1, setText(['{' + q(c).add(q(r * r).div(2)) + '}', iv(c + r * r, null)]));
+        return task('sqrt(' + linear + ' - (' + y + '))', u, 0, iv(q(c).add(q(r * r).div(4)), null));
+    }
+    if (kind === 'factor') {
+        const product = '(' + y + ')' + u;
+        // In the first two levels u=0 is fixed. At y=2r the moving
+        // root u=y-2r coincides with it. The last level has a pole.
+        if (level === 1) return task('sqrt(' + product + ')', u, 2, iv(c, null));
+        if (level === 2) return task('sqrt(' + product + ' + ' + r * r + ')', lin(h - r), 2, setText([iv(c + r, c + 2 * r, true), iv(c + 2 * r, null)]));
+        return task('sqrt(' + product + ')', lin(h - r), 0, iv(c, c + 4 * r));
+    }
+    if (kind === 'quartic') {
+        const k = level === 1 ? 1 : g.int(2, 5);
+        const lhs = 'sqrt(' + y + ' + ' + (k === 1 ? '' : k) + u + '^2)';
+        const edge = c - k * r;
+        // w=u²-r >= 0 gives a=w²-kw+edge and two signs of u for each w.
+        // With the opposite sign condition use 0<=u²<=r instead.
+        if (level === 2) return task(lhs, r + ' - ' + u + '^2', 2, iv(edge, c + r * r, true));
+        const bottom = q(edge).sub(q(k * k).div(4));
+        const rhs = u + '^2 - ' + r;
+        if (level === 1) return task(lhs, rhs, 4, iv(bottom, edge, false, true));
+        return task(lhs, rhs, 2, setText(['{' + bottom + '}', iv(edge, null)]));
     }
     if (kind === 'line') {
         const k = level === 1 ? 1 : r;
@@ -1457,6 +1488,9 @@ const GEN = {
     'param-sqrt-line': (g, level) => radicalParameter(g, level, 'line'),
     'param-sqrt-arc': (g, level) => radicalParameter(g, level, 'arc'),
     'param-sqrt-gap': (g, level) => radicalParameter(g, level, 'gap'),
+    'param-sqrt-inside': (g, level) => radicalParameter(g, level, 'inside'),
+    'param-sqrt-factor': (g, level) => radicalParameter(g, level, 'factor'),
+    'param-sqrt-quartic': (g, level) => radicalParameter(g, level, 'quartic'),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

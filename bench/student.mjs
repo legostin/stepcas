@@ -235,6 +235,7 @@ function submissions(a, lang) {
     parameterSubmissions(a, lang, and, or, add);
     graphSubmissions(a, or, add);
     radicalParameterSubmissions(a, lang, or, add);
+    innerParameterSubmissions(a, or, add);
     add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=pi/4', kind: 'unsupported' });
     return tasks;
 }
@@ -455,6 +456,60 @@ function radicalParameterSubmissions(k, lang, or, add) {
     add('Semicircle levels', 'incorrect', arc, wrong('-' + k + '<x<' + k), point, height, answer);
     add('Semicircle levels', 'incorrect', arc, interval, point, wrong("f'(-" + k + ')=0'), answer);
     add('Semicircle levels', 'incorrect', arc, interval, point, height, wrong(k + '<a<' + k + 'sqrt(2)'));
+}
+
+function innerParameterSubmissions(k, or, add) {
+    // x²-kx-a=0 with x>=0. A double root occurs at -k²/4 and
+    // the smaller root crosses 0 at a=0.
+    const q = 'sqrt(a+' + k + 'x)=x; N=2';
+    const domain = pass('a+' + k + 'x>=0'),
+        guard = pass('x>=0');
+    const square = 'x^2-' + k + 'x-a=0';
+    const D = pass('D=' + k * k + '+4a');
+    const answer = pass('-' + k * k + '/4<a<=0');
+    const tests = [pass('D>0'), pass('a>-' + k * k + '/4'), pass('S=' + k), pass('P=-a'), pass('P>=0'), pass('a<=0')];
+    add('Inside the radical', 'finished', q, domain, guard, pass(square), D, ...tests, answer);
+    add('Inside the radical', 'finished', q, pending(square), guard, D, ...tests, answer);
+    add('Inside the radical', 'conditional', q, domain, pending(square), D, answer);
+    add('Inside the radical', 'progress', q, guard, pass(square), D, ...tests);
+    add('Inside the radical', 'incorrect', q, wrong('a+' + k + 'x<0'), guard, pass(square), answer);
+    add('Inside the radical', 'incorrect', q, wrong('x>0'), answer);
+    add('Inside the radical', 'incorrect', q, guard, wrong('x^2+' + k + 'x-a=0'), answer);
+    add('Inside the radical', 'incorrect', q, guard, pass(square), wrong('D=' + k * k + '-4a'), answer);
+    add('Inside the radical', 'incorrect', q, guard, pass(square), D, wrong('-' + k * k + '/4<=a<=0'));
+    // x=0 is always a solution. The other value a-2k must be at
+    // least -k and must differ from zero.
+    const shared = 'sqrt(ax+' + k * k + ')=x+' + k + '; N=2';
+    const start = [pass('x>=-' + k), pass('ax+' + k * k + '=(x+' + k + ')^2'), pass('x(x+' + 2 * k + '-a)=0')];
+    const fixed = pass('x=0'),
+        second = pass('x=a-' + 2 * k);
+    const end = pass(k + '<=a<' + 2 * k + ' ' + or + ' a>' + 2 * k);
+    const cases = [pass(end.text + ':'), pass('  N=2'), pass('a=' + 2 * k + ':'), pass('  x=0')];
+    add('Fixed parameter roots', 'finished', shared, ...start, fixed, second, ...cases, pass('  N=1'), end);
+    add('Fixed parameter roots', 'finished', shared, ...start, pass('x=0 ' + or + ' x=a-' + 2 * k), end);
+    add('Fixed parameter roots', 'incorrect', shared, ...start, wrong(second.text), end);
+    add('Fixed parameter roots', 'incorrect', shared, ...start, fixed, wrong('x=a+' + 2 * k), end);
+    add('Fixed parameter roots', 'incorrect', shared, ...start, fixed, second, ...cases, wrong('  N=2'), end);
+    add('Fixed parameter roots', 'incorrect', shared, ...start, fixed, second, wrong('a>=' + k));
+    // At a=-k, t=x²-k gives t=0 or t=1. Each value gives two signs of x.
+    const fourth = 'sqrt(a+x^2)=x^2-' + k + '; N=4';
+    const sub = [pass('t=x^2-' + k), pass('t>=0'), pass('x^2=t+' + k), pass('t^2-t-a-' + k + '=0')];
+    const low = '-' + (4 * k + 1) + '/4';
+    const middle = [pass(low + '<a<-' + k + ':'), pass('  N(t)=2'), pass('  N(x)=4')];
+    const edge = [pass('a=-' + k + ':'), pass('  t^2-t=0'), pass('  t=0 ' + or + ' t=1')];
+    const zero = [pass('  t=0:'), pass('    x^2=' + k), pass('    x=±sqrt(' + k + ')')];
+    const one = [pass('  t=1:'), pass('    x^2=' + (k + 1)), pass('    x=±sqrt(' + (k + 1) + ')')];
+    const final = pass(low + '<a<=-' + k);
+    const header = [...sub, ...middle, ...edge];
+    add('Nested inverse substitution', 'finished', fourth, ...header, ...zero, ...one, pass('  N(t)=2'), pass('  N(x)=4'), final);
+    add('Nested inverse substitution', 'conditional', fourth, ...header, pending(zero[0].text), ...zero.slice(1), final);
+    add('Nested inverse substitution', 'conditional', fourth, ...header, pending(one[0].text), ...one.slice(1), final);
+    add('Nested inverse substitution', 'incorrect', fourth, ...header, zero[0], zero[1], wrong('    x=sqrt(' + k + ')'), ...one, final);
+    add('Nested inverse substitution', 'incorrect', fourth, ...header, ...zero, one[0], wrong('    x^2=' + k), one[2], final);
+    add('Nested inverse substitution', 'incorrect', fourth, ...header, ...zero, ...one, wrong('  N(t)=4'), final);
+    add('Nested inverse substitution', 'incorrect', fourth, ...header, ...zero, ...one, wrong('  N(x)=2'), final);
+    add('Nested inverse substitution', 'incorrect', fourth, sub[0], sub[1], wrong('x^2=t-' + k), final);
+    add('Nested inverse substitution', 'incorrect', fourth, ...sub, wrong(low + '<a<-' + k));
 }
 
 const outcomes = {

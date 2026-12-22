@@ -265,6 +265,13 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   the terms in the derivative have opposite signs and rationalizes limits when leading
   terms cancel. `solve/radicalwork.js` checks the sign guard, the polynomial obtained
   by squaring and, for linear radicands, the bijection with a nonnegative variable.
+  For `sqrt(P+a Q)=H` the engine restricts the graph of `(H²-P)/Q` to `H≥0`.
+  A zero of `Q` contributes a fixed root precisely when `H²=P` and `H≥0`.
+  The sign condition can leave isolated points. The engine counts them separately
+  from the open intervals. If `t=H(x)` is a quadratic substitution with constant
+  `Q` and `P` affine in `H`, each admissible value of `t` has two preimages except
+  possibly at the vertex. Thus `N(t)=ceil(N(x)/2)`. At a fixed parameter the checker
+  can also solve for each `t` and compare its inverse images directly.
   Each parameter case gets its own record of outstanding checks.
   `solve/graphwork.js` verifies formulas, derivatives, their signs and strict extrema
   against this partition. The independent verifier in `bench/verify.py` instead partitions

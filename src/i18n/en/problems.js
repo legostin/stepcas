@@ -1,6 +1,18 @@
 // English messages of problems/ (keys problems.<module>.<message>).
 export default {
     parameter: {
+        quadraticChange: 'Reduce the fourth degree using $%{t}$',
+        preimages: 'Recover all values of $%{x}$',
+        pairVertex: 'Each allowed $%{t}$ gives two values of $%{x}$ except at $%{t}=%{vertex}$. There the square is zero and only one value remains.',
+        twoSigns: 'The square is strictly positive for each allowed $%{t}$. Use both signs to recover two distinct values of $%{x}$.',
+        guardDomain: 'Find where the other side can equal a square root',
+        guardReason:
+            'A square root is nonnegative. Keep equality. Once the equation is squared, the radicand equals a square and is automatically nonnegative.',
+        beforeDivision: 'Check where the coefficient of $%{a}$ vanishes before dividing',
+        checkZeros:
+            'At each zero, require the right side of this equation to vanish too. Keep the original sign condition. Any surviving root works for every $%{a}$.',
+        excludedReason: 'Here either the right side is nonzero or the sign condition fails. No value of the parameter works.',
+        innerSlope: 'Study the graph only inside the allowed intervals of $%{x}$. Count included endpoints separately.',
         vieta: 'Use the discriminant, sum and product of the roots in $%{t}$',
         twoPositive:
             'Two distinct nonnegative roots require $D>0$, a positive sum $S$ and a nonnegative product $P$. Together these conditions are sufficient.',

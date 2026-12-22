@@ -95,6 +95,15 @@ const choices = [
     ['param-sqrt-gap', 'Two separate parts of the domain', 'Две части области определения', 1],
     ['param-sqrt-gap', 'An unattainable limiting value', 'Недостижимое предельное значение', 2],
     ['param-sqrt-gap', 'The gap between two branches', 'Промежуток между двумя ветвями', 3],
+    ['param-sqrt-inside', 'Parameter under a square root', 'Параметр под корнем', 1],
+    ['param-sqrt-inside', 'Tangency or a single intersection', 'Касание или одно пересечение', 2],
+    ['param-sqrt-inside', 'An upper bound for the parameter', 'Верхняя граница параметра', 3],
+    ['param-sqrt-factor', 'Keep the fixed root', 'Сохраняем постоянный корень', 1],
+    ['param-sqrt-factor', 'Where two roots coincide', 'Когда два корня совпадают', 2],
+    ['param-sqrt-factor', 'A pole after squaring', 'Разрыв после возведения в квадрат', 3],
+    ['param-sqrt-quartic', 'Four roots after substitution', 'Четыре корня после замены', 1],
+    ['param-sqrt-quartic', 'A bounded substitution variable', 'Ограничения на новую переменную', 2],
+    ['param-sqrt-quartic', 'Two turning points at one height', 'Две точки поворота на одной высоте', 3],
 ];
 
 export const TOPICS = choices.map(([family, en, ru, level]) => ({ id: level ? family + '-' + level : family, family, en, ru, level }));

@@ -64,7 +64,7 @@ function point(row, t, rhs, derivative, extremum, g, x, scope) {
     if (freeVars(t).length || freeVars(rhs).length || radicalSign(t) === null) return unknown(row);
     const at = texB(t);
     if (!g.domain.contains(t) || !scope.contains(t)) return fail(row, 'graph-excluded', 'excludedPoint', { x, at });
-    if (derivative && g.radical?.ends.contains(t)) return fail(row, 'graph-boundary', 'noBoundaryDerivative', { x, at });
+    if (derivative && g.radical?.ends.contains(t)) return fail(row, 'graph-boundary', g.radical.guard ? 'restrictedEnd' : 'noBoundaryDerivative', { x, at });
     if (derivative && g.corners.contains(t)) return fail(row, 'graph-corner', 'noDerivative', { x, at });
     const point = g.points.find((p) => exactZero(add(p.at, neg(t))) === true);
     const patch = g.patches.find((p) => p.domain.contains(t)) ?? g.patches[g.joins.pointList.findIndex((e) => exactZero(add(e.node, neg(t))) === true)];
@@ -175,7 +175,7 @@ export function graphStep(item, profile, query, lang, state, hasX, singleton) {
         : fail(
               row,
               slope ? 'wrong-derivative-set' : 'wrong-graph-domain',
-              slope ? 'wrongSlope' : g.radical ? 'radicalDomain' : 'wrongDomain',
+              slope ? 'wrongSlope' : g.radical?.guard ? 'restrictedDomain' : g.radical ? 'radicalDomain' : 'wrongDomain',
               { expected: show(x, expected) },
               { lost, added },
           );

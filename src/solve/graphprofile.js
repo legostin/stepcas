@@ -29,7 +29,7 @@ function rationalPatch(N, L, domain, x) {
     if (N.degree > 16 || L.degree > 16) return null;
     const f = reduced(N, L, x);
     const slope = f.N.derivative().mul(f.L).sub(f.N.mul(f.L.derivative()));
-    const signs = polynomialSigns(slope);
+    const signs = domain.isFinite() ? { zero: empty(), positive: empty() } : polynomialSigns(slope);
     if (!signs) return null;
     const derivative = reduced(slope, f.L.mul(f.L), x).expr;
     const zero = domain.intersect(signs.zero),
@@ -86,12 +86,28 @@ function graphDomain(node, x) {
     return failed ? null : domain;
 }
 
+// Points where Q vanishes belong either to every level or to none.
+// Endpoints from the sign condition are counted separately, exactly once.
+function guardedGraph({ N, Q, radical }, x) {
+    const skip = polynomialSigns(Q)?.zero;
+    if (!skip) return null;
+    const fixed = skip.isEmpty() ? empty() : polynomialSigns(N.gcd(Q))?.zero.intersect(radical.guard);
+    if (!fixed) return null;
+    const domain = radical.guard.minus(skip);
+    const ends = IntervalSet.points(domain.parts.flatMap((p) => [p.loC && p.lo, p.hiC && p.hi]).filter(Boolean));
+    const inside = domain.minus(ends);
+    const patch = rationalPatch(N, Q, domain, x);
+    if (!patch) return null;
+    for (const key of ['zero', 'positive', 'negative']) patch[key] = patch[key].intersect(inside);
+    return { expr: patch.expr, domain, fixed, patches: [patch], joins: empty(), radical: { ...radical, ends, inside, skip } };
+}
+
 function form(node, x, a) {
     if (node.type !== 'rel' || node.op !== '=' || x === a) return null;
     const vars = freeVars(node);
     if (vars.length !== 2 || !vars.includes(x) || !vars.includes(a)) return null;
-    const radical = radicalForm(node, x, a);
-    if (radical) return radical;
+    const rootForm = radicalForm(node, x, a);
+    if (rootForm) return rootForm.radical.guard ? guardedGraph(rootForm, x) : rootForm;
     if (
         nodeSome(
             node,

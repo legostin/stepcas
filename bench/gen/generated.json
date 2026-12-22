@@ -31514,5 +31514,1517 @@
   "answer": {
    "set": "(-inf; -10) U [-6; -2)"
   }
+ },
+ {
+  "id": "gen-param-sqrt-inside-1-01",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 1,
+  "seed": 55100,
+  "op": "param",
+  "task": "sqrt(a + 7 + 3(x - 2)) = (x - 2)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-37/4; -7]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-1-02",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 1,
+  "seed": 55101,
+  "op": "param",
+  "task": "sqrt(a - 7 + 6(x - 6)) = (x - 6)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-2; 7]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-1-03",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 1,
+  "seed": 55102,
+  "op": "param",
+  "task": "sqrt(a - 2 + 6(x - 3)) = (x - 3)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-7; 2]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-1-04",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 1,
+  "seed": 55103,
+  "op": "param",
+  "task": "sqrt(a - 7 + 5(x + 4)) = (x + 4)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(3/4; 7]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-1-05",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 1,
+  "seed": 55104,
+  "op": "param",
+  "task": "sqrt(a - 3 + 2(x - 4)) = (x - 4)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(2; 3]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-1-06",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 1,
+  "seed": 55105,
+  "op": "param",
+  "task": "sqrt(a + 5 + 3(x + 6)) = (x + 6)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-29/4; -5]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-1-07",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 1,
+  "seed": 55106,
+  "op": "param",
+  "task": "sqrt(a + 2 + 6(x - 5)) = (x - 5)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-11; -2]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-1-08",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 1,
+  "seed": 55107,
+  "op": "param",
+  "task": "sqrt(a + 4 + 5(x + 4)) = (x + 4)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-41/4; -4]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-1-09",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 1,
+  "seed": 55108,
+  "op": "param",
+  "task": "sqrt(a + 1 + 6(x + 3)) = (x + 3)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-10; -1]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-1-10",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 1,
+  "seed": 55109,
+  "op": "param",
+  "task": "sqrt(a + 4 + 6(x + 4)) = (x + 4)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-13; -4]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-1-11",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 1,
+  "seed": 55110,
+  "op": "param",
+  "task": "sqrt(a - 4 + 5(x + 6)) = (x + 6)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-9/4; 4]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-1-12",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 1,
+  "seed": 55111,
+  "op": "param",
+  "task": "sqrt(a - 3 + 6(x + 5)) = (x + 5)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-6; 3]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-2-01",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 2,
+  "seed": 55200,
+  "op": "param",
+  "task": "sqrt(a + 6 - (x - 5)^2) = x - 2",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{-3/2} U (3; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-2-02",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 2,
+  "seed": 55201,
+  "op": "param",
+  "task": "sqrt(a - 5 - (x - 7)^2) = x - 3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{13} U (21; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-2-03",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 2,
+  "seed": 55202,
+  "op": "param",
+  "task": "sqrt(a + 6 - (x - 7)^2) = x - 5",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{-4} U (-2; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-2-04",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 2,
+  "seed": 55203,
+  "op": "param",
+  "task": "sqrt(a + 4 - (x - 1)^2) = x + 4",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{17/2} U (21; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-2-05",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 2,
+  "seed": 55204,
+  "op": "param",
+  "task": "sqrt(a - 8 - (x + 5)^2) = x + 11",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{26} U (44; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-2-06",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 2,
+  "seed": 55205,
+  "op": "param",
+  "task": "sqrt(a - 6 - (x - 2)^2) = x",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{8} U (10; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-2-07",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 2,
+  "seed": 55206,
+  "op": "param",
+  "task": "sqrt(a - 7 - (x + 7)^2) = x + 13",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{25} U (43; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-2-08",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 2,
+  "seed": 55207,
+  "op": "param",
+  "task": "sqrt(a - 4 - (x + 4)^2) = x + 10",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{22} U (40; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-2-09",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 2,
+  "seed": 55208,
+  "op": "param",
+  "task": "sqrt(a + 4 - (x - 3)^2) = x + 1",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{4} U (12; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-2-10",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 2,
+  "seed": 55209,
+  "op": "param",
+  "task": "sqrt(a - 2 - (x + 1)^2) = x + 3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{4} U (6; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-2-11",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 2,
+  "seed": 55210,
+  "op": "param",
+  "task": "sqrt(a - 6 - (x + 3)^2) = x + 5",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{8} U (10; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-2-12",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 2,
+  "seed": 55211,
+  "op": "param",
+  "task": "sqrt(a + 3 - (x - 7)^2) = x - 2",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "{19/2} U (22; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-3-01",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 3,
+  "seed": 55300,
+  "op": "param",
+  "task": "sqrt(6(x + 1) - (a - 8)) = (x + 1)",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(17; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-3-02",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 3,
+  "seed": 55301,
+  "op": "param",
+  "task": "sqrt(3(x - 2) - (a - 5)) = (x - 2)",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(29/4; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-3-03",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 3,
+  "seed": 55302,
+  "op": "param",
+  "task": "sqrt((x + 6) - (a - 1)) = (x + 6)",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(5/4; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-3-04",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 3,
+  "seed": 55303,
+  "op": "param",
+  "task": "sqrt((x - 3) - (a + 8)) = (x - 3)",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-31/4; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-3-05",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 3,
+  "seed": 55304,
+  "op": "param",
+  "task": "sqrt((x + 2) - (a + 2)) = (x + 2)",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-7/4; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-3-06",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 3,
+  "seed": 55305,
+  "op": "param",
+  "task": "sqrt(4(x - 1) - (a + 7)) = (x - 1)",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-3; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-3-07",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 3,
+  "seed": 55306,
+  "op": "param",
+  "task": "sqrt(2(x - 2) - (a - 6)) = (x - 2)",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(7; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-3-08",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 3,
+  "seed": 55307,
+  "op": "param",
+  "task": "sqrt(4(x + 3) - (a + 2)) = (x + 3)",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(2; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-3-09",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 3,
+  "seed": 55308,
+  "op": "param",
+  "task": "sqrt(6(x + 3) - (a + 4)) = (x + 3)",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(5; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-3-10",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 3,
+  "seed": 55309,
+  "op": "param",
+  "task": "sqrt(4(x - 2) - (a + 1)) = (x - 2)",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(3; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-3-11",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 3,
+  "seed": 55310,
+  "op": "param",
+  "task": "sqrt(5(x + 7) - (a - 2)) = (x + 7)",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(33/4; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-inside-3-12",
+  "source": "generated",
+  "topic": "param-sqrt-inside",
+  "level": 3,
+  "seed": 55311,
+  "op": "param",
+  "task": "sqrt(5(x + 2) - (a - 3)) = (x + 2)",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(37/4; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-1-01",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 1,
+  "seed": 56100,
+  "op": "param",
+  "task": "sqrt((a + 3)(x + 4)) = (x + 4)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-3; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-1-02",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 1,
+  "seed": 56101,
+  "op": "param",
+  "task": "sqrt((a - 4)(x + 2)) = (x + 2)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(4; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-1-03",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 1,
+  "seed": 56102,
+  "op": "param",
+  "task": "sqrt((a + 5)(x)) = (x)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-5; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-1-04",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 1,
+  "seed": 56103,
+  "op": "param",
+  "task": "sqrt((a + 4)(x - 3)) = (x - 3)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-4; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-1-05",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 1,
+  "seed": 56104,
+  "op": "param",
+  "task": "sqrt((a - 2)(x - 7)) = (x - 7)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(2; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-1-06",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 1,
+  "seed": 56105,
+  "op": "param",
+  "task": "sqrt((a + 4)(x - 7)) = (x - 7)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-4; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-1-07",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 1,
+  "seed": 56106,
+  "op": "param",
+  "task": "sqrt((a - 8)(x - 5)) = (x - 5)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(8; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-1-08",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 1,
+  "seed": 56107,
+  "op": "param",
+  "task": "sqrt((a + 7)(x + 5)) = (x + 5)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-7; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-1-09",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 1,
+  "seed": 56108,
+  "op": "param",
+  "task": "sqrt((a + 6)(x - 2)) = (x - 2)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-6; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-1-10",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 1,
+  "seed": 56109,
+  "op": "param",
+  "task": "sqrt((a - 5)(x)) = (x)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(5; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-1-11",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 1,
+  "seed": 56110,
+  "op": "param",
+  "task": "sqrt((a + 4)(x)) = (x)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-4; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-1-12",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 1,
+  "seed": 56111,
+  "op": "param",
+  "task": "sqrt((a - 1)(x - 5)) = (x - 5)",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(1; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-2-01",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 2,
+  "seed": 56200,
+  "op": "param",
+  "task": "sqrt((a + 7)(x + 3) + 25) = x + 8",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[-2; 3) U (3; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-2-02",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 2,
+  "seed": 56201,
+  "op": "param",
+  "task": "sqrt((a + 3)(x + 3) + 16) = x + 7",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[1; 5) U (5; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-2-03",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 2,
+  "seed": 56202,
+  "op": "param",
+  "task": "sqrt((a - 8)(x + 7) + 16) = x + 11",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[12; 16) U (16; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-2-04",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 2,
+  "seed": 56203,
+  "op": "param",
+  "task": "sqrt((a - 8)(x + 1) + 4) = x + 3",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[10; 12) U (12; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-2-05",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 2,
+  "seed": 56204,
+  "op": "param",
+  "task": "sqrt((a - 6)(x - 1) + 9) = x + 2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[9; 12) U (12; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-2-06",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 2,
+  "seed": 56205,
+  "op": "param",
+  "task": "sqrt((a + 2)(x + 7) + 9) = x + 10",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[1; 4) U (4; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-2-07",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 2,
+  "seed": 56206,
+  "op": "param",
+  "task": "sqrt((a - 5)(x + 4) + 16) = x + 8",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[9; 13) U (13; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-2-08",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 2,
+  "seed": 56207,
+  "op": "param",
+  "task": "sqrt((a - 8)(x + 5) + 25) = x + 10",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[13; 18) U (18; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-2-09",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 2,
+  "seed": 56208,
+  "op": "param",
+  "task": "sqrt((a - 2)(x + 2) + 4) = x + 4",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[4; 6) U (6; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-2-10",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 2,
+  "seed": 56209,
+  "op": "param",
+  "task": "sqrt((a + 8)(x + 2) + 36) = x + 8",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[-2; 4) U (4; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-2-11",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 2,
+  "seed": 56210,
+  "op": "param",
+  "task": "sqrt((a - 7)(x - 5) + 1) = x - 4",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[8; 9) U (9; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-2-12",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 2,
+  "seed": 56211,
+  "op": "param",
+  "task": "sqrt((a - 1)(x + 4) + 4) = x + 6",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[3; 5) U (5; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-3-01",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 3,
+  "seed": 56300,
+  "op": "param",
+  "task": "sqrt((a - 1)(x + 3)) = x + 6",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(1; 13)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-3-02",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 3,
+  "seed": 56301,
+  "op": "param",
+  "task": "sqrt((a + 1)(x - 2)) = x + 1",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-1; 11)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-3-03",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 3,
+  "seed": 56302,
+  "op": "param",
+  "task": "sqrt((a - 5)(x - 7)) = x - 2",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(5; 25)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-3-04",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 3,
+  "seed": 56303,
+  "op": "param",
+  "task": "sqrt((a - 3)(x + 6)) = x + 8",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(3; 11)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-3-05",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 3,
+  "seed": 56304,
+  "op": "param",
+  "task": "sqrt((a + 4)(x + 6)) = x + 12",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-4; 20)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-3-06",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 3,
+  "seed": 56305,
+  "op": "param",
+  "task": "sqrt((a - 7)(x + 7)) = x + 8",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(7; 11)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-3-07",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 3,
+  "seed": 56306,
+  "op": "param",
+  "task": "sqrt((a - 3)(x - 4)) = x + 1",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(3; 23)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-3-08",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 3,
+  "seed": 56307,
+  "op": "param",
+  "task": "sqrt((a + 8)(x - 3)) = x + 1",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-8; 8)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-3-09",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 3,
+  "seed": 56308,
+  "op": "param",
+  "task": "sqrt((a + 7)(x + 5)) = x + 6",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-7; -3)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-3-10",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 3,
+  "seed": 56310,
+  "op": "param",
+  "task": "sqrt((a - 1)(x - 5)) = x - 1",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(1; 17)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-3-11",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 3,
+  "seed": 56311,
+  "op": "param",
+  "task": "sqrt((a - 3)(x + 7)) = x + 11",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(3; 19)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-factor-3-12",
+  "source": "generated",
+  "topic": "param-sqrt-factor",
+  "level": 3,
+  "seed": 56312,
+  "op": "param",
+  "task": "sqrt((a - 5)(x - 5)) = x",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(5; 25)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-1-01",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 1,
+  "seed": 57100,
+  "op": "param",
+  "task": "sqrt(a - 7 + (x + 6)^2) = (x + 6)^2 - 3",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(15/4; 4]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-1-02",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 1,
+  "seed": 57101,
+  "op": "param",
+  "task": "sqrt(a - 5 + (x - 6)^2) = (x - 6)^2 - 5",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(-1/4; 0]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-1-03",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 1,
+  "seed": 57102,
+  "op": "param",
+  "task": "sqrt(a + 3 + (x - 1)^2) = (x - 1)^2 - 4",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(-29/4; -7]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-1-04",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 1,
+  "seed": 57103,
+  "op": "param",
+  "task": "sqrt(a + 4 + (x - 1)^2) = (x - 1)^2 - 2",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(-25/4; -6]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-1-05",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 1,
+  "seed": 57104,
+  "op": "param",
+  "task": "sqrt(a + 4 + (x - 5)^2) = (x - 5)^2 - 6",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(-41/4; -10]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-1-06",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 1,
+  "seed": 57105,
+  "op": "param",
+  "task": "sqrt(a + 3 + (x + 4)^2) = (x + 4)^2 - 6",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(-37/4; -9]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-1-07",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 1,
+  "seed": 57106,
+  "op": "param",
+  "task": "sqrt(a - 6 + (x - 7)^2) = (x - 7)^2 - 6",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(-1/4; 0]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-1-08",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 1,
+  "seed": 57107,
+  "op": "param",
+  "task": "sqrt(a - 8 + (x - 1)^2) = (x - 1)^2 - 1",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(27/4; 7]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-1-09",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 1,
+  "seed": 57108,
+  "op": "param",
+  "task": "sqrt(a - 6 + (x - 3)^2) = (x - 3)^2 - 1",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(19/4; 5]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-1-10",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 1,
+  "seed": 57109,
+  "op": "param",
+  "task": "sqrt(a - 2 + (x + 7)^2) = (x + 7)^2 - 5",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(-13/4; -3]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-1-11",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 1,
+  "seed": 57110,
+  "op": "param",
+  "task": "sqrt(a - 7 + (x + 3)^2) = (x + 3)^2 - 6",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(3/4; 1]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-1-12",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 1,
+  "seed": 57111,
+  "op": "param",
+  "task": "sqrt(a - 5 + (x - 5)^2) = (x - 5)^2 - 3",
+  "param": "a",
+  "want": 4,
+  "answer": {
+   "set": "(7/4; 2]"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-2-01",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 2,
+  "seed": 57200,
+  "op": "param",
+  "task": "sqrt(a + 1 + 4(x - 4)^2) = 2 - (x - 4)^2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[-9; 3)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-2-02",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 2,
+  "seed": 57201,
+  "op": "param",
+  "task": "sqrt(a + 5 + 4(x + 1)^2) = 2 - (x + 1)^2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[-13; -1)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-2-03",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 2,
+  "seed": 57202,
+  "op": "param",
+  "task": "sqrt(a - 2 + 2(x + 3)^2) = 2 - (x + 3)^2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[-2; 6)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-2-04",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 2,
+  "seed": 57203,
+  "op": "param",
+  "task": "sqrt(a - 1 + 3(x + 7)^2) = 4 - (x + 7)^2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[-11; 17)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-2-05",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 2,
+  "seed": 57204,
+  "op": "param",
+  "task": "sqrt(a - 3 + 5(x - 3)^2) = 6 - (x - 3)^2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[-27; 39)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-2-06",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 2,
+  "seed": 57205,
+  "op": "param",
+  "task": "sqrt(a + 3 + 2(x)^2) = 5 - (x)^2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[-13; 22)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-2-07",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 2,
+  "seed": 57206,
+  "op": "param",
+  "task": "sqrt(a - 8 + 5(x + 4)^2) = 4 - (x + 4)^2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[-12; 24)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-2-08",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 2,
+  "seed": 57207,
+  "op": "param",
+  "task": "sqrt(a + 7 + 2(x + 2)^2) = 3 - (x + 2)^2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[-13; 2)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-2-09",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 2,
+  "seed": 57208,
+  "op": "param",
+  "task": "sqrt(a - 2 + 5(x + 4)^2) = 5 - (x + 4)^2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[-23; 27)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-2-10",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 2,
+  "seed": 57209,
+  "op": "param",
+  "task": "sqrt(a + 1 + 2(x - 5)^2) = 2 - (x - 5)^2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[-5; 3)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-2-11",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 2,
+  "seed": 57210,
+  "op": "param",
+  "task": "sqrt(a - 4 + 5(x - 3)^2) = 4 - (x - 3)^2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[-16; 20)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-2-12",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 2,
+  "seed": 57211,
+  "op": "param",
+  "task": "sqrt(a - 7 + 5(x + 2)^2) = 3 - (x + 2)^2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[-8; 16)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-3-01",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 3,
+  "seed": 57300,
+  "op": "param",
+  "task": "sqrt(a + 5 + 5(x + 7)^2) = (x + 7)^2 - 6",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-165/4} U (-35; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-3-02",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 3,
+  "seed": 57301,
+  "op": "param",
+  "task": "sqrt(a - 7 + 5(x + 1)^2) = (x + 1)^2 - 5",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-97/4} U (-18; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-3-03",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 3,
+  "seed": 57302,
+  "op": "param",
+  "task": "sqrt(a - 4 + 3(x - 1)^2) = (x - 1)^2 - 6",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-65/4} U (-14; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-3-04",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 3,
+  "seed": 57303,
+  "op": "param",
+  "task": "sqrt(a + 4 + 2(x - 6)^2) = (x - 6)^2 - 2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-9} U (-8; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-3-05",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 3,
+  "seed": 57304,
+  "op": "param",
+  "task": "sqrt(a + 5 + 5(x + 6)^2) = (x + 6)^2 - 6",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-165/4} U (-35; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-3-06",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 3,
+  "seed": 57305,
+  "op": "param",
+  "task": "sqrt(a - 6 + 2(x + 6)^2) = (x + 6)^2 - 6",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-7} U (-6; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-3-07",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 3,
+  "seed": 57306,
+  "op": "param",
+  "task": "sqrt(a - 7 + 2(x)^2) = (x)^2 - 6",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-6} U (-5; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-3-08",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 3,
+  "seed": 57307,
+  "op": "param",
+  "task": "sqrt(a + 4 + 3(x + 3)^2) = (x + 3)^2 - 5",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-85/4} U (-19; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-3-09",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 3,
+  "seed": 57308,
+  "op": "param",
+  "task": "sqrt(a + 1 + 3(x - 5)^2) = (x - 5)^2 - 2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-37/4} U (-7; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-3-10",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 3,
+  "seed": 57309,
+  "op": "param",
+  "task": "sqrt(a + 6 + 4(x - 1)^2) = (x - 1)^2 - 4",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-26} U (-22; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-3-11",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 3,
+  "seed": 57310,
+  "op": "param",
+  "task": "sqrt(a + 1 + 4(x + 3)^2) = (x + 3)^2 - 3",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-17} U (-13; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-sqrt-quartic-3-12",
+  "source": "generated",
+  "topic": "param-sqrt-quartic",
+  "level": 3,
+  "seed": 57311,
+  "op": "param",
+  "task": "sqrt(a + 1 + 3(x - 7)^2) = (x - 7)^2 - 2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "{-37/4} U (-7; +inf)"
+  }
  }
 ]

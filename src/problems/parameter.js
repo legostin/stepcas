@@ -158,9 +158,35 @@ function exactGraph(node, x, a) {
         }),
     ];
     if (radical) {
-        const { root, radicand, rhs, squared, change } = radical;
+        const { root, radicand, rhs, squared, change, guard, skip } = radical;
         const sub = [];
-        if (change)
+        if (change?.pair) {
+            const {
+                name: t,
+                formula,
+                pair: { range, back, vertex },
+            } = change;
+            sub.push(
+                step({
+                    rule: 'parameter-quadratic-change',
+                    title: msg('problems.parameter.quadraticChange', { t }),
+                    tex: eachLanguage(
+                        (l) => t + ' = ' + tex(rhs, l) + ',\\quad ' + t + '\\in ' + intervalTex(range, l) + ',\\quad ' + a + ' = ' + tex(formula, l),
+                    ),
+                    data: change,
+                }),
+                step({
+                    rule: 'parameter-preimages',
+                    title: msg('problems.parameter.preimages', { x }),
+                    tex: eachLanguage((l) => tex(back, l)),
+                    text: msg(range.contains(vertex) ? 'problems.parameter.pairVertex' : 'problems.parameter.twoSigns', {
+                        x,
+                        t,
+                        vertex: (l) => tex(vertex, l),
+                    }),
+                }),
+            );
+        } else if (change)
             sub.push(
                 step({
                     rule: 'parameter-radical-substitution',
@@ -169,7 +195,7 @@ function exactGraph(node, x, a) {
                         (l) =>
                             change.name +
                             ' = ' +
-                            tex(root, l) +
+                            tex(guard ? rhs : root, l) +
                             ' \\ge 0,\\quad ' +
                             x +
                             ' = ' +
@@ -183,7 +209,7 @@ function exactGraph(node, x, a) {
                     data: change,
                 }),
             );
-        if (change) {
+        if (change && !change.pair) {
             const { name: t, formula } = change;
             const quadratic = parameterProfile(rel('=', formula, sym(a)), t, a);
             if (quadratic?.method === 'quadratic') {
@@ -217,13 +243,21 @@ function exactGraph(node, x, a) {
             }
         }
         steps.unshift(
-            step({
-                rule: 'parameter-radical',
-                title: msg('problems.parameter.radicand'),
-                tex: eachLanguage((l) => tex(radicand, l) + '\\ge 0 \\quad\\Longleftrightarrow\\quad ' + where(domain, l)),
-                text: msg('problems.parameter.endpoints'),
-                data: { domain, radicand },
-            }),
+            guard
+                ? step({
+                      rule: 'parameter-guard',
+                      title: msg('problems.parameter.guardDomain'),
+                      tex: eachLanguage((l) => tex(rhs, l) + '\\ge 0 \\quad\\Longleftrightarrow\\quad ' + where(guard, l)),
+                      text: msg('problems.parameter.guardReason'),
+                      data: { guard, rhs, radicand },
+                  })
+                : step({
+                      rule: 'parameter-radical',
+                      title: msg('problems.parameter.radicand'),
+                      tex: eachLanguage((l) => tex(radicand, l) + '\\ge 0 \\quad\\Longleftrightarrow\\quad ' + where(domain, l)),
+                      text: msg('problems.parameter.endpoints'),
+                      data: { domain, radicand },
+                  }),
             step({
                 rule: 'parameter-square',
                 title: msg('problems.parameter.guard'),
@@ -243,7 +277,42 @@ function exactGraph(node, x, a) {
                 sub,
             }),
         );
-        if (domain.isEmpty()) return { ...result, steps: steps.slice(0, 1) };
+        if ((guard ?? domain).isEmpty()) return { ...result, steps: steps.slice(0, 1) };
+        if (guard && !skip.isEmpty()) {
+            const { coefficient, numerator } = radical;
+            const excluded = skip.minus(fixed);
+            steps.splice(
+                2,
+                0,
+                step({
+                    rule: 'parameter-before-division',
+                    title: msg('problems.parameter.beforeDivision', { a }),
+                    tex: eachLanguage(
+                        (l) =>
+                            tex(mul(sym(a), coefficient), l) +
+                            ' = ' +
+                            tex(numerator, l) +
+                            ',\\quad ' +
+                            tex(coefficient, l) +
+                            ' = 0 \\Longleftrightarrow ' +
+                            where(skip, l),
+                    ),
+                    text: msg('problems.parameter.checkZeros', { a }),
+                    sub: excluded.isEmpty()
+                        ? []
+                        : [
+                              {
+                                  rule: 'parameter-excluded',
+                                  title: msg('problems.parameter.excluded_points'),
+                                  tex: eachLanguage((l) => where(excluded, l)),
+                                  text: msg('problems.parameter.excludedReason'),
+                              },
+                          ],
+                    data: { coefficient, numerator, skip, excluded, fixed },
+                }),
+            );
+        }
+        if (domain.isEmpty()) steps.pop();
     }
     if (!fixed.isEmpty())
         steps.push(
@@ -276,7 +345,11 @@ function exactGraph(node, x, a) {
                         title: msg(`problems.parameter.${key}`),
                         tex: eachLanguage((l) => "f'(" + x + ') ' + op + ' 0 \\quad\\Longleftrightarrow\\quad ' + where(signs[key], l)),
                     })),
-                text: radical ? msg('problems.parameter.slopeRule', { radicand: (l) => tex(radical.radicand, l) }) : undefined,
+                text: radical?.guard
+                    ? msg('problems.parameter.innerSlope', { x })
+                    : radical
+                      ? msg('problems.parameter.slopeRule', { radicand: (l) => tex(radical.radicand, l) })
+                      : undefined,
                 data: { ...signs, corners },
             }),
         );

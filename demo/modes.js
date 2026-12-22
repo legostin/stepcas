@@ -148,6 +148,9 @@ export const MODES = [
             'param-sqrt-line',
             'param-sqrt-arc',
             'param-sqrt-gap',
+            'param-sqrt-inside',
+            'param-sqrt-factor',
+            'param-sqrt-quartic',
         ],
     },
     {

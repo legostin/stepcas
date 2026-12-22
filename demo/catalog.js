@@ -55,6 +55,8 @@ function indexEntry(mode, example, index) {
     const formula = math(normal(mode.id === 'system' ? f.q.replaceAll('\n', ';') : f.q));
     if (mode.id === 'check' && /\n\s*(?:let\s+)?[a-w]\s*=[^\n]*[xy]/i.test(f.q)) names.push('substitution change of variable замена переменной пусть let');
     if (formula.includes('sqrt')) names.push('root roots radical корень корни корня квадратный');
+    if (/sqrt\([^)]*a(?![a-wyz])/.test(formula.split(';')[0]) && (mode.id === 'parameter' || (mode.id === 'check' && formula.includes(';n'))))
+        names.push('parameter inside square root under the radical параметр под корнем подкоренное выражение');
     if (formula.includes('abs(')) names.push('absolute value модуль модули модуля');
     if (mode.id === 'check' && /;n(?:\([a-z]\))?[=>]/.test(formula)) {
         names.push('parameter root count параметр число корней');

@@ -63,6 +63,168 @@ export const EXAMPLES = {
     ],
     check: [
         {
+            tag: 'The discriminant and the sign of x',
+            ru: 'Дискриминант и знак x',
+            f: { q: 'sqrt(x+a)=x; N=2\nx+a>=0\nx>=0\n\nx+a=x^2\nx^2-x-a=0\nD=1+4a\nD>0\na>-1/4\nS=1\nP=-a\nP>=0\na<=0\n\n-1/4<a<=0' },
+        },
+        {
+            tag: 'Endpoint or tangency under the root',
+            ru: 'Граница или касание под корнем',
+            f: {
+                q: "sqrt(a-x^2)=x+1; N=2\nx>=-1\na-x^2=(x+1)^2\na=2x^2+2x+1\n\nf(x)=2x^2+2x+1\nf'(x)=4x+2\nf'(x)=0\nx=-1/2\nmin(-1/2)=1/2\nf(-1)=1\n\na=1/2:\n  x=-1/2\n  N=1\n1/2<a<1:\n  N=2\na=1:\n  x=-1 or x=0\n  N=2\n\n1/2<a<=1",
+            },
+        },
+        {
+            tag: 'A shifted substitution under the root',
+            ru: 'Замена со сдвигом под корнем',
+            f: { q: 'sqrt(a-x^2)=x+1; N=2\nt=x+1\nt>=0\nx=t-1\n2t^2-2t+1-a=0\nD=8a-4\nD>0\nS=1\nP=(1-a)/2\nP>=0\n1/2<a<=1' },
+        },
+        {
+            tag: 'Zero survives every parameter value',
+            ru: 'Ноль при любом значении параметра',
+            f: { q: 'sqrt(ax)=x; N=2\nx>=0\nax=x^2\nx(x-a)=0\nx=0 or x=a\n\na=0:\n  x=0\n  N=1\n\na>0:\n  N=2\n\na>0' },
+        },
+        {
+            tag: 'Keep the fixed root before dividing',
+            ru: 'Сохраняем постоянный корень до деления',
+            f: {
+                q: 'sqrt(ax+1)=x+1; N=2\nx>=-1\nax+1=(x+1)^2\nax=x^2+2x\nx(x+2-a)=0\nx=0\na=x+2\n\na=1:\n  x=-1 or x=0\n  N=2\n1<a<2:\n  N=2\na=2:\n  x=0\n  N=1\na>2:\n  N=2\n\n1<=a<2 or a>2',
+            },
+        },
+        {
+            tag: 'A gap between two branches after squaring',
+            ru: 'Промежуток между ветвями после возведения в квадрат',
+            f: {
+                q: "sqrt(ax)=x+1; N=0\nx>=-1\nax=(x+1)^2\na=x+2+1/x\nf(x)=x+2+1/x\nf'(x)=1-1/x^2\nf'(x)=0\nx=1\nmin(1)=4\nf(-1)=0\n\na=0:\n  x=-1\n  N=1\n0<a<4:\n  N=0\na=4:\n  x=1\n  N=1\n\n0<a<4",
+            },
+        },
+        {
+            tag: 'Solve each value of t separately',
+            ru: 'Для каждого t находим x отдельно',
+            f: {
+                q: 'sqrt(a+x^2)=x^2-1; N=4\nt=x^2-1\nt>=0\nx^2=t+1\nt^2-t-a-1=0\n\n-5/4<a<-1:\n  N(t)=2\n  N(x)=4\n\na=-1:\n  t^2-t=0\n  t=0 or t=1\n\n  t=0:\n    x^2=1\n    x=±1\n    N(x)=2\n\n  t=1:\n    x^2=2\n    x=±sqrt(2)\n    N(x)=2\n\n  N(t)=2\n  N(x)=4\n\n-5/4<a<=-1',
+            },
+        },
+        {
+            tag: 'Two values of t and four of x',
+            ru: 'Два значения t и четыре значения x',
+            f: {
+                q: 'sqrt(a+x^2)=x^2-1; N=4\nx^2>=1\nt=x^2-1\nt>=0\nx^2=t+1\nt^2=a+x^2\nt^2-t-a-1=0\nD=5+4a\nS=1\nP=-a-1\n\na=-5/4:\n  t=1/2\n  N(t)=1\n  x=-sqrt(6)/2 or x=sqrt(6)/2\n  N(x)=2\n\n-5/4<a<-1:\n  N(t)=2\n  N(x)=4\n\na=-1:\n  t=0 or t=1\n  N(t)=2\n  x=-sqrt(2) or x=-1 or x=1 or x=sqrt(2)\n  N(x)=4\n\n-5/4<a<=-1',
+            },
+        },
+        {
+            tag: 'The vertex gives just one preimage',
+            ru: 'В вершине только одно значение x',
+            f: {
+                q: 'sqrt(a+x^2)=1-x^2; N=2\n-1<=x<=1\nlet t=1-x^2\n0<=t<=1\nx^2=1-t\na=t^2+t-1\n\na=-1:\n  t=0\n  x=-1 or x=1\n  N(t)=1\n  N(x)=2\n\n-1<a<1:\n  N(t)=1\n  N(x)=2\n\na=1:\n  t=1\n  N(t)=1\n  x=0\n  N(x)=1\n\n-1<=a<1',
+            },
+        },
+        {
+            tag: 'One extraneous root at a fixed parameter',
+            ru: 'Посторонний корень при заданном параметре',
+            f: { q: 'sqrt(x+a)=x; N=2\n\na=2:\n  x+2=x^2\n  x=-1 or x=2\n  x>=0\n  x=2\n  N=1\n\n-1/4<a<=0:\n  N=2\n\n-1/4<a<=0' },
+        },
+        { tag: 'A whole ray of solutions', ru: 'Целый луч решений', f: { q: 'sqrt(x^2+a)=x; N=∞\nx>=0\nx^2+a=x^2\n\na=0:\n  N=∞\na!=0:\n  N=0\n\na=0' } },
+        {
+            tag: 'The domain alone is insufficient',
+            ru: 'Одного условия ОДЗ недостаточно',
+            f: { q: 'sqrt(x+a)=x; N=2\nx+a>=0\n\n\nx+a=x^2\nx^2-x-a=0\nD=1+4a\nD>0\na>-1/4\nS=1\nP=-a\nP>=0\na<=0\n\n-1/4<a<=0' },
+            review: 'conditional',
+        },
+        {
+            tag: 'The root x = 0 was discarded',
+            ru: 'Потерян корень x = 0',
+            f: { q: 'sqrt(x+a)=x; N=2\nx+a>=0\nx>0\n\nx+a=x^2\nx^2-x-a=0\nD=1+4a\nD>0\na>-1/4\nS=1\nP=-a\nP>=0\na<=0\n\n-1/4<a<=0' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Wrong sign under the square root',
+            ru: 'Неверный знак под корнем',
+            f: { q: 'sqrt(x+a)=x; N=2\nx+a<=0\nx>=0\n\nx+a=x^2\nx^2-x-a=0\nD=1+4a\nD>0\na>-1/4\nS=1\nP=-a\nP>=0\na<=0\n\n-1/4<a<=0' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A wrong shift returning to x',
+            ru: 'Неверный сдвиг при возврате к x',
+            f: { q: 'sqrt(a-x^2)=x+1; N=2\nt=x+1\nt>=0\nx=t+1\n2t^2-2t+1-a=0\nD=8a-4\nD>0\nS=1\nP=(1-a)/2\nP>=0\n1/2<a<=1' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Cancelling a factor loses a root',
+            ru: 'После сокращения пропал корень',
+            f: {
+                q: 'sqrt(ax+1)=x+1; N=2\nx>=-1\nax+1=(x+1)^2\nax=x^2+2x\nx(x+2-a)=0\na=x+2\n\na=1:\n  x=-1 or x=0\n  N=2\n1<a<2:\n  N=2\na=2:\n  x=0\n  N=1\na>2:\n  N=2\n\n1<=a<2 or a>2',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A fixed root counted twice',
+            ru: 'Постоянный корень посчитан дважды',
+            f: {
+                q: 'sqrt(ax+1)=x+1; N=2\nx>=-1\nax+1=(x+1)^2\nax=x^2+2x\nx(x+2-a)=0\nx=0\na=x+2\n\na=1:\n  x=-1 or x=0\n  N=2\n1<a<2:\n  N=2\na=2:\n  x=0\n  N=2\na>2:\n  N=2\n\n1<=a<2 or a>2',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A missing negative root inside a case',
+            ru: 'Пропущен отрицательный корень внутри случая',
+            f: {
+                q: 'sqrt(a+x^2)=x^2-1; N=4\nt=x^2-1\nt>=0\nx^2=t+1\nt^2-t-a-1=0\n\n-5/4<a<-1:\n  N(t)=2\n  N(x)=4\n\na=-1:\n  t^2-t=0\n  t=0 or t=1\n\n  t=0:\n    x^2=1\n    x=1\n    N(x)=2\n\n  t=1:\n    x^2=2\n    x=±sqrt(2)\n    N(x)=2\n\n  N(t)=2\n  N(x)=4\n\n-5/4<a<=-1',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'The second substitution case is missing',
+            ru: 'Пропущен второй случай для t',
+            f: {
+                q: 'sqrt(a+x^2)=x^2-1; N=4\nt=x^2-1\nt>=0\nx^2=t+1\nt^2-t-a-1=0\n\n-5/4<a<-1:\n  N(t)=2\n  N(x)=4\n\na=-1:\n  t^2-t=0\n  t=0 or t=1\n\n  t=0:\n    x^2=1\n    x=±1\n    N(x)=2\n\n  N(t)=2\n  N(x)=4\n\n-5/4<a<=-1',
+            },
+            review: 'conditional',
+        },
+        {
+            tag: 'Four x values do not imply four t values',
+            ru: 'Четыре x ошибочно приняты за четыре t',
+            f: {
+                q: 'sqrt(a+x^2)=x^2-1; N=4\nt=x^2-1\nt>=0\nx^2=t+1\nt^2-t-a-1=0\n\n-5/4<a<-1:\n  N(t)=4\n  N(x)=4\n\na=-1:\n  t^2-t=0\n  t=0 or t=1\n\n  t=0:\n    x^2=1\n    x=±1\n    N(x)=2\n\n  t=1:\n    x^2=2\n    x=±sqrt(2)\n    N(x)=2\n\n  N(t)=2\n  N(x)=4\n\n-5/4<a<=-1',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Zero has no second sign',
+            ru: 'У нуля нет второго знака',
+            f: {
+                q: 'sqrt(a+x^2)=1-x^2; N=2\n-1<=x<=1\nlet t=1-x^2\n0<=t<=1\nx^2=1-t\na=t^2+t-1\n\na=-1:\n  t=0\n  x=-1 or x=1\n  N(t)=1\n  N(x)=2\n\n-1<a<1:\n  N(t)=1\n  N(x)=2\n\na=1:\n  t=1\n  N(t)=1\n  x=0\n  N(x)=2\n\n-1<=a<1',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'The upper bound on t was lost',
+            ru: 'Потеряна верхняя граница t',
+            f: {
+                q: 'sqrt(a+x^2)=1-x^2; N=2\n-1<=x<=1\nlet t=1-x^2\nt>=0\nx^2=1-t\na=t^2+t-1\n\na=-1:\n  t=0\n  x=-1 or x=1\n  N(t)=1\n  N(x)=2\n\n-1<a<1:\n  N(t)=1\n  N(x)=2\n\na=1:\n  t=1\n  N(t)=1\n  x=0\n  N(x)=1\n\n-1<=a<1',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A boundary mistaken for a stationary point',
+            ru: 'Граница принята за стационарную точку',
+            f: {
+                q: "sqrt(ax)=x+1; N=0\nx>=-1\nax=(x+1)^2\na=x+2+1/x\nf(x)=x+2+1/x\nf'(x)=1-1/x^2\nf'(x)=0\nx=-1 or x=1\nmin(1)=4\nf(-1)=0\n\na=0:\n  x=-1\n  N=1\n0<a<4:\n  N=0\na=4:\n  x=1\n  N=1\n\n0<a<4",
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Test zero before cancelling x',
+            ru: 'Проверяем ноль до сокращения на x',
+            f: { q: 'sqrt(ax)=x; N=2\nx>=0\nax=x^2\n\nx=0:\n  0*a=0\n  0=0\n  N=1\n\nx>0:\n  a=x\n\na=0:\n  x=0\n  N=1\na>0:\n  N=2\n\na>0' },
+        },
+        {
+            tag: 'An identity must hold for every parameter',
+            ru: 'Тождество должно выполняться при любом параметре',
+            f: { q: 'sqrt(ax)=x; N=2\nx>=0\nax=x^2\n\nx=0:\n  0*a=1\n  0=0\n  N=1\n\nx>0:\n  a=x\n\na=0:\n  x=0\n  N=1\na>0:\n  N=2\n\na>0' },
+            review: 'incorrect',
+        },
+        {
             tag: 'Substitute a nonnegative variable',
             ru: 'Замена на неотрицательную переменную',
             f: { q: 'sqrt(x+3)=x+a; N=2\nx>=-3\n\nt=sqrt(x+3)\nt>=0\nx=t^2-3\nt=t^2-3+a\nt^2-t+a-3=0\nD=1-4(a-3)=13-4a\nD>0\nS=1\nP=a-3\nP>=0\n3<=a<13/4' },
@@ -1111,6 +1273,43 @@ export const EXAMPLES = {
         { tag: 'nonlinear', f: { q: 'x - y = 1\nx^2 + y^2 = 13' } },
     ],
     parameter: [
+        { tag: 'A parameter inside the square root', ru: 'Параметр внутри квадратного корня', f: { q: 'sqrt(x+a)=x', param: 'a', want: 'two-roots' } },
+        {
+            tag: 'Where the expanding semicircle meets a line',
+            ru: 'Пересечение растущей полуокружности с прямой',
+            f: { q: 'sqrt(a-x^2)=x+1', param: 'a', want: 'one-root' },
+        },
+        { tag: 'A square root below a line', ru: 'Корень ниже прямой', f: { q: 'sqrt(3x-a)=x', param: 'a', want: 'no-roots' } },
+        { tag: 'A decreasing right side', ru: 'Убывающая правая часть', f: { q: '2sqrt(2a+3x-1)=2-4x', param: 'a', want: 'one-root' } },
+        { tag: 'A fixed root at zero', ru: 'Постоянный корень в нуле', f: { q: 'sqrt(ax)=x', param: 'a', want: 'two-roots' } },
+        {
+            tag: 'The moving root meets the fixed root',
+            ru: 'Подвижный корень совпадает с постоянным',
+            f: { q: 'sqrt(ax+1)=x+1', param: 'a', want: 'two-roots' },
+        },
+        { tag: 'The sign excludes a common factor', ru: 'Условие на знак исключает общий множитель', f: { q: 'sqrt(ax+1)=x-1', param: 'a', want: 'one-root' } },
+        {
+            tag: 'An excluded pole and an included endpoint',
+            ru: 'Исключённый полюс и включённый конец',
+            f: { q: 'sqrt(ax)=x+1', param: 'a', want: 'no-roots' },
+        },
+        {
+            tag: 'Infinitely many nonnegative roots',
+            ru: 'Бесконечно много неотрицательных корней',
+            f: { q: 'sqrt(x^2+a)=x', param: 'a', want: 'infinite-roots' },
+        },
+        {
+            tag: 'The fixed point and the horizontal ray',
+            ru: 'Постоянная точка и горизонтальный луч',
+            f: { q: 'sqrt(ax^2)=x', param: 'a', want: 'infinite-roots' },
+        },
+        { tag: 'Four intersections after squaring', ru: 'Четыре пересечения после возведения в квадрат', f: { q: 'sqrt(a+x^2)=x^2-1', param: 'a', want: '4' } },
+        { tag: 'Two roots merge at the vertex', ru: 'Два корня сливаются в вершине', f: { q: 'sqrt(a+x^2)=1-x^2', param: 'a', want: 'two-roots' } },
+        {
+            tag: 'A fourth degree with a shifted axis',
+            ru: 'Четвёртая степень со сдвигом оси',
+            f: { q: 'sqrt(a+2(x-3)^2)=(x-3)^2-2', param: 'a', want: 'two-roots' },
+        },
         { tag: 'A boundary and a double root', ru: 'Граница области и кратный корень', f: { q: 'sqrt(x+3)=x+a', param: 'a', want: 'two-roots' } },
         { tag: 'One admissible square root', ru: 'Один допустимый корень', f: { q: 'sqrt(x+3)=x+a', param: 'a', want: 'one-root' } },
         { tag: 'Slope of a shifted square root', ru: 'Наклон сдвинутого графика корня', f: { q: '2sqrt(2x-3)=x+a', param: 'a', want: 'two-roots' } },

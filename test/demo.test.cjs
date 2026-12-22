@@ -588,7 +588,7 @@ test('every generated graph has a drawable view and preserves the requested answ
 
 test('radical parameter practice grades copied answers, endpoints and sign checks in both languages', async () => {
     const E = await import('../src/index.js');
-    for (const family of ['param-sqrt-line', 'param-sqrt-arc', 'param-sqrt-gap']) {
+    for (const family of ['param-sqrt-line', 'param-sqrt-arc', 'param-sqrt-gap', 'param-sqrt-inside', 'param-sqrt-factor', 'param-sqrt-quartic']) {
         for (const level of [1, 2, 3])
             for (let seed = 1; seed <= 12; seed++) {
                 const t = E.generateTask(family, { level, seed });
@@ -621,5 +621,34 @@ test('radical parameter practice grades copied answers, endpoints and sign check
         assert.match(pending.hint, lang === 'ru' ? /Проверьте/ : /Check/);
         const done = run('check', { q: draft.replace('3<=a', '  x+a>=0\n3<=a') }, lang);
         assert.ok(done.complete);
+    }
+});
+
+test('an inner parameter preserves fixed roots and quadratic preimages in the graph and the student editor', async () => {
+    const { searchExamples } = await import('../demo/catalog.js');
+    for (const lang of ['en', 'ru']) {
+        const groups = searchExamples('check', lang === 'ru' ? 'параметр под корнем' : 'parameter inside square root');
+        const nested = EXAMPLES.check.findIndex((e) => e.tag === 'Solve each value of t separately');
+        assert.ok(groups.some((g) => g.indices.includes(nested)));
+        const { q } = EXAMPLES.check[nested].f;
+        const review = run('check', { q }, lang);
+        assert.ok(review.complete);
+        assert.equal(review.worked.fields.q, 'sqrt(a+x^2)=x^2-1');
+        const wrong = run('check', { q: q.replace('x=±1', 'x=1') }, lang);
+        assert.equal(wrong.firstIssueLine, 17);
+        const b = run('parameter', review.worked.fields, lang);
+        assert.deepEqual(
+            b.plot.states.map((s) => s.count),
+            [0, 2, 4, 4, 2],
+        );
+        assert.ok(b.steps.find((s) => s.rule === 'parameter-square').sub.some((s) => s.rule === 'parameter-preimages'));
+        const shared = run('parameter', { q: 'sqrt(ax+1)=x+1', want: 'two-roots' }, lang);
+        assert.ok(shared.steps.some((s) => s.rule === 'parameter-before-division'));
+        assert.deepEqual(
+            shared.plot.states.map((s) => s.count),
+            [1, 2, 2, 1, 2],
+        );
+        assert.equal(shared.plot.states.find((s) => s.value === 2).dots[0].fixed, true);
+        assert.ok(shared.plot.states.every((s) => s.dots.filter((d) => d.fixed).length === 1));
     }
 });

@@ -3,6 +3,23 @@ import { ordinal } from './grammar.js';
 
 export default {
     parameter: {
+        wrongFixed: 'At $%{where}$ this must be an identity for every $%{a}$. Substitute the fixed root before simplifying.',
+        preimage: 'For $%{where}$ the values of the original variable are exactly $%{expected}$.',
+        wrongPreimage: 'Check the inverse substitution at $%{where}$. It gives $%{expected}$.',
+        wrongSubCase: 'This case is impossible. The admissible values after substitution are $%{expected}$.',
+        candidateList: 'These are the candidates from the factors. Keep only those satisfying $%{rhs}\\ge 0$ and count coinciding values once.',
+        pairChange: 'Use $%{expected}$ and $%{back}$. Each admissible $%{t}$ gives two values of $%{x}$ when the square is positive and one when it is zero.',
+        pairRange: 'The step preserves the substitution. Count roots only in $%{expected}$.',
+        wrongPairRange: 'Intersect the range of the quadratic with the nonnegative half-line. This gives $%{expected}$.',
+        wrongPairRoots: 'After applying $%{range}$ the remaining roots are $%{expected}$.',
+        wrongPairCount:
+            'For $%{where}$ the correct count is $%{actual}$. Count the values of $%{t}$ and $%{x}$ separately. A positive square gives two signs and zero gives only one value.',
+        innerDomain: 'The radicand is nonnegative. Also check the sign of the other side before counting roots.',
+        wrongRadicand: 'Check the domain condition $%{radicand}\\ge 0$. Include equality.',
+        lostFixed: 'Division loses $%{where}$. These values solve the original equation for every $%{a}$. Record them before dividing.',
+        savedFixed: 'Keep $%{where}$ for every $%{a}$. Count each such root only once, even when another branch gives the same value.',
+        restrictedDomain: 'Keep the sign condition and exclude zeros of the coefficient before dividing. The remaining domain is $%{expected}$.',
+        restrictedEnd: 'At $%{x}=%{at}$ the sign condition gives a boundary of the restricted graph. There is no two-sided derivative here.',
         wrongRadicalCount:
             'For $%{where}$ the original equation has $%{actual}$. Check the sign after squaring and count endpoints and repeated roots once each.',
         radicalHint: 'Start with a nonnegative radicand. Isolate the square root and check the sign of the other side before squaring.',

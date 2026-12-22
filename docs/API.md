@@ -813,7 +813,7 @@ The resulting `v` is the parameter being solved for. The first step's
   inside such a case to check the number of intersections, including any fixed roots.
 - For **square roots** the exact graph can have the form `a=h(x)+k sqrt(R(x))` with affine
   `h`, nonzero constant `k` and linear or quadratic `R`, all with rational coefficients.
-  The radicand must be independent of the parameter. Count its zeros as possible endpoints.
+  Here the radicand is independent of the parameter. Count its zeros as possible endpoints.
   The derivative is checked only where `R(x)>0`. Several distinct radicals are outside
   this method.
 - In `sqrt(x+3)=x+a; N=2`, write `x>=-3` for the domain and `x+a>=0` for the sign.
@@ -829,7 +829,31 @@ The resulting `v` is the parameter being solved for. The first step's
   substitution variable, `S=-B/A` and `P=C/A` give the sum and product of the roots.
   A necessary condition such as `D>0` can be correct with `complete:false`.
   Finish with `3<=a<13/4`. Graph steps using `f(t)` are restricted to nonnegative `t`.
-- Graph grading requires an equation affine in the parameter after expansion, with
+- For a **parameter under a square root**, the checker also accepts
+  `sqrt(P(x)+a Q(x))=H(x)` with rational polynomials, where `Q` is nonzero. A nonzero
+  rational factor multiplying the radical is allowed. The degrees of `P,Q` are at most
+  16 and that of `H` is at most 8. Exact sign analysis of the necessary polynomials
+  must succeed, including the derivative numerator after cancellation.
+  In `sqrt(x+a)=x`, the line `x+a>=0` records the domain. The separate sign condition
+  `x>=0` rules out extraneous solutions of `x+a=x^2`.
+- In `sqrt(ax)=x; N=2`, record `x>=0`, `ax=x^2` and `x=0` before `a=x`.
+  A division that drops a fixed root gives `lost-fixed-root` with the roots in `lost`.
+  You can also use `x=0:` with an indented identity, then `x>0:` with `a=x`.
+  A count inside the latter branch covers only the remaining roots.
+- For constant `Q` and quadratic `H`, when `P` is affine in `H`, the substitution
+  `t=H(x)` keeps the nonnegative part of its range. For example in
+  `sqrt(a+x^2)=1-x^2`, write `t=1-x^2`, `0<=t<=1`, `x^2=1-t`, `a=t^2+t-1`.
+  Inside a case such as `a=1:` the checker distinguishes `N(t)` from `N(x)`.
+  The vertex gives one preimage, other admissible values give two.
+  A bare `N` counts original roots. When you set `t=H(x)`, give its nonnegative
+  range explicitly before or after squaring. When you set `t` equal to the square
+  root itself, nonnegativity follows from that definition.
+- Inside a case fixing the parameter you can indent a heading for each value of
+  the substitution, e.g. `t=1:`. Indent the inverse substitution and roots again.
+  An impossible value gives `wrong-substitution-case`. A wrong inverse solution
+  gives `wrong-preimage` with `lost` and `added` in the original variable.
+  Omitting a branch gives `missing-cases` with `lost` in the substitution variable.
+- Graph grading requires an equation affine in the parameter after expansion or guarded squaring, with
   compatible domain restrictions. It handles rational functions and polynomial pieces
   from absolute values when all required cuts can be obtained exactly. In particular,
   sign analysis is limited to degree 16 and factors the engine can reduce to degree
@@ -1247,10 +1271,15 @@ An identity has `count === Infinity`. Undefined parameter values are outside all
 in the linear and quadratic methods. The discriminant applies only where the leading
 coefficient is nonzero. For other supported equations linear in the parameter,
 the graphical method counts intersections with the graph of `a = f(x)`.
-For a square root, `parameter-radical` gives `data.radicand` and `data.domain`.
+For a parameter outside a square root, `parameter-radical` gives `data.radicand` and `data.domain`.
 An empty domain ends the analysis. Otherwise `parameter-square` gives `data.squared`
 and the expression `data.rhs` that must be nonnegative. A linear radicand adds a
 substitution and, for a quadratic in the new variable, Vieta's formulas in substeps.
+For a parameter inside a square root, `parameter-guard` records `data.guard`, the set
+where the isolated right side is nonnegative. When the coefficient of the parameter
+vanishes, `parameter-before-division` separates its zeros (`data.skip`) into
+`data.fixed` and `data.excluded`. The `parameter-quadratic-change` substep gives
+`data.pair.range`, `data.pair.vertex` and the inverse relation `data.pair.back`.
 The exact graph method gives `parameter-function`, plus `parameter-derivative` and
 `parameter-images` when the domain contains intervals. `parameter-heights` lists the dividing points, when present. Each image substep has
 `data.region`, `data.image`, `data.slope` (−1, 0 or 1) and `data.flat`. Roots shared by all
@@ -1331,7 +1360,10 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `param-sqrt-line`, `param-sqrt-arc` and `param-sqrt-gap` each have three levels.
   They cover a nonnegative substitution, the upper semicircle, separated branches
   and a finite limit that the graph never reaches.
-- `TASK_KINDS` includes 54 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `param-sqrt-inside`, `param-sqrt-factor` and `param-sqrt-quartic` put the parameter
+  under a square root. Their nine levels include tangencies, a root shared by all
+  parameter values, poles, bounded substitutions and four distinct real roots.
+- `TASK_KINDS` includes 57 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.

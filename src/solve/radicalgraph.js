@@ -1,6 +1,6 @@
-// solve/radicalgraph — exact domains and slope signs for a = h(x) + k sqrt(R(x)).
+// solve/radicalgraph — exact graphs when the parameter is inside or outside a square root.
 
-import { add, containsVar, div, mapNode, mul, neg, nodeSome, num, numValue, pow, rel, substitute, sym } from '../core/ast.js';
+import { add, containsVar, div, mapNode, mul, neg, nodeKey, nodeSome, num, numValue, pow, rel, substitute, sym } from '../core/ast.js';
 import { collectTerms } from '../core/expand.js';
 import { numDen } from '../core/fractions.js';
 import { Poly } from '../core/poly.js';
@@ -37,25 +37,76 @@ function infinityLimit(R, h, k, side) {
     return simpOr(add(num(h.coeff(0)), div(num(k.mul(side).mul(R.coeff(1))), mul(num(2), root))));
 }
 
+// sqrt(P + a Q) = H is equivalent to a Q = H² - P on H >= 0.
+// Keep Q intact until its zeros have been checked in the original equation.
+function insideForm(lifted, name, arg, x, a) {
+    if (containsVar(lifted, a)) return null;
+    const line = collectTerms(lifted, name),
+        terms = collectTerms(arg, a);
+    const k = line?.has(1) && numValue(line.get(1));
+    if (!k || k.isZero() || [...line.keys()].some((i) => i !== 0 && i !== 1)) return null;
+    if (!terms?.has(1) || [...terms.keys()].some((i) => i !== 0 && i !== 1)) return null;
+    const P = Poly.fromNode(terms.get(0) ?? N0, x),
+        Q = Poly.fromNode(terms.get(1), x);
+    const H = Poly.fromNode(div(neg(line.get(0) ?? N0), num(k)), x);
+    if (!P || !Q || Q.isZero() || !H || P.degree > 16 || Q.degree > 16 || H.degree > 8) return null;
+    const signs = polynomialSigns(H);
+    if (!signs) return null;
+    const guard = signs.positive.union(signs.zero);
+    const rhs = H.toNode(x),
+        squared = rel('=', arg, pow(rhs, num(2)));
+    const N = H.mul(H).sub(P);
+    const radical = { radicand: arg, root: sq(arg), rhs, squared, guard, coefficient: Q.toNode(x), numerator: N.toNode(x) };
+    if (H.degree === 1 && Q.degree === 0) {
+        const inverse = expd(div(add(sym(name), num(H.coeff(0).neg())), num(H.lead)));
+        const formula = inverse && expd(div(substitute(radical.numerator, { [x]: inverse }), num(Q.lead)));
+        if (formula && N.degree >= 1 && N.degree <= 2) radical.change = { name, inverse, formula };
+    }
+    // When P is affine in the quadratic H, t=H(x) gives a second
+    // quadratic. A horizontal line through the vertex has one preimage,
+    // every other allowed t has two.
+    if (H.degree === 2 && Q.degree === 0 && P.degree <= 2 && !guard.isEmpty()) {
+        const scale = P.coeff(2).div(H.lead);
+        const rest = P.sub(H.scale(scale));
+        if (rest.degree <= 0) {
+            const center = H.coeff(1).neg().div(H.lead.mul(2));
+            const vertex = H.coeff(0).sub(H.lead.mul(center.mul(center)));
+            const range = IntervalSet.above(0, true).intersect(H.lead.isPos() ? IntervalSet.above(vertex, true) : IntervalSet.below(vertex, true));
+            const formula = new Poly([rest.coeff(0).neg(), scale.neg(), 1]).scale(Q.lead.inv()).toNode(name);
+            const back = rel('=', pow(simpOr(add(sym(x), num(center.neg()))), num(2)), simpOr(div(add(sym(name), num(vertex.neg())), num(H.lead))));
+            radical.change = { name, formula, pair: { center: num(center), vertex: num(vertex), range, back } };
+        }
+    }
+    return { N, Q, radical };
+}
+
 export function radicalForm(node, x, a) {
     if (!nodeSome(node, (n) => rootArg(n))) return null;
     // Replace the radical in the original tree. Squaring or simplifying it
     // before recording its domain could admit a point with a negative radicand.
     const name = ['t', 'u', 'v'].find((s) => s !== x && s !== a);
     let R,
+        inner,
         bad = false;
     const lifted = mapNode(node, (n) => {
         const arg = rootArg(n);
         if (arg) {
+            if (containsVar(arg, a)) {
+                if (R || containsVar(arg, name) || (inner && nodeKey(inner) !== nodeKey(arg))) bad = true;
+                inner = arg;
+                return sym(name);
+            }
             const poly = Poly.fromNode(arg, x);
-            if (!poly || poly.degree < 1 || poly.degree > 2 || containsVar(arg, a) || (R && !R.equals(poly))) bad = true;
+            if (inner || !poly || poly.degree < 1 || poly.degree > 2 || (R && !R.equals(poly))) bad = true;
             else R = poly;
             return sym(name);
         }
         if (n.type === 'fn' || (n.type === 'div' && !numValue(n.den)?.sign()) || (n.type === 'pow' && (!numValue(n.exp)?.isInt() || numValue(n.exp).isNeg())))
             bad = true;
     });
-    if (bad || !R) return null;
+    if (bad) return null;
+    if (inner) return insideForm(lifted, name, inner, x, a);
+    if (!R) return null;
     const terms = collectTerms(lifted, a);
     const b = terms?.has(1) && numValue(terms.get(1));
     if (!b || b.isZero() || [...terms.keys()].some((i) => i !== 0 && i !== 1)) return null;
@@ -92,6 +143,7 @@ export function radicalForm(node, x, a) {
 // Reduce the numerator to P + Q sqrt(R). A nonzero norm rules out an
 // identity on every open interval. A zero norm alone cannot certify the sign.
 export function radicalIdentity(difference, x, radical) {
+    if (radical.guard) return null;
     const R = Poly.fromNode(radical.radicand, x);
     const t = x === 't' ? 'u' : 't';
     const expression = mapNode(difference, (n) => {

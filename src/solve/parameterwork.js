@@ -43,6 +43,16 @@ function selected(p, want) {
     const n = want === 'infinite-roots' ? Infinity : typeof want === 'number' ? want : queries.indexOf(want);
     return p.count.get(String(n))?.set ?? IntervalSet.empty();
 }
+// Merge parameter sets when two counts become the same after the change.
+function mappedCounts(profile, map) {
+    const count = new Map();
+    for (const c of profile.count.values()) {
+        const n = map(c.n);
+        const set = (count.get(String(n))?.set ?? IntervalSet.empty()).union(c.set);
+        count.set(String(n), { n, set });
+    }
+    return { domain: profile.domain, count };
+}
 const show = (v, set) => (l) => tex(sym(v), l) + ' \\in ' + intervalTex(set, l);
 const ok = (code, key, params) => ({ kind: 'correct', code, feedback: msg(`solve.parameter.${key}`, params) });
 const fail = (code, key, params, data) => ({ kind: 'incorrect', code, feedback: msg(`solve.parameter.${key}`, params), ...data });
@@ -170,11 +180,15 @@ function checkWork(items, node, query, profile, lang) {
     );
     const finishHint = msg('solve.parameter.finishHint', { a });
     function visit(group, scope, parent, depth, p, state = { scope: IntervalSet.all() }) {
-        if (signSet && scope.minus(signSet).isEmpty()) state.guarded = true;
+        if (p.graph?.radical?.guard?.isAll() || (signSet && scope.minus(signSet).isEmpty())) state.guarded = true;
         let previous = parent,
             covered = IntervalSet.empty(),
+            subcases = IntervalSet.empty(),
+            lastSubcase,
             lastHeader;
         for (const item of group) {
+            const necessary = state.necessary;
+            state.necessary = null;
             const { value, line, header } = item;
             const raw = typeof value === 'string' ? value.trim() : '';
             let row = {},
@@ -188,16 +202,45 @@ function checkWork(items, node, query, profile, lang) {
             try {
                 if (item.section !== null || (count && state.branch)) result = invalid();
                 else if (count) {
-                    row.formula = countTex(count.want, x);
-                    const wrong = scope.minus(selected(profile, count.want));
+                    const variable = count.v ?? x;
+                    const part = state.preimage;
+                    const n = part && variable === x ? part.roots.parts.length : 1;
+                    // A quadratic substitution has two signs except at the
+                    // vertex. At most one t has one preimage, hence ceil(N/2).
+                    const counted =
+                        part || state.fixedRoot
+                            ? { domain: scope, count: new Map([[String(n), { n, set: scope }]]) }
+                            : state.remaining
+                              ? mappedCounts(profile, (n) => n - state.remaining)
+                              : state.change?.pair && variable === state.change.t
+                                ? mappedCounts(profile, (n) => Math.ceil(n / 2))
+                                : profile;
+                    row.formula = countTex(count.want, variable);
+                    const wrong = scope.minus(selected(counted, count.want));
                     if ((count.v && count.v !== x && count.v !== state.change?.t) || header) result = invalid();
                     else if (wrong.isEmpty()) result = ok('parameter-count', 'count');
                     else {
-                        const actual = [...profile.count.values()].find(({ set }) => !set.intersect(wrong).isEmpty());
-                        result = fail('wrong-root-count', profile.graph?.radical ? 'wrongRadicalCount' : profile.graph ? 'wrongIntersections' : 'wrongCount', {
-                            where: show(a, actual.set.intersect(wrong)),
-                            actual: countTex(normalize(actual.n), x),
-                        });
+                        const actual = [...counted.count.values()].find(({ set }) => !set.intersect(wrong).isEmpty());
+                        result = fail(
+                            'wrong-root-count',
+                            state.change?.pair
+                                ? 'wrongPairCount'
+                                : profile.graph?.radical
+                                  ? 'wrongRadicalCount'
+                                  : profile.graph
+                                    ? 'wrongIntersections'
+                                    : 'wrongCount',
+                            {
+                                where: part
+                                    ? show(state.change.t, part.selected)
+                                    : state.fixedRoot
+                                      ? show(x, state.fixedRoot)
+                                      : show(a, actual.set.intersect(wrong)),
+                                actual: countTex(normalize(actual.n), variable),
+                                x,
+                                t: state.change?.t,
+                            },
+                        );
                     }
                     hint = finishHint;
                 } else {
@@ -276,10 +319,10 @@ function checkWork(items, node, query, profile, lang) {
                                     p.graph?.radical &&
                                     !expected.isEmpty() &&
                                     lost.isEmpty() &&
-                                    row.node?.type === 'rel' &&
-                                    /^(?:D|P|S)\s*(?:>|>=|≥)\s*0$/.test(raw) &&
-                                    Object.hasOwn(names, raw[0])
+                                    ((row.node?.type === 'rel' && /^(?:D|P|S)\s*(?:>|>=|≥)\s*0$/.test(raw) && Object.hasOwn(names, raw[0])) ||
+                                        (necessary && comparable(candidate, necessary) && sameSet(candidate, necessary)))
                                 ) {
+                                    state.necessary = candidate;
                                     result = ok('radical-necessary', 'necessary', { where: show(a, added) });
                                 } else if (!outside.isEmpty()) result = fail('parameter-domain', 'outside', { where: show(a, outside) }, details);
                                 else if (!exception.isEmpty() && profile.method === 'quadratic')
@@ -308,6 +351,10 @@ function checkWork(items, node, query, profile, lang) {
             entries.push(entry);
             previous = current;
             if (header) {
+                if (branch?.preimage) {
+                    subcases = subcases.union(branch.preimage.selected);
+                    lastSubcase = { entry, possible: branch.preimage.possible, t: branch.change.t };
+                }
                 if (!branch && result.kind === 'correct') lastHeader = entry;
                 if (item.children.length)
                     previous = visit(
@@ -317,14 +364,24 @@ function checkWork(items, node, query, profile, lang) {
                         depth + 1,
                         p,
                         branch ?? {
-                            scope: IntervalSet.all(),
+                            scope: state.remaining ? state.scope : IntervalSet.all(),
+                            remaining: state.remaining,
                             guarded: state.guarded,
+                            savedFixed: state.savedFixed,
                             names: state.names,
                             change: state.change ? { ...state.change, state: { scope: IntervalSet.all() } } : undefined,
                             inT: state.inT,
                         },
                     );
                 hint = finishHint;
+            }
+        }
+        if (lastSubcase) {
+            const { entry, possible, t } = lastSubcase;
+            const lost = possible.minus(subcases);
+            if (!lost.isEmpty()) {
+                missing ??= entry.row.line;
+                entry.result = { kind: 'conditional', code: 'missing-cases', lost, feedback: msg('solve.parameter.missing', { where: show(t, lost) }) };
             }
         }
         if (lastHeader) {

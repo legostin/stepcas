@@ -511,7 +511,10 @@ def exact_parameter_check(eq, kind, expected, radical=False):
     critical = set()
     cuts = [sp.Poly(f, x).LC(), resultant, collision]
     if guard is not None:
-        cuts.append(sp.resultant(f, guard, x))
+        # A permanent root on the boundary makes the full resultant zero.
+        # Crossings with it are already covered by the discriminant.
+        common = sp.gcd(f, guard, x)
+        cuts.append(sp.resultant(f, sp.cancel(guard / common), x))
     for expr in cuts:
         if expr.has(a):
             critical.update(sp.Poly(expr, a, domain=sp.QQ).real_roots())
