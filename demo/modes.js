@@ -131,6 +131,12 @@ export const MODES = [
             'coord-log-system',
             'coord-log-square-system',
             'coord-mixed-system',
+            'vieta-cube-system',
+            'vieta-odd-system',
+            'vieta-sign-system',
+            'vieta-domain-system',
+            'vieta-cases-system',
+            'vieta-independent-system',
         ],
     },
     {

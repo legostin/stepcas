@@ -1,14 +1,19 @@
 // solve/blocks — preserve physical line numbers while checking indented cases and numbered sections.
 
 import { eachLanguage, inLanguage, msg, wordsPattern } from '../i18n/index.js';
+import { excludedCase, exclusionLine, vietaLine } from './vietawork.js';
 import { definitionOf } from './bindings.js';
 import { mergeCases, workLine } from './branches.js';
+import { texB } from './common.js';
 import { equalAtPair } from './pairs.js';
-import { showPairs } from './systemcheck.js';
+import { completed } from './coach.js';
+import { allowedAt } from './systemdomain.js';
+import { parse } from '../core/parse.js';
+import { compareSystems, systemOf, showPairs } from './systemcheck.js';
 import { intervalTex, IntervalSet } from './intervals.js';
 import { orderInput, varyingPower } from './logorder.js';
 import { variableSquareRoot } from './radicalorder.js';
-import { freeVars } from '../core/ast.js';
+import { freeVars, rel } from '../core/ast.js';
 import { comparable, studentLine } from './student.js';
 
 const invalid = (code) => ({ kind: 'invalid', code, feedback: msg(`solve.student.${code}`) });
@@ -69,25 +74,58 @@ const domainPrefix = new RegExp('^\\s*(?:' + wordsPattern('domain') + ')\\s*[:�
 // do not solve the system. Checking just the surviving pairs is insufficient.
 function coordinateDomainLine(source, guards, previous, ctx) {
     const pieces = source.split(new RegExp('\\s+(?:' + wordsPattern('and') + ')\\s+|∧|;', 'i'));
+    const denominators = guards.every((g) => g.op === '!=');
+    if (denominators && guards.some((g) => freeVars(g).length > 1)) {
+        // A finite union of lines is determined by its distinct lines.
+        // Compare their affine systems, allowing rescaling and reordering.
+        const line = (n) => {
+            if (n.type !== 'rel' || n.op !== '!=' || freeVars(n).some((v) => !ctx.vars.includes(v))) return null;
+            const system = systemOf([rel('=', n.lhs, n.rhs)], ctx.vars);
+            return system?.rows?.length === 1 && !system.empty ? system : null;
+        };
+        try {
+            const claims = pieces.map((s) => parse(s, { lang: ctx.lang }));
+            const a = guards.map(line),
+                b = claims.map(line);
+            if ([...a, ...b].some((n) => !n)) return { row: previous, result: unknown() };
+            const subset = (left, right) => left.every((r) => right.some((t) => compareSystems(r, t).kind === 'correct'));
+            const show = (nodes) => eachLanguage((l) => nodes.map((n) => inLanguage(texB(n), l)).join(',\\quad '));
+            return domainVerdict(previous, subset(a, b) && subset(b, a), show(claims), show(guards), true);
+        } catch {
+            return { row: previous, result: unknown() };
+        }
+    }
     const claims = pieces.map((s) => studentLine(s, { lang: ctx.lang }));
     const wanted = guards.map((g) => studentLine(g, { lang: ctx.lang }));
     const formula = (rows) => eachLanguage((l) => rows.map((r) => inLanguage(r.formula, l)).join(',\\quad '));
     const variable = (r) => freeVars(r.node)[0];
-    if ([...claims, ...wanted].some((r) => !r.set || !r.node || !ctx.vars.includes(variable(r)))) return { row: previous, result: unknown() };
-    const compared = ctx.vars.map((v) => {
-        const a = wanted.find((r) => variable(r) === v)?.set ?? IntervalSet.all();
-        let b = IntervalSet.all();
-        for (const r of claims.filter((r) => variable(r) === v)) {
-            if (!comparable(b, r.set)) return null;
-            b = b.intersect(r.set);
+    if ([...claims, ...wanted].some((r) => !r.set || !r.node || freeVars(r.node).length !== 1 || !ctx.vars.includes(variable(r))))
+        return { row: previous, result: unknown() };
+    const intersection = (rows, v) => {
+        let set = IntervalSet.all();
+        for (const r of rows.filter((r) => variable(r) === v)) {
+            if (!comparable(set, r.set)) return null;
+            set = set.intersect(r.set);
         }
-        return comparable(a, b) ? a.minus(b).isEmpty() && b.minus(a).isEmpty() : null;
+        return set;
+    };
+    const compared = ctx.vars.map((v) => {
+        const a = intersection(wanted, v),
+            b = intersection(claims, v);
+        return a && b && comparable(a, b) ? a.minus(b).isEmpty() && b.minus(a).isEmpty() : null;
     });
     if (compared.includes(null)) return { row: previous, result: unknown() };
-    const result = compared.every(Boolean)
+    return domainVerdict(previous, compared.every(Boolean), formula(claims), formula(wanted), denominators);
+}
+function domainVerdict(previous, ok, formula, expected, denominators) {
+    const result = ok
         ? { kind: 'correct', code: 'stated-domain', feedback: msg('solve.student.domainAccepted') }
-        : { kind: 'incorrect', code: 'wrong-domain', feedback: msg('solve.systems.logDomain', { expected: formula(wanted) }) };
-    return { row: { ...previous, domainClaim: true, formula: formula(claims) }, result };
+        : {
+              kind: 'incorrect',
+              code: 'wrong-domain',
+              feedback: msg(denominators ? 'solve.systems.denominatorDomain' : 'solve.systems.logDomain', { expected }),
+          };
+    return { row: { ...previous, domainClaim: true, formula }, result };
 }
 
 function domainLine(item, previous, scope, ctx) {
@@ -134,7 +172,21 @@ export function readWork(items, ctx, compare) {
     function read(item, previous, scope) {
         ctx.afterRelation = !!(previous?.set || previous?.arcs || previous?.periodic);
         ctx.periodic = !!(previous?.arcs || previous?.periodic || ctx.range);
-        const row = workLine(item.value, scope.names ? { ...ctx, names: scope.names } : ctx, previous, scope);
+        const names = previous?.auxiliary?.assigned ? { ...scope.names, ...previous.auxiliary.assigned } : scope.names;
+        const row = workLine(item.value, names ? { ...ctx, names } : ctx, previous, scope);
+        // An explicitly stated domain still applies to intermediate systems.
+        // Never silently remove a forbidden pair from a proposed answer.
+        if (scope.declaredGuards && row.join === 'and' && row.system?.pairs?.length && !completed(row, ctx.vars)) {
+            const pairs = [];
+            for (const pair of row.system.pairs) {
+                const checks = scope.declaredGuards.map((g) => allowedAt(g, pair));
+                if (checks.includes(false)) continue;
+                if (checks.includes(null)) return { ...row, ...unknown() };
+                pairs.push(pair);
+            }
+            if (pairs.length !== row.system.pairs.length)
+                row.system = { ...row.system, pairs, empty: !pairs.length, nonlinear: true, guards: [...(row.system.guards ?? []), ...scope.declaredGuards] };
+        }
         // A written interval set is already a proposed answer. At the
         // top level it must respect the domain without implicit clipping.
         return !scope.depth && row.set && !row.node && !row.branches ? row : restrict(row, scope.region);
@@ -145,6 +197,7 @@ export function readWork(items, ctx, compare) {
         return current;
     }
     function cases(items, base, scope, next) {
+        if (base.auxiliary?.assigned) scope = { ...scope, names: { ...scope.names, ...base.auxiliary.assigned } };
         const headers = [];
         const ends = [];
         let issue = false;
@@ -156,9 +209,11 @@ export function readWork(items, ctx, compare) {
             const limit = scope.region ?? scope.problemDomain;
             const hypothesis = scope.problemDomain && parsed.set && !parsed.kind && comparable(parsed.set, limit) && comparable(parsed.set, base.set);
             const region = hypothesis ? limit.intersect(parsed.set) : undefined;
-            const selected = hypothesis
+            let selected = hypothesis
                 ? { ...restrict(base, region), formula: parsed.formula, written: parsed.node, caseAssumption: true }
                 : selectCase(base, parsed);
+            if (selected.code === 'empty-case' && scope.vietaCases && item.children.length)
+                selected = excludedCase(parsed, scope.vietaCases, scope.names) ?? selected;
             let result = selected.kind ? selected : caseStart();
             if (!selected.kind) {
                 // A case can narrow the parent, but can never invent solutions.
@@ -179,6 +234,7 @@ export function readWork(items, ctx, compare) {
                 depth: scope.depth + 1,
                 caseLine: item.line,
                 condition: selected.condition,
+                declaredGuards: scope.declaredGuards,
             };
             ends.push(visit(item.children, head, inner));
         }
@@ -204,10 +260,21 @@ export function readWork(items, ctx, compare) {
     function visit(items, previous, scope) {
         for (let i = 0; i < items.length; i++) {
             const item = items[i];
+            if (previous?.exclusion) {
+                const fact = exclusionLine(item, previous, ctx);
+                previous = emit(item, fact.row, previous, scope, fact.result);
+                continue;
+            }
             const target = scope.part && previous?.join === 'or' ? previous.branches[scope.part - 1] : previous;
             const declaration = domainLine(item, previous, scope, ctx);
             if (declaration) {
+                if (scope.coordinateDomain && declaration.result.kind === 'correct') scope = { ...scope, declaredGuards: scope.coordinateDomain };
                 previous = emit(item, declaration.row, previous, scope, declaration.result);
+                continue;
+            }
+            const fact = !item.header && !scope.part && vietaLine(item.value, previous, ctx, scope.names);
+            if (fact) {
+                previous = emit(item, fact.row, previous, scope, fact.result);
                 continue;
             }
             const binding = definitionOf(item.value, target, ctx, scope.names);
@@ -236,6 +303,7 @@ export function readWork(items, ctx, compare) {
                 continue;
             }
             const row = read(item, previous, scope);
+            if (!previous && row.system?.vietaCases) scope = { ...scope, vietaCases: row.system.vietaCases };
             if (!previous && row.system?.coordinateDomain) scope = { ...scope, coordinateDomain: row.system.coordinateDomain };
             if (
                 !previous &&

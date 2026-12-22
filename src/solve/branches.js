@@ -97,6 +97,8 @@ function systemRow(inputs, variables, names, selecting) {
     if (!system && !filter) return unsupported();
     const branches = rows.map((row) => {
         if (row.formula) return row;
+        // A numbered root is a known constant, so using it can finish a pair.
+        if (row.using && row.using.every((d) => !freeVars(d.rhs).length)) row = { ...row, using: undefined };
         const node = row.written ?? row.node;
         if (node.type !== 'list') return { ...row, formula: eachLanguage((l) => tex(node, l)) };
         const items = node.items.map((n) => ({ node: n, formula: eachLanguage((l) => tex(n, l)) }));
@@ -122,9 +124,9 @@ function tupleValues(p, vars, read) {
     return parts.map(({ value, offset }) => read({ value, offset: inner.offset + offset }));
 }
 
-function coordinates(p, vars, read) {
+function coordinates(p, vars, read, names) {
     const nodes = tupleValues(p, vars, read);
-    if (!nodes || nodes.some((n) => freeVars(n).length)) return null;
+    if (!nodes || nodes.some((n) => freeVars(expandNames(n, names).node).length)) return null;
     return nodes.map((n, i) => rel('=', sym(vars[i]), n));
 }
 
@@ -226,12 +228,19 @@ export function workLine(input, ctx, previous, scope = {}) {
     function equation(p) {
         const inner = unwrap(p);
         const parts = separate(inner.value, 'or');
-        return parts.length === 1 ? read(p) : list(parts.map((q) => read({ value: q.value, offset: inner.offset + q.offset })));
+        return parts.length === 1
+            ? read(p)
+            : list(
+                  parts.flatMap((q) => {
+                      const node = read({ value: q.value, offset: inner.offset + q.offset });
+                      return node.type === 'list' ? node.items : [node];
+                  }),
+              );
     }
     function group(p) {
         const inner = unwrap(p);
         const rows = separate(inner.value, 'and');
-        if (rows.length === 1) return coordinates(p, ctx.vars, read);
+        if (rows.length === 1) return coordinates(p, ctx.vars, read, ctx.names);
         return rows.map((q) => equation({ value: q.value, offset: inner.offset + q.offset }));
     }
     try {

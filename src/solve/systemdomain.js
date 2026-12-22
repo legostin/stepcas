@@ -7,6 +7,7 @@ import { coupledRadicals, maskRadicals, radicalPlan } from './radicalsystem.js';
 import { analyzePairs, equalAtPair } from './pairs.js';
 import { powerPairs } from './powerpairs.js';
 import { constantTuple, coordinatePairs, hasCoordinates, inverseRows, pairSign } from './coordinates.js';
+import { symmetricPairs } from './symmetric.js';
 import { radicalSign } from './surd.js';
 
 function denominator(n) {
@@ -124,7 +125,7 @@ function algebraicPairs(nodes, variables) {
         equations.push(equation);
     }
     if (equations.length !== 2) return null;
-    const result = analyzePairs(equations, variables) ?? powerPairs(equations, variables);
+    const result = analyzePairs(equations, variables) ?? powerPairs(equations, variables) ?? symmetricPairs(equations, variables);
     if (!result) return null;
     const guards = [...restrictions.values()];
     const pairs = [];

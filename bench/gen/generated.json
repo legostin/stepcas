@@ -43274,5 +43274,5165 @@
     ]
    ]
   }
+ },
+ {
+  "id": "gen-vieta-cube-system-1-01",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 1,
+  "seed": 78100,
+  "op": "system",
+  "task": "x^3 + y^3 = 665; xy = -36",
+  "answer": {
+   "solutions": [
+    [
+     "9",
+     "-4"
+    ],
+    [
+     "-4",
+     "9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-1-02",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 1,
+  "seed": 78101,
+  "op": "system",
+  "task": "x^3 + y^3 = -169; xy = -56",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "-8"
+    ],
+    [
+     "-8",
+     "7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-1-03",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 1,
+  "seed": 78102,
+  "op": "system",
+  "task": "x^3 + y^3 = -559; xy = 42",
+  "answer": {
+   "solutions": [
+    [
+     "-7",
+     "-6"
+    ],
+    [
+     "-6",
+     "-7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-1-04",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 1,
+  "seed": 78103,
+  "op": "system",
+  "task": "x^3 + y^3 = -520; xy = 16",
+  "answer": {
+   "solutions": [
+    [
+     "-8",
+     "-2"
+    ],
+    [
+     "-2",
+     "-8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-1-05",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 1,
+  "seed": 78104,
+  "op": "system",
+  "task": "x^3 + y^3 = 702; xy = -27",
+  "answer": {
+   "solutions": [
+    [
+     "-3",
+     "9"
+    ],
+    [
+     "9",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-1-06",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 1,
+  "seed": 78105,
+  "op": "system",
+  "task": "x^3 + y^3 = -756; xy = 27",
+  "answer": {
+   "solutions": [
+    [
+     "-9",
+     "-3"
+    ],
+    [
+     "-3",
+     "-9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-1-07",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 1,
+  "seed": 78106,
+  "op": "system",
+  "task": "x^3 + y^3 = 945; xy = 54",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "9"
+    ],
+    [
+     "9",
+     "6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-1-08",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 1,
+  "seed": 78107,
+  "op": "system",
+  "task": "x^3 + y^3 = -126; xy = 5",
+  "answer": {
+   "solutions": [
+    [
+     "-5",
+     "-1"
+    ],
+    [
+     "-1",
+     "-5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-1-09",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 1,
+  "seed": 78108,
+  "op": "system",
+  "task": "x^3 + y^3 = 72; xy = 8",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "2"
+    ],
+    [
+     "2",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-1-10",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 1,
+  "seed": 78109,
+  "op": "system",
+  "task": "x^3 + y^3 = -513; xy = 8",
+  "answer": {
+   "solutions": [
+    [
+     "-1",
+     "-8"
+    ],
+    [
+     "-8",
+     "-1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-1-11",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 1,
+  "seed": 78110,
+  "op": "system",
+  "task": "x^3 + y^3 = -98; xy = -15",
+  "answer": {
+   "solutions": [
+    [
+     "-5",
+     "3"
+    ],
+    [
+     "3",
+     "-5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-1-12",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 1,
+  "seed": 78111,
+  "op": "system",
+  "task": "x^3 + y^3 = 63; xy = -4",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "-1"
+    ],
+    [
+     "-1",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-2-01",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 2,
+  "seed": 78200,
+  "op": "system",
+  "task": "x^3 - y^3 = -513; xy = -8",
+  "answer": {
+   "solutions": [
+    [
+     "-8",
+     "1"
+    ],
+    [
+     "-1",
+     "8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-2-02",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 2,
+  "seed": 78201,
+  "op": "system",
+  "task": "x^3 - y^3 = -316; xy = 21",
+  "answer": {
+   "solutions": [
+    [
+     "-7",
+     "-3"
+    ],
+    [
+     "3",
+     "7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-2-03",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 2,
+  "seed": 78202,
+  "op": "system",
+  "task": "x^3 - y^3 = 730; xy = -9",
+  "answer": {
+   "solutions": [
+    [
+     "9",
+     "-1"
+    ],
+    [
+     "1",
+     "-9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-2-04",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 2,
+  "seed": 78203,
+  "op": "system",
+  "task": "x^3 - y^3 = -342; xy = 7",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "7"
+    ],
+    [
+     "-7",
+     "-1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-2-05",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 2,
+  "seed": 78204,
+  "op": "system",
+  "task": "x^3 - y^3 = -335; xy = 14",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "7"
+    ],
+    [
+     "-7",
+     "-2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-2-06",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 2,
+  "seed": 78205,
+  "op": "system",
+  "task": "x^3 - y^3 = 189; xy = -20",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "-5"
+    ],
+    [
+     "5",
+     "-4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-2-07",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 2,
+  "seed": 78206,
+  "op": "system",
+  "task": "x^3 - y^3 = 728; xy = 9",
+  "answer": {
+   "solutions": [
+    [
+     "9",
+     "1"
+    ],
+    [
+     "-1",
+     "-9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-2-08",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 2,
+  "seed": 78207,
+  "op": "system",
+  "task": "x^3 - y^3 = -702; xy = 27",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "9"
+    ],
+    [
+     "-9",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-2-09",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 2,
+  "seed": 78208,
+  "op": "system",
+  "task": "x^3 - y^3 = -217; xy = 72",
+  "answer": {
+   "solutions": [
+    [
+     "-9",
+     "-8"
+    ],
+    [
+     "8",
+     "9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-2-10",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 2,
+  "seed": 78210,
+  "op": "system",
+  "task": "x^3 - y^3 = -665; xy = 36",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "9"
+    ],
+    [
+     "-9",
+     "-4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-2-11",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 2,
+  "seed": 78211,
+  "op": "system",
+  "task": "x^3 - y^3 = -65; xy = -4",
+  "answer": {
+   "solutions": [
+    [
+     "-1",
+     "4"
+    ],
+    [
+     "-4",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-2-12",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 2,
+  "seed": 78212,
+  "op": "system",
+  "task": "x^3 - y^3 = -169; xy = 56",
+  "answer": {
+   "solutions": [
+    [
+     "-8",
+     "-7"
+    ],
+    [
+     "7",
+     "8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-3-01",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 3,
+  "seed": 78300,
+  "op": "system",
+  "task": "x^3 + y^3 = 224; x^2 y + x y^2 = 96",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "2"
+    ],
+    [
+     "2",
+     "6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-3-02",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 3,
+  "seed": 78301,
+  "op": "system",
+  "task": "x^3 + y^3 = -217; x^2 y + x y^2 = 72",
+  "answer": {
+   "solutions": [
+    [
+     "-9",
+     "8"
+    ],
+    [
+     "8",
+     "-9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-3-03",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 3,
+  "seed": 78302,
+  "op": "system",
+  "task": "x^3 + y^3 = 316; x^2 y + x y^2 = -84",
+  "answer": {
+   "solutions": [
+    [
+     "-3",
+     "7"
+    ],
+    [
+     "7",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-3-04",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 3,
+  "seed": 78303,
+  "op": "system",
+  "task": "x^3 + y^3 = -1072; x^2 y + x y^2 = -1008",
+  "answer": {
+   "solutions": [
+    [
+     "-9",
+     "-7"
+    ],
+    [
+     "-7",
+     "-9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-3-05",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 3,
+  "seed": 78304,
+  "op": "system",
+  "task": "x^3 + y^3 = 91; x^2 y + x y^2 = 84",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "3"
+    ],
+    [
+     "3",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-3-06",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 3,
+  "seed": 78305,
+  "op": "system",
+  "task": "x^3 + y^3 = 152; x^2 y + x y^2 = 120",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "5"
+    ],
+    [
+     "5",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-3-07",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 3,
+  "seed": 78306,
+  "op": "system",
+  "task": "x^3 + y^3 = -26; x^2 y + x y^2 = 6",
+  "answer": {
+   "solutions": [
+    [
+     "-3",
+     "1"
+    ],
+    [
+     "1",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-3-08",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 3,
+  "seed": 78307,
+  "op": "system",
+  "task": "x^3 + y^3 = -189; x^2 y + x y^2 = 54",
+  "answer": {
+   "solutions": [
+    [
+     "-6",
+     "3"
+    ],
+    [
+     "3",
+     "-6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-3-09",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 3,
+  "seed": 78308,
+  "op": "system",
+  "task": "x^3 + y^3 = 855; x^2 y + x y^2 = 840",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "7"
+    ],
+    [
+     "7",
+     "8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-3-10",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 3,
+  "seed": 78309,
+  "op": "system",
+  "task": "x^3 + y^3 = -280; x^2 y + x y^2 = -240",
+  "answer": {
+   "solutions": [
+    [
+     "-4",
+     "-6"
+    ],
+    [
+     "-6",
+     "-4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-3-11",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 3,
+  "seed": 78310,
+  "op": "system",
+  "task": "x^3 + y^3 = -448; x^2 y + x y^2 = 128",
+  "answer": {
+   "solutions": [
+    [
+     "-8",
+     "4"
+    ],
+    [
+     "4",
+     "-8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cube-system-3-12",
+  "source": "generated",
+  "topic": "vieta-cube-system",
+  "level": 3,
+  "seed": 78311,
+  "op": "system",
+  "task": "x^3 + y^3 = -133; x^2 y + x y^2 = -70",
+  "answer": {
+   "solutions": [
+    [
+     "-2",
+     "-5"
+    ],
+    [
+     "-5",
+     "-2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-1-01",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 1,
+  "seed": 79100,
+  "op": "system",
+  "task": "x^3 + y^3 = 854; x^3 y^3 = 91125",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "9"
+    ],
+    [
+     "9",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-1-02",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 1,
+  "seed": 79101,
+  "op": "system",
+  "task": "x^3 + y^3 = -296; x^3 y^3 = -110592",
+  "answer": {
+   "solutions": [
+    [
+     "-8",
+     "6"
+    ],
+    [
+     "6",
+     "-8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-1-03",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 1,
+  "seed": 79102,
+  "op": "system",
+  "task": "x^3 + y^3 = -702; x^3 y^3 = -19683",
+  "answer": {
+   "solutions": [
+    [
+     "-9",
+     "3"
+    ],
+    [
+     "3",
+     "-9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-1-04",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 1,
+  "seed": 79103,
+  "op": "system",
+  "task": "x^3 + y^3 = -637; x^3 y^3 = 64000",
+  "answer": {
+   "solutions": [
+    [
+     "-5",
+     "-8"
+    ],
+    [
+     "-8",
+     "-5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-1-05",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 1,
+  "seed": 79104,
+  "op": "system",
+  "task": "x^3 + y^3 = -721; x^3 y^3 = -5832",
+  "answer": {
+   "solutions": [
+    [
+     "-9",
+     "2"
+    ],
+    [
+     "2",
+     "-9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-1-06",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 1,
+  "seed": 79105,
+  "op": "system",
+  "task": "x^3 + y^3 = -351; x^3 y^3 = 2744",
+  "answer": {
+   "solutions": [
+    [
+     "-2",
+     "-7"
+    ],
+    [
+     "-7",
+     "-2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-1-07",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 1,
+  "seed": 79106,
+  "op": "system",
+  "task": "x^3 + y^3 = 280; x^3 y^3 = 13824",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "6"
+    ],
+    [
+     "6",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-1-08",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 1,
+  "seed": 79108,
+  "op": "system",
+  "task": "x^3 + y^3 = 576; x^3 y^3 = 32768",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "8"
+    ],
+    [
+     "8",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-1-09",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 1,
+  "seed": 79109,
+  "op": "system",
+  "task": "x^3 + y^3 = 702; x^3 y^3 = -19683",
+  "answer": {
+   "solutions": [
+    [
+     "9",
+     "-3"
+    ],
+    [
+     "-3",
+     "9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-1-10",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 1,
+  "seed": 79110,
+  "op": "system",
+  "task": "x^3 + y^3 = -665; x^3 y^3 = -46656",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "-9"
+    ],
+    [
+     "-9",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-1-11",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 1,
+  "seed": 79111,
+  "op": "system",
+  "task": "x^3 + y^3 = -485; x^3 y^3 = -13824",
+  "answer": {
+   "solutions": [
+    [
+     "-8",
+     "3"
+    ],
+    [
+     "3",
+     "-8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-1-12",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 1,
+  "seed": 79112,
+  "op": "system",
+  "task": "x^3 + y^3 = -1241; x^3 y^3 = 373248",
+  "answer": {
+   "solutions": [
+    [
+     "-8",
+     "-9"
+    ],
+    [
+     "-9",
+     "-8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-2-01",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 2,
+  "seed": 79200,
+  "op": "system",
+  "task": "x^5 + y^5 = -62174; xy = 45",
+  "answer": {
+   "solutions": [
+    [
+     "-9",
+     "-5"
+    ],
+    [
+     "-5",
+     "-9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-2-02",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 2,
+  "seed": 79201,
+  "op": "system",
+  "task": "x^5 + y^5 = 4651; xy = -30",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "-5"
+    ],
+    [
+     "-5",
+     "6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-2-03",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 2,
+  "seed": 79202,
+  "op": "system",
+  "task": "x^5 + y^5 = 7533; xy = -18",
+  "answer": {
+   "solutions": [
+    [
+     "-3",
+     "6"
+    ],
+    [
+     "6",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-2-04",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 2,
+  "seed": 79203,
+  "op": "system",
+  "task": "x^5 + y^5 = -15783; xy = -28",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "-7"
+    ],
+    [
+     "-7",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-2-05",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 2,
+  "seed": 79204,
+  "op": "system",
+  "task": "x^5 + y^5 = -13682; xy = -35",
+  "answer": {
+   "solutions": [
+    [
+     "-7",
+     "5"
+    ],
+    [
+     "5",
+     "-7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-2-06",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 2,
+  "seed": 79205,
+  "op": "system",
+  "task": "x^5 + y^5 = 6752; xy = -24",
+  "answer": {
+   "solutions": [
+    [
+     "-4",
+     "6"
+    ],
+    [
+     "6",
+     "-4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-2-07",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 2,
+  "seed": 79206,
+  "op": "system",
+  "task": "x^5 + y^5 = -781; xy = -12",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "-4"
+    ],
+    [
+     "-4",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-2-08",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 2,
+  "seed": 79207,
+  "op": "system",
+  "task": "x^5 + y^5 = -75856; xy = 63",
+  "answer": {
+   "solutions": [
+    [
+     "-7",
+     "-9"
+    ],
+    [
+     "-9",
+     "-7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-2-09",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 2,
+  "seed": 79208,
+  "op": "system",
+  "task": "x^5 + y^5 = 60073; xy = 36",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "9"
+    ],
+    [
+     "9",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-2-10",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 2,
+  "seed": 79209,
+  "op": "system",
+  "task": "x^5 + y^5 = -59292; xy = 27",
+  "answer": {
+   "solutions": [
+    [
+     "-9",
+     "-3"
+    ],
+    [
+     "-3",
+     "-9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-2-11",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 2,
+  "seed": 79211,
+  "op": "system",
+  "task": "x^5 + y^5 = 1267; xy = 12",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "3"
+    ],
+    [
+     "3",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-2-12",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 2,
+  "seed": 79212,
+  "op": "system",
+  "task": "x^5 + y^5 = -10901; xy = 30",
+  "answer": {
+   "solutions": [
+    [
+     "-6",
+     "-5"
+    ],
+    [
+     "-5",
+     "-6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-3-01",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 3,
+  "seed": 79300,
+  "op": "system",
+  "task": "x^7 - y^7 = 2315; xy = -6",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "-3"
+    ],
+    [
+     "3",
+     "-2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-3-02",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 3,
+  "seed": 79301,
+  "op": "system",
+  "task": "x^7 - y^7 = 78253; xy = -10",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "-5"
+    ],
+    [
+     "5",
+     "-2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-3-03",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 3,
+  "seed": 79302,
+  "op": "system",
+  "task": "x^7 - y^7 = 6880121; xy = -72",
+  "answer": {
+   "solutions": [
+    [
+     "9",
+     "-8"
+    ],
+    [
+     "8",
+     "-9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-3-04",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 3,
+  "seed": 79303,
+  "op": "system",
+  "task": "x^7 - y^7 = 5606512; xy = -63",
+  "answer": {
+   "solutions": [
+    [
+     "9",
+     "-7"
+    ],
+    [
+     "7",
+     "-9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-3-05",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 3,
+  "seed": 79304,
+  "op": "system",
+  "task": "x^7 - y^7 = 279935; xy = 6",
+  "answer": {
+   "solutions": [
+    [
+     "-1",
+     "-6"
+    ],
+    [
+     "6",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-3-06",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 3,
+  "seed": 79305,
+  "op": "system",
+  "task": "x^7 - y^7 = 4782970; xy = -9",
+  "answer": {
+   "solutions": [
+    [
+     "9",
+     "-1"
+    ],
+    [
+     "1",
+     "-9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-3-07",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 3,
+  "seed": 79306,
+  "op": "system",
+  "task": "x^7 - y^7 = -825730; xy = -21",
+  "answer": {
+   "solutions": [
+    [
+     "-7",
+     "3"
+    ],
+    [
+     "-3",
+     "7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-3-08",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 3,
+  "seed": 79307,
+  "op": "system",
+  "task": "x^7 - y^7 = -2097024; xy = 16",
+  "answer": {
+   "solutions": [
+    [
+     "-8",
+     "-2"
+    ],
+    [
+     "2",
+     "8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-3-09",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 3,
+  "seed": 79308,
+  "op": "system",
+  "task": "x^7 - y^7 = -4782841; xy = 18",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "9"
+    ],
+    [
+     "-9",
+     "-2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-3-10",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 3,
+  "seed": 79309,
+  "op": "system",
+  "task": "x^7 - y^7 = -127; xy = 2",
+  "answer": {
+   "solutions": [
+    [
+     "-2",
+     "-1"
+    ],
+    [
+     "1",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-3-11",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 3,
+  "seed": 79310,
+  "op": "system",
+  "task": "x^7 - y^7 = 823542; xy = 7",
+  "answer": {
+   "solutions": [
+    [
+     "-1",
+     "-7"
+    ],
+    [
+     "7",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-odd-system-3-12",
+  "source": "generated",
+  "topic": "vieta-odd-system",
+  "level": 3,
+  "seed": 79311,
+  "op": "system",
+  "task": "x^7 - y^7 = -2094965; xy = 24",
+  "answer": {
+   "solutions": [
+    [
+     "-8",
+     "-3"
+    ],
+    [
+     "3",
+     "8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-1-01",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 1,
+  "seed": 80100,
+  "op": "system",
+  "task": "(x + y)^3 = 2197; xy = 36",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "9"
+    ],
+    [
+     "9",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-1-02",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 1,
+  "seed": 80101,
+  "op": "system",
+  "task": "(x + y)^3 = 729; xy = 18",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "3"
+    ],
+    [
+     "3",
+     "6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-1-03",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 1,
+  "seed": 80103,
+  "op": "system",
+  "task": "(x + y)^3 = -3375; xy = 56",
+  "answer": {
+   "solutions": [
+    [
+     "-8",
+     "-7"
+    ],
+    [
+     "-7",
+     "-8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-1-04",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 1,
+  "seed": 80104,
+  "op": "system",
+  "task": "(x + y)^3 = 1000; xy = 24",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "6"
+    ],
+    [
+     "6",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-1-05",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 1,
+  "seed": 80105,
+  "op": "system",
+  "task": "(x + y)^3 = 1331; xy = 18",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "9"
+    ],
+    [
+     "9",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-1-06",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 1,
+  "seed": 80106,
+  "op": "system",
+  "task": "(x + y)^3 = -8; xy = -3",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "-3"
+    ],
+    [
+     "-3",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-1-07",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 1,
+  "seed": 80107,
+  "op": "system",
+  "task": "(x + y)^3 = -2197; xy = 40",
+  "answer": {
+   "solutions": [
+    [
+     "-8",
+     "-5"
+    ],
+    [
+     "-5",
+     "-8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-1-08",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 1,
+  "seed": 80109,
+  "op": "system",
+  "task": "(x + y)^3 = -125; xy = 6",
+  "answer": {
+   "solutions": [
+    [
+     "-3",
+     "-2"
+    ],
+    [
+     "-2",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-1-09",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 1,
+  "seed": 80111,
+  "op": "system",
+  "task": "(x + y)^3 = -343; xy = 12",
+  "answer": {
+   "solutions": [
+    [
+     "-4",
+     "-3"
+    ],
+    [
+     "-3",
+     "-4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-1-10",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 1,
+  "seed": 80112,
+  "op": "system",
+  "task": "(x + y)^3 = -216; xy = -27",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "-9"
+    ],
+    [
+     "-9",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-1-11",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 1,
+  "seed": 80113,
+  "op": "system",
+  "task": "(x + y)^3 = -1331; xy = 30",
+  "answer": {
+   "solutions": [
+    [
+     "-6",
+     "-5"
+    ],
+    [
+     "-5",
+     "-6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-1-12",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 1,
+  "seed": 80114,
+  "op": "system",
+  "task": "(x + y)^3 = 8; xy = -24",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "-4"
+    ],
+    [
+     "-4",
+     "6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-2-01",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 2,
+  "seed": 80200,
+  "op": "system",
+  "task": "x^2 + y^2 = 10; x^3 y + x y^3 = -30",
+  "answer": {
+   "solutions": [
+    [
+     "-1",
+     "3"
+    ],
+    [
+     "3",
+     "-1"
+    ],
+    [
+     "1",
+     "-3"
+    ],
+    [
+     "-3",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-2-02",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 2,
+  "seed": 80201,
+  "op": "system",
+  "task": "x^2 + y^2 = 50; x^3 y + x y^3 = 350",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "7"
+    ],
+    [
+     "7",
+     "1"
+    ],
+    [
+     "-1",
+     "-7"
+    ],
+    [
+     "-7",
+     "-1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-2-03",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 2,
+  "seed": 80202,
+  "op": "system",
+  "task": "x^2 + y^2 = 34; x^3 y + x y^3 = 510",
+  "answer": {
+   "solutions": [
+    [
+     "-3",
+     "-5"
+    ],
+    [
+     "-5",
+     "-3"
+    ],
+    [
+     "3",
+     "5"
+    ],
+    [
+     "5",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-2-04",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 2,
+  "seed": 80203,
+  "op": "system",
+  "task": "x^2 + y^2 = 45; x^3 y + x y^3 = -810",
+  "answer": {
+   "solutions": [
+    [
+     "-6",
+     "3"
+    ],
+    [
+     "3",
+     "-6"
+    ],
+    [
+     "6",
+     "-3"
+    ],
+    [
+     "-3",
+     "6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-2-05",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 2,
+  "seed": 80204,
+  "op": "system",
+  "task": "x^2 + y^2 = 106; x^3 y + x y^3 = 4770",
+  "answer": {
+   "solutions": [
+    [
+     "-9",
+     "-5"
+    ],
+    [
+     "-5",
+     "-9"
+    ],
+    [
+     "9",
+     "5"
+    ],
+    [
+     "5",
+     "9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-2-06",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 2,
+  "seed": 80205,
+  "op": "system",
+  "task": "x^2 + y^2 = 85; x^3 y + x y^3 = 1530",
+  "answer": {
+   "solutions": [
+    [
+     "-9",
+     "-2"
+    ],
+    [
+     "-2",
+     "-9"
+    ],
+    [
+     "9",
+     "2"
+    ],
+    [
+     "2",
+     "9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-2-07",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 2,
+  "seed": 80206,
+  "op": "system",
+  "task": "x^2 + y^2 = 5; x^3 y + x y^3 = -10",
+  "answer": {
+   "solutions": [
+    [
+     "-2",
+     "1"
+    ],
+    [
+     "1",
+     "-2"
+    ],
+    [
+     "2",
+     "-1"
+    ],
+    [
+     "-1",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-2-08",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 2,
+  "seed": 80207,
+  "op": "system",
+  "task": "x^2 + y^2 = 117; x^3 y + x y^3 = -6318",
+  "answer": {
+   "solutions": [
+    [
+     "-9",
+     "6"
+    ],
+    [
+     "6",
+     "-9"
+    ],
+    [
+     "9",
+     "-6"
+    ],
+    [
+     "-6",
+     "9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-2-09",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 2,
+  "seed": 80208,
+  "op": "system",
+  "task": "x^2 + y^2 = 73; x^3 y + x y^3 = 1752",
+  "answer": {
+   "solutions": [
+    [
+     "-3",
+     "-8"
+    ],
+    [
+     "-8",
+     "-3"
+    ],
+    [
+     "3",
+     "8"
+    ],
+    [
+     "8",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-2-10",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 2,
+  "seed": 80209,
+  "op": "system",
+  "task": "x^2 + y^2 = 97; x^3 y + x y^3 = 3492",
+  "answer": {
+   "solutions": [
+    [
+     "-9",
+     "-4"
+    ],
+    [
+     "-4",
+     "-9"
+    ],
+    [
+     "9",
+     "4"
+    ],
+    [
+     "4",
+     "9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-2-11",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 2,
+  "seed": 80210,
+  "op": "system",
+  "task": "x^2 + y^2 = 17; x^3 y + x y^3 = -68",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "-4"
+    ],
+    [
+     "-4",
+     "1"
+    ],
+    [
+     "-1",
+     "4"
+    ],
+    [
+     "4",
+     "-1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-2-12",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 2,
+  "seed": 80211,
+  "op": "system",
+  "task": "x^2 + y^2 = 85; x^3 y + x y^3 = -3570",
+  "answer": {
+   "solutions": [
+    [
+     "-7",
+     "6"
+    ],
+    [
+     "6",
+     "-7"
+    ],
+    [
+     "7",
+     "-6"
+    ],
+    [
+     "-6",
+     "7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-3-01",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 3,
+  "seed": 80300,
+  "op": "system",
+  "task": "(x + y)^4 = 1296; x^3 y + x y^3 = 130",
+  "answer": {
+   "solutions": [
+    [
+     "-5",
+     "-1"
+    ],
+    [
+     "-1",
+     "-5"
+    ],
+    [
+     "5",
+     "1"
+    ],
+    [
+     "1",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-3-02",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 3,
+  "seed": 80301,
+  "op": "system",
+  "task": "(x + y)^4 = 14641; x^3 y + x y^3 = 1820",
+  "answer": {
+   "solutions": [
+    [
+     "-4",
+     "-7"
+    ],
+    [
+     "-7",
+     "-4"
+    ],
+    [
+     "4",
+     "7"
+    ],
+    [
+     "7",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-3-03",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 3,
+  "seed": 80302,
+  "op": "system",
+  "task": "(x + y)^4 = 14641; x^3 y + x y^3 = 1752",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "3"
+    ],
+    [
+     "3",
+     "8"
+    ],
+    [
+     "-8",
+     "-3"
+    ],
+    [
+     "-3",
+     "-8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-3-04",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 3,
+  "seed": 80303,
+  "op": "system",
+  "task": "(x + y)^4 = 20736; x^3 y + x y^3 = 2590",
+  "answer": {
+   "solutions": [
+    [
+     "-5",
+     "-7"
+    ],
+    [
+     "-7",
+     "-5"
+    ],
+    [
+     "5",
+     "7"
+    ],
+    [
+     "7",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-3-05",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 3,
+  "seed": 80304,
+  "op": "system",
+  "task": "(x + y)^4 = 256; x^3 y + x y^3 = -130",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "-5"
+    ],
+    [
+     "-5",
+     "1"
+    ],
+    [
+     "-1",
+     "5"
+    ],
+    [
+     "5",
+     "-1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-3-06",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 3,
+  "seed": 80305,
+  "op": "system",
+  "task": "(x + y)^4 = 50625; x^3 y + x y^3 = 6318",
+  "answer": {
+   "solutions": [
+    [
+     "9",
+     "6"
+    ],
+    [
+     "6",
+     "9"
+    ],
+    [
+     "-9",
+     "-6"
+    ],
+    [
+     "-6",
+     "-9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-3-07",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 3,
+  "seed": 80306,
+  "op": "system",
+  "task": "(x + y)^4 = 4096; x^3 y + x y^3 = -738",
+  "answer": {
+   "solutions": [
+    [
+     "-9",
+     "1"
+    ],
+    [
+     "1",
+     "-9"
+    ],
+    [
+     "9",
+     "-1"
+    ],
+    [
+     "-1",
+     "9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-3-08",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 3,
+  "seed": 80307,
+  "op": "system",
+  "task": "(x + y)^4 = 1; x^3 y + x y^3 = -300",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "-4"
+    ],
+    [
+     "-4",
+     "3"
+    ],
+    [
+     "-3",
+     "4"
+    ],
+    [
+     "4",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-3-09",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 3,
+  "seed": 80309,
+  "op": "system",
+  "task": "(x + y)^4 = 1296; x^3 y + x y^3 = -2430",
+  "answer": {
+   "solutions": [
+    [
+     "-3",
+     "9"
+    ],
+    [
+     "9",
+     "-3"
+    ],
+    [
+     "3",
+     "-9"
+    ],
+    [
+     "-9",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-3-10",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 3,
+  "seed": 80312,
+  "op": "system",
+  "task": "(x + y)^4 = 16; x^3 y + x y^3 = -30",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "-1"
+    ],
+    [
+     "-1",
+     "3"
+    ],
+    [
+     "-3",
+     "1"
+    ],
+    [
+     "1",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-3-11",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 3,
+  "seed": 80313,
+  "op": "system",
+  "task": "(x + y)^4 = 256; x^3 y + x y^3 = -1218",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "-3"
+    ],
+    [
+     "-3",
+     "7"
+    ],
+    [
+     "-7",
+     "3"
+    ],
+    [
+     "3",
+     "-7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-sign-system-3-12",
+  "source": "generated",
+  "topic": "vieta-sign-system",
+  "level": 3,
+  "seed": 80314,
+  "op": "system",
+  "task": "(x + y)^4 = 2401; x^3 y + x y^3 = 290",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "2"
+    ],
+    [
+     "2",
+     "5"
+    ],
+    [
+     "-5",
+     "-2"
+    ],
+    [
+     "-2",
+     "-5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-1-01",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 1,
+  "seed": 81100,
+  "op": "system",
+  "task": "x^3 + y^3 = -37; (xy + 12)/(x - 3) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "-4",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-1-02",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 1,
+  "seed": 81101,
+  "op": "system",
+  "task": "x^3 + y^3 = 448; (xy + 32)/(x + 4) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "-4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-1-03",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 1,
+  "seed": 81102,
+  "op": "system",
+  "task": "x^3 + y^3 = -468; (xy - 35)/(x + 7) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "-5",
+     "-7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-1-04",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 1,
+  "seed": 81103,
+  "op": "system",
+  "task": "x^3 + y^3 = 342; (xy + 7)/(x - 7) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "-1",
+     "7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-1-05",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 1,
+  "seed": 81104,
+  "op": "system",
+  "task": "x^3 + y^3 = 152; (xy + 24)/(x - 6) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "-4",
+     "6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-1-06",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 1,
+  "seed": 81105,
+  "op": "system",
+  "task": "x^3 + y^3 = 756; (xy - 27)/(x - 9) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-1-07",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 1,
+  "seed": 81106,
+  "op": "system",
+  "task": "x^3 + y^3 = 485; (xy + 24)/(x + 3) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-1-08",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 1,
+  "seed": 81107,
+  "op": "system",
+  "task": "x^3 + y^3 = -208; (xy + 12)/(x + 6) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "-6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-1-09",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 1,
+  "seed": 81108,
+  "op": "system",
+  "task": "x^3 + y^3 = 28; (xy - 3)/(x - 3) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-1-10",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 1,
+  "seed": 81109,
+  "op": "system",
+  "task": "x^3 + y^3 = -35; (xy - 6)/(x + 3) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "-2",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-1-11",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 1,
+  "seed": 81110,
+  "op": "system",
+  "task": "x^3 + y^3 = 35; (xy - 6)/(x - 2) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-1-12",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 1,
+  "seed": 81111,
+  "op": "system",
+  "task": "x^3 + y^3 = 217; (xy - 6)/(x - 1) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-2-01",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 2,
+  "seed": 81200,
+  "op": "system",
+  "task": "x^3 + y^3 = 637; (x^2 y + x y^2 - 520)/(y - 8) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-2-02",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 2,
+  "seed": 81201,
+  "op": "system",
+  "task": "x^3 + y^3 = 91; (x^2 y + x y^2 - 84)/(y - 4) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-2-03",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 2,
+  "seed": 81202,
+  "op": "system",
+  "task": "x^3 + y^3 = 737; (x^2 y + x y^2 - 198)/(y - 9) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "9",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-2-04",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 2,
+  "seed": 81203,
+  "op": "system",
+  "task": "x^3 + y^3 = -386; (x^2 y + x y^2 - 126)/(y - 7) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "-9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-2-05",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 2,
+  "seed": 81204,
+  "op": "system",
+  "task": "x^3 + y^3 = 126; (x^2 y + x y^2 - 30)/(y - 5) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-2-06",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 2,
+  "seed": 81205,
+  "op": "system",
+  "task": "x^3 + y^3 = -91; (x^2 y + x y^2 + 84)/(y + 4) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "-4",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-2-07",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 2,
+  "seed": 81206,
+  "op": "system",
+  "task": "x^3 + y^3 = -56; (x^2 y + x y^2 - 16)/(y - 2) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "-4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-2-08",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 2,
+  "seed": 81207,
+  "op": "system",
+  "task": "x^3 + y^3 = 370; (x^2 y + x y^2 - 210)/(y - 3) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-2-09",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 2,
+  "seed": 81208,
+  "op": "system",
+  "task": "x^3 + y^3 = -217; (x^2 y + x y^2 - 72)/(y - 8) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "-9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-2-10",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 2,
+  "seed": 81209,
+  "op": "system",
+  "task": "x^3 + y^3 = 215; (x^2 y + x y^2 + 30)/(y - 6) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "-1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-2-11",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 2,
+  "seed": 81210,
+  "op": "system",
+  "task": "x^3 + y^3 = 341; (x^2 y + x y^2 - 330)/(y - 5) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-2-12",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 2,
+  "seed": 81211,
+  "op": "system",
+  "task": "x^3 + y^3 = -728; (x^2 y + x y^2 - 72)/(y + 9) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "-9",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-3-01",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 3,
+  "seed": 81300,
+  "op": "system",
+  "task": "x^3 - y^3 = 511; (xy - 8)/(x + y - 9) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "-1",
+     "-8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-3-02",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 3,
+  "seed": 81301,
+  "op": "system",
+  "task": "x^3 - y^3 = 728; (xy - 9)/(x + y + 10) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "9",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-3-03",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 3,
+  "seed": 81302,
+  "op": "system",
+  "task": "x^3 - y^3 = 370; (xy + 21)/(x + y - 4) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "-7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-3-04",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 3,
+  "seed": 81303,
+  "op": "system",
+  "task": "x^3 - y^3 = 387; (xy - 40)/(x + y + 13) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-3-05",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 3,
+  "seed": 81304,
+  "op": "system",
+  "task": "x^3 - y^3 = -72; (xy + 8)/(x + y + 2) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "-2",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-3-06",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 3,
+  "seed": 81305,
+  "op": "system",
+  "task": "x^3 - y^3 = 513; (xy - 54)/(x + y - 15) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "-6",
+     "-9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-3-07",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 3,
+  "seed": 81306,
+  "op": "system",
+  "task": "x^3 - y^3 = -316; (xy - 21)/(x + y - 10) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "-7",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-3-08",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 3,
+  "seed": 81307,
+  "op": "system",
+  "task": "x^3 - y^3 = 189; (xy + 20)/(x + y + 1) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "-4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-3-09",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 3,
+  "seed": 81308,
+  "op": "system",
+  "task": "x^3 - y^3 = 728; (xy - 9)/(x + y - 10) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "-1",
+     "-9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-3-10",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 3,
+  "seed": 81309,
+  "op": "system",
+  "task": "x^3 - y^3 = 37; (xy - 12)/(x + y - 7) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "-3",
+     "-4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-3-11",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 3,
+  "seed": 81310,
+  "op": "system",
+  "task": "x^3 - y^3 = -26; (xy - 3)/(x + y + 4) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-domain-system-3-12",
+  "source": "generated",
+  "topic": "vieta-domain-system",
+  "level": 3,
+  "seed": 81311,
+  "op": "system",
+  "task": "x^3 - y^3 = 72; (xy + 8)/(x + y + 2) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "-2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-1-01",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 1,
+  "seed": 82100,
+  "op": "system",
+  "task": "x^3 + y^3 - 9(x + y) = -10; (x - 2)(y - 2) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "-3"
+    ],
+    [
+     "-3",
+     "2"
+    ],
+    [
+     "2",
+     "0"
+    ],
+    [
+     "0",
+     "2"
+    ],
+    [
+     "2",
+     "3"
+    ],
+    [
+     "3",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-1-02",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 1,
+  "seed": 82101,
+  "op": "system",
+  "task": "x^3 + y^3 - 9(x + y) = 440; (x - 8)(y - 8) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "-3"
+    ],
+    [
+     "-3",
+     "8"
+    ],
+    [
+     "8",
+     "0"
+    ],
+    [
+     "0",
+     "8"
+    ],
+    [
+     "8",
+     "3"
+    ],
+    [
+     "3",
+     "8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-1-03",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 1,
+  "seed": 82102,
+  "op": "system",
+  "task": "x^3 + y^3 - 4(x + y) = -3; (x - 1)(y - 1) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "-2"
+    ],
+    [
+     "-2",
+     "1"
+    ],
+    [
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "1"
+    ],
+    [
+     "1",
+     "2"
+    ],
+    [
+     "2",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-1-04",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 1,
+  "seed": 82103,
+  "op": "system",
+  "task": "x^3 + y^3 - 25(x + y) = -42; (x - 2)(y - 2) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "-5"
+    ],
+    [
+     "-5",
+     "2"
+    ],
+    [
+     "2",
+     "0"
+    ],
+    [
+     "0",
+     "2"
+    ],
+    [
+     "2",
+     "5"
+    ],
+    [
+     "5",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-1-05",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 1,
+  "seed": 82104,
+  "op": "system",
+  "task": "x^3 + y^3 - 9(x + y) = -8; (x - 1)(y - 1) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "-3"
+    ],
+    [
+     "-3",
+     "1"
+    ],
+    [
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "1"
+    ],
+    [
+     "1",
+     "3"
+    ],
+    [
+     "3",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-1-06",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 1,
+  "seed": 82105,
+  "op": "system",
+  "task": "x^3 + y^3 - 1(x + y) = 6; (x - 2)(y - 2) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "-1"
+    ],
+    [
+     "-1",
+     "2"
+    ],
+    [
+     "2",
+     "0"
+    ],
+    [
+     "0",
+     "2"
+    ],
+    [
+     "2",
+     "1"
+    ],
+    [
+     "1",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-1-07",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 1,
+  "seed": 82106,
+  "op": "system",
+  "task": "x^3 + y^3 - 81(x + y) = -260; (x - 4)(y - 4) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "-9"
+    ],
+    [
+     "-9",
+     "4"
+    ],
+    [
+     "4",
+     "0"
+    ],
+    [
+     "0",
+     "4"
+    ],
+    [
+     "4",
+     "9"
+    ],
+    [
+     "9",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-1-08",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 1,
+  "seed": 82107,
+  "op": "system",
+  "task": "x^3 + y^3 - 1(x + y) = 60; (x - 4)(y - 4) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "-1"
+    ],
+    [
+     "-1",
+     "4"
+    ],
+    [
+     "4",
+     "0"
+    ],
+    [
+     "0",
+     "4"
+    ],
+    [
+     "4",
+     "1"
+    ],
+    [
+     "1",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-1-09",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 1,
+  "seed": 82108,
+  "op": "system",
+  "task": "x^3 + y^3 - 49(x + y) = -132; (x - 4)(y - 4) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "-7"
+    ],
+    [
+     "-7",
+     "4"
+    ],
+    [
+     "4",
+     "0"
+    ],
+    [
+     "0",
+     "4"
+    ],
+    [
+     "4",
+     "7"
+    ],
+    [
+     "7",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-1-10",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 1,
+  "seed": 82109,
+  "op": "system",
+  "task": "x^3 + y^3 - 36(x + y) = 224; (x - 8)(y - 8) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "-6"
+    ],
+    [
+     "-6",
+     "8"
+    ],
+    [
+     "8",
+     "0"
+    ],
+    [
+     "0",
+     "8"
+    ],
+    [
+     "8",
+     "6"
+    ],
+    [
+     "6",
+     "8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-1-11",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 1,
+  "seed": 82111,
+  "op": "system",
+  "task": "x^3 + y^3 - 36(x + y) = -64; (x - 2)(y - 2) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "-6"
+    ],
+    [
+     "-6",
+     "2"
+    ],
+    [
+     "2",
+     "0"
+    ],
+    [
+     "0",
+     "2"
+    ],
+    [
+     "2",
+     "6"
+    ],
+    [
+     "6",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-1-12",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 1,
+  "seed": 82112,
+  "op": "system",
+  "task": "x^3 + y^3 - 9(x + y) = 162; (x - 6)(y - 6) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "-3"
+    ],
+    [
+     "-3",
+     "6"
+    ],
+    [
+     "6",
+     "0"
+    ],
+    [
+     "0",
+     "6"
+    ],
+    [
+     "6",
+     "3"
+    ],
+    [
+     "3",
+     "6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-2-01",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 2,
+  "seed": 82200,
+  "op": "system",
+  "task": "x^3 + y^3 - 61(x + y) = 3696; (x - 17)(y - 17) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "17",
+     "4"
+    ],
+    [
+     "4",
+     "17"
+    ],
+    [
+     "17",
+     "5"
+    ],
+    [
+     "5",
+     "17"
+    ],
+    [
+     "17",
+     "-9"
+    ],
+    [
+     "-9",
+     "17"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-2-02",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 2,
+  "seed": 82201,
+  "op": "system",
+  "task": "x^3 + y^3 - 28(x + y) = 1785; (x - 13)(y - 13) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "13",
+     "2"
+    ],
+    [
+     "2",
+     "13"
+    ],
+    [
+     "13",
+     "4"
+    ],
+    [
+     "4",
+     "13"
+    ],
+    [
+     "13",
+     "-6"
+    ],
+    [
+     "-6",
+     "13"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-2-03",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 2,
+  "seed": 82202,
+  "op": "system",
+  "task": "x^3 + y^3 - 91(x + y) = 546; (x - 12)(y - 12) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "12",
+     "1"
+    ],
+    [
+     "1",
+     "12"
+    ],
+    [
+     "12",
+     "9"
+    ],
+    [
+     "9",
+     "12"
+    ],
+    [
+     "12",
+     "-10"
+    ],
+    [
+     "-10",
+     "12"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-2-04",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 2,
+  "seed": 82203,
+  "op": "system",
+  "task": "x^3 + y^3 - 67(x + y) = 2244; (x - 15)(y - 15) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "15",
+     "7"
+    ],
+    [
+     "7",
+     "15"
+    ],
+    [
+     "15",
+     "2"
+    ],
+    [
+     "2",
+     "15"
+    ],
+    [
+     "15",
+     "-9"
+    ],
+    [
+     "-9",
+     "15"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-2-05",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 2,
+  "seed": 82204,
+  "op": "system",
+  "task": "x^3 + y^3 - 117(x + y) = 2600; (x - 17)(y - 17) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "17",
+     "3"
+    ],
+    [
+     "3",
+     "17"
+    ],
+    [
+     "17",
+     "9"
+    ],
+    [
+     "9",
+     "17"
+    ],
+    [
+     "17",
+     "-12"
+    ],
+    [
+     "-12",
+     "17"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-2-06",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 2,
+  "seed": 82205,
+  "op": "system",
+  "task": "x^3 + y^3 - 63(x + y) = 4536; (x - 18)(y - 18) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "18",
+     "3"
+    ],
+    [
+     "3",
+     "18"
+    ],
+    [
+     "18",
+     "6"
+    ],
+    [
+     "6",
+     "18"
+    ],
+    [
+     "18",
+     "-9"
+    ],
+    [
+     "-9",
+     "18"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-2-07",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 2,
+  "seed": 82206,
+  "op": "system",
+  "task": "x^3 + y^3 - 193(x + y) = 1350; (x - 18)(y - 18) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "18",
+     "9"
+    ],
+    [
+     "9",
+     "18"
+    ],
+    [
+     "18",
+     "7"
+    ],
+    [
+     "7",
+     "18"
+    ],
+    [
+     "18",
+     "-16"
+    ],
+    [
+     "-16",
+     "18"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-2-08",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 2,
+  "seed": 82207,
+  "op": "system",
+  "task": "x^3 + y^3 - 148(x + y) = 2496; (x - 18)(y - 18) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "18",
+     "8"
+    ],
+    [
+     "8",
+     "18"
+    ],
+    [
+     "18",
+     "6"
+    ],
+    [
+     "6",
+     "18"
+    ],
+    [
+     "18",
+     "-14"
+    ],
+    [
+     "-14",
+     "18"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-2-09",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 2,
+  "seed": 82208,
+  "op": "system",
+  "task": "x^3 + y^3 - 91(x + y) = 4104; (x - 18)(y - 18) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "18",
+     "9"
+    ],
+    [
+     "9",
+     "18"
+    ],
+    [
+     "18",
+     "1"
+    ],
+    [
+     "1",
+     "18"
+    ],
+    [
+     "18",
+     "-10"
+    ],
+    [
+     "-10",
+     "18"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-2-10",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 2,
+  "seed": 82209,
+  "op": "system",
+  "task": "x^3 + y^3 - 31(x + y) = 2280; (x - 14)(y - 14) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "14",
+     "1"
+    ],
+    [
+     "1",
+     "14"
+    ],
+    [
+     "14",
+     "5"
+    ],
+    [
+     "5",
+     "14"
+    ],
+    [
+     "14",
+     "-6"
+    ],
+    [
+     "-6",
+     "14"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-2-11",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 2,
+  "seed": 82210,
+  "op": "system",
+  "task": "x^3 + y^3 - 169(x + y) = 1950; (x - 18)(y - 18) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "18",
+     "8"
+    ],
+    [
+     "8",
+     "18"
+    ],
+    [
+     "18",
+     "7"
+    ],
+    [
+     "7",
+     "18"
+    ],
+    [
+     "18",
+     "-15"
+    ],
+    [
+     "-15",
+     "18"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-2-12",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 2,
+  "seed": 82211,
+  "op": "system",
+  "task": "x^3 + y^3 - 79(x + y) = 252; (x - 11)(y - 11) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "11",
+     "3"
+    ],
+    [
+     "3",
+     "11"
+    ],
+    [
+     "11",
+     "7"
+    ],
+    [
+     "7",
+     "11"
+    ],
+    [
+     "11",
+     "-10"
+    ],
+    [
+     "-10",
+     "11"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-3-01",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 3,
+  "seed": 82300,
+  "op": "system",
+  "task": "x^4 + y^4 - 65(x^2 + y^2) = -1288; (x - 3)(y - 3) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "-4"
+    ],
+    [
+     "-4",
+     "3"
+    ],
+    [
+     "3",
+     "4"
+    ],
+    [
+     "4",
+     "3"
+    ],
+    [
+     "3",
+     "-7"
+    ],
+    [
+     "-7",
+     "3"
+    ],
+    [
+     "3",
+     "7"
+    ],
+    [
+     "7",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-3-02",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 3,
+  "seed": 82301,
+  "op": "system",
+  "task": "x^4 + y^4 - 85(x^2 + y^2) = -1008; (x - 3)(y - 3) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "-2"
+    ],
+    [
+     "-2",
+     "3"
+    ],
+    [
+     "3",
+     "2"
+    ],
+    [
+     "2",
+     "3"
+    ],
+    [
+     "3",
+     "-9"
+    ],
+    [
+     "-9",
+     "3"
+    ],
+    [
+     "3",
+     "9"
+    ],
+    [
+     "9",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-3-03",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 3,
+  "seed": 82302,
+  "op": "system",
+  "task": "x^4 + y^4 - 25(x^2 + y^2) = 2352; (x - 8)(y - 8) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "-3"
+    ],
+    [
+     "-3",
+     "8"
+    ],
+    [
+     "8",
+     "3"
+    ],
+    [
+     "3",
+     "8"
+    ],
+    [
+     "8",
+     "-4"
+    ],
+    [
+     "-4",
+     "8"
+    ],
+    [
+     "8",
+     "4"
+    ],
+    [
+     "4",
+     "8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-3-04",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 3,
+  "seed": 82303,
+  "op": "system",
+  "task": "x^4 + y^4 - 73(x^2 + y^2) = -1752; (x - 7)(y - 7) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "-8"
+    ],
+    [
+     "-8",
+     "7"
+    ],
+    [
+     "7",
+     "8"
+    ],
+    [
+     "8",
+     "7"
+    ],
+    [
+     "7",
+     "-3"
+    ],
+    [
+     "-3",
+     "7"
+    ],
+    [
+     "7",
+     "3"
+    ],
+    [
+     "3",
+     "7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-3-05",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 3,
+  "seed": 82304,
+  "op": "system",
+  "task": "x^4 + y^4 - 73(x^2 + y^2) = -852; (x - 2)(y - 2) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "-3"
+    ],
+    [
+     "-3",
+     "2"
+    ],
+    [
+     "2",
+     "3"
+    ],
+    [
+     "3",
+     "2"
+    ],
+    [
+     "2",
+     "-8"
+    ],
+    [
+     "-8",
+     "2"
+    ],
+    [
+     "2",
+     "8"
+    ],
+    [
+     "8",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-3-06",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 3,
+  "seed": 82305,
+  "op": "system",
+  "task": "x^4 + y^4 - 113(x^2 + y^2) = -5728; (x - 9)(y - 9) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "9",
+     "-8"
+    ],
+    [
+     "-8",
+     "9"
+    ],
+    [
+     "9",
+     "8"
+    ],
+    [
+     "8",
+     "9"
+    ],
+    [
+     "9",
+     "-7"
+    ],
+    [
+     "-7",
+     "9"
+    ],
+    [
+     "9",
+     "7"
+    ],
+    [
+     "7",
+     "9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-3-07",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 3,
+  "seed": 82306,
+  "op": "system",
+  "task": "x^4 + y^4 - 117(x^2 + y^2) = -6308; (x - 8)(y - 8) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "-9"
+    ],
+    [
+     "-9",
+     "8"
+    ],
+    [
+     "8",
+     "9"
+    ],
+    [
+     "9",
+     "8"
+    ],
+    [
+     "8",
+     "-6"
+    ],
+    [
+     "-6",
+     "8"
+    ],
+    [
+     "8",
+     "6"
+    ],
+    [
+     "6",
+     "8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-3-08",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 3,
+  "seed": 82307,
+  "op": "system",
+  "task": "x^4 + y^4 - 130(x^2 + y^2) = -5058; (x - 3)(y - 3) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "-7"
+    ],
+    [
+     "-7",
+     "3"
+    ],
+    [
+     "3",
+     "7"
+    ],
+    [
+     "7",
+     "3"
+    ],
+    [
+     "3",
+     "-9"
+    ],
+    [
+     "-9",
+     "3"
+    ],
+    [
+     "3",
+     "9"
+    ],
+    [
+     "9",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-3-09",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 3,
+  "seed": 82308,
+  "op": "system",
+  "task": "x^4 + y^4 - 61(x^2 + y^2) = -1128; (x - 2)(y - 2) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "-6"
+    ],
+    [
+     "-6",
+     "2"
+    ],
+    [
+     "2",
+     "6"
+    ],
+    [
+     "6",
+     "2"
+    ],
+    [
+     "2",
+     "-5"
+    ],
+    [
+     "-5",
+     "2"
+    ],
+    [
+     "2",
+     "5"
+    ],
+    [
+     "5",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-3-10",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 3,
+  "seed": 82309,
+  "op": "system",
+  "task": "x^4 + y^4 - 65(x^2 + y^2) = -1108; (x - 6)(y - 6) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "-1"
+    ],
+    [
+     "-1",
+     "6"
+    ],
+    [
+     "6",
+     "1"
+    ],
+    [
+     "1",
+     "6"
+    ],
+    [
+     "6",
+     "-8"
+    ],
+    [
+     "-8",
+     "6"
+    ],
+    [
+     "6",
+     "8"
+    ],
+    [
+     "8",
+     "6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-3-11",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 3,
+  "seed": 82310,
+  "op": "system",
+  "task": "x^4 + y^4 - 89(x^2 + y^2) = -2320; (x - 3)(y - 3) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "-5"
+    ],
+    [
+     "-5",
+     "3"
+    ],
+    [
+     "3",
+     "5"
+    ],
+    [
+     "5",
+     "3"
+    ],
+    [
+     "3",
+     "-8"
+    ],
+    [
+     "-8",
+     "3"
+    ],
+    [
+     "3",
+     "8"
+    ],
+    [
+     "8",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-cases-system-3-12",
+  "source": "generated",
+  "topic": "vieta-cases-system",
+  "level": 3,
+  "seed": 82311,
+  "op": "system",
+  "task": "x^4 + y^4 - 61(x^2 + y^2) = -1620; (x - 4)(y - 4) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "-5"
+    ],
+    [
+     "-5",
+     "4"
+    ],
+    [
+     "4",
+     "5"
+    ],
+    [
+     "5",
+     "4"
+    ],
+    [
+     "4",
+     "-6"
+    ],
+    [
+     "-6",
+     "4"
+    ],
+    [
+     "4",
+     "6"
+    ],
+    [
+     "6",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-1-01",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 1,
+  "seed": 83100,
+  "op": "system",
+  "task": "x^3 + y^3 = -351; x^3 - y^3 = -335",
+  "answer": {
+   "solutions": [
+    [
+     "-7",
+     "-2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-1-02",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 1,
+  "seed": 83101,
+  "op": "system",
+  "task": "x^3 + y^3 = 539; x^3 - y^3 = -485",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-1-03",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 1,
+  "seed": 83102,
+  "op": "system",
+  "task": "x^3 + y^3 = -91; x^3 - y^3 = -341",
+  "answer": {
+   "solutions": [
+    [
+     "-6",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-1-04",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 1,
+  "seed": 83103,
+  "op": "system",
+  "task": "x^3 + y^3 = 793; x^3 - y^3 = -665",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-1-05",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 1,
+  "seed": 83104,
+  "op": "system",
+  "task": "x^3 + y^3 = -26; x^3 - y^3 = 28",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-1-06",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 1,
+  "seed": 83105,
+  "op": "system",
+  "task": "x^3 + y^3 = 189; x^3 - y^3 = 243",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-1-07",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 1,
+  "seed": 83106,
+  "op": "system",
+  "task": "x^3 + y^3 = -189; x^3 - y^3 = 243",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "-6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-1-08",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 1,
+  "seed": 83107,
+  "op": "system",
+  "task": "x^3 + y^3 = 407; x^3 - y^3 = 279",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-1-09",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 1,
+  "seed": 83108,
+  "op": "system",
+  "task": "x^3 + y^3 = 124; x^3 - y^3 = 126",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "-1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-1-10",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 1,
+  "seed": 83109,
+  "op": "system",
+  "task": "x^3 + y^3 = -133; x^3 - y^3 = 117",
+  "answer": {
+   "solutions": [
+    [
+     "-2",
+     "-5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-1-11",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 1,
+  "seed": 83110,
+  "op": "system",
+  "task": "x^3 + y^3 = 217; x^3 - y^3 = 1241",
+  "answer": {
+   "solutions": [
+    [
+     "9",
+     "-8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-1-12",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 1,
+  "seed": 83111,
+  "op": "system",
+  "task": "x^3 + y^3 = -169; x^3 - y^3 = 855",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "-8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-2-01",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 2,
+  "seed": 83200,
+  "op": "system",
+  "task": "x^5 + y^4 = 16823; x^5 - y^4 = 16791",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "-2"
+    ],
+    [
+     "7",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-2-02",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 2,
+  "seed": 83201,
+  "op": "system",
+  "task": "x^5 + y^4 = 2644; x^5 - y^4 = -2158",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "7"
+    ],
+    [
+     "3",
+     "-7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-2-03",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 2,
+  "seed": 83202,
+  "op": "system",
+  "task": "x^5 + y^4 = 7221; x^5 - y^4 = -971",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "-8"
+    ],
+    [
+     "5",
+     "8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-2-04",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 2,
+  "seed": 83203,
+  "op": "system",
+  "task": "x^5 + y^4 = 20903; x^5 - y^4 = 12711",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "-8"
+    ],
+    [
+     "7",
+     "8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-2-05",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 2,
+  "seed": 83204,
+  "op": "system",
+  "task": "x^5 + y^4 = 3436; x^5 - y^4 = -9686",
+  "answer": {
+   "solutions": [
+    [
+     "-5",
+     "-9"
+    ],
+    [
+     "-5",
+     "9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-2-06",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 2,
+  "seed": 83205,
+  "op": "system",
+  "task": "x^5 + y^4 = -5375; x^5 - y^4 = -10177",
+  "answer": {
+   "solutions": [
+    [
+     "-6",
+     "7"
+    ],
+    [
+     "-6",
+     "-7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-2-07",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 2,
+  "seed": 83206,
+  "op": "system",
+  "task": "x^5 + y^4 = 9686; x^5 - y^4 = -3436",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "-9"
+    ],
+    [
+     "5",
+     "9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-2-08",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 2,
+  "seed": 83207,
+  "op": "system",
+  "task": "x^5 + y^4 = -12711; x^5 - y^4 = -20903",
+  "answer": {
+   "solutions": [
+    [
+     "-7",
+     "8"
+    ],
+    [
+     "-7",
+     "-8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-2-09",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 2,
+  "seed": 83208,
+  "op": "system",
+  "task": "x^5 + y^4 = 2400; x^5 - y^4 = -2402",
+  "answer": {
+   "solutions": [
+    [
+     "-1",
+     "7"
+    ],
+    [
+     "-1",
+     "-7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-2-10",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 2,
+  "seed": 83209,
+  "op": "system",
+  "task": "x^5 + y^4 = -16551; x^5 - y^4 = -17063",
+  "answer": {
+   "solutions": [
+    [
+     "-7",
+     "-4"
+    ],
+    [
+     "-7",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-2-11",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 2,
+  "seed": 83210,
+  "op": "system",
+  "task": "x^5 + y^4 = -31472; x^5 - y^4 = -34064",
+  "answer": {
+   "solutions": [
+    [
+     "-8",
+     "-6"
+    ],
+    [
+     "-8",
+     "6"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-2-12",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 2,
+  "seed": 83211,
+  "op": "system",
+  "task": "x^5 + y^4 = 59130; x^5 - y^4 = 58968",
+  "answer": {
+   "solutions": [
+    [
+     "9",
+     "3"
+    ],
+    [
+     "9",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-3-01",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 3,
+  "seed": 83300,
+  "op": "system",
+  "task": "x^7 + 2y^5 = -824029; 3x^7 - y^5 = -2470386",
+  "answer": {
+   "solutions": [
+    [
+     "-7",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-3-02",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 3,
+  "seed": 83301,
+  "op": "system",
+  "task": "x^7 + 2y^5 = -2097154; 3x^7 - y^5 = -6291455",
+  "answer": {
+   "solutions": [
+    [
+     "-8",
+     "-1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-3-03",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 3,
+  "seed": 83302,
+  "op": "system",
+  "task": "x^7 + 2y^5 = -2090902; 3x^7 - y^5 = -6294581",
+  "answer": {
+   "solutions": [
+    [
+     "-8",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-3-04",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 3,
+  "seed": 83303,
+  "op": "system",
+  "task": "x^7 + 2y^5 = -817293; 3x^7 - y^5 = -2473754",
+  "answer": {
+   "solutions": [
+    [
+     "-7",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-3-05",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 3,
+  "seed": 83304,
+  "op": "system",
+  "task": "x^7 + 2y^5 = -821495; 3x^7 - y^5 = -2471653",
+  "answer": {
+   "solutions": [
+    [
+     "-7",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-3-06",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 3,
+  "seed": 83305,
+  "op": "system",
+  "task": "x^7 + 2y^5 = 2099200; 3x^7 - y^5 = 6290432",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-3-07",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 3,
+  "seed": 83306,
+  "op": "system",
+  "task": "x^7 + 2y^5 = -33615; 3x^7 - y^5 = 16804",
+  "answer": {
+   "solutions": [
+    [
+     "-1",
+     "-7"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-3-08",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 3,
+  "seed": 83307,
+  "op": "system",
+  "task": "x^7 + 2y^5 = 16382; 3x^7 - y^5 = 49153",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "-1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-3-09",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 3,
+  "seed": 83308,
+  "op": "system",
+  "task": "x^7 + 2y^5 = -78611; 3x^7 - y^5 = -234132",
+  "answer": {
+   "solutions": [
+    [
+     "-5",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-3-10",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 3,
+  "seed": 83309,
+  "op": "system",
+  "task": "x^7 + 2y^5 = 6378; 3x^7 - y^5 = -2741",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-3-11",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 3,
+  "seed": 83310,
+  "op": "system",
+  "task": "x^7 + 2y^5 = 130; 3x^7 - y^5 = 383",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-vieta-independent-system-3-12",
+  "source": "generated",
+  "topic": "vieta-independent-system",
+  "level": 3,
+  "seed": 83311,
+  "op": "system",
+  "task": "x^7 + 2y^5 = 286186; 3x^7 - y^5 = 836683",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "5"
+    ]
+   ]
+  }
  }
 ]

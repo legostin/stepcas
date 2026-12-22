@@ -2,7 +2,7 @@
 
 Run `npm run bench:student` to grade the suite. Regenerate this file with `npm run bench:student -- --write`.
 
-The suite uses 319 hand-labelled templates, eight choices of constants per template and both English and Russian input.
+The suite uses 355 hand-labelled templates, eight choices of constants per template and both English and Russian input.
 These are synthetic submissions. Translations and parameter variations share mathematical structure.
 The results measure regression coverage on these examples. They do not estimate accuracy on classroom work.
 
@@ -75,8 +75,13 @@ The results measure regression coverage on these examples. They do not estimate 
 | Exponential systems | 144/144 | 144/144 | 864/864 | 80/80 |
 | Logarithmic systems | 128/128 | 128/128 | 512/512 | 80/80 |
 | Exponential and logarithmic systems | 112/112 | 112/112 | 416/416 | 80/80 |
+| Viète’s formulas | 240/240 | 240/240 | 1632/1632 | 160/160 |
+| Difference of cubes | 80/80 | 80/80 | 384/384 | 48/48 |
+| Simple and repeated preimages | 96/96 | 96/96 | 256/256 | 48/48 |
+| One coordinate with three partners | 64/64 | 64/64 | 480/480 | 32/32 |
+| Negative discriminant in a branch | 96/96 | 96/96 | 864/864 | 64/64 |
 | Unsupported work | 16/16 | 16/16 | 16/16 | — |
-| **Total** | 5104/5104 | 5104/5104 | 23168/23168 | 2832/2832 |
+| **Total** | 5680/5680 | 5680/5680 | 26784/26784 | 3184/3184 |
 
 - A full match requires every step, the final verdict and the first issue line to agree with the labels.
 - The final verdict includes validity and whether the solution is complete. A valid intermediate result can still need work.

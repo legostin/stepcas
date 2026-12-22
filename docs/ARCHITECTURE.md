@@ -237,12 +237,21 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   until the student has ruled out every extra pair. `solve/pairs.js` eliminates variables in polynomial systems
   and checks each pair against both equations. When that fails, `solve/powerpairs.js` proposes
   rational centers from leading coefficients and re-expands the translated polynomials. It tries
-  even powers on one or both axes and sends the reduced equations through the same direct
+  even powers and unshifted odd powers with rational inverses. It sends the reduced equations through the same direct
   elimination once. A single equation may require an even power to remove a signed factor.
   The inverse substitution enumerates all real signs, verifies the original polynomial equations
   and hands the surviving pairs back to the domain checker. Independently, `bench/verify.py`
   uses a resultant and a polynomial gcd for the generated power systems. It certifies the
   completeness of each rational root list with a real root count on the square-free polynomial.
+  `solve/symmetric.js` tries the sum or difference and product. For sign `s=±1` it
+  computes `P[k]=x^k+(s*y)^k` by `P[k]=u P[k-1]-s v P[k-2]` with `u=x+s*y` and `v=xy`.
+  If one equation breaks symmetry, its product with its reflection generates candidates.
+  For a higher-degree projection, the solver can exclude a residual factor by a Sturm chain
+  with equal sign variations at both infinities. The discriminant of `t²-ut+s v` determines
+  how many orders to test. Both input equations select the surviving orders.
+  `solve/vietawork.js` checks the auxiliary quadratic and indexed roots without changing the
+  active set of pairs. A certified negative discriminant supplies the values for checking
+  an excluded case. Comparing empty sets alone would mask mistakes inside that branch.
   `solve/coordinates.js` selects a common exponential or logarithmic coordinate for
   each active variable. It validates the original syntax before rewriting arguments or
   exponents. A power coordinate has positive range. A log coordinate has a positive

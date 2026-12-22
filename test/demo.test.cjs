@@ -406,6 +406,11 @@ test('catalog search understands both languages and common mathematical notation
     assert.deepEqual(hits('метод Крамера'), hits('Cramer'));
     assert.ok(hits('определитель').some(([id]) => id === 'matrices'));
     assert.ok(hits('корни четвертой степени').length);
+    const vieta = hits('Виета');
+    for (const q of ['Viète', 'Viete', 'Vieta']) assert.deepEqual(hits(q), vieta);
+    assert.ok(vieta.some(([id, name]) => id === 'check' && name === 'Name both roots and use them in pairs'));
+    assert.ok(vieta.some(([id, name]) => id === 'system' && name === 'Sum of cubes and product'));
+    assert.ok(!vieta.some(([, name]) => name === 'Logarithmic substitution'));
     assert.deepEqual(hits('[no such example]'), []);
 });
 

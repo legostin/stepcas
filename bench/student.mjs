@@ -240,6 +240,7 @@ function submissions(a, lang) {
     radicalOrderSubmissions(a, lang, or, and, add);
     baseOrderSubmissions(a, lang, or, and, add);
     coordinateSubmissions(a, lang, or, and, add);
+    vietaSubmissions(a, or, and, add);
     add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=pi/4', kind: 'unsupported' });
     return tasks;
 }
@@ -794,6 +795,102 @@ function coordinateSubmissions(k, lang, or, and, add) {
     add(mixed, 'incorrect', M, def, r, wrong(both('u=-1', 'v=' + U)));
     add(mixed, 'incorrect', M, def, r, candidate, wrong(both('x=' + k, 'y=-3')));
     add(mixed, 'incorrect', M, def, r, candidate, wrong(both('x=' + k, 'y=3')));
+}
+
+// Build the two roots first. The same values also define the cubic
+// system because a^3+b^3 and (ab)^3 determine the individual cubes.
+function vietaSubmissions(k, or, and, add) {
+    const pair = (a, b) => '(' + a + ';' + b + ')';
+    const both = (a, b) => a + ' ' + and + ' ' + b;
+    const either = (a, b) => a + ' ' + or + ' ' + b;
+    const a = k,
+        b = k + 2,
+        s = a + b,
+        p = a * b,
+        c = a ** 3 + b ** 3,
+        d = a ** 3 - b ** 3;
+    const problem = both('x^3+y^3=' + c, 'xy=' + p);
+    const names = pass(both('u=x+y', 'v=xy'));
+    const rows = pass(both('u^3-3uv=' + c, 'v=' + p));
+    const start = [names, rows, pass('1) u^3-' + 3 * p + 'u-' + c + '=0'), pass('1) u=' + s)];
+    const q = pass('t^2-' + s + 't+' + p + '=0');
+    const factor = pass('(t-' + a + ')(t-' + b + ')=0');
+    const D = pass('D=' + s + '^2-4*' + p + '=4>0');
+    const roots = pass(either('t=' + a, 't=' + b));
+    const first = pass('t_1=(' + s + '-sqrt(D))/2=' + a);
+    const second = pass('t_2=(' + s + '+sqrt(D))/2=' + b);
+    const answer = pass(either(pair(a, b), pair(b, a)));
+    const topic = 'Viète’s formulas';
+    add(topic, 'finished', problem, ...start, q, D, first, second, answer);
+    add(topic, 'finished', problem, ...start, pass('t^2-ut+v=0'), factor, roots, answer);
+    add(topic, 'finished', problem, ...start, q, D, pass('t=(' + s + '±sqrt(D))/2'), answer);
+    add(topic, 'progress', problem, ...start, q, D, first);
+    add(topic, 'progress', problem, ...start, q, factor, roots);
+    add(topic, 'incorrect', problem, ...start, wrong('t^2+' + s + 't+' + p + '=0'), answer);
+    add(topic, 'incorrect', problem, ...start, wrong('t^2-' + s + 't-' + p + '=0'));
+    add(topic, 'incorrect', problem, ...start, q, wrong('D=' + s + '^2-4*' + (p + 1) + '=4'), answer);
+    add(topic, 'incorrect', problem, ...start, q, wrong('D=4<0'));
+    add(topic, 'incorrect', problem, ...start, q, D, wrong('t_1=(' + s + '+sqrt(D))/2=' + a), second, answer);
+    add(topic, 'incorrect', problem, ...start, q, D, first, wrong('t_2=' + a));
+    add(topic, 'incorrect', problem, ...start, q, wrong('t=' + a));
+    add(topic, 'incorrect', problem, ...start, q, factor, wrong(either('t=' + a, 't=' + (b + 1))));
+    add(topic, 'incorrect', problem, ...start, q, roots, wrong(pair(a, b)));
+    add(topic, 'incorrect', problem, names, wrong(both('u^3-2uv=' + c, 'v=' + p)));
+    const diff = 'Difference of cubes';
+    const other = both('x^3-y^3=' + d, 'xy=' + p);
+    const diffStart = [pass(both('u=x-y', 'v=xy')), pass(both('u^3+3uv=' + d, 'v=' + p)), pass('1) u=-2')];
+    const diffQ = pass('t^2+2t-' + p + '=0');
+    const right = pass(either(pair(a, b), pair(-b, -a)));
+    add(diff, 'finished', other, ...diffStart, diffQ, pass(either('t=' + a, 't=' + -b)), right);
+    add(diff, 'progress', other, ...diffStart, diffQ);
+    add(diff, 'incorrect', other, ...diffStart, wrong('t^2+2t+' + p + '=0'));
+    add(diff, 'incorrect', other, ...diffStart, diffQ, wrong(either(pair(a, b), pair(b, a))));
+    add(diff, 'incorrect', other, ...diffStart, diffQ, wrong(either('t=' + a, 't=' + b)));
+    const mixed = 'Simple and repeated preimages';
+    const line = both('x^3+y^3=' + d, 'x^3-y^3=' + c);
+    const def = pass(both('u=x^3', 'v=y^3'));
+    const inv = pass(both('u=' + a ** 3, 'v=' + -(b ** 3)));
+    add(mixed, 'finished', line, def, pass(both('u+v=' + d, 'u-v=' + c)), inv, pass(pair(a, -b)));
+    add(mixed, 'incorrect', line, def, inv, wrong(pair(a, b)));
+    const repeated = both('x^3+y^3=' + 2 * a ** 3, 'xy=' + a * a);
+    const double = pass('t^2-' + 2 * a + 't+' + a * a + '=0');
+    add(mixed, 'finished', repeated, double, pass('D=0'), pass('t=' + a), pass(pair(a, a)));
+    add(mixed, 'incorrect', repeated, double, wrong('D=1'));
+    const blocked = both('x^3+y^3=' + c, '(xy-' + p + ')/(x-' + a + ')=0');
+    add(mixed, 'finished', blocked, pass(both('x^3+y^3=' + c, 'xy=' + p) + ' ' + and + ' x!=' + a), pass(pair(b, a)));
+    add(mixed, 'incorrect', blocked, wrong('2) xy=' + p));
+    const many = 'One coordinate with three partners';
+    const F = both('x^3+y^3-' + b * b + '(x+y)=' + (a ** 3 - b * b * a), '(x-' + a + ')(y-' + a + ')=0');
+    const ys = pass('  y=' + -b + ' ' + or + ' y=0 ' + or + ' y=' + b);
+    const tail = [pass('x=0:'), pass('  y=' + a), pass('x=' + b + ':'), pass('  y=' + a), pass('x=' + -b + ':'), pass('  y=' + a)];
+    const head = pass('x=' + a + ':');
+    const branch = pass('  y^3-' + b * b + 'y=0');
+    add(many, 'finished', F, head, branch, ys, ...tail);
+    add(many, 'incorrect', F, head, branch, wrong('  y=±' + b), ...tail);
+    add(many, 'conditional', F, pending(head.text), branch, ys);
+    add(many, 'incorrect', F, head, branch, ys, ...tail.slice(0, -1), wrong('  y=' + -a));
+    const reject = 'Negative discriminant in a branch';
+    const P = both('x^3+y^3=' + 35 * k ** 3, 'x^2+y^2=' + 13 * k ** 2);
+    const neg = pass('u=' + -7 * k + ':');
+    const V = pass('  v=' + 18 * k ** 2);
+    const T = pass('  t^2+' + 7 * k + 't+' + 18 * k ** 2 + '=0');
+    const negative = pass('  D=' + 49 * k ** 2 + '-' + 72 * k ** 2 + '=' + -23 * k ** 2 + '<0');
+    const none = pass('  ∅');
+    const R = k + 'sqrt(22)/2',
+        x = k + '-' + R,
+        y = k + '+' + R;
+    const others = [
+        pass('u=' + 2 * k + ':'),
+        pass('  ' + either(pair(x, y), pair(y, x))),
+        pass('u=' + 5 * k + ':'),
+        pass('  ' + either(pair(2 * k, 3 * k), pair(3 * k, 2 * k))),
+    ];
+    add(reject, 'finished', P, names, neg, V, T, negative, none, ...others);
+    add(reject, 'finished', P, names, ...others);
+    add(reject, 'incorrect', P, names, neg, wrong('  v=' + 17 * k ** 2), T, negative, none, ...others);
+    add(reject, 'incorrect', P, names, neg, V, wrong('  t^2-' + 7 * k + 't+' + 18 * k ** 2 + '=0'), none, ...others);
+    add(reject, 'incorrect', P, names, neg, V, T, wrong(negative.text.replace('<0', '>0')), none, ...others);
+    add(reject, 'incorrect', P, names, neg, V, T, wrong('  D=' + 49 * k ** 2 + '-' + 71 * k ** 2 + '=' + -23 * k ** 2), none, ...others);
 }
 
 const outcomes = {

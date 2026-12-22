@@ -1,4 +1,4 @@
-// solve/powerpairs — lower the degree with even powers and recover every real sign.
+// solve/powerpairs — reduce repeated powers and recover each real preimage.
 import { add, freeVars, mul, neg, nodeSize, num, numValue, pow, rel, substitute, sym } from '../core/ast.js';
 import { collectTerms } from '../core/expand.js';
 import { N0, N1, simpOr, sq } from './common.js';
@@ -7,7 +7,7 @@ import { radicalSign } from './surd.js';
 
 // Inputs are already polynomial. Keep the coefficient of each monomial
 // exact. The small degree bound applies before any substitution.
-function monomials(node, [x, y]) {
+export function monomials(node, [x, y]) {
     const result = [];
     const outer = collectTerms(node, x);
     if (!outer) return null;
@@ -78,7 +78,12 @@ function reduce(terms, axes) {
 function choices(terms, i, shifted) {
     const degree = Math.max(...terms.map((t) => t.powers[i]));
     const options = [8, 4, 2].filter((d) => d <= degree && degree % d === 0);
-    if (!shifted) options.push(1);
+    // Odd powers are reversible, but the even-power residue trick
+    // cannot clear an unmatched odd exponent by repeated squaring.
+    if (!shifted) {
+        for (const d of [7, 5, 3]) if (degree >= d && terms.every((t) => t.powers[i] % d === 0)) options.push(d);
+        options.push(1);
+    }
     return options;
 }
 
@@ -113,6 +118,10 @@ function* reductions(nodes, variables, rows) {
 
 function restore(axis, value) {
     if (axis.degree === 1) return [value];
+    if (axis.degree % 2) {
+        const q = numValue(value)?.exactRoot(axis.degree);
+        return q ? [num(q)] : null;
+    }
     const sign = radicalSign(value);
     if (sign === null) return null;
     if (sign < 0) return [];

@@ -88,7 +88,7 @@ function projection(a, b, index = 0) {
     return { polynomial, quadratic: { a, b, m21, m20, m10 } };
 }
 
-function roots(p, nested = false) {
+export function projectionRoots(p, nested = false) {
     if (!p || p.isZero() || p.degree > 4) return null;
     if (p.degree === 0) return [];
     if (p.degree === 1) return [num(p.coeff(0).neg().div(p.lead))];
@@ -101,11 +101,11 @@ function roots(p, nested = false) {
         return [simpOr(add(num(center), neg(delta))), simpOr(add(num(center), delta))];
     }
     const parts = p.factor().factors;
-    if (parts.every((f) => f.poly.degree <= 2)) return parts.flatMap((f) => roots(f.poly));
+    if (parts.every((f) => f.poly.degree <= 2)) return parts.flatMap((f) => projectionRoots(f.poly));
     if (!nested || p.degree !== 4 || !p.coeff(3).isZero() || !p.coeff(1).isZero()) return null;
     // t = x². Determine the sign before extracting either square root.
     const values = [];
-    for (const t of roots(new Poly([p.coeff(0), p.coeff(2), p.coeff(4)]))) {
+    for (const t of projectionRoots(new Poly([p.coeff(0), p.coeff(2), p.coeff(4)]))) {
         const sign = radicalSign(t);
         if (sign === null) return null;
         if (!sign) values.push(num(0));
@@ -134,7 +134,7 @@ function coordinate(nodes, x, y, nested) {
     for (const [index, n] of nodes.entries()) {
         if (freeVars(n).includes(y)) continue;
         const polynomial = Poly.fromNode(n, x);
-        const values = roots(polynomial, nested);
+        const values = projectionRoots(polynomial, nested);
         if (values) return { x, y, values, polynomial, index };
         if (!polynomial) {
             const local = solveAt(n, x);
@@ -142,7 +142,7 @@ function coordinate(nodes, x, y, nested) {
         }
     }
     const info = projection(...nodes.map((n) => coefficients(n, x, y)));
-    const values = roots(info?.polynomial, nested);
+    const values = projectionRoots(info?.polynomial, nested);
     return values && { ...info, x, y, values };
 }
 
@@ -193,7 +193,7 @@ function atFixedCoordinate(nodes, { x, y, values }) {
     for (const [index, n] of nodes.entries()) {
         const equation = substitute(n, { [x]: values[0] });
         const polynomial = Poly.fromNode(equation, y);
-        const rootsHere = roots(polynomial);
+        const rootsHere = projectionRoots(polynomial);
         if (rootsHere) return { x: y, y: x, polynomial, values: rootsHere, at: { index, equation, value: values[0] } };
     }
     return null;
@@ -236,7 +236,7 @@ function lift(nodes, { x, y, values }) {
             let result = solveAt(equation, y);
             if (!result) {
                 const polynomial = Poly.fromNode(equation, y);
-                const higher = roots(polynomial, true);
+                const higher = projectionRoots(polynomial, true);
                 if (higher) result = { polynomial, values: higher };
             }
             if (result) choices.push({ ...result, index, equation, value });

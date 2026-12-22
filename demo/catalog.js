@@ -61,6 +61,14 @@ function indexEntry(mode, example, index) {
         if (/\^(?:x|y|\([^)]*[xy])/.test(task)) names.push('exponential system two substitutions показательная система две замены');
         if (/(?:log_|ln\(|lg\()/.test(task)) names.push('logarithmic system two substitutions логарифмическая система две замены');
     }
+    if (mode.id === 'system' || (mode.id === 'check' && / and /.test(task) && /y/.test(task))) {
+        const higher = /x\^[34567].*y\^[34567]|\(x\s*[+-]\s*y\)\^[34]/.test(task);
+        const quadratic = /\n\s*\d*t\^2/.test(f.q);
+        if (higher) names.push('power sums polynomial system substitution степени многочлены система замена');
+        if (quadratic || (higher && /xy\b|x\^2\*?y|x\^3\*?y\b|\(x[-+]|x\^2\+y\^2/.test(formula)))
+            names.push('symmetric system sum product vieta viète viete симметрическая система теорема виета сумма произведение');
+        if (quadratic && /\n\s*D=/.test(f.q)) names.push('discriminant дискриминант');
+    }
     if (/log_(?:x|\([^)]*x)/.test(task))
         names.push('variable base logarithm rationalization change of base domain логарифм переменное основание рационализация переход к основанию одз');
     if (/(?:\bx|\([^)]*x[^)]*\))\^(?:x|log_|\([^)]*x)/.test(task))

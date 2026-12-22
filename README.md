@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 858 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 918 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -115,7 +115,7 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 163 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 181 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
 From a supported equation, inequality or system, **Try this problem in Check steps** opens a fresh attempt
@@ -348,6 +348,60 @@ x=3:
 Try the [English example](https://legostin.github.io/stepcas/#m=check&lang=en&q=x%2By%3D5%20and%20xy%3D6%0A1%29%20y%3D5-x%0A2%29%20x%285-x%29%3D6%0A2%29%20x%5E2-5x%2B6%3D0%0A2%29%20x%3D2%20or%20x%3D3%0A%0Ax%3D2%3A%0A%20%20y%3D5-2%0A%20%20y%3D3%0A%0Ax%3D3%3A%0A%20%20y%3D5-3%0A%20%20y%3D2)
 or the [Russian example](https://legostin.github.io/stepcas/#m=check&lang=ru&q=x%2By%3D5%20%D0%B8%20xy%3D6%0A1%29%20y%3D5-x%0A2%29%20x%285-x%29%3D6%0A2%29%20x%5E2-5x%2B6%3D0%0A2%29%20x%3D2%20%D0%B8%D0%BB%D0%B8%20x%3D3%0A%0Ax%3D2%3A%0A%20%20y%3D5-2%0A%20%20y%3D3%0A%0Ax%3D3%3A%0A%20%20y%3D5-3%0A%20%20y%3D2).
 Both input languages work with either feedback language.
+
+**Systems with a sum and a product** can use Viète’s formulas. If `u=x+y` and
+`v=xy`, both numbers solve `t²-ut+v=0`. Here the sum of cubes is `u³-3uv`.
+Write the two roots on separate lines and use their names in the answer.
+
+```text
+x^3+y^3=35 and xy=6
+
+u=x+y and v=xy
+1) u^3-3uv=35
+2) v=6
+1) u^3-18u-35=0
+1) (u-5)(u^2+5u+7)=0
+1) u=5
+
+t^2-5t+6=0
+D=25-24=1
+t_1=(5-sqrt(D))/2=2
+t_2=(5+sqrt(D))/2=3
+
+(t_1;t_2) or (t_2;t_1)
+```
+
+Try [the two orders in English](https://legostin.github.io/stepcas/#m=check&lang=en&topic=vieta-cube-system-1&q=x%5E3%2By%5E3%3D35%20and%20xy%3D6%0A%0Au%3Dx%2By%20and%20v%3Dxy%0Au%5E3-3uv%3D35%20and%20v%3D6%0A%0A1%29%20u%5E3-18u-35%3D0%0A1%29%20%28u-5%29%28u%5E2%2B5u%2B7%29%3D0%0A1%29%20u%3D5%0A%0At%5E2-5t%2B6%3D0%0AD%3D25-24%3D1%0A%28t-2%29%28t-3%29%3D0%0At%3D2%20or%20t%3D3%0A%0Ax%3D2%3A%0A%20%20y%3D5-2%0A%20%20y%3D3%0Ax%3D3%3A%0A%20%20y%3D5-3%0A%20%20y%3D2)
+or [две подстановки на русском](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=vieta-cube-system-1&q=x%5E3%2By%5E3%3D35%20%D0%B8%20xy%3D6%0A%0Au%3Dx%2By%20%D0%B8%20v%3Dxy%0Au%5E3-3uv%3D35%20%D0%B8%20v%3D6%0A%0A1%29%20u%5E3-18u-35%3D0%0A1%29%20%28u-5%29%28u%5E2%2B5u%2B7%29%3D0%0A1%29%20u%3D5%0A%0At%5E2-5t%2B6%3D0%0AD%3D25-24%3D1%0A%28t-2%29%28t-3%29%3D0%0At%3D2%20%D0%B8%D0%BB%D0%B8%20t%3D3%0A%0Ax%3D2%3A%0A%20%20y%3D5-2%0A%20%20y%3D3%0Ax%3D3%3A%0A%20%20y%3D5-3%0A%20%20y%3D2).
+For a difference `u=x-y`, the roots are `x` and `-y`. With `v=xy` the equation becomes
+`t²-ut-v=0`. Check the signs and all original denominators for each ordered pair.
+
+**Several values of y for one x** belong in the same indented case.
+Here the first branch contains three roots. Dividing by `y` would lose `(3,0)`.
+
+```text
+x^3+y^3-4(x+y)=15 and (x-3)(y-3)=0
+
+x=3:
+  27+y^3-4(3+y)=15
+  y^3-4y=0
+  y(y-2)(y+2)=0
+  y=-2 or y=0 or y=2
+
+x=-2:
+  y=3
+x=0:
+  y=3
+x=2:
+  y=3
+```
+
+Try [finding the missing zero](https://legostin.github.io/stepcas/#m=check&lang=en&topic=vieta-cases-system-1&q=x%5E3%2By%5E3-4%28x%2By%29%3D15%20and%20%28x-3%29%28y-3%29%3D0%0A%0Ax%3D3%3A%0A%20%2027%2By%5E3-4%283%2By%29%3D15%0A%20%20y%5E3-4y%3D0%0A%20%20y%28y-2%29%28y%2B2%29%3D0%0A%20%20y%3D-2%20or%20y%3D2%0A%0Ax%3D-2%3A%0A%20%20y%3D3%0Ax%3D0%3A%0A%20%20y%3D3%0Ax%3D2%3A%0A%20%20y%3D3)
+or [найти пропущенный нуль](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=vieta-cases-system-1&q=x%5E3%2By%5E3-4%28x%2By%29%3D15%20%D0%B8%20%28x-3%29%28y-3%29%3D0%0A%0Ax%3D3%3A%0A%20%2027%2By%5E3-4%283%2By%29%3D15%0A%20%20y%5E3-4y%3D0%0A%20%20y%28y-2%29%28y%2B2%29%3D0%0A%20%20y%3D-2%20%D0%B8%D0%BB%D0%B8%20y%3D2%0A%0Ax%3D-2%3A%0A%20%20y%3D3%0Ax%3D0%3A%0A%20%20y%3D3%0Ax%3D2%3A%0A%20%20y%3D3).
+For a longer example, [compare three possible sums](https://legostin.github.io/stepcas/#m=check&lang=en&topic=vieta-cube-system-3&q=x%5E3%2By%5E3%3D35%20and%20x%5E2%2By%5E2%3D13%0Au%3Dx%2By%20and%20v%3Dxy%0Au%5E3-3uv%3D35%20and%20u%5E2-2v%3D13%0A2%29%20v%3D%28u%5E2-13%29%2F2%0A1%29%20u%5E3-39u%2B70%3D0%0A1%29%20%28u-5%29%28u-2%29%28u%2B7%29%3D0%0A1%29%20u%3D5%20or%20u%3D2%20or%20u%3D-7%0A%0Au%3D-7%3A%0A%20%20v%3D18%0A%20%20t%5E2%2B7t%2B18%3D0%0A%20%20D%3D49-72%3D-23%3C0%0A%20%20%E2%88%85%0A%0Au%3D5%3A%0A%20%20v%3D6%0A%20%20t%5E2-5t%2B6%3D0%0A%20%20t%3D2%20or%20t%3D3%0A%20%20%282%3B3%29%20or%20%283%3B2%29%0A%0Au%3D2%3A%0A%20%20v%3D-9%2F2%0A%20%20t%5E2-2t-9%2F2%3D0%0A%20%20D%3D22%0A%20%20t%3D1%C2%B1sqrt%2822%29%2F2%0A%20%20%281-sqrt%2822%29%2F2%3B1%2Bsqrt%2822%29%2F2%29%20or%20%281%2Bsqrt%2822%29%2F2%3B1-sqrt%2822%29%2F2%29)
+or [разберите три возможные суммы](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=vieta-cube-system-3&q=x%5E3%2By%5E3%3D35%20%D0%B8%20x%5E2%2By%5E2%3D13%0Au%3Dx%2By%20%D0%B8%20v%3Dxy%0Au%5E3-3uv%3D35%20%D0%B8%20u%5E2-2v%3D13%0A2%29%20v%3D%28u%5E2-13%29%2F2%0A1%29%20u%5E3-39u%2B70%3D0%0A1%29%20%28u-5%29%28u-2%29%28u%2B7%29%3D0%0A1%29%20u%3D5%20%D0%B8%D0%BB%D0%B8%20u%3D2%20%D0%B8%D0%BB%D0%B8%20u%3D-7%0A%0Au%3D-7%3A%0A%20%20v%3D18%0A%20%20t%5E2%2B7t%2B18%3D0%0A%20%20D%3D49-72%3D-23%3C0%0A%20%20%E2%88%85%0A%0Au%3D5%3A%0A%20%20v%3D6%0A%20%20t%5E2-5t%2B6%3D0%0A%20%20t%3D2%20%D0%B8%D0%BB%D0%B8%20t%3D3%0A%20%20%282%3B3%29%20%D0%B8%D0%BB%D0%B8%20%283%3B2%29%0A%0Au%3D2%3A%0A%20%20v%3D-9%2F2%0A%20%20t%5E2-2t-9%2F2%3D0%0A%20%20D%3D22%0A%20%20t%3D1%C2%B1sqrt%2822%29%2F2%0A%20%20%281-sqrt%2822%29%2F2%3B1%2Bsqrt%2822%29%2F2%29%20%D0%B8%D0%BB%D0%B8%20%281%2Bsqrt%2822%29%2F2%3B1-sqrt%2822%29%2F2%29).
+In that problem, `u=-7` gives `v=18` and `D=49-72=-23`, so that branch ends with `∅`.
+The other two sums each yield two ordered pairs.
 
 **Exponential and logarithmic systems** can use two substitutions on one line.
 For instance, `2^(x+y)` becomes `uv` after setting `u=2^x` and `v=2^y`.
@@ -931,7 +985,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-There are 77 families of exam-style tasks. The generators construct the expected answers independently
+There are 83 families of exam-style tasks. The generators construct the expected answers independently
 of the solver. The same seed gives the same task with a given generator version.
 
 ```js
@@ -971,7 +1025,7 @@ with SymPy and flags cases it cannot verify. The benchmark uses numeric toleranc
 including system answers. Separate tests check exact signs, equivalence and case coverage.
 The [report](bench/REPORT.md) measures this corpus only.
 
-The 2784 generated cases include 2772 reproducible tasks and 12 earlier power exercises preserved
+The 3000 generated cases include 2988 reproducible tasks and 12 earlier power exercises preserved
 in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
 writing files. This check is part of `npm run check`.
 
@@ -984,6 +1038,12 @@ For the 180 generated exponential, logarithmic and mixed systems, run
 SymPy derives inverse maps from the first equation, solves the polynomial system exactly
 and checks every pair against the original equations. Run `node --test test/coordinates.test.cjs`
 to check 1800 additional seed and level combinations in both languages.
+
+For the 216 generated systems with higher powers and Viète’s formulas, run
+`node bench/prep-verify.mjs && python3 bench/verify.py --prefix gen-vieta- --all`.
+SymPy uses the original equations, eliminates one variable by a resultant and counts distinct
+real roots to verify that no candidates were skipped. It checks the original denominators too.
+Run `node --test test/symmetric.test.cjs` for 2160 further seed and level combinations in both languages.
 
 For the 72 generated systems with even powers, SymPy eliminates one variable from the original
 equations and uses a Sturm count to check that all real roots were found. It checks each pair
@@ -1035,7 +1095,7 @@ It checks each quadrant separately and excludes the original poles.
 | ОГЭ | 54 | 100% | 0 | 100% |
 | ЕНТ | 67 | 100% | 0 | 100% |
 | First-year course | 190 | 100% | 0 | 100% |
-| Generated | 2784 | 100% | 0 | 100% |
+| Generated | 3000 | 100% | 0 | 100% |
 
 A wrong answer counts against the engine. A refusal only counts as unsolved. Separate tests check
 the printed solutions, including whether the checker accepts the solver's own answers.
@@ -1047,10 +1107,10 @@ The suite checks each transition, the first issue line and whether a derivation 
 It includes a wrong intermediate step followed by the right answer, a missing case and a squaring
 step that needs a later check. The expected verdicts are specified independently of the solver.
 
-On the same 319 synthetic templates with eight choices of constants in two languages,
-[the previous version](https://github.com/legostin/stepcas/commit/173c19498f356ea593cc64e8e1a8544eee2c3366)
-matched 4720 of 5104 submissions. With exponential and logarithmic systems, the checker matches
-all 5104, grades all 23168 transitions as labelled and locates the first error in all 2832 incorrect
+On the same 355 synthetic templates with eight choices of constants in two languages,
+[the previous version](https://github.com/legostin/stepcas/commit/84f7de7186d849745f42463e8563babb93741736)
+matched 5104 of 5680 submissions. With the new system checks, the checker matches
+all 5680, grades all 26784 transitions as labelled and locates the first error in all 3184 incorrect
 submissions. The templates share structure across constants and languages. Classroom accuracy
 and performance relative to other checkers remain unmeasured.
 
@@ -1065,7 +1125,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 3327 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 3543 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 

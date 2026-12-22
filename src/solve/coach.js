@@ -39,7 +39,7 @@ function explicit(row) {
 }
 
 export function completed(row, vars) {
-    if (row.condition || row.definition || row.using || row.branches?.some((b) => b.using)) return false;
+    if (row.auxiliary || row.condition || row.definition || row.using || row.branches?.some((b) => b.using)) return false;
     if (row.system) {
         if (row.system.parametric) return true;
         if (row.system.empty) return !row.branches;
@@ -219,8 +219,9 @@ function trigHint(row) {
 
 export function nextHint(row, pending) {
     if (pending) return msg(row.system ? 'solve.student.hint.verifyPairs' : 'solve.student.hint.verify');
+    if (row.auxiliary) return msg('solve.systems.vietaHint', { name: row.auxiliary.name });
     if (row.limited && isolated(row.node)) return msg('solve.student.intersectDomain');
-    if (row.domainClaim) return suggest(row.main);
+    if (row.domainClaim && !row.system) return suggest(row.main);
     if (row.definition?.lhs.name === 'R') return msg('solve.trigIneq.phaseHint');
     if (row.definition?.lhs.type === 'fn') return msg('solve.trigIneq.coordinate');
     if (row.definition) return msg('solve.student.hint.rewrite', { name: texB(row.definition.lhs) });
@@ -240,6 +241,8 @@ export function nextHint(row, pending) {
         if (row.system.empty) return msg('solve.student.hint.contradiction');
         if (row.join === 'or') return msg('solve.student.hint.pairs');
         if (row.system.rows && row.system.rows.length < row.system.variableCount) return msg('solve.student.hint.parameters');
+        if (row.system.symmetric)
+            return msg('solve.systems.symmetricHint', { definitions: (l) => row.system.symmetric.map((n) => tex(n, l)).join(',\\quad ') });
         if (row.system.inversions) return msg('solve.systems.invertHint', { index: row.system.inversions.changes[0].index });
         if (row.system.coordinates)
             return msg('solve.systems.coordinatesHint', {
@@ -260,7 +263,9 @@ export function nextHint(row, pending) {
         }
         if (row.system.powers) {
             const axes = row.system.powers.filter((a) => a.degree > 1);
-            return msg('solve.systems.powerHint', { definitions: (l) => axes.map((a) => tex(rel('=', sym(a.name), a.expression), l)).join(',\\quad ') });
+            return msg(axes.some((a) => a.degree % 2) ? 'solve.systems.oddHint' : 'solve.systems.powerHint', {
+                definitions: (l) => axes.map((a) => tex(rel('=', sym(a.name), a.expression), l)).join(',\\quad '),
+            });
         }
         const i = row.branches.findIndex((b) => !isGuard(b.node) && b.node.type !== 'list' && !isolated(b.node) && freeVars(b.node).length === 1);
         if (i >= 0) return msg('solve.student.hint.part', { part: i + 1, move: suggest(row.branches[i].node) });

@@ -134,18 +134,46 @@ function solveBranch(y, branch, title) {
     });
 }
 
-function solveAxis({ x, values, polynomial, local }) {
+function highSteps({ factors, empty }, polynomial, x) {
+    const signs = (row) => row.map((s) => (s < 0 ? '-' : '+')).join('\\,');
+    const product = mul(factors.map(({ poly, mult }) => (mult > 1 ? pow(poly.toNode(x), mult) : poly.toNode(x))));
+    return [
+        step({
+            rule: 'system-factor-projection',
+            title: msg('solve.systems.factorProjection'),
+            tex: eachLanguage((l) => aligned([tex(rel('=', polynomial.toNode(x), num(0)), l), tex(rel('=', product, num(0)), l)])),
+        }),
+        ...empty.map(({ factor, count, left, right }) =>
+            step({
+                rule: 'system-sturm',
+                title: msg('solve.systems.noRealFactor'),
+                text: msg('solve.systems.sturmCount', { count }),
+                data: { left, right, count },
+                tex: eachLanguage((l) =>
+                    aligned([
+                        '-\\infty\\colon\\quad (' + signs(left) + '),\\quad V(-\\infty)=' + count,
+                        '+\\infty\\colon\\quad (' + signs(right) + '),\\quad V(+\\infty)=' + count,
+                        'V(-\\infty)-V(+\\infty)=' + count + '-' + count + '=0',
+                        tex(factor.toNode(x), l) + '\\ne 0\\quad ( ' + x + '\\in\\mathbb{R} )',
+                    ]),
+                ),
+            }),
+        ),
+    ];
+}
+
+function solveAxis({ x, values, polynomial, local, high }) {
     if (local) return solveBranch(x, local, msg('solve.systems.solve_for', { vk: x }));
     // Only use the equation solver for a worked derivation. The certificate determines the roots.
     const roots = values.map((node) => ({ node, approx: approxOf(node) })).sort((a, b) => a.approx - b.approx);
-    const worked = polynomial && solveEquation(rel('=', polynomial.toNode(x), num(0)), x);
+    const worked = !high && polynomial && solveEquation(rel('=', polynomial.toNode(x), num(0)), x);
     const exact =
         worked &&
         (worked.kind === 'none' ? !roots.length : worked.kind === 'roots' && worked.roots.length === roots.length && worked.roots.every((r) => !r.approxOnly));
     return step({
         title: msg('solve.systems.solve_for', { vk: x }),
         tex: eachLanguage((l) => rootsTex(roots, x, l)),
-        sub: exact ? worked.steps.slice(0, -1) : [],
+        sub: high ? highSteps(high, polynomial, x) : exact ? worked.steps.slice(0, -1) : [],
     });
 }
 
@@ -212,13 +240,15 @@ function radicalSteps(steps, plans, coupled) {
 }
 
 function powerSteps({ axes, changes, equations, reduced, cases }) {
+    const odd = axes.some((a) => a.degree > 1 && a.degree % 2 === 1);
+    const even = axes.some((a) => a.degree % 2 === 0);
     const definitions = axes.filter((a) => a.degree > 1).map((a) => rel('=', sym(a.name), a.expression));
     const steps = [
         step({
-            title: msg('solve.systems.evenPowers'),
+            title: msg(odd ? 'solve.systems.replacePowers' : 'solve.systems.evenPowers'),
             rule: 'system-powers',
-            text: msg('solve.systems.evenRange'),
-            tex: eachLanguage((l) => aligned(definitions.map((d) => tex(d, l) + '\\ge 0'))),
+            text: msg(odd ? 'solve.systems.oddRange' : 'solve.systems.evenRange'),
+            tex: eachLanguage((l) => aligned(definitions.map((d) => tex(d, l) + (axes.find((a) => a.name === d.lhs.name).degree % 2 === 0 ? '\\ge 0' : '')))),
             data: { definitions },
         }),
     ];
@@ -252,9 +282,11 @@ function powerSteps({ axes, changes, equations, reduced, cases }) {
         const description =
             invalid >= 0
                 ? 'solve.systems.powerNegative'
-                : axes.some((a, i) => a.degree > 1 && options[i].length === 1)
-                  ? 'solve.systems.powerZero'
-                  : 'solve.systems.powerBoth';
+                : !even
+                  ? 'solve.systems.oddSingle'
+                  : axes.some((a, i) => a.degree % 2 === 0 && options[i].length === 1)
+                    ? 'solve.systems.powerZero'
+                    : 'solve.systems.powerBoth';
         steps.push(
             step({
                 title: msg('solve.systems.restorePowerPair', { pair: (l) => coordinates(values, l) }),
@@ -270,6 +302,76 @@ function powerSteps({ axes, changes, equations, reduced, cases }) {
                     return aligned(lines);
                 }),
                 data: { values, options, kept },
+            }),
+        );
+    }
+    return steps;
+}
+
+function symmetricSteps({ definitions, variables, sign, u, v, t, identities, equations, reduced, oriented, cases }) {
+    const [x, y] = variables.map((n) => sym(n));
+    const second = sign === 1 ? y : neg(y);
+    const quadratic = rel('=', add(square(t), neg(mul(u, t)), sign === 1 ? v : neg(v)), num(0));
+    const steps = [
+        step({
+            rule: 'system-symmetric',
+            title: msg(sign === 1 ? 'solve.systems.sumProduct' : 'solve.systems.differenceProduct'),
+            tex: eachLanguage((l) => aligned(definitions.map((n) => tex(n, l)))),
+            text: msg('solve.systems.vietaFormula', { a: texB(x), b: texB(second), quadratic: texB(quadratic) }),
+            data: { definitions, quadratic },
+        }),
+    ];
+    if (oriented)
+        steps.push(
+            step({
+                rule: 'system-orientation',
+                title: msg('solve.systems.orientation', { index: oriented.index + 1 }),
+                text: msg('solve.systems.checkOrder'),
+                tex: eachLanguage((l) => aligned([tex(oriented.original, l), tex(oriented.product, l)])),
+            }),
+        );
+    if (identities.length)
+        steps.push(
+            step({
+                rule: 'system-power-sums',
+                title: msg('solve.systems.powerSums'),
+                tex: eachLanguage((l) => aligned(identities.map((n) => tex(n, l)))),
+                text: msg('solve.systems.newtonSum', { a: texB(x), b: texB(second), sum: texB(u), product: texB(sign === 1 ? v : neg(v)) }),
+                data: { identities },
+            }),
+        );
+    steps.push(
+        step({
+            rule: 'system-symmetric-reduction',
+            title: msg('solve.systems.solveReduced'),
+            tex: eachLanguage((l) => aligned(equations.map((n) => tex(n, l)))),
+            data: { equations },
+            sub: eliminationSteps(reduced),
+        }),
+    );
+    for (const c of cases) {
+        const { values, sum, product, discriminant, direction, polynomial, roots, kept } = c;
+        const point = (l) => [u, v].map((n) => tex(rel('=', n, values[n.name]), l)).join(notation(l).listWideTex);
+        const verdict = direction < 0 ? 'solve.systems.vietaNegative' : direction === 0 ? 'solve.systems.vietaZero' : 'solve.systems.vietaBoth';
+        steps.push(
+            step({
+                rule: direction < 0 ? 'system-vieta-excluded' : 'system-vieta',
+                title: msg('solve.systems.inverseCoordinates', { point }),
+                text: msg(verdict, { a: texB(x), b: texB(second) }),
+                tex: eachLanguage((l) => {
+                    const d = tex(add(square(sum), neg(mul(num(4), product))), l);
+                    const lines = [tex(polynomial, l), 'D = ' + d + ' = ' + tex(discriminant, l) + (direction < 0 ? ' < 0' : '')];
+                    if (direction === 0) lines.push(tex(t, l) + ' = \\frac{' + tex(sum, l) + '}{2} = ' + tex(roots[0], l));
+                    if (direction > 0) {
+                        for (const [i, root] of roots.entries()) {
+                            const numerator = tex(sum, l) + (i === 0 ? ' - ' : ' + ') + '\\sqrt{' + tex(discriminant, l) + '}';
+                            lines.push(tex(t, l) + '_{' + (i + 1) + '} = \\frac{' + numerator + '}{2} = ' + tex(root, l));
+                        }
+                    }
+                    for (const p of kept) lines.push(variables.map((n) => tex(rel('=', sym(n), p[n]), l)).join(notation(l).listWideTex));
+                    return aligned(lines);
+                }),
+                data: c,
             }),
         );
     }
@@ -342,6 +444,7 @@ function coordinateSteps({ active, equations, reduced, restored, rewrites }) {
 
 export function eliminationSteps({
     coordinates,
+    symmetric,
     inversions,
     tuple,
     equations: nodes,
@@ -396,6 +499,7 @@ export function eliminationSteps({
             }),
         );
     }
+    if (symmetric) steps.push(...symmetricSteps(symmetric));
     if (powers) steps.push(...powerSteps(powers));
     for (const axis of axes) {
         if (axis.linear || axis.quadratic) steps.push(eliminate(axis, nodes));

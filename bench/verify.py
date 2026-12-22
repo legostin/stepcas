@@ -828,7 +828,10 @@ def exact_coordinate_system(eqs, vs, ans):
 def exact_power_system(eqs, vs, ans):
     """Project the original system without introducing powers as variables."""
     x, y = vs
-    first, second = [eq.lhs - eq.rhs for eq in eqs]
+    # Keep the input poles independently of projection and never cancel
+    # a denominator that can remove one permutation of the same roots.
+    parts = [(eq.lhs - eq.rhs).as_numer_denom() for eq in eqs]
+    first, second = [num for num, den in parts]
 
     def rational_roots(poly):
         if poly.is_zero:
@@ -845,7 +848,9 @@ def exact_power_system(eqs, vs, ans):
     for a in rational_roots(projection):
         curves = [sp.Poly(e.subs(x, a), y, domain=sp.QQ) for e in (first, second)]
         for b in rational_roots(sp.gcd(*curves)):
-            if any(e.subs({x: a, y: b}) != 0 for e in (first, second)):
+            if any(den.subs({x: a, y: b}) == 0 for num, den in parts):
+                continue
+            if any((eq.lhs - eq.rhs).subs({x: a, y: b}) != 0 for eq in eqs):
                 return 'unverified', 'failed exact substitution'
             actual.add((a, b))
     expected = [tuple(map(ev, p)) for p in ans['solutions']]
@@ -999,7 +1004,7 @@ def check(t):
         eqs = [ev(s) for s in t['task']]
         if t['id'].startswith('gen-coord-'):
             return exact_coordinate_system(eqs, vs, ans)
-        if t['id'].startswith(('gen-power-system-', 'gen-shifted-power-system-')):
+        if t['id'].startswith(('gen-power-system-', 'gen-shifted-power-system-', 'gen-vieta-')):
             return exact_power_system(eqs, vs, ans)
         sols = system_solutions(eqs, vs)
         sols = [s for s in sols if all(sp.im(N(s.get(q, 0))) == 0 for q in vs)]

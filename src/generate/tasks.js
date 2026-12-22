@@ -305,6 +305,91 @@ function absoluteTrigTask(g, level, inequality) {
     return { op: 'ineq', task, prompt: msg('generate.tasks.solve_inequality'), answer: { period, base } };
 }
 
+// Build from the two actual roots. For odd powers, the sum and
+// product determine their powers uniquely up to order. With a
+// difference the other pair is (-b,-a).
+function vietaSystem(g, level, kind) {
+    const [i, j, k] = g.distinct(3, 1, 9);
+    const a = i * g.pick([-1, 1]),
+        b = j * g.pick([-1, 1]);
+    const p = a * b,
+        s = a + b;
+    const both = [
+            [a, b],
+            [b, a],
+        ],
+        reflected = [
+            [a, b],
+            [-b, -a],
+        ];
+    const sum = 'x^3 + y^3 = ' + (a ** 3 + b ** 3);
+    const difference = 'x^3 - y^3 = ' + (a ** 3 - b ** 3);
+    const product = 'xy = ' + p;
+    const mixed = 'x^2 y + x y^2 = ' + p * s;
+    if (kind === 'independent') {
+        const [m, n] = [
+            [3, 3],
+            [5, 4],
+            [7, 5],
+        ][level - 1];
+        const A = a ** m,
+            B = b ** n;
+        const u = 'x^' + m,
+            v = 'y^' + n;
+        const system =
+            level === 3
+                ? u + ' + 2' + v + ' = ' + (A + 2 * B) + '; 3' + u + ' - ' + v + ' = ' + (3 * A - B)
+                : u + ' + ' + v + ' = ' + (A + B) + '; ' + u + ' - ' + v + ' = ' + (A - B);
+        return pairTask(
+            system,
+            level === 2
+                ? [
+                      [a, b],
+                      [a, -b],
+                  ]
+                : [[a, b]],
+        );
+    }
+    if (kind === 'cube') {
+        if (level === 2) return pairTask(difference + '; ' + product, reflected);
+        return pairTask(sum + '; ' + (level === 1 ? product : mixed), both);
+    }
+    if (kind === 'odd') {
+        if (level === 1) return pairTask(sum + '; x^3 y^3 = ' + p ** 3, both);
+        if (level === 2) return pairTask('x^5 + y^5 = ' + (a ** 5 + b ** 5) + '; ' + product, both);
+        return pairTask('x^7 - y^7 = ' + (a ** 7 - b ** 7) + '; ' + product, reflected);
+    }
+    if (kind === 'sign') {
+        if (level === 1) return pairTask('(x + y)^3 = ' + s ** 3 + '; ' + product, both);
+        const squares = a * a + b * b;
+        const first = level === 2 ? 'x^2 + y^2 = ' + squares : '(x + y)^4 = ' + s ** 4;
+        return pairTask(first + '; x^3 y + x y^3 = ' + p * squares, [...both, [-a, -b], [-b, -a]]);
+    }
+    if (kind === 'domain') {
+        const residual = level === 2 ? lin(p * s, 'x^2 y + x y^2') : lin(p, 'xy');
+        const denominator = level === 1 ? lin(a) : level === 2 ? lin(b, 'y') : lin(s, 'x + y');
+        const task = (level === 3 ? difference : sum) + '; (' + residual + ')/(' + denominator + ') = 0';
+        return pairTask(task, [level === 3 ? [-b, -a] : [b, a]]);
+    }
+    // Either x=a or y=a. On each line the other coordinate solves a
+    // polynomial with three or four distinct roots, none equal to a.
+    const fixed = level === 2 ? j + k + i : i;
+    const roots = level === 1 ? [-j, 0, j] : level === 2 ? [j, k, -j - k] : [-j, j, -k, k];
+    const line = '(' + lin(fixed) + ')(' + lin(fixed, 'y') + ') = 0';
+    const c = level === 1 ? j * j : level === 2 ? j * j + j * k + k * k : j * j + k * k;
+    const first =
+        level === 3
+            ? 'x^4 + y^4 - ' + c + '(x^2 + y^2) = ' + (fixed ** 4 - c * fixed ** 2 - (j * k) ** 2)
+            : 'x^3 + y^3 - ' + c + '(x + y) = ' + (fixed ** 3 - c * fixed + (level === 1 ? 0 : -j * k * (j + k)));
+    return pairTask(
+        first + '; ' + line,
+        roots.flatMap((r) => [
+            [fixed, r],
+            [r, fixed],
+        ]),
+    );
+}
+
 // Construct a pair in the new variables. A symmetric condition also
 // admits the swapped pair, except when its exponential value is negative.
 function coordinateSystem(g, level, kind) {
@@ -1722,6 +1807,12 @@ const GEN = {
     'coord-log-system': (g, level) => coordinateSystem(g, level, 'log'),
     'coord-log-square-system': (g, level) => coordinateSystem(g, level, 'log-square'),
     'coord-mixed-system': (g, level) => coordinateSystem(g, level, 'mixed'),
+    'vieta-cube-system': (g, level) => vietaSystem(g, level, 'cube'),
+    'vieta-odd-system': (g, level) => vietaSystem(g, level, 'odd'),
+    'vieta-sign-system': (g, level) => vietaSystem(g, level, 'sign'),
+    'vieta-domain-system': (g, level) => vietaSystem(g, level, 'domain'),
+    'vieta-cases-system': (g, level) => vietaSystem(g, level, 'cases'),
+    'vieta-independent-system': (g, level) => vietaSystem(g, level, 'independent'),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

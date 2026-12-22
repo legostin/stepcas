@@ -805,6 +805,14 @@ For higher powers, `(x-1)^4+(y+2)^4=17; (x-1)^2*(y+2)^2=4` reduces to
 records the definitions in `data.definitions`. The reduced solution appears under
 `system-power-reduction` in `sub`. Each `system-power-back` shows the candidate coordinates
 for one reduced pair. The original restrictions apply to the recovered pairs.
+For sums of powers such as `x^3+y^3=35; xy=6`, `system-symmetric` introduces `u=x+y` and
+`v=xy`. The signed variant uses `u=x-y`. The steps include `system-power-sums` and a
+`system-symmetric-reduction` with the reduced solution in `sub`. For each candidate,
+`system-vieta` or `system-vieta-excluded` gives `data.polynomial`, `data.discriminant`,
+`data.direction` (−1, 0 or 1), `data.roots` and the ordered pairs in `data.kept` before
+the original domain filters. A `system-orientation` step signals that the second order may
+violate the original equations. For example, `(x+y)^3=125; x^2+y=7` gives only
+`(-1,6)` and `(2,3)`.
 For exponential or logarithmic coordinates, `2^x+2^y=10; 2^(x+y)=16` reduces to
 `u+v=10; uv=16` with `u>0` and `v>0`. Logarithmic coordinates use a positive affine
 argument and have unrestricted real values. An axis can also stay unchanged.
@@ -1080,6 +1088,18 @@ The resulting `v` is the parameter being solved for. The first step's
   a line, as in `u=2^x>0 and v=2^y>0` or `u=log_2(x); v=log_2(y)`.
   Later definitions can refer to earlier ones. A definition inside an indented
   block is local to that block. A declaration ending in a colon scopes the name to its indented body.
+- In a system with rational expressions, `Domain: x!=2` or `ОДЗ: x≠2` can record a denominator
+  restriction. A correct declaration constrains intermediate systems after clearing denominators.
+  The checker still reports an explicit answer containing a forbidden pair. It compares independent
+  one-variable domains by intersection and excluded affine lines such as `x+y!=5` up to scaling.
+- Given one pair of roots in both orders or one double root, an auxiliary quadratic in a fresh letter
+  can be followed by `D=25-24=1>0`, `t=2 or t=3` or separate assignments to `t_1` and `t_2`.
+  For the signed form the roots are `x` and `-y`. Each equality is checked, including intermediate
+  arithmetic. A new quadratic resets the discriminant. The calculation does not complete the system
+  until the original coordinates are given, e.g. `(t_1;t_2) or (t_2;t_1)`.
+  Errors include `vieta-coefficients`, `vieta-discriminant`, `vieta-index`, `vieta-root` and `vieta-missing`.
+  An indented branch for a unique negative-discriminant candidate of the original symmetric reduction
+  may end with `∅`. The checker verifies the values and signs in the branch even though it contributes no pairs.
 - For logarithmic systems with independent argument conditions and no extra restrictions,
   `Domain: x>1 and y>-2` (Russian `ОДЗ: x>1 и y>-2`) checks the full domain of the
   original equations. Each condition must describe a single axis. A missing condition,
@@ -1140,10 +1160,18 @@ The resulting `v` is the parameter being solved for. The first step's
   both equations. An unsupported elimination or infinite nonlinear family gives `unsupported`.
 - When direct elimination fails, the solver tries substitutions of the form `u=(x-h)^d` and
   `v=(y-k)^e` on one or both axes. The centers are rational and the powers can be 2, 4 or 8.
+  An unshifted axis also permits powers 3, 5 and 7 when all its exponents are multiples of the power
+  and the reduced values have exact rational roots.
   The search accepts at most 256 syntax nodes, total degree 16 and 64 monomials per polynomial,
   with at most 16 pairs in the reduced system. These are search limits. The reduced equations
   must still admit an exact solution. Negative values of even powers are discarded, zero gives
   one coordinate and a positive value gives two. Every combination is checked in both equations.
+- The sum and product reduction considers at most 256 nodes and 64 monomials per equation,
+  total degree at most 12, exponent difference at most 8 and at most 16 reduced pairs.
+  A single asymmetric equation of degree at most 4 may be multiplied by its reflection.
+  A higher-degree projection after linear substitution can use rational factorization through
+  degree 8. Every remaining factor needs an exact solution or proof of no real zeros.
+  Failure to certify all cases gives `unsupported`.
 - For `x^4+y^4=17 and xy=2`, the edit `2) x^2*y^2=4` introduces four pairs with `xy=-2`.
   Raising both sides of one polynomial equation to power 2, 4 or 8 with the companion unchanged
   gives a conditional `squared` when the only new pairs violate the original sign condition.
@@ -1430,6 +1458,10 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
   square root at level 2, and two square roots at level 3.
 - `generateTask('combined-root-system', {level, seed})` asks students to isolate a square root, eliminate
   a repeated root or find both possible orders of two coordinates from a sum of square roots.
+- `vieta-cube-system`, `vieta-odd-system` and `vieta-sign-system` practise power sums,
+  products and discriminants. `vieta-domain-system` adds denominator conditions.
+  `vieta-cases-system` gives six or eight pairs with three or four values at one coordinate.
+  `vieta-independent-system` uses odd powers, sometimes with an even power on the other axis.
 - `coord-exp-system` and `coord-scale-system` cover sums of exponentials, shifted exponents,
   common bases and positivity. `coord-log-system` and `coord-log-square-system` cover
   shifted arguments, negative logarithms, squares and changes of base. `coord-mixed-system`
@@ -1485,7 +1517,7 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `base-log`, `base-compare`, `base-inverse`, `base-power`, `base-exponent`
   and `base-surd` provide three levels each of logarithmic or exponential
   inequalities. `base-equation` covers equality of powers and logarithmic substitutions.
-- `TASK_KINDS` includes 77 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `TASK_KINDS` includes 83 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, exponential and logarithmic systems, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.

@@ -37,12 +37,21 @@ function simultaneous(nodes, variables) {
                 empty: !result.pairs.length,
                 nonlinear: true,
                 powers: result.powers?.axes,
+                symmetric: result.symmetric?.definitions,
+                vietaCases:
+                    result.symmetric && nodes.length === 2 && !result.guards.length && !result.symmetric.oriented
+                        ? { definitions: result.symmetric.definitions, cases: result.symmetric.cases }
+                        : undefined,
                 coordinates: result.coordinates?.active,
                 inversions: result.inversions,
-                // The original domain is rectangular only when the new rows
-                // have no extra denominators, radicals or side conditions.
+                // Only actual input conditions can be declared as a domain.
+                // In particular the sign needed for squaring isn't one.
                 coordinateDomain:
-                    nodes.length === 2 && result.coordinates && result.guards.length && result.coordinates.reduced.guards.every((g) => g.op === '>')
+                    nodes.length === 2 &&
+                    result.guards.length &&
+                    (result.coordinates
+                        ? result.coordinates.reduced.guards.every((g) => g.op === '>')
+                        : result.squared?.length === 0 && result.guards.every((g) => g.op === '!='))
                         ? result.guards
                         : undefined,
             }
