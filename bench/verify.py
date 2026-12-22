@@ -777,6 +777,54 @@ def ode_check(raw, f):
     return 'ok', None
 
 
+def exact_coordinate_system(eqs, vs, ans):
+    """Recover each bijection from the first row. Reduce over QQ, enumerate
+    all roots in SymPy, then check the original equations and the answer key."""
+    images = {}
+    bases = {}
+    coords = []
+    for v in vs:
+        term, = [t for t in sp.Add.make_args(eqs[0].lhs) if t.has(v)]
+        if term.is_Pow and term.exp == v and term.base > 1:
+            z = sp.Dummy(positive=True)
+            bases[v] = term.base
+            images[v] = log(z, term.base)
+        else:
+            atom, = [a for a in term.atoms(log) if a.has(v)]
+            arg = atom.args[0]
+            assert diff(arg, v) == 1
+            base = simplify(exp(atom / term))
+            assert base > 1
+            z = sp.Dummy(real=True)
+            images[v] = base**z - arg.subs(v, 0)
+        coords.append(z)
+
+    rows = []
+    for eq in eqs:
+        row = eq.lhs - eq.rhs
+        if eq.lhs == sum(vs):
+            base, = set(bases.values())
+            row = exp(log(base) * row)
+            row = sp.expand_power_exp(row.subs(images).expand()) - 1
+        else:
+            row = row.subs(images)
+        row = row.replace(lambda f: f.is_Pow and f.base.is_Integer and bool(f.free_symbols),
+                          lambda f: exp(sp.expand_log(log(f.base)) * f.exp))
+        row = simplify(sp.expand_log(row.expand()))
+        rows.append(sp.Poly(row, *coords, domain=sp.QQ).as_expr())
+    actual = set()
+    for point in sp.solve_poly_system(rows, *coords, strict=True) or []:
+        if any(p.is_real is False or (z.is_positive and p.is_positive is False)
+               for z, p in zip(coords, point)):
+            continue
+        assert all(p.is_real and (not z.is_positive or p.is_positive) for z, p in zip(coords, point))
+        result = tuple(simplify(images[v].subs(dict(zip(coords, point)))) for v in vs)
+        assert all(simplify((eq.lhs - eq.rhs).subs(dict(zip(vs, result)))) == 0 for eq in eqs)
+        actual.add(result)
+    expected = {tuple(ev(c) for c in point) for point in ans['solutions']}
+    return ('ok', None) if actual == expected and len(expected) == len(ans['solutions']) else ('MISMATCH', str(actual))
+
+
 def exact_power_system(eqs, vs, ans):
     """Project the original system without introducing powers as variables."""
     x, y = vs
@@ -949,6 +997,8 @@ def check(t):
         for q, s in zip(t['vars'], vs):
             NS[q] = s
         eqs = [ev(s) for s in t['task']]
+        if t['id'].startswith('gen-coord-'):
+            return exact_coordinate_system(eqs, vs, ans)
         if t['id'].startswith(('gen-power-system-', 'gen-shifted-power-system-')):
             return exact_power_system(eqs, vs, ans)
         sols = system_solutions(eqs, vs)

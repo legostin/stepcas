@@ -1,14 +1,15 @@
 // solve/blocks — preserve physical line numbers while checking indented cases and numbered sections.
 
-import { eachLanguage, msg, wordsPattern } from '../i18n/index.js';
+import { eachLanguage, inLanguage, msg, wordsPattern } from '../i18n/index.js';
 import { definitionOf } from './bindings.js';
 import { mergeCases, workLine } from './branches.js';
 import { equalAtPair } from './pairs.js';
 import { showPairs } from './systemcheck.js';
-import { intervalTex } from './intervals.js';
+import { intervalTex, IntervalSet } from './intervals.js';
 import { orderInput, varyingPower } from './logorder.js';
 import { variableSquareRoot } from './radicalorder.js';
-import { comparable } from './student.js';
+import { freeVars } from '../core/ast.js';
+import { comparable, studentLine } from './student.js';
 
 const invalid = (code) => ({ kind: 'invalid', code, feedback: msg(`solve.student.${code}`) });
 const unknown = () => ({ kind: 'unsupported', code: 'unknown', feedback: msg('solve.student.unknown') });
@@ -64,10 +65,36 @@ function isCase(item) {
 // A domain declaration retains the current inequality. Later lines
 // may use that restriction, but an explicit answer must include it.
 const domainPrefix = new RegExp('^\\s*(?:' + wordsPattern('domain') + ')\\s*[:：]\\s*', 'i');
+// A domain declaration describes all admissible inputs, even those that
+// do not solve the system. Checking just the surviving pairs is insufficient.
+function coordinateDomainLine(source, guards, previous, ctx) {
+    const pieces = source.split(new RegExp('\\s+(?:' + wordsPattern('and') + ')\\s+|∧|;', 'i'));
+    const claims = pieces.map((s) => studentLine(s, { lang: ctx.lang }));
+    const wanted = guards.map((g) => studentLine(g, { lang: ctx.lang }));
+    const formula = (rows) => eachLanguage((l) => rows.map((r) => inLanguage(r.formula, l)).join(',\\quad '));
+    const variable = (r) => freeVars(r.node)[0];
+    if ([...claims, ...wanted].some((r) => !r.set || !r.node || !ctx.vars.includes(variable(r)))) return { row: previous, result: unknown() };
+    const compared = ctx.vars.map((v) => {
+        const a = wanted.find((r) => variable(r) === v)?.set ?? IntervalSet.all();
+        let b = IntervalSet.all();
+        for (const r of claims.filter((r) => variable(r) === v)) {
+            if (!comparable(b, r.set)) return null;
+            b = b.intersect(r.set);
+        }
+        return comparable(a, b) ? a.minus(b).isEmpty() && b.minus(a).isEmpty() : null;
+    });
+    if (compared.includes(null)) return { row: previous, result: unknown() };
+    const result = compared.every(Boolean)
+        ? { kind: 'correct', code: 'stated-domain', feedback: msg('solve.student.domainAccepted') }
+        : { kind: 'incorrect', code: 'wrong-domain', feedback: msg('solve.systems.logDomain', { expected: formula(wanted) }) };
+    return { row: { ...previous, domainClaim: true, formula: formula(claims) }, result };
+}
+
 function domainLine(item, previous, scope, ctx) {
-    if (!scope.problemDomain || scope.depth || item.header || typeof item.value !== 'string') return null;
+    if ((!scope.problemDomain && !scope.coordinateDomain) || scope.depth || item.header || typeof item.value !== 'string') return null;
     const prefix = domainPrefix.exec(item.value);
     if (!prefix) return null;
+    if (scope.coordinateDomain) return coordinateDomainLine(item.value.slice(prefix[0].length), scope.coordinateDomain, previous, ctx);
     const claim = workLine(item.value.slice(prefix[0].length), { ...ctx, afterRelation: true });
     if (claim.kind) return { row: claim, result: { ...claim, pos: claim.pos == null ? undefined : claim.pos + prefix[0].length } };
     const expected = scope.problemDomain;
@@ -209,6 +236,7 @@ export function readWork(items, ctx, compare) {
                 continue;
             }
             const row = read(item, previous, scope);
+            if (!previous && row.system?.coordinateDomain) scope = { ...scope, coordinateDomain: row.system.coordinateDomain };
             if (
                 !previous &&
                 row.set &&

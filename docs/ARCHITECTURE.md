@@ -243,6 +243,15 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   and hands the surviving pairs back to the domain checker. Independently, `bench/verify.py`
   uses a resultant and a polynomial gcd for the generated power systems. It certifies the
   completeness of each rational root list with a real root count on the square-free polynomial.
+  `solve/coordinates.js` selects a common exponential or logarithmic coordinate for
+  each active variable. It validates the original syntax before rewriting arguments or
+  exponents. A power coordinate has positive range. A log coordinate has a positive
+  argument and ranges over all real numbers. The algebraic pass solves the reduced
+  rows once, including denominators and range constraints. Each surviving point has
+  a unique inverse. The checker expands local names before applying the same analysis
+  and compares pairs in the original variables. For isolated logarithms of products
+  or quotients, direct inversion preserves negative factors. A product can only be split
+  into logs when the individual arguments have already been proved positive.
   `solve/surd.js` represents constants using nested real
   square roots and compares opposite signs by reducing to earlier radicals. Over-budget comparisons
   give no verdict. `solve/elimination.js` explains each branch of the substitution and

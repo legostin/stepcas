@@ -57,6 +57,10 @@ function indexEntry(mode, example, index) {
     if ((mode.id === 'inequality' || mode.id === 'check') && /[<>≤≥]/.test(f.q.split('\n')[0]) && f.q.split('\n')[0].includes('sqrt'))
         names.push('radical inequality squaring domain sign case split иррациональное неравенство корень одз возведение в квадрат знаки случаи');
     const task = f.q.split('\n')[0];
+    if (mode.id === 'system' || (mode.id === 'check' && / and /.test(task) && /y/.test(task))) {
+        if (/\^(?:x|y|\([^)]*[xy])/.test(task)) names.push('exponential system two substitutions показательная система две замены');
+        if (/(?:log_|ln\(|lg\()/.test(task)) names.push('logarithmic system two substitutions логарифмическая система две замены');
+    }
     if (/log_(?:x|\([^)]*x)/.test(task))
         names.push('variable base logarithm rationalization change of base domain логарифм переменное основание рационализация переход к основанию одз');
     if (/(?:\bx|\([^)]*x[^)]*\))\^(?:x|log_|\([^)]*x)/.test(task))

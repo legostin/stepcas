@@ -239,6 +239,7 @@ function submissions(a, lang) {
     rootPairSubmissions(a, or, add);
     radicalOrderSubmissions(a, lang, or, and, add);
     baseOrderSubmissions(a, lang, or, and, add);
+    coordinateSubmissions(a, lang, or, and, add);
     add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=pi/4', kind: 'unsupported' });
     return tasks;
 }
@@ -734,6 +735,65 @@ function baseOrderSubmissions(k, lang, or, and, add) {
     add(logPower, 'incorrect', A, ...start, wrong('-1<=t<=2'));
     add(logPower, 'incorrect', A, ...start, roots, wrong('x<=' + k + ' ' + or + ' x>=' + k * k));
     add(logPower, 'incorrect', A, ...start, roots, rays, wrong('[0;1/' + k + '] U [' + k * k + ';+inf)'));
+}
+
+// These labels use monotone inverse maps on two independently chosen
+// coordinates. The test harness inserts blank lines and alternates LF/CRLF.
+function coordinateSubmissions(k, lang, or, and, add) {
+    const domain = lang === 'ru' ? 'ОДЗ: ' : 'Domain: ';
+    const both = (a, b) => a + ' ' + and + ' ' + b;
+    const tuple = (a, b) => '(' + a + ';' + b + ')';
+    const U = 2 ** k,
+        S = 2 + U,
+        P = 2 * U;
+    const exp = 'Exponential systems';
+    const E = both('2^x+2^y=' + S, '2^(x+y)=' + P);
+    const vars = pass(both('u=2^x>0', 'v=2^y>0'));
+    const rows = pass(both('u+v=' + S, 'uv=' + P));
+    const polynomial = [pass('1) v=' + S + '-u'), pass('2) u(' + S + '-u)=' + P), pass('2) u=2 ' + or + ' u=' + U)];
+    const first = [pass('u=2:'), pass('  v=' + U), pass('  x=1:'), pass('    2^y=' + U), pass('    y=' + k)];
+    const second = [pass('u=' + U + ':'), pass('  v=2'), pass('  x=' + k + ':'), pass('    y=1')];
+    const answer = pass(tuple(1, k) + ' ' + or + ' ' + tuple(k, 1));
+    add(exp, 'finished', E, vars, rows, ...polynomial, ...first, ...second);
+    add(exp, 'finished', E, pass('2) x+y=' + (k + 1)), answer);
+    add(exp, 'progress', E, vars, rows, ...polynomial);
+    add(exp, 'incorrect', E, vars, wrong(both('u+v=' + S, 'uv=' + (P + 1))), wrong(rows.text), answer);
+    add(exp, 'incorrect', E, vars, rows, pass('1) v=' + S + '-u'), wrong('2) u(' + S + '+u)=' + P));
+    add(exp, 'incorrect', E, vars, rows, ...polynomial, ...first, ...second.slice(0, -1), wrong('    y=0'));
+    add(exp, 'incorrect', E, wrong('u=2^x; u>2'));
+    add(exp, 'incorrect', E, vars, rows, wrong(tuple(1, k)));
+    add(exp, 'conditional', E, vars, rows, pending(first[0].text), ...first.slice(1));
+    const logs = 'Logarithmic systems';
+    const x = 'log_2(x-' + k + ')',
+        y = 'log_2(y+' + k + ')';
+    const L = both(x + '+' + y + '=3', x + '*' + y + '=2');
+    const d = pass(domain + both('x>' + k, 'y>-' + k));
+    const names = pass(both('u=' + x, 'v=' + y));
+    const pair = pass(both('u+v=3', 'uv=2'));
+    const a = tuple(k + 2, 4 - k),
+        b = tuple(k + 4, 2 - k);
+    const end = pass(a + ' ' + or + ' ' + b);
+    add(logs, 'finished', L, d, names, pair, pass('u=1:'), pass('  v=2'), pass('  ' + a), pass('u=2:'), pass('  v=1'), pass('  ' + b));
+    add(logs, 'finished', L, pass(domain + both('y+' + k + '>0', 'x-' + k + '>0')), names, pair, end);
+    add(logs, 'progress', L, d, names, pair);
+    add(logs, 'incorrect', L, wrong(domain + both('x>=' + k, 'y>-' + k)), names, pair, end);
+    add(logs, 'incorrect', L, wrong(domain + 'x>' + k));
+    add(logs, 'incorrect', L, d, names, wrong(both('u+v=3', 'u+v^2=2')));
+    add(logs, 'incorrect', L, d, names, pair, wrong(a));
+    add(logs, 'incorrect', L, d, names, pair, wrong(tuple(k + 2, 2 - k) + ' ' + or + ' ' + tuple(k + 4, 4 - k)));
+    const mixed = 'Exponential and logarithmic systems';
+    const M = both('2^x+log_3(y)=' + (U - 1), '2^x*log_3(y)=' + -U);
+    const def = pass(both('u=2^x', 'v=log_3(y)'));
+    const r = pass(both('u+v=' + (U - 1), 'uv=' + -U));
+    const candidate = pass(both('u=' + U, 'v=-1'));
+    const done = pass(both('x=' + k, 'y=1/3'));
+    add(mixed, 'finished', M, pass(domain + 'y>0'), def, r, candidate, done);
+    add(mixed, 'progress', M, def, r, candidate);
+    add(mixed, 'incorrect', M, wrong(domain + both('x>0', 'y>0')), def, r, candidate, done);
+    add(mixed, 'incorrect', M, pass('u=2^x'), wrong('v=log_3(y); v>0'));
+    add(mixed, 'incorrect', M, def, r, wrong(both('u=-1', 'v=' + U)));
+    add(mixed, 'incorrect', M, def, r, candidate, wrong(both('x=' + k, 'y=-3')));
+    add(mixed, 'incorrect', M, def, r, candidate, wrong(both('x=' + k, 'y=3')));
 }
 
 const outcomes = {

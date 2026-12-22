@@ -6,6 +6,7 @@ import { expd, simpOr } from './common.js';
 import { coupledRadicals, maskRadicals, radicalPlan } from './radicalsystem.js';
 import { analyzePairs, equalAtPair } from './pairs.js';
 import { powerPairs } from './powerpairs.js';
+import { constantTuple, coordinatePairs, hasCoordinates, inverseRows, pairSign } from './coordinates.js';
 import { radicalSign } from './surd.js';
 
 function denominator(n) {
@@ -61,7 +62,7 @@ export function squareCondition(n, variables) {
 export const isGuard = (n) => n.type === 'rel' && n.op !== '=';
 
 export function allowedAt(g, pair) {
-    const sign = radicalSign(substitute(add(g.lhs, neg(g.rhs)), pair));
+    const sign = pairSign(substitute(add(g.lhs, neg(g.rhs)), pair));
     if (sign === null) return null;
     return { '!=': sign !== 0, '>': sign > 0, '>=': sign >= 0, '<': sign < 0, '<=': sign <= 0 }[g.op];
 }
@@ -72,6 +73,23 @@ export function excludedBy(guards, pair) {
 
 export function systemPairs(nodes, variables) {
     if (variables.length !== 2 || variables[0] === variables[1]) return null;
+    const original = nodes.filter((n) => !isGuard(n));
+    if (original.length === 2 && original.every((n) => n.type === 'rel' && n.op === '=') && original.some(hasCoordinates)) {
+        const result =
+            constantTuple(original, variables) ?? coordinatePairs(original, variables, algebraicPairs) ?? inverseRows(original, variables, algebraicPairs);
+        if (!result) return null;
+        const guards = nodes.filter(isGuard);
+        for (const g of guards) {
+            if (freeVars(g).some((v) => !variables.includes(v)) || result.pairs.some((p) => allowedAt(g, p) == null)) return null;
+            result.pairs = result.pairs.filter((p) => allowedAt(g, p));
+        }
+        result.guards.push(...guards);
+        return result;
+    }
+    return algebraicPairs(nodes, variables);
+}
+
+function algebraicPairs(nodes, variables) {
     const restrictions = new Map();
     const equations = [];
     const squared = [];

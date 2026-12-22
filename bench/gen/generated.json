@@ -39830,5 +39830,3449 @@
   "answer": {
    "set": "(7; 7 + 3^((-3-sqrt(5))/2)] U [7 + 3^((-3+sqrt(5))/2); 8)"
   }
+ },
+ {
+  "id": "gen-coord-exp-system-1-01",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 1,
+  "seed": 73100,
+  "op": "system",
+  "task": "5^x + 3^y = 4; 5^x - 3^y = -2",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-1-02",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 1,
+  "seed": 73101,
+  "op": "system",
+  "task": "3^x + 5^y = 628; 3^x - 5^y = -622",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-1-03",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 1,
+  "seed": 73102,
+  "op": "system",
+  "task": "2^x + 3^y = 245; 2^x - 3^y = -241",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-1-04",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 1,
+  "seed": 73103,
+  "op": "system",
+  "task": "5^x + 2^y = 141; 5^x - 2^y = 109",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-1-05",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 1,
+  "seed": 73104,
+  "op": "system",
+  "task": "2^x + 5^y = 141; 2^x - 5^y = -109",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-1-06",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 1,
+  "seed": 73105,
+  "op": "system",
+  "task": "3^x + 2^y = 83; 3^x - 2^y = 79",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-1-07",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 1,
+  "seed": 73106,
+  "op": "system",
+  "task": "3^x + 5^y = 32; 3^x - 5^y = 22",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-1-08",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 1,
+  "seed": 73107,
+  "op": "system",
+  "task": "2^x + 5^y = 21; 2^x - 5^y = 11",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-1-09",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 1,
+  "seed": 73108,
+  "op": "system",
+  "task": "2^x + 5^y = 13; 2^x - 5^y = 3",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-1-10",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 1,
+  "seed": 73109,
+  "op": "system",
+  "task": "5^x + 3^y = 52; 5^x - 3^y = -2",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-1-11",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 1,
+  "seed": 73110,
+  "op": "system",
+  "task": "2^x + 3^y = 11; 2^x - 3^y = -7",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-1-12",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 1,
+  "seed": 73111,
+  "op": "system",
+  "task": "3^x + 5^y = 368; 3^x - 5^y = 118",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-2-01",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 2,
+  "seed": 73200,
+  "op": "system",
+  "task": "2^x + 2^y = 12; 2^(x+y) = 32",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "2"
+    ],
+    [
+     "2",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-2-02",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 2,
+  "seed": 73201,
+  "op": "system",
+  "task": "2^x + 2^y = 36; 2^(x+y) = 128",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "2"
+    ],
+    [
+     "2",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-2-03",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 2,
+  "seed": 73202,
+  "op": "system",
+  "task": "5^x + 5^y = 626; 5^(x+y) = 625",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "0"
+    ],
+    [
+     "0",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-2-04",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 2,
+  "seed": 73203,
+  "op": "system",
+  "task": "3^x + 3^y = 108; 3^(x+y) = 2187",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "4"
+    ],
+    [
+     "4",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-2-05",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 2,
+  "seed": 73204,
+  "op": "system",
+  "task": "2^x + 2^y = 5; 2^(x+y) = 4",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "2"
+    ],
+    [
+     "2",
+     "0"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-2-06",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 2,
+  "seed": 73205,
+  "op": "system",
+  "task": "2^x + 2^y = 33; 2^(x+y) = 32",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "5"
+    ],
+    [
+     "5",
+     "0"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-2-07",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 2,
+  "seed": 73206,
+  "op": "system",
+  "task": "5^x + 5^y = 30; 5^(x+y) = 125",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "1"
+    ],
+    [
+     "1",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-2-08",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 2,
+  "seed": 73207,
+  "op": "system",
+  "task": "3^x + 3^y = 90; 3^(x+y) = 729",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "4"
+    ],
+    [
+     "4",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-2-09",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 2,
+  "seed": 73209,
+  "op": "system",
+  "task": "3^x + 3^y = 270; 3^(x+y) = 6561",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "5"
+    ],
+    [
+     "5",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-2-10",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 2,
+  "seed": 73210,
+  "op": "system",
+  "task": "5^x + 5^y = 26; 5^(x+y) = 25",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "2"
+    ],
+    [
+     "2",
+     "0"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-2-11",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 2,
+  "seed": 73211,
+  "op": "system",
+  "task": "3^x + 3^y = 252; 3^(x+y) = 2187",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "2"
+    ],
+    [
+     "2",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-2-12",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 2,
+  "seed": 73212,
+  "op": "system",
+  "task": "2^x + 2^y = 20; 2^(x+y) = 64",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "4"
+    ],
+    [
+     "4",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-3-01",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 3,
+  "seed": 73300,
+  "op": "system",
+  "task": "5^x + 5^y = 3750; x + y = 9",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "5"
+    ],
+    [
+     "5",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-3-02",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 3,
+  "seed": 73302,
+  "op": "system",
+  "task": "5^x + 5^y = 6; x + y = 1",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-3-03",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 3,
+  "seed": 73303,
+  "op": "system",
+  "task": "3^x + 3^y = 108; x + y = 7",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "3"
+    ],
+    [
+     "3",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-3-04",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 3,
+  "seed": 73304,
+  "op": "system",
+  "task": "2^x + 2^y = 3; x + y = 1",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-3-05",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 3,
+  "seed": 73305,
+  "op": "system",
+  "task": "3^x + 3^y = 82; x + y = 4",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "4"
+    ],
+    [
+     "4",
+     "0"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-3-06",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 3,
+  "seed": 73306,
+  "op": "system",
+  "task": "5^x + 5^y = 626; x + y = 4",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "4"
+    ],
+    [
+     "4",
+     "0"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-3-07",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 3,
+  "seed": 73307,
+  "op": "system",
+  "task": "5^x + 5^y = 130; x + y = 4",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "3"
+    ],
+    [
+     "3",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-3-08",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 3,
+  "seed": 73309,
+  "op": "system",
+  "task": "5^x + 5^y = 3126; x + y = 5",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "5"
+    ],
+    [
+     "5",
+     "0"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-3-09",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 3,
+  "seed": 73310,
+  "op": "system",
+  "task": "2^x + 2^y = 9; x + y = 3",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "0"
+    ],
+    [
+     "0",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-3-10",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 3,
+  "seed": 73312,
+  "op": "system",
+  "task": "2^x + 2^y = 36; x + y = 7",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "5"
+    ],
+    [
+     "5",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-3-11",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 3,
+  "seed": 73313,
+  "op": "system",
+  "task": "2^x + 2^y = 48; x + y = 9",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "5"
+    ],
+    [
+     "5",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-exp-system-3-12",
+  "source": "generated",
+  "topic": "coord-exp-system",
+  "level": 3,
+  "seed": 73315,
+  "op": "system",
+  "task": "5^x + 5^y = 150; x + y = 5",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "2"
+    ],
+    [
+     "2",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-1-01",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 1,
+  "seed": 74100,
+  "op": "system",
+  "task": "3^x + 5^y = 26; 3^(x+1) - 5^(y+1) = -122",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-1-02",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 1,
+  "seed": 74101,
+  "op": "system",
+  "task": "3^x + 2^y = 31; 3^(x+1) - 2^(y+1) = 73",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-1-03",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 1,
+  "seed": 74102,
+  "op": "system",
+  "task": "3^x + 5^y = 3128; 3^(x+1) - 5^(y+1) = -15616",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-1-04",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 1,
+  "seed": 74103,
+  "op": "system",
+  "task": "3^x + 2^y = 25; 3^(x+1) - 2^(y+1) = -5",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-1-05",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 1,
+  "seed": 74104,
+  "op": "system",
+  "task": "2^x + 5^y = 626; 2^(x+1) - 5^(y+1) = -3123",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-1-06",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 1,
+  "seed": 74105,
+  "op": "system",
+  "task": "5^x + 3^y = 628; 5^(x+1) - 3^(y+1) = 3116",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-1-07",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 1,
+  "seed": 74107,
+  "op": "system",
+  "task": "2^x + 3^y = 25; 2^(x+1) - 3^(y+1) = 5",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-1-08",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 1,
+  "seed": 74108,
+  "op": "system",
+  "task": "3^x + 2^y = 35; 3^(x+1) - 2^(y+1) = -55",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-1-09",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 1,
+  "seed": 74109,
+  "op": "system",
+  "task": "2^x + 3^y = 28; 2^(x+1) - 3^(y+1) = -79",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-1-10",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 1,
+  "seed": 74110,
+  "op": "system",
+  "task": "2^x + 5^y = 141; 2^(x+1) - 5^(y+1) = -593",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-1-11",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 1,
+  "seed": 74111,
+  "op": "system",
+  "task": "2^x + 3^y = 11; 2^(x+1) - 3^(y+1) = -23",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-1-12",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 1,
+  "seed": 74112,
+  "op": "system",
+  "task": "5^x + 2^y = 33; 5^(x+1) - 2^(y+1) = 109",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-2-01",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 2,
+  "seed": 74200,
+  "op": "system",
+  "task": "3^x + 3^y = 84; 9^x + 9^y = 6570",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "4"
+    ],
+    [
+     "4",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-2-02",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 2,
+  "seed": 74201,
+  "op": "system",
+  "task": "3^x + 3^y = 108; 9^x + 9^y = 7290",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "3"
+    ],
+    [
+     "3",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-2-03",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 2,
+  "seed": 74202,
+  "op": "system",
+  "task": "3^x + 3^y = 82; 9^x + 9^y = 6562",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "4"
+    ],
+    [
+     "4",
+     "0"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-2-04",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 2,
+  "seed": 74203,
+  "op": "system",
+  "task": "3^x + 3^y = 4; 9^x + 9^y = 10",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "0"
+    ],
+    [
+     "0",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-2-05",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 2,
+  "seed": 74204,
+  "op": "system",
+  "task": "2^x + 2^y = 48; 4^x + 4^y = 1280",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "4"
+    ],
+    [
+     "4",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-2-06",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 2,
+  "seed": 74205,
+  "op": "system",
+  "task": "2^x + 2^y = 9; 4^x + 4^y = 65",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "3"
+    ],
+    [
+     "3",
+     "0"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-2-07",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 2,
+  "seed": 74207,
+  "op": "system",
+  "task": "2^x + 2^y = 34; 4^x + 4^y = 1028",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "5"
+    ],
+    [
+     "5",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-2-08",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 2,
+  "seed": 74208,
+  "op": "system",
+  "task": "3^x + 3^y = 324; 9^x + 9^y = 65610",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "5"
+    ],
+    [
+     "5",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-2-09",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 2,
+  "seed": 74209,
+  "op": "system",
+  "task": "3^x + 3^y = 90; 9^x + 9^y = 6642",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "2"
+    ],
+    [
+     "2",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-2-10",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 2,
+  "seed": 74210,
+  "op": "system",
+  "task": "3^x + 3^y = 10; 9^x + 9^y = 82",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "0"
+    ],
+    [
+     "0",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-2-11",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 2,
+  "seed": 74211,
+  "op": "system",
+  "task": "2^x + 2^y = 3; 4^x + 4^y = 5",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "1"
+    ],
+    [
+     "1",
+     "0"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-2-12",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 2,
+  "seed": 74212,
+  "op": "system",
+  "task": "2^x + 2^y = 36; 4^x + 4^y = 1040",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "2"
+    ],
+    [
+     "2",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-3-01",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 3,
+  "seed": 74300,
+  "op": "system",
+  "task": "2^x + 2^y = 3; 4^x - 1 * 2^x = 2",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "0"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-3-02",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 3,
+  "seed": 74301,
+  "op": "system",
+  "task": "5^x + 5^y = 3250; 25^x - 3124 * 5^x = 3125",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-3-03",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 3,
+  "seed": 74302,
+  "op": "system",
+  "task": "3^x + 3^y = 82; 9^x = 1",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-3-04",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 3,
+  "seed": 74303,
+  "op": "system",
+  "task": "5^x + 5^y = 126; 25^x = 1",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-3-05",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 3,
+  "seed": 74304,
+  "op": "system",
+  "task": "2^x + 2^y = 17; 4^x = 1",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-3-06",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 3,
+  "seed": 74305,
+  "op": "system",
+  "task": "2^x + 2^y = 9; 4^x - 7 * 2^x = 8",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "0"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-3-07",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 3,
+  "seed": 74306,
+  "op": "system",
+  "task": "5^x + 5^y = 130; 25^x - 124 * 5^x = 125",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-3-08",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 3,
+  "seed": 74307,
+  "op": "system",
+  "task": "5^x + 5^y = 6; 25^x - 4 * 5^x = 5",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "0"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-3-09",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 3,
+  "seed": 74308,
+  "op": "system",
+  "task": "3^x + 3^y = 252; 9^x - 8 * 3^x = 9",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-3-10",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 3,
+  "seed": 74311,
+  "op": "system",
+  "task": "2^x + 2^y = 18; 4^x - 1 * 2^x = 2",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-3-11",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 3,
+  "seed": 74312,
+  "op": "system",
+  "task": "2^x + 2^y = 48; 4^x - 31 * 2^x = 32",
+  "answer": {
+   "solutions": [
+    [
+     "5",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-scale-system-3-12",
+  "source": "generated",
+  "topic": "coord-scale-system",
+  "level": 3,
+  "seed": 74313,
+  "op": "system",
+  "task": "5^x + 5^y = 30; 25^x - 4 * 5^x = 5",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-1-01",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 1,
+  "seed": 75100,
+  "op": "system",
+  "task": "log_5(x) + log_3(y) = 5; log_5(x) - log_3(y) = 3",
+  "answer": {
+   "solutions": [
+    [
+     "625",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-1-02",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 1,
+  "seed": 75101,
+  "op": "system",
+  "task": "log_3(x) + log_5(y) = 7; log_3(x) - log_5(y) = 1",
+  "answer": {
+   "solutions": [
+    [
+     "81",
+     "125"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-1-03",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 1,
+  "seed": 75102,
+  "op": "system",
+  "task": "log_5(x) + log_2(y) = 9; log_5(x) - log_2(y) = 1",
+  "answer": {
+   "solutions": [
+    [
+     "3125",
+     "16"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-1-04",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 1,
+  "seed": 75103,
+  "op": "system",
+  "task": "log_2(x) + log_5(y) = 3; log_2(x) - log_5(y) = 1",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-1-05",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 1,
+  "seed": 75104,
+  "op": "system",
+  "task": "log_3(x) + log_5(y) = 1; log_3(x) - log_5(y) = 1",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-1-06",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 1,
+  "seed": 75105,
+  "op": "system",
+  "task": "log_2(x) + log_5(y) = 4; log_2(x) - log_5(y) = 2",
+  "answer": {
+   "solutions": [
+    [
+     "8",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-1-07",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 1,
+  "seed": 75107,
+  "op": "system",
+  "task": "log_3(x) + log_5(y) = 5; log_3(x) - log_5(y) = -1",
+  "answer": {
+   "solutions": [
+    [
+     "9",
+     "125"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-1-08",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 1,
+  "seed": 75108,
+  "op": "system",
+  "task": "log_5(x) + log_2(y) = 3; log_5(x) - log_2(y) = 3",
+  "answer": {
+   "solutions": [
+    [
+     "125",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-1-09",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 1,
+  "seed": 75109,
+  "op": "system",
+  "task": "log_3(x) + log_2(y) = 7; log_3(x) - log_2(y) = 1",
+  "answer": {
+   "solutions": [
+    [
+     "81",
+     "8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-1-10",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 1,
+  "seed": 75110,
+  "op": "system",
+  "task": "log_5(x) + log_3(y) = 3; log_5(x) - log_3(y) = -3",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "27"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-1-11",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 1,
+  "seed": 75111,
+  "op": "system",
+  "task": "log_3(x) + log_2(y) = 3; log_3(x) - log_2(y) = 3",
+  "answer": {
+   "solutions": [
+    [
+     "27",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-1-12",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 1,
+  "seed": 75112,
+  "op": "system",
+  "task": "log_5(x) + log_3(y) = 5; log_5(x) - log_3(y) = -1",
+  "answer": {
+   "solutions": [
+    [
+     "25",
+     "27"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-2-01",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 2,
+  "seed": 75200,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = 5; log_2(x) * log_2(y) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "32"
+    ],
+    [
+     "32",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-2-02",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 2,
+  "seed": 75201,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = 4; log_2(x) * log_2(y) = 3",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "8"
+    ],
+    [
+     "8",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-2-03",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 2,
+  "seed": 75202,
+  "op": "system",
+  "task": "log_5(x) + log_5(y) = 6; log_5(x) * log_5(y) = 8",
+  "answer": {
+   "solutions": [
+    [
+     "625",
+     "25"
+    ],
+    [
+     "25",
+     "625"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-2-04",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 2,
+  "seed": 75203,
+  "op": "system",
+  "task": "log_3(x) + log_3(y) = 6; log_3(x) * log_3(y) = 8",
+  "answer": {
+   "solutions": [
+    [
+     "9",
+     "81"
+    ],
+    [
+     "81",
+     "9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-2-05",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 2,
+  "seed": 75204,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = 6; log_2(x) * log_2(y) = 5",
+  "answer": {
+   "solutions": [
+    [
+     "32",
+     "2"
+    ],
+    [
+     "2",
+     "32"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-2-06",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 2,
+  "seed": 75205,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = 5; log_2(x) * log_2(y) = 4",
+  "answer": {
+   "solutions": [
+    [
+     "16",
+     "2"
+    ],
+    [
+     "2",
+     "16"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-2-07",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 2,
+  "seed": 75206,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = 6; log_2(x) * log_2(y) = 8",
+  "answer": {
+   "solutions": [
+    [
+     "16",
+     "4"
+    ],
+    [
+     "4",
+     "16"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-2-08",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 2,
+  "seed": 75207,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = 2; log_2(x) * log_2(y) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "4",
+     "1"
+    ],
+    [
+     "1",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-2-09",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 2,
+  "seed": 75208,
+  "op": "system",
+  "task": "log_3(x) + log_3(y) = 8; log_3(x) * log_3(y) = 15",
+  "answer": {
+   "solutions": [
+    [
+     "27",
+     "243"
+    ],
+    [
+     "243",
+     "27"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-2-10",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 2,
+  "seed": 75210,
+  "op": "system",
+  "task": "log_3(x) + log_3(y) = 5; log_3(x) * log_3(y) = 6",
+  "answer": {
+   "solutions": [
+    [
+     "9",
+     "27"
+    ],
+    [
+     "27",
+     "9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-2-11",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 2,
+  "seed": 75211,
+  "op": "system",
+  "task": "log_5(x) + log_5(y) = 7; log_5(x) * log_5(y) = 12",
+  "answer": {
+   "solutions": [
+    [
+     "625",
+     "125"
+    ],
+    [
+     "125",
+     "625"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-2-12",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 2,
+  "seed": 75213,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = 3; log_2(x) * log_2(y) = 2",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "4"
+    ],
+    [
+     "4",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-3-01",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 3,
+  "seed": 75300,
+  "op": "system",
+  "task": "log_2(x + 2) + log_2(y - 3) = 1; log_2(x + 2) * log_2(y - 3) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "-1",
+     "5"
+    ],
+    [
+     "0",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-3-02",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 3,
+  "seed": 75301,
+  "op": "system",
+  "task": "log_2(x + 6) + log_2(y - 2) = 3; log_2(x + 6) * log_2(y - 2) = 0",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "3"
+    ],
+    [
+     "-5",
+     "10"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-3-03",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 3,
+  "seed": 75302,
+  "op": "system",
+  "task": "log_5(x + 3) + log_5(y - 4) = 5; log_5(x + 3) * log_5(y - 4) = 6",
+  "answer": {
+   "solutions": [
+    [
+     "22",
+     "129"
+    ],
+    [
+     "122",
+     "29"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-3-04",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 3,
+  "seed": 75303,
+  "op": "system",
+  "task": "log_3(x - 2) + log_3(y + 5) = 4; log_3(x - 2) * log_3(y + 5) = 3",
+  "answer": {
+   "solutions": [
+    [
+     "29",
+     "-2"
+    ],
+    [
+     "5",
+     "22"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-3-05",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 3,
+  "seed": 75304,
+  "op": "system",
+  "task": "log_2(x - 2) + log_2(y - 1) = 5; log_2(x - 2) * log_2(y - 1) = 6",
+  "answer": {
+   "solutions": [
+    [
+     "6",
+     "9"
+    ],
+    [
+     "10",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-3-06",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 3,
+  "seed": 75305,
+  "op": "system",
+  "task": "log_3(x + 3) + log_3(y + 4) = 9; log_3(x + 3) * log_3(y + 4) = 20",
+  "answer": {
+   "solutions": [
+    [
+     "78",
+     "239"
+    ],
+    [
+     "240",
+     "77"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-3-07",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 3,
+  "seed": 75306,
+  "op": "system",
+  "task": "log_5(x + 1) + log_5(y + 4) = 5; log_5(x + 1) * log_5(y + 4) = 4",
+  "answer": {
+   "solutions": [
+    [
+     "624",
+     "1"
+    ],
+    [
+     "4",
+     "621"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-3-08",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 3,
+  "seed": 75307,
+  "op": "system",
+  "task": "log_5(x + 2) + log_5(y + 2) = 7; log_5(x + 2) * log_5(y + 2) = 12",
+  "answer": {
+   "solutions": [
+    [
+     "623",
+     "123"
+    ],
+    [
+     "123",
+     "623"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-3-09",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 3,
+  "seed": 75308,
+  "op": "system",
+  "task": "log_3(x + 5) + log_3(y + 5) = 5; log_3(x + 5) * log_3(y + 5) = 4",
+  "answer": {
+   "solutions": [
+    [
+     "76",
+     "-2"
+    ],
+    [
+     "-2",
+     "76"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-3-10",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 3,
+  "seed": 75309,
+  "op": "system",
+  "task": "log_2(x - 3) + log_2(y - 3) = 5; log_2(x - 3) * log_2(y - 3) = 6",
+  "answer": {
+   "solutions": [
+    [
+     "11",
+     "7"
+    ],
+    [
+     "7",
+     "11"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-3-11",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 3,
+  "seed": 75310,
+  "op": "system",
+  "task": "log_2(x - 3) + log_2(y + 3) = 7; log_2(x - 3) * log_2(y + 3) = 10",
+  "answer": {
+   "solutions": [
+    [
+     "7",
+     "29"
+    ],
+    [
+     "35",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-system-3-12",
+  "source": "generated",
+  "topic": "coord-log-system",
+  "level": 3,
+  "seed": 75311,
+  "op": "system",
+  "task": "log_5(x - 5) + log_5(y - 2) = 7; log_5(x - 5) * log_5(y - 2) = 12",
+  "answer": {
+   "solutions": [
+    [
+     "130",
+     "627"
+    ],
+    [
+     "630",
+     "127"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-1-01",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 1,
+  "seed": 76100,
+  "op": "system",
+  "task": "log_5(x) + log_5(y) = -3; log_5(x) - log_5(y) = -7",
+  "answer": {
+   "solutions": [
+    [
+     "1/3125",
+     "25"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-1-02",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 1,
+  "seed": 76101,
+  "op": "system",
+  "task": "log_3(x) + log_3(y) = -1; log_3(x) - log_3(y) = -3",
+  "answer": {
+   "solutions": [
+    [
+     "1/9",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-1-03",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 1,
+  "seed": 76102,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = -1; log_2(x) - log_2(y) = -9",
+  "answer": {
+   "solutions": [
+    [
+     "1/32",
+     "16"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-1-04",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 1,
+  "seed": 76103,
+  "op": "system",
+  "task": "log_3(x) + log_3(y) = 4; log_3(x) - log_3(y) = -8",
+  "answer": {
+   "solutions": [
+    [
+     "1/9",
+     "729"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-1-05",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 1,
+  "seed": 76104,
+  "op": "system",
+  "task": "log_3(x) + log_3(y) = 2; log_3(x) - log_3(y) = -10",
+  "answer": {
+   "solutions": [
+    [
+     "1/81",
+     "729"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-1-06",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 1,
+  "seed": 76105,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = 5; log_2(x) - log_2(y) = -7",
+  "answer": {
+   "solutions": [
+    [
+     "1/2",
+     "64"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-1-07",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 1,
+  "seed": 76106,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = -5; log_2(x) - log_2(y) = -7",
+  "answer": {
+   "solutions": [
+    [
+     "1/64",
+     "2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-1-08",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 1,
+  "seed": 76107,
+  "op": "system",
+  "task": "log_5(x) + log_5(y) = 1; log_5(x) - log_5(y) = -3",
+  "answer": {
+   "solutions": [
+    [
+     "1/5",
+     "25"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-1-09",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 1,
+  "seed": 76108,
+  "op": "system",
+  "task": "log_3(x) + log_3(y) = -2; log_3(x) - log_3(y) = -10",
+  "answer": {
+   "solutions": [
+    [
+     "1/729",
+     "81"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-1-10",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 1,
+  "seed": 76109,
+  "op": "system",
+  "task": "log_5(x) + log_5(y) = 4; log_5(x) - log_5(y) = -6",
+  "answer": {
+   "solutions": [
+    [
+     "1/5",
+     "3125"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-1-11",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 1,
+  "seed": 76111,
+  "op": "system",
+  "task": "log_3(x) + log_3(y) = -1; log_3(x) - log_3(y) = -9",
+  "answer": {
+   "solutions": [
+    [
+     "1/243",
+     "81"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-1-12",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 1,
+  "seed": 76112,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = 2; log_2(x) - log_2(y) = -4",
+  "answer": {
+   "solutions": [
+    [
+     "1/2",
+     "8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-2-01",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 2,
+  "seed": 76200,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = 1; log_2(x)^2 + log_2(y)^2 = 41",
+  "answer": {
+   "solutions": [
+    [
+     "1/16",
+     "32"
+    ],
+    [
+     "32",
+     "1/16"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-2-02",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 2,
+  "seed": 76201,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = 1; log_2(x)^2 + log_2(y)^2 = 5",
+  "answer": {
+   "solutions": [
+    [
+     "1/2",
+     "4"
+    ],
+    [
+     "4",
+     "1/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-2-03",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 2,
+  "seed": 76202,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = 3; log_2(x)^2 + log_2(y)^2 = 45",
+  "answer": {
+   "solutions": [
+    [
+     "1/8",
+     "64"
+    ],
+    [
+     "64",
+     "1/8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-2-04",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 2,
+  "seed": 76203,
+  "op": "system",
+  "task": "log_5(x) + log_5(y) = 1; log_5(x)^2 + log_5(y)^2 = 41",
+  "answer": {
+   "solutions": [
+    [
+     "1/625",
+     "3125"
+    ],
+    [
+     "3125",
+     "1/625"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-2-05",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 2,
+  "seed": 76204,
+  "op": "system",
+  "task": "log_5(x) + log_5(y) = -3; log_5(x)^2 + log_5(y)^2 = 29",
+  "answer": {
+   "solutions": [
+    [
+     "1/3125",
+     "25"
+    ],
+    [
+     "25",
+     "1/3125"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-2-06",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 2,
+  "seed": 76205,
+  "op": "system",
+  "task": "log_5(x) + log_5(y) = -1; log_5(x)^2 + log_5(y)^2 = 61",
+  "answer": {
+   "solutions": [
+    [
+     "1/15625",
+     "3125"
+    ],
+    [
+     "3125",
+     "1/15625"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-2-07",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 2,
+  "seed": 76206,
+  "op": "system",
+  "task": "log_5(x) + log_5(y) = 1; log_5(x)^2 + log_5(y)^2 = 5",
+  "answer": {
+   "solutions": [
+    [
+     "1/5",
+     "25"
+    ],
+    [
+     "25",
+     "1/5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-2-08",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 2,
+  "seed": 76207,
+  "op": "system",
+  "task": "log_5(x) + log_5(y) = -1; log_5(x)^2 + log_5(y)^2 = 13",
+  "answer": {
+   "solutions": [
+    [
+     "1/125",
+     "25"
+    ],
+    [
+     "25",
+     "1/125"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-2-09",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 2,
+  "seed": 76210,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = 2; log_2(x)^2 + log_2(y)^2 = 34",
+  "answer": {
+   "solutions": [
+    [
+     "1/8",
+     "32"
+    ],
+    [
+     "32",
+     "1/8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-2-10",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 2,
+  "seed": 76211,
+  "op": "system",
+  "task": "log_3(x) + log_3(y) = 3; log_3(x)^2 + log_3(y)^2 = 17",
+  "answer": {
+   "solutions": [
+    [
+     "1/3",
+     "81"
+    ],
+    [
+     "81",
+     "1/3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-2-11",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 2,
+  "seed": 76212,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = 2; log_2(x)^2 + log_2(y)^2 = 52",
+  "answer": {
+   "solutions": [
+    [
+     "1/16",
+     "64"
+    ],
+    [
+     "64",
+     "1/16"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-2-12",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 2,
+  "seed": 76213,
+  "op": "system",
+  "task": "log_3(x) + log_3(y) = -3; log_3(x)^2 + log_3(y)^2 = 45",
+  "answer": {
+   "solutions": [
+    [
+     "1/729",
+     "27"
+    ],
+    [
+     "27",
+     "1/729"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-3-01",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 3,
+  "seed": 76300,
+  "op": "system",
+  "task": "log_5(x) + log_5(y) = -3; log_25(x) * log_25(y) = -10/4",
+  "answer": {
+   "solutions": [
+    [
+     "1/3125",
+     "25"
+    ],
+    [
+     "25",
+     "1/3125"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-3-02",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 3,
+  "seed": 76301,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = -1; log_4(x) * log_4(y) = -12/4",
+  "answer": {
+   "solutions": [
+    [
+     "1/16",
+     "8"
+    ],
+    [
+     "8",
+     "1/16"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-3-03",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 3,
+  "seed": 76302,
+  "op": "system",
+  "task": "log_5(x) + log_5(y) = -4; log_25(x) * log_25(y) = -12/4",
+  "answer": {
+   "solutions": [
+    [
+     "1/15625",
+     "25"
+    ],
+    [
+     "25",
+     "1/15625"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-3-04",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 3,
+  "seed": 76303,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = 4; log_4(x) * log_4(y) = -5/4",
+  "answer": {
+   "solutions": [
+    [
+     "1/2",
+     "32"
+    ],
+    [
+     "32",
+     "1/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-3-05",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 3,
+  "seed": 76304,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = -2; log_4(x) * log_4(y) = -8/4",
+  "answer": {
+   "solutions": [
+    [
+     "1/16",
+     "4"
+    ],
+    [
+     "4",
+     "1/16"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-3-06",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 3,
+  "seed": 76305,
+  "op": "system",
+  "task": "log_3(x) + log_3(y) = -3; log_9(x) * log_9(y) = -10/4",
+  "answer": {
+   "solutions": [
+    [
+     "1/243",
+     "9"
+    ],
+    [
+     "9",
+     "1/243"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-3-07",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 3,
+  "seed": 76306,
+  "op": "system",
+  "task": "log_3(x) + log_3(y) = 2; log_9(x) * log_9(y) = -3/4",
+  "answer": {
+   "solutions": [
+    [
+     "1/3",
+     "27"
+    ],
+    [
+     "27",
+     "1/3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-3-08",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 3,
+  "seed": 76307,
+  "op": "system",
+  "task": "log_5(x) + log_5(y) = -2; log_25(x) * log_25(y) = -8/4",
+  "answer": {
+   "solutions": [
+    [
+     "1/625",
+     "25"
+    ],
+    [
+     "25",
+     "1/625"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-3-09",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 3,
+  "seed": 76308,
+  "op": "system",
+  "task": "log_5(x) + log_5(y) = -3; log_25(x) * log_25(y) = -18/4",
+  "answer": {
+   "solutions": [
+    [
+     "1/15625",
+     "125"
+    ],
+    [
+     "125",
+     "1/15625"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-3-10",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 3,
+  "seed": 76309,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = 2; log_4(x) * log_4(y) = -3/4",
+  "answer": {
+   "solutions": [
+    [
+     "1/2",
+     "8"
+    ],
+    [
+     "8",
+     "1/2"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-3-11",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 3,
+  "seed": 76310,
+  "op": "system",
+  "task": "log_3(x) + log_3(y) = -1; log_9(x) * log_9(y) = -6/4",
+  "answer": {
+   "solutions": [
+    [
+     "1/27",
+     "9"
+    ],
+    [
+     "9",
+     "1/27"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-log-square-system-3-12",
+  "source": "generated",
+  "topic": "coord-log-square-system",
+  "level": 3,
+  "seed": 76311,
+  "op": "system",
+  "task": "log_2(x) + log_2(y) = -4; log_4(x) * log_4(y) = -5/4",
+  "answer": {
+   "solutions": [
+    [
+     "1/32",
+     "2"
+    ],
+    [
+     "2",
+     "1/32"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-1-01",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 1,
+  "seed": 77100,
+  "op": "system",
+  "task": "2^x + log_3(y) = 5; 2^x - log_3(y) = -3",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "81"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-1-02",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 1,
+  "seed": 77101,
+  "op": "system",
+  "task": "2^x + log_5(y) = 10; 2^x - log_5(y) = 6",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "25"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-1-03",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 1,
+  "seed": 77102,
+  "op": "system",
+  "task": "2^x + log_3(y) = 6; 2^x - log_3(y) = -4",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "243"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-1-04",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 1,
+  "seed": 77103,
+  "op": "system",
+  "task": "3^x + log_5(y) = 3; 3^x - log_5(y) = 3",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-1-05",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 1,
+  "seed": 77104,
+  "op": "system",
+  "task": "3^x + log_5(y) = 32; 3^x - log_5(y) = 22",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "3125"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-1-06",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 1,
+  "seed": 77105,
+  "op": "system",
+  "task": "2^x + log_5(y) = 1; 2^x - log_5(y) = 1",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "1"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-1-07",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 1,
+  "seed": 77106,
+  "op": "system",
+  "task": "5^x + log_2(y) = 9; 5^x - log_2(y) = 1",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "16"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-1-08",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 1,
+  "seed": 77107,
+  "op": "system",
+  "task": "5^x + log_3(y) = 27; 5^x - log_3(y) = 23",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "9"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-1-09",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 1,
+  "seed": 77108,
+  "op": "system",
+  "task": "5^x + log_2(y) = 6; 5^x - log_2(y) = -4",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "32"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-1-10",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 1,
+  "seed": 77109,
+  "op": "system",
+  "task": "2^x + log_3(y) = 3; 2^x - log_3(y) = 1",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-1-11",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 1,
+  "seed": 77110,
+  "op": "system",
+  "task": "5^x + log_2(y) = 27; 5^x - log_2(y) = 23",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-1-12",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 1,
+  "seed": 77111,
+  "op": "system",
+  "task": "3^x + log_5(y) = 5; 3^x - log_5(y) = -3",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "625"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-2-01",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 2,
+  "seed": 77200,
+  "op": "system",
+  "task": "2^x + log_2(y + 1) = 10; 2^x * log_2(y + 1) = 16",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "255"
+    ],
+    [
+     "3",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-2-02",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 2,
+  "seed": 77201,
+  "op": "system",
+  "task": "2^x + log_3(y + 2) = 5; 2^x * log_3(y + 2) = 4",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "1"
+    ],
+    [
+     "0",
+     "79"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-2-03",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 2,
+  "seed": 77202,
+  "op": "system",
+  "task": "2^x + log_2(y + 5) = 5; 2^x * log_2(y + 5) = 4",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "11"
+    ],
+    [
+     "2",
+     "-3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-2-04",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 2,
+  "seed": 77203,
+  "op": "system",
+  "task": "2^x + log_2(y + 6) = 6; 2^x * log_2(y + 6) = 8",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "-2"
+    ],
+    [
+     "1",
+     "10"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-2-05",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 2,
+  "seed": 77204,
+  "op": "system",
+  "task": "2^x + log_2(y - 6) = 12; 2^x * log_2(y - 6) = 32",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "262"
+    ],
+    [
+     "3",
+     "22"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-2-06",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 2,
+  "seed": 77205,
+  "op": "system",
+  "task": "2^x + log_3(y + 4) = 3; 2^x * log_3(y + 4) = 2",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "-1"
+    ],
+    [
+     "0",
+     "5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-2-07",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 2,
+  "seed": 77206,
+  "op": "system",
+  "task": "2^x + log_3(y + 2) = 10; 2^x * log_3(y + 2) = 16",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "7"
+    ],
+    [
+     "1",
+     "6559"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-2-08",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 2,
+  "seed": 77207,
+  "op": "system",
+  "task": "2^x + log_5(y - 1) = 5; 2^x * log_5(y - 1) = 4",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "6"
+    ],
+    [
+     "0",
+     "626"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-2-09",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 2,
+  "seed": 77208,
+  "op": "system",
+  "task": "2^x + log_5(y + 1) = 10; 2^x * log_5(y + 1) = 16",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "390624"
+    ],
+    [
+     "3",
+     "24"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-2-10",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 2,
+  "seed": 77209,
+  "op": "system",
+  "task": "2^x + log_3(y + 5) = 9; 2^x * log_3(y + 5) = 8",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "-2"
+    ],
+    [
+     "0",
+     "6556"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-2-11",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 2,
+  "seed": 77210,
+  "op": "system",
+  "task": "2^x + log_5(y + 2) = 9; 2^x * log_5(y + 2) = 8",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "390623"
+    ],
+    [
+     "3",
+     "3"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-2-12",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 2,
+  "seed": 77211,
+  "op": "system",
+  "task": "2^x + log_5(y + 1) = 5; 2^x * log_5(y + 1) = 4",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "624"
+    ],
+    [
+     "2",
+     "4"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-3-01",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 3,
+  "seed": 77300,
+  "op": "system",
+  "task": "3^x + log_5(y) = -5; 3^x * log_5(y) = -6",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "1/15625"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-3-02",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 3,
+  "seed": 77301,
+  "op": "system",
+  "task": "5^x + log_3(y) = -1; 5^x * log_3(y) = -30",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "1/729"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-3-03",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 3,
+  "seed": 77302,
+  "op": "system",
+  "task": "2^x + log_3(y) = -3; 2^x * log_3(y) = -10",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "1/243"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-3-04",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 3,
+  "seed": 77303,
+  "op": "system",
+  "task": "5^x + log_2(y) = 119; 5^x * log_2(y) = -750",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "1/64"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-3-05",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 3,
+  "seed": 77304,
+  "op": "system",
+  "task": "2^x + log_5(y) = 1; 2^x * log_5(y) = -2",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "1/5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-3-06",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 3,
+  "seed": 77305,
+  "op": "system",
+  "task": "2^x + log_5(y) = 7; 2^x * log_5(y) = -8",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "1/5"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-3-07",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 3,
+  "seed": 77306,
+  "op": "system",
+  "task": "2^x + log_3(y) = 1; 2^x * log_3(y) = -12",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "1/27"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-3-08",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 3,
+  "seed": 77308,
+  "op": "system",
+  "task": "3^x + log_2(y) = -2; 3^x * log_2(y) = -3",
+  "answer": {
+   "solutions": [
+    [
+     "0",
+     "1/8"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-3-09",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 3,
+  "seed": 77309,
+  "op": "system",
+  "task": "5^x + log_3(y) = 0; 5^x * log_3(y) = -25",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "1/243"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-3-10",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 3,
+  "seed": 77310,
+  "op": "system",
+  "task": "2^x + log_5(y) = 4; 2^x * log_5(y) = -32",
+  "answer": {
+   "solutions": [
+    [
+     "3",
+     "1/625"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-3-11",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 3,
+  "seed": 77311,
+  "op": "system",
+  "task": "5^x + log_2(y) = 21; 5^x * log_2(y) = -100",
+  "answer": {
+   "solutions": [
+    [
+     "2",
+     "1/16"
+    ]
+   ]
+  }
+ },
+ {
+  "id": "gen-coord-mixed-system-3-12",
+  "source": "generated",
+  "topic": "coord-mixed-system",
+  "level": 3,
+  "seed": 77312,
+  "op": "system",
+  "task": "2^x + log_3(y) = -1; 2^x * log_3(y) = -6",
+  "answer": {
+   "solutions": [
+    [
+     "1",
+     "1/27"
+    ]
+   ]
+  }
  }
 ]

@@ -126,6 +126,11 @@ export const MODES = [
             'absolute-system',
             'power-system',
             'shifted-power-system',
+            'coord-exp-system',
+            'coord-scale-system',
+            'coord-log-system',
+            'coord-log-square-system',
+            'coord-mixed-system',
         ],
     },
     {

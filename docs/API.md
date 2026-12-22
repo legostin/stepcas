@@ -805,6 +805,20 @@ For higher powers, `(x-1)^4+(y+2)^4=17; (x-1)^2*(y+2)^2=4` reduces to
 records the definitions in `data.definitions`. The reduced solution appears under
 `system-power-reduction` in `sub`. Each `system-power-back` shows the candidate coordinates
 for one reduced pair. The original restrictions apply to the recovered pairs.
+For exponential or logarithmic coordinates, `2^x+2^y=10; 2^(x+y)=16` reduces to
+`u+v=10; uv=16` with `u>0` and `v>0`. Logarithmic coordinates use a positive affine
+argument and have unrestricted real values. An axis can also stay unchanged.
+`coordinate-substitution` exposes `data.definitions` and `data.conditions`.
+`coordinate-system` holds `data.equations` and shows intermediate identities in `sub`. Each `coordinate-inverse` stores the reduced
+`data.point` and its original `data.pair`. The solver can return exact symbolic coordinates
+such as `log_2(3)` or `e^2`. Comparisons that cannot be certified may return `unsupported`.
+
+The method requires constant positive rational bases other than one or the base `e`,
+compatible powers on each axis and a supported finite reduced system. For example,
+`2^x+3^x=5; 2^y=4` is outside this reduction. An isolated logarithm or exponential
+can also be inverted directly by `invert-system-rows`. For example, `log_2(xy)=3; log_2(x/y)=1`
+keeps both `(4,2)` and `(-4,-2)`. Equality of two same-base logarithms retains both
+positive-argument restrictions.
 For fractions, the solver records nonzero denominators before cancellation and clears the equations.
 For example, `x^2/x=y; x+y=0` has no solution because the only candidate makes the original denominator zero.
 `solveLinearSystem` declines variable denominators even if they cancel. Use `solveSystem2` or automatic mode.
@@ -1062,9 +1076,14 @@ The resulting `v` is the parameter being solved for. The first step's
 - After a relation in one real variable or a system with a nonempty finite set of real pairs, define a
   fresh Latin letter on its own line, e.g. `let t=x^2`, `пусть t=x^2` or `t=x^2`. A declaration is a
   `substitution` check. A result of `substitution-domain` identifies the values or pairs lost by the
-  expression or a restriction on the same line, e.g. `t=x^2; t>0` when zero is a solution. Use one
-  declaration per line. Later definitions can refer to earlier ones. A definition inside an indented
+  expression or a restriction on the same line, e.g. `t=x^2; t>0` when zero is a solution. In systems, two fresh names may share
+  a line, as in `u=2^x>0 and v=2^y>0` or `u=log_2(x); v=log_2(y)`.
+  Later definitions can refer to earlier ones. A definition inside an indented
   block is local to that block. A declaration ending in a colon scopes the name to its indented body.
+- For logarithmic systems with independent argument conditions and no extra restrictions,
+  `Domain: x>1 and y>-2` (Russian `ОДЗ: x>1 и y>-2`) checks the full domain of the
+  original equations. Each condition must describe a single axis. A missing condition,
+  a non-strict endpoint or a narrower interval gives `wrong-domain`.
 - Subsequent lines are checked in the original variables. After `t=x^2`, both `t=1 or t=4` and
   `t∈{1;4}` represent four real solutions. `t∈[1;4]` represents `[-2;-1]∪[1;2]`. Bare sets refer to
   the original variable. A temporary value with no real preimage contributes no solutions. The checker
@@ -1411,6 +1430,10 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
   square root at level 2, and two square roots at level 3.
 - `generateTask('combined-root-system', {level, seed})` asks students to isolate a square root, eliminate
   a repeated root or find both possible orders of two coordinates from a sum of square roots.
+- `coord-exp-system` and `coord-scale-system` cover sums of exponentials, shifted exponents,
+  common bases and positivity. `coord-log-system` and `coord-log-square-system` cover
+  shifted arguments, negative logarithms, squares and changes of base. `coord-mixed-system`
+  combines the two inverse maps. Each family has three levels.
 - `generateTask('absolute-system', {level, seed})` starts with a shifted absolute value, then uses two
   absolute values giving four sign choices, then a circle with eight intersections.
 - `generateTask('shifted-power-eq', {level, seed})` covers biquadratics, shifted squares with one
@@ -1462,9 +1485,9 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `base-log`, `base-compare`, `base-inverse`, `base-power`, `base-exponent`
   and `base-surd` provide three levels each of logarithmic or exponential
   inequalities. `base-equation` covers equality of powers and logarithmic substitutions.
-- `TASK_KINDS` includes 72 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `TASK_KINDS` includes 77 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
-  powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, factoring,
+  powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, exponential and logarithmic systems, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.
 - `generateTask(kind, {seed, level})` → `{family, level, seed, op, task, prompt (a message), answer, …}` — built
   backwards from the answer (roots → equation), never through the solver; the same seed gives the same task.

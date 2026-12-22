@@ -30,7 +30,23 @@ function simultaneous(nodes, variables) {
     const forms = nodes.map((n) => polynomialEquation(n, variables) && linearForm(n, variables));
     if (forms.some((f) => !f)) {
         const result = systemPairs(nodes, variables);
-        return result && { pairs: result.pairs, guards: result.guards, empty: !result.pairs.length, nonlinear: true, powers: result.powers?.axes };
+        return (
+            result && {
+                pairs: result.pairs,
+                guards: result.guards,
+                empty: !result.pairs.length,
+                nonlinear: true,
+                powers: result.powers?.axes,
+                coordinates: result.coordinates?.active,
+                inversions: result.inversions,
+                // The original domain is rectangular only when the new rows
+                // have no extra denominators, radicals or side conditions.
+                coordinateDomain:
+                    nodes.length === 2 && result.coordinates && result.guards.length && result.coordinates.reduced.guards.every((g) => g.op === '>')
+                        ? result.guards
+                        : undefined,
+            }
+        );
     }
     const matrix = forms.map((form) => [...variables.map((v) => form.coeffs[v]), form.constant.neg()]);
     const reduced = matRref(matrix);
@@ -100,6 +116,14 @@ export function compareSystems(a, b) {
         const lost = showPairs(lostPairs);
         const added = showPairs(addedPairs);
         const result = { kind: 'incorrect', lostPairs, addedPairs };
+        if (
+            !addedPairs.length &&
+            a.inversions?.logFactors &&
+            b.coordinates?.some((axis) => axis.kind === 'log') &&
+            lostPairs.every((p) => excludedBy(b.guards, p)?.op === '>')
+        ) {
+            return { ...result, code: 'lost-pairs', feedback: msg('solve.systems.splitLogLost', { lost }) };
+        }
         if (!addedPairs.length && lostPairs.every((p) => excludedBy(b.guards, p)?.op === '!='))
             return { ...result, code: 'lost-pairs', feedback: msg('solve.student.dividedPairs', { lost }) };
         if (!lostPairs.length) {

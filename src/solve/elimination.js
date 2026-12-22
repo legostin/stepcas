@@ -5,6 +5,7 @@ import { add, div, mapNode, mul, neg, nodeEquals, num, numValue, pow, rel, subst
 import { step } from '../core/steps.js';
 import { eachLanguage, msg, notation } from '../i18n/index.js';
 import { approxOf, simpOr, tex, texB } from './common.js';
+import { baseNode } from './exponential.js';
 import { solveEquation } from './equation.js';
 import { rootsTex } from './roots.js';
 
@@ -275,8 +276,109 @@ function powerSteps({ axes, changes, equations, reduced, cases }) {
     return steps;
 }
 
-export function eliminationSteps({ equations: nodes, axes, back, lifted, pairs, rejected, guards = [], excluded = [], squared = [], coupled, powers }) {
+function coordinateSteps({ active, equations, reduced, restored, rewrites }) {
+    // Show why, for instance, 2^(x+y) turns into uv before eliminating v.
+    const definitions = Object.fromEntries(active.map((a) => [a.name, a.expression]));
+    const rules = rewrites.map(({ original, value }) => {
+        const intermediate = substitute(value, definitions);
+        const join = original.type === 'rel' ? '\\quad\\Longleftrightarrow\\quad ' : ' = ';
+        return step({
+            title: msg('solve.systems.coordinateRewrite'),
+            tex: eachLanguage((l) => [...new Set([original, intermediate, value].map((n) => tex(n, l)))].join(join)),
+        });
+    });
+    const steps = [
+        step({
+            rule: 'coordinate-substitution',
+            data: { definitions: active.map((a) => rel('=', sym(a.name), a.expression)), conditions: active.map((a) => a.guard) },
+            title: msg('solve.systems.coordinates'),
+            text: msg(
+                active.every((a) => a.kind === 'power')
+                    ? 'solve.systems.expRange'
+                    : active.every((a) => a.kind === 'log')
+                      ? 'solve.systems.logRange'
+                      : 'solve.systems.coordinateDomain',
+            ),
+            tex: eachLanguage((l) => aligned(active.map((a) => tex(rel('=', sym(a.name), a.expression), l) + '\\qquad ' + tex(a.guard, l)))),
+        }),
+        step({
+            rule: 'coordinate-system',
+            data: { equations },
+            sub: rules,
+            title: msg('solve.systems.coordinateRows'),
+            tex: eachLanguage((l) => aligned(equations.map((n, i) => '(' + (i + 1) + ')\\quad ' + tex(n, l)))),
+        }),
+        ...eliminationSteps(reduced),
+    ];
+    for (const { point, pair } of restored) {
+        steps.push(
+            step({
+                rule: 'coordinate-inverse',
+                data: { point, pair },
+                title: msg('solve.systems.inverseCoordinates', {
+                    point: (l) =>
+                        Object.entries(point)
+                            .map(([v, x]) => tex(rel('=', sym(v), x), l))
+                            .join(notation(l).listWideTex),
+                }),
+                tex: eachLanguage((l) =>
+                    aligned(
+                        active.map((a) => {
+                            const value = point[a.name];
+                            const lines = [rel('=', a.expression, value)];
+                            if (a.kind === 'log') lines.push(rel('=', a.arg, pow(baseNode(a.c), value)));
+                            return [...lines, rel('=', sym(a.v), pair[a.v])]
+                                .map((n) => tex(n, l))
+                                .filter((s, i, arr) => s !== arr[i - 1])
+                                .join('\\quad\\Rightarrow\\quad ');
+                        }),
+                    ),
+                ),
+            }),
+        );
+    }
+    return steps;
+}
+
+export function eliminationSteps({
+    coordinates,
+    inversions,
+    tuple,
+    equations: nodes,
+    axes,
+    back,
+    lifted,
+    pairs,
+    rejected,
+    guards = [],
+    excluded = [],
+    squared = [],
+    coupled,
+    powers,
+}) {
     const steps = [];
+    if (tuple) return steps;
+    if (coordinates) return coordinateSteps(coordinates);
+    if (inversions) {
+        const { changes, guards } = inversions;
+        steps.push(
+            step({
+                rule: 'invert-system-rows',
+                title: msg('solve.systems.invertRows'),
+                text: msg(guards.length ? 'solve.systems.equalLogs' : inversions.logFactors ? 'solve.systems.logFactors' : 'solve.systems.inverseRows'),
+                data: { changes, guards },
+                tex: eachLanguage((l) =>
+                    aligned([
+                        ...changes.map(
+                            ({ index, original, equation }) =>
+                                '(' + index + ')\\quad ' + tex(original, l) + '\\quad\\Longleftrightarrow\\quad ' + tex(equation, l),
+                        ),
+                        ...guards.map((g) => tex(g, l)),
+                    ]),
+                ),
+            }),
+        );
+    }
     radicalSteps(steps, squared, coupled);
     const denominators = guards.filter((g) => g.op === '!=');
     if (denominators.length) {
@@ -358,7 +460,12 @@ export function eliminationSteps({ equations: nodes, axes, back, lifted, pairs, 
                             .map((v) => tex(v, l))
                             .join(notation(l).listTex);
                         const n = substitute(guard, pair);
-                        return '(' + point + ')\\quad\\Rightarrow\\quad ' + tex(rel({ '!=': '=', '>=': '<', '<=': '>' }[n.op], n.lhs, n.rhs), l);
+                        return (
+                            '(' +
+                            point +
+                            ')\\quad\\Rightarrow\\quad ' +
+                            tex(rel({ '!=': '=', '>=': '<', '<=': '>', '>': '<=', '<': '>=' }[n.op], n.lhs, n.rhs), l)
+                        );
                     }),
                 }),
             );

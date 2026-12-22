@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 800 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 858 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -115,7 +115,7 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 148 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 163 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
 From a supported equation, inequality or system, **Try this problem in Check steps** opens a fresh attempt
@@ -349,6 +349,42 @@ Try the [English example](https://legostin.github.io/stepcas/#m=check&lang=en&q=
 or the [Russian example](https://legostin.github.io/stepcas/#m=check&lang=ru&q=x%2By%3D5%20%D0%B8%20xy%3D6%0A1%29%20y%3D5-x%0A2%29%20x%285-x%29%3D6%0A2%29%20x%5E2-5x%2B6%3D0%0A2%29%20x%3D2%20%D0%B8%D0%BB%D0%B8%20x%3D3%0A%0Ax%3D2%3A%0A%20%20y%3D5-2%0A%20%20y%3D3%0A%0Ax%3D3%3A%0A%20%20y%3D5-3%0A%20%20y%3D2).
 Both input languages work with either feedback language.
 
+**Exponential and logarithmic systems** can use two substitutions on one line.
+For instance, `2^(x+y)` becomes `uv` after setting `u=2^x` and `v=2^y`.
+Each value of `u` gets its own case. Undo both substitutions before finishing.
+
+```text
+2^x+2^y=10 and 2^(x+y)=16
+
+u=2^x>0 and v=2^y>0
+u+v=10 and uv=16
+1) v=10-u
+2) u(10-u)=16
+2) u=2 or u=8
+
+u=2:
+  v=8
+  x=1:
+    2^y=8
+    y=3
+
+u=8:
+  v=2
+  x=3:
+    2^y=2
+    y=1
+```
+
+Try [the two branches in English](https://legostin.github.io/stepcas/#m=check&lang=en&topic=coord-exp-system-2&q=2%5Ex%2B2%5Ey%3D10%20and%202%5E%28x%2By%29%3D16%0A%0Au%3D2%5Ex%3E0%20and%20v%3D2%5Ey%3E0%0Au%2Bv%3D10%20and%20uv%3D16%0A1%29%20v%3D10-u%0A2%29%20u%2810-u%29%3D16%0A2%29%20u%3D2%20or%20u%3D8%0A%0Au%3D2%3A%0A%20%20v%3D8%0A%20%20x%3D1%3A%0A%20%20%20%202%5Ey%3D8%0A%20%20%20%20y%3D3%0A%0Au%3D8%3A%0A%20%20v%3D2%0A%20%20x%3D3%3A%0A%20%20%20%202%5Ey%3D2%0A%20%20%20%20y%3D1)
+or [обе ветви на русском](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=coord-exp-system-2&q=2%5Ex%2B2%5Ey%3D10%20%D0%B8%202%5E%28x%2By%29%3D16%0A%0Au%3D2%5Ex%3E0%20%D0%B8%20v%3D2%5Ey%3E0%0Au%2Bv%3D10%20%D0%B8%20uv%3D16%0A1%29%20v%3D10-u%0A2%29%20u%2810-u%29%3D16%0A2%29%20u%3D2%20%D0%B8%D0%BB%D0%B8%20u%3D8%0A%0Au%3D2%3A%0A%20%20v%3D8%0A%20%20x%3D1%3A%0A%20%20%20%202%5Ey%3D8%0A%20%20%20%20y%3D3%0A%0Au%3D8%3A%0A%20%20v%3D2%0A%20%20x%3D3%3A%0A%20%20%20%202%5Ey%3D2%0A%20%20%20%20y%3D1).
+A [shifted log system](https://legostin.github.io/stepcas/#m=check&lang=en&topic=coord-log-system-3&q=log_2%28x-1%29%2Blog_2%28y%2B2%29%3D5%20and%20log_2%28x-1%29*log_2%28y%2B2%29%3D6%0ADomain%3A%20x%3E1%20and%20y%3E-2%0A%0Au%3Dlog_2%28x-1%29%20and%20v%3Dlog_2%28y%2B2%29%0Au%2Bv%3D5%20and%20uv%3D6%0A%0Au%3D2%3A%0A%20%20v%3D3%0A%20%20x-1%3D4%20and%20y%2B2%3D8%0A%20%20%285%3B6%29%0A%0Au%3D3%3A%0A%20%20v%3D2%0A%20%20x-1%3D8%20and%20y%2B2%3D4%0A%20%20%289%3B2%29) can start with
+`Domain: x>1 and y>-2` or `ОДЗ: x>1 и y>-2`. The checker compares the whole
+domain even if a wrong restriction happens to keep all solution pairs.
+
+Only the **argument** of a logarithm has to be positive. In a [mixed system](https://legostin.github.io/stepcas/#m=check&lang=en&topic=coord-mixed-system-3&q=2%5Ex%2Blog_3%28y%29%3D3%20and%202%5Ex*log_3%28y%29%3D-4%0ADomain%3A%20y%3E0%0Au%3D2%5Ex%20and%20v%3Dlog_3%28y%29%0Au%2Bv%3D3%20and%20uv%3D-4%0A1%29%20v%3D3-u%0A2%29%20u%283-u%29%3D-4%0A2%29%20u%3D4%20or%20u%3D-1%0A2%29%20u%3D4%0Au%3D4%20and%20v%3D-1%0Ax%3D2%20and%20y%3D1%2F3),
+`v=log_3(y)=-1` gives `y=1/3`. And `log_2(xy)=3` allows
+two negative factors. Splitting it into two logs would lose that case.
+
 For **even powers**, introduce two nonnegative variables. Here `(u+v)^2 = 17 + 2·4 = 25`,
 so only `u+v=5` is possible. Each case gives four ordered pairs when you return to `x` and `y`.
 
@@ -441,7 +477,8 @@ and keep its restriction, write a full line such as `x+y=1 and xy=0 and x!=0`.
 
 The checker covers real expressions, equations and inequalities in one variable, linear systems over the
 rationals and two equations in two variables when it can certify all real pairs exactly. These include
-polynomial and rational systems and some systems with up to two square roots or absolute values
+polynomial and rational systems, systems reducible by exponential or logarithmic substitutions,
+and some systems with up to two square roots or absolute values
 per equation. Restrictions still matter after cancellation. For example, `x=-1 and y=sqrt(x)^2` has
 no real solutions.
 See [student work in the API](docs/API.md#checking-student-work) for limits, notation and result fields.
@@ -894,7 +931,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-There are 72 families of exam-style tasks. The generators construct the expected answers independently
+There are 77 families of exam-style tasks. The generators construct the expected answers independently
 of the solver. The same seed gives the same task with a given generator version.
 
 ```js
@@ -934,7 +971,7 @@ with SymPy and flags cases it cannot verify. The benchmark uses numeric toleranc
 including system answers. Separate tests check exact signs, equivalence and case coverage.
 The [report](bench/REPORT.md) measures this corpus only.
 
-The 2604 generated cases include 2592 reproducible tasks and 12 earlier power exercises preserved
+The 2784 generated cases include 2772 reproducible tasks and 12 earlier power exercises preserved
 in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
 writing files. This check is part of `npm run check`.
 
@@ -942,6 +979,12 @@ To recompute just the systems with SymPy installed, run
 `node bench/prep-verify.mjs && python3 bench/verify.py --op system --all`.
 For systems with up to two absolute values, the verifier enumerates the possible signs and checks the
 resulting points in the original equations. The JavaScript solver uses squaring and sign conditions.
+For the 180 generated exponential, logarithmic and mixed systems, run
+`node bench/prep-verify.mjs && python3 bench/verify.py --prefix gen-coord- --all`.
+SymPy derives inverse maps from the first equation, solves the polynomial system exactly
+and checks every pair against the original equations. Run `node --test test/coordinates.test.cjs`
+to check 1800 additional seed and level combinations in both languages.
+
 For the 72 generated systems with even powers, SymPy eliminates one variable from the original
 equations and uses a Sturm count to check that all real roots were found. It checks each pair
 exactly and compares the full set against the generated key. Use the prefixes `gen-power-system-`
@@ -992,7 +1035,7 @@ It checks each quadrant separately and excludes the original poles.
 | ОГЭ | 54 | 100% | 0 | 100% |
 | ЕНТ | 67 | 100% | 0 | 100% |
 | First-year course | 190 | 100% | 0 | 100% |
-| Generated | 2604 | 100% | 0 | 100% |
+| Generated | 2784 | 100% | 0 | 100% |
 
 A wrong answer counts against the engine. A refusal only counts as unsolved. Separate tests check
 the printed solutions, including whether the checker accepts the solver's own answers.
@@ -1004,10 +1047,10 @@ The suite checks each transition, the first issue line and whether a derivation 
 It includes a wrong intermediate step followed by the right answer, a missing case and a squaring
 step that needs a later check. The expected verdicts are specified independently of the solver.
 
-On the same 295 synthetic templates with eight choices of constants in two languages,
-[the previous version](https://github.com/legostin/stepcas/commit/250de49f688be8968f5a725461c1c99d000861c5)
-matched 4160 of 4720 submissions. With support for variable bases, the checker matches all 4720,
-grades all 21376 transitions as labelled and locates the first error in all 2592 incorrect
+On the same 319 synthetic templates with eight choices of constants in two languages,
+[the previous version](https://github.com/legostin/stepcas/commit/173c19498f356ea593cc64e8e1a8544eee2c3366)
+matched 4720 of 5104 submissions. With exponential and logarithmic systems, the checker matches
+all 5104, grades all 23168 transitions as labelled and locates the first error in all 2832 incorrect
 submissions. The templates share structure across constants and languages. Classroom accuracy
 and performance relative to other checkers remain unmeasured.
 
@@ -1022,7 +1065,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 3147 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 3327 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 

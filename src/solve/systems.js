@@ -9,6 +9,7 @@ import { matSolveCramer, Matrix, matSolve } from '../linalg/index.js';
 import { approxOf, close, exactZero, simpOr, tex, monoNode, sumNode } from './common.js';
 import { sideValue } from './domain.js';
 import { hasVariableDenominator, polynomialEquation, squareCondition, systemPairs } from './systemdomain.js';
+import { hasCoordinates } from './coordinates.js';
 import { eliminationSteps } from './elimination.js';
 import { solveEquation } from './equation.js';
 import { solveLinearSchool } from './polynomial.js';
@@ -457,7 +458,7 @@ export function solveSystem2(input, vars = null, opts = {}) {
     }
     const li = rows.findIndex(Boolean);
     const needsElimination = li < 0 || rels.some(hasVariableDenominator);
-    if (needsElimination || rels.some((n) => squareCondition(n, vars))) {
+    if (needsElimination || rels.some(hasCoordinates) || rels.some((n) => squareCondition(n, vars))) {
         const analysis = systemPairs(rels, vars);
         if (analysis) {
             const steps = withSteps ? eliminationSteps(analysis) : [];

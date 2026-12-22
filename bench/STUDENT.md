@@ -2,7 +2,7 @@
 
 Run `npm run bench:student` to grade the suite. Regenerate this file with `npm run bench:student -- --write`.
 
-The suite uses 295 hand-labelled templates, eight choices of constants per template and both English and Russian input.
+The suite uses 319 hand-labelled templates, eight choices of constants per template and both English and Russian input.
 These are synthetic submissions. Translations and parameter variations share mathematical structure.
 The results measure regression coverage on these examples. They do not estimate accuracy on classroom work.
 
@@ -72,8 +72,11 @@ The results measure regression coverage on these examples. They do not estimate 
 | Reciprocal logarithms | 112/112 | 112/112 | 544/544 | 64/64 |
 | Variable power base | 128/128 | 128/128 | 752/752 | 64/64 |
 | Logarithmic exponents | 96/96 | 96/96 | 544/544 | 64/64 |
+| Exponential systems | 144/144 | 144/144 | 864/864 | 80/80 |
+| Logarithmic systems | 128/128 | 128/128 | 512/512 | 80/80 |
+| Exponential and logarithmic systems | 112/112 | 112/112 | 416/416 | 80/80 |
 | Unsupported work | 16/16 | 16/16 | 16/16 | — |
-| **Total** | 4720/4720 | 4720/4720 | 21376/21376 | 2592/2592 |
+| **Total** | 5104/5104 | 5104/5104 | 23168/23168 | 2832/2832 |
 
 - A full match requires every step, the final verdict and the first issue line to agree with the labels.
 - The final verdict includes validity and whether the solution is complete. A valid intermediate result can still need work.

@@ -305,6 +305,80 @@ function absoluteTrigTask(g, level, inequality) {
     return { op: 'ineq', task, prompt: msg('generate.tasks.solve_inequality'), answer: { period, base } };
 }
 
+// Construct a pair in the new variables. A symmetric condition also
+// admits the swapped pair, except when its exponential value is negative.
+function coordinateSystem(g, level, kind) {
+    const [p, q] = g.distinct(2, 2, 5, [4]);
+    const [a, b] = g.distinct(2, 0, 5);
+    const h = g.nz(-6, 6),
+        k = g.nz(-6, 6);
+    const log = (base, arg) => 'log_' + base + '(' + arg + ')';
+    const power = (base, n) => (n < 0 ? '1/' + base ** -n : base ** n);
+    const sum = (u, v, s) => u + ' + ' + v + ' = ' + s + '; ';
+    const difference = (u, v, d) => u + ' - ' + v + ' = ' + d;
+    const product = (u, v, m) => u + ' * ' + v + ' = ' + m;
+    if (kind === 'exp' || kind === 'scale') {
+        const r = level === 1 ? q : p;
+        const A = p ** a,
+            B = r ** b;
+        const u = p + '^x',
+            v = r + '^y';
+        if (level === 1) {
+            const second = kind === 'exp' ? difference(u, v, A - B) : difference(p + '^(x+1)', r + '^(y+1)', p * A - r * B);
+            return pairTask(sum(u, v, A + B) + second, [[a, b]]);
+        }
+        const first = sum(u, v, A + B);
+        if (kind === 'scale' && level === 3) {
+            // (u-A)(u+1)=0. The negative root has no preimage.
+            return pairTask(first + p * p + '^x' + (A === 1 ? '' : ' - ' + (A - 1) + ' * ' + u) + ' = ' + A, [[a, b]]);
+        }
+        const second = kind === 'scale' ? p * p + '^x + ' + p * p + '^y = ' + (A * A + B * B) : level === 2 ? p + '^(x+y) = ' + A * B : 'x + y = ' + (a + b);
+        return pairTask(first + second, [
+            [a, b],
+            [b, a],
+        ]);
+    }
+    if (kind === 'log') {
+        const r = level === 1 ? q : p;
+        const [i, j] = level === 3 ? [h, k] : [0, 0];
+        const u = log(p, lin(i)),
+            v = log(r, lin(j, 'y'));
+        const first = sum(u, v, a + b);
+        if (level === 1) return pairTask(first + difference(u, v, a - b), [[p ** a, r ** b]]);
+        return pairTask(first + product(u, v, a * b), [
+            [i + p ** a, j + p ** b],
+            [i + p ** b, j + p ** a],
+        ]);
+    }
+    if (kind === 'log-square') {
+        const i = -a - 1,
+            j = b + 1;
+        const u = log(p, 'x'),
+            v = log(p, 'y');
+        const pair = [power(p, i), power(p, j)];
+        const first = sum(u, v, i + j);
+        if (level === 1) return pairTask(first + difference(u, v, i - j), [pair]);
+        const second = level === 2 ? u + '^2 + ' + v + '^2 = ' + (i * i + j * j) : product(log(p * p, 'x'), log(p * p, 'y'), i * j + '/4');
+        return pairTask(first + second, [pair, [pair[1], pair[0]]]);
+    }
+    const t = level === 2 ? 2 : p;
+    const [i, j] = g.distinct(2, 0, 3);
+    const A = t ** i,
+        B = level === 3 ? -b - 1 : level === 2 ? t ** j : b;
+    const u = t + '^x',
+        v = log(q, level === 2 ? lin(k, 'y') : 'y');
+    const first = sum(u, v, A + B);
+    if (level === 1) return pairTask(first + difference(u, v, A - B), [[i, q ** B]]);
+    const pairs =
+        level === 2
+            ? [
+                  [i, k + q ** B],
+                  [j, k + q ** A],
+              ]
+            : [[i, power(q, B)]];
+    return pairTask(first + product(u, v, A * B), pairs);
+}
+
 // Pick the two absolute distances from the centers first. An even sum
 // and a product fix the unordered pair of distances. A signed product
 // fixes their relative signs too. Construct all preimages independently.
@@ -1643,6 +1717,11 @@ const GEN = {
     'base-exponent': (g, level) => baseTask(g, level, 'exponent'),
     'base-equation': (g, level) => baseTask(g, level, 'equation'),
     'base-surd': (g, level) => baseTask(g, level, 'surd'),
+    'coord-exp-system': (g, level) => coordinateSystem(g, level, 'exp'),
+    'coord-scale-system': (g, level) => coordinateSystem(g, level, 'scale'),
+    'coord-log-system': (g, level) => coordinateSystem(g, level, 'log'),
+    'coord-log-square-system': (g, level) => coordinateSystem(g, level, 'log-square'),
+    'coord-mixed-system': (g, level) => coordinateSystem(g, level, 'mixed'),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

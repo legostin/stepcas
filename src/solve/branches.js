@@ -4,6 +4,7 @@ import { freeVars, list, rel, sym } from '../core/ast.js';
 import { parse } from '../core/parse.js';
 import { MathError } from '../core/rational.js';
 import { eachLanguage, inLanguage, msg, notation, wordsPattern } from '../i18n/index.js';
+import { hasCoordinates } from './coordinates.js';
 import { affineSystem, systemOf, unionSystems } from './systemcheck.js';
 import { polynomialEquation } from './systemdomain.js';
 import { tex } from './common.js';
@@ -89,7 +90,9 @@ function systemRow(inputs, variables, names, selecting) {
     // A heading such as x+y=√10 only filters already known pairs. Its
     // entire solution curve need not be representable as a system.
     const filter =
-        selecting && nodes.length === 1 && (polynomialEquation(nodes[0], variables) || (rows[0].using && nodes[0].type === 'rel' && nodes[0].op === '='));
+        selecting &&
+        nodes.length === 1 &&
+        (polynomialEquation(nodes[0], variables) || ((rows[0].using || hasCoordinates(nodes[0])) && nodes[0].type === 'rel' && nodes[0].op === '='));
     const system = filter ? null : systemOf(nodes, variables);
     if (!system && !filter) return unsupported();
     const branches = rows.map((row) => {

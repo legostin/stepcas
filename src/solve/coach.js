@@ -240,6 +240,11 @@ export function nextHint(row, pending) {
         if (row.system.empty) return msg('solve.student.hint.contradiction');
         if (row.join === 'or') return msg('solve.student.hint.pairs');
         if (row.system.rows && row.system.rows.length < row.system.variableCount) return msg('solve.student.hint.parameters');
+        if (row.system.inversions) return msg('solve.systems.invertHint', { index: row.system.inversions.changes[0].index });
+        if (row.system.coordinates)
+            return msg('solve.systems.coordinatesHint', {
+                definitions: (l) => row.system.coordinates.map((a) => tex(rel('=', sym(a.name), a.expression), l)).join(',\\quad '),
+            });
         if (row.branches.some((b) => hasVariableDenominator(b.node))) return msg('solve.student.hint.denominator');
         const plans = row.branches.map(({ node }) => squareCondition(node, freeVars(node)));
         if (coupledRadicals(plans)) return msg('solve.student.hint.combineRadicals');

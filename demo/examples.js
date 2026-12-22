@@ -72,6 +72,170 @@ export const EXAMPLES = {
     ],
     check: [
         {
+            tag: 'A positive product with two negative factors',
+            ru: 'Положительное произведение отрицательных чисел',
+            f: { q: 'log_2(xy)=3 and log_2(x/y)=1\n1) xy=8\n2) x/y=2\n2) x=2y\n1) 2y^2=8\n1) y=±2\n\ny=2:\n  x=2*2\n  x=4\ny=-2:\n  x=2*(-2)\n  x=-4' },
+        },
+        {
+            tag: 'Splitting a product loses a solution',
+            ru: 'При разложении логарифма потерялась пара',
+            f: { q: 'log_2(xy)=3 and log_2(x/y)=1\nlog_2(x)+log_2(y)=3 and log_2(x)-log_2(y)=1\n(4;2)' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Both signs under the logarithm',
+            ru: 'Оба знака под логарифмом',
+            f: { q: 'log_2(x^2)=2 and log_3(y^2)=2\n1) x^2=4\n2) y^2=9\n1) x=±2\n2) y=±3' },
+        },
+        {
+            tag: 'An inadmissible logarithm argument',
+            ru: 'Недопустимый аргумент логарифма',
+            f: { q: 'log_2(x^2-1)=log_2(y) and y^2=1\n1) x^2-1=y' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A circle and a product in the exponents',
+            ru: 'Окружность и произведение в показателях',
+            f: { q: '2^(x^2+y^2)=32 and 3^(xy)=9\n1) x^2+y^2=5\n2) xy=2\n(-2;-1) or (-1;-2) or (1;2) or (2;1)' },
+        },
+        {
+            tag: 'Matching bases first',
+            ru: 'Сначала приводим к одному основанию',
+            f: { q: '2^(x^2)=4^y and x+y=4\n1) 2^(x^2)=2^(2y)\n1) x^2=2y\n2) y=4-x\n1) x^2=2(4-x)\n1) x=2 or x=-4\n(2;2) or (-4;8)' },
+        },
+        {
+            tag: 'Two substitutions and nested cases',
+            ru: 'Две замены и вложенные случаи',
+            f: {
+                q: '2^x+2^y=10 and 2^(x+y)=16\n\nu=2^x>0 and v=2^y>0\nu+v=10 and uv=16\n1) v=10-u\n2) u(10-u)=16\n2) u=2 or u=8\n\nu=2:\n  v=8\n  x=1:\n    2^y=8\n    y=3\n\nu=8:\n  v=2\n  x=3:\n    2^y=2\n    y=1',
+            },
+        },
+        {
+            tag: 'Finding y for each exponent',
+            ru: 'Находим y для каждого показателя',
+            f: { q: '2^x+2^y=10 and x+y=4\n2) 2^(x+y)=16\n2) 2^x*2^y=16\n\nx=1:\n  2+2^y=10\n  2^y=8\n  y=3\n\nx=3:\n  8+2^y=10\n  2^y=2\n  y=1' },
+        },
+        {
+            tag: 'A different base for each variable',
+            ru: 'Свои основания для x и y',
+            f: { q: '2^x+3^y=17 and 2^x-3^y=-1\nu=2^x\nv=3^y\nu+v=17 and u-v=-1\nu=8 and v=9\nx=3 and y=2' },
+        },
+        {
+            tag: 'Logarithms and two cases',
+            ru: 'Логарифмы и два случая',
+            f: {
+                q: 'log_2(x)+log_2(y)=5 and log_2(x)*log_2(y)=6\nDomain: x>0 and y>0\nu=log_2(x)\nv=log_2(y)\nu+v=5 and uv=6\n1) v=5-u\n2) u(5-u)=6\n2) u=2 or u=3\n\nu=2:\n  v=3\n  x=4 and y=8\n\nu=3:\n  v=2\n  x=8 and y=4',
+            },
+        },
+        {
+            tag: 'Undo two shifts',
+            ru: 'Возвращаем два сдвига',
+            f: {
+                q: 'log_2(x-1)+log_2(y+2)=5 and log_2(x-1)*log_2(y+2)=6\nDomain: x>1 and y>-2\n\nu=log_2(x-1) and v=log_2(y+2)\nu+v=5 and uv=6\n\nu=2:\n  v=3\n  x-1=4 and y+2=8\n  (5;6)\n\nu=3:\n  v=2\n  x-1=8 and y+2=4\n  (9;2)',
+            },
+        },
+        {
+            tag: 'Keep the negative logarithm',
+            ru: 'Сохраняем отрицательный логарифм',
+            f: {
+                q: '2^x+log_3(y)=3 and 2^x*log_3(y)=-4\nDomain: y>0\nu=2^x and v=log_3(y)\nu+v=3 and uv=-4\n1) v=3-u\n2) u(3-u)=-4\n2) u=4 or u=-1\n2) u=4\nu=4 and v=-1\nx=2 and y=1/3',
+            },
+        },
+        {
+            tag: 'Exact logarithmic coordinates',
+            ru: 'Точные координаты с логарифмами',
+            f: { q: '2^x+2^y=8 and 2^(x+y)=15\nu=2^x\nv=2^y\nu+v=8 and uv=15\n(u=3 and v=5) or (u=5 and v=3)\n(log_2(3), log_2(5)) or (log_2(5), log_2(3))' },
+        },
+        {
+            tag: 'Two natural logarithms',
+            ru: 'Два натуральных логарифма',
+            f: { q: 'ln(x)+ln(y)=5 and ln(x)*ln(y)=6\nu=ln(x)\nv=ln(y)\nu+v=5 and uv=6\nu=2:\n  v=3\n  (e^2,e^3)\nu=3:\n  v=2\n  (e^3,e^2)' },
+        },
+        {
+            tag: 'Common base and two squares',
+            ru: 'Общее основание и два квадрата',
+            f: { q: '4^x+4^y=20 and 2^x+2^y=6\nu=2^x; v=2^y\nu^2+v^2=20 and u+v=6\n1) 36-2uv=20\n1) uv=8\n(u=2 and v=4) or (u=4 and v=2)\n(1;2) or (2;1)' },
+        },
+        {
+            tag: 'A logarithm of a product',
+            ru: 'Логарифм произведения',
+            f: { q: 'log_2(x)-log_2(y)=2 and xy=16\n2) log_2(xy)=4\n2) log_2(x)+log_2(y)=4\nu=log_2(x) and v=log_2(y)\nu-v=2 and u+v=4\nu=3 and v=1\n(8;2)' },
+        },
+        {
+            tag: 'Change just one coordinate',
+            ru: 'Заменяем только одну переменную',
+            f: { q: '2^x+y=7 and 2^x-y=1\nu=2^x\nu+y=7 and u-y=1\nu=4 and y=3\nx=2 and y=3' },
+        },
+        {
+            tag: 'An exponential with a fractional exponent',
+            ru: 'Дробный показатель степени',
+            f: { q: '2^(x/2)+3^y=7 and 2^(x/2)-3^y=1\nu=2^(x/2) and v=3^y\nu+v=7 and u-v=1\nu=4 and v=3\nx/2=2 and y=1\n(4;1)' },
+        },
+        {
+            tag: 'No positive value for v',
+            ru: 'Нет положительного значения v',
+            f: { q: '2^x+2^y=5 and 2^x-2^y=7\nu=2^x and v=2^y\nu+v=5 and u-v=7\nu=6 and v=-1\n∅' },
+        },
+        {
+            tag: 'A nonpositive argument included',
+            ru: 'Включили нулевой аргумент',
+            f: {
+                q: 'log_2(x-1)+log_2(y+2)=5 and log_2(x-1)*log_2(y+2)=6\nDomain: x>=1 and y>-2\n\nu=log_2(x-1) and v=log_2(y+2)\nu+v=5 and uv=6\n\nu=2:\n  v=3\n  x-1=4 and y+2=8\n  (5;6)\n\nu=3:\n  v=2\n  x-1=8 and y+2=4\n  (9;2)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A missing logarithm restriction',
+            ru: 'Пропущено ограничение на аргумент',
+            f: {
+                q: 'log_2(x-1)+log_2(y+2)=5 and log_2(x-1)*log_2(y+2)=6\nDomain: x>1\n\nu=log_2(x-1) and v=log_2(y+2)\nu+v=5 and uv=6\n\nu=2:\n  v=3\n  x-1=4 and y+2=8\n  (5;6)\n\nu=3:\n  v=2\n  x-1=8 and y+2=4\n  (9;2)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Error in the second branch',
+            ru: 'Ошибка во второй ветви',
+            f: {
+                q: '2^x+2^y=10 and 2^(x+y)=16\n\nu=2^x>0 and v=2^y>0\nu+v=10 and uv=16\n1) v=10-u\n2) u(10-u)=16\n2) u=2 or u=8\n\nu=2:\n  v=8\n  x=1:\n    2^y=8\n    y=3\n\nu=8:\n  v=2\n  x=3:\n    2^y=2\n    y=2',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'One exponent left out',
+            ru: 'Пропущен второй показатель',
+            f: {
+                q: '2^x+2^y=10 and 2^(x+y)=16\n\nu=2^x>0 and v=2^y>0\nu+v=10 and uv=16\n1) v=10-u\n2) u(10-u)=16\n2) u=2 or u=8\n\nu=2:\n  v=8\n  x=1:\n    2^y=8\n    y=3',
+            },
+            review: 'conditional',
+        },
+        {
+            tag: 'Two coordinates paired incorrectly',
+            ru: 'Перепутаны значения в парах',
+            f: { q: '2^x+2^y=10 and 2^(x+y)=16\nu=2^x and v=2^y\nu+v=10 and uv=16\n(1;1) or (3;3)' },
+            review: 'incorrect',
+        },
+        { tag: 'An excessive restriction on u', ru: 'Лишнее ограничение на u', f: { q: '2^x+2^y=10 and x+y=4\nu=2^x; u>2' }, review: 'incorrect' },
+        {
+            tag: 'Rejecting a valid logarithm',
+            ru: 'Потеря допустимого значения логарифма',
+            f: { q: '2^x+log_3(y)=3 and 2^x*log_3(y)=-4\nDomain: y>0\nv=log_3(y); v>0' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Wrong inverse for a logarithm',
+            ru: 'Ошибка при обратной замене логарифма',
+            f: {
+                q: '2^x+log_3(y)=3 and 2^x*log_3(y)=-4\nDomain: y>0\nu=2^x and v=log_3(y)\nu+v=3 and uv=-4\n1) v=3-u\n2) u(3-u)=-4\n2) u=4 or u=-1\n2) u=4\nu=4 and v=-1\nx=2 and y=-3',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'An error before the correct answer',
+            ru: 'Ошибка перед верным ответом',
+            f: { q: '2^x+3^y=17 and 2^x-3^y=-1\nu=2^x\nv=3^y\nu+v=16 and u-v=-1\nu=8 and v=9\nx=3 and y=2' },
+            review: 'incorrect',
+        },
+        {
             tag: 'Powers at the two boundaries',
             ru: 'Степени на двух границах',
             f: { q: 'x^log_2(x)<=4\nDomain: x>0\nt=log_2(x)\nt^2<=2\n-sqrt(2)<=t<=sqrt(2)\n[2^(-sqrt(2));2^sqrt(2)]' },
@@ -1832,6 +1996,36 @@ export const EXAMPLES = {
         { tag: 'radical', f: { q: 'sqrt(x + 2) > x' } },
     ],
     system: [
+        { tag: 'Log of a product and a quotient', ru: 'Логарифм произведения и частного', f: { q: 'log_2(xy)=3\nlog_2(x/y)=1' } },
+        { tag: 'Square arguments and independent signs', ru: 'Квадраты в аргументах и независимые знаки', f: { q: 'log_2(x^2)=2\nlog_3(y^2)=2' } },
+        { tag: 'A quadratic in each exponent', ru: 'Квадратные выражения в показателях', f: { q: '2^(x^2+y^2)=32\n3^(xy)=9' } },
+        { tag: 'Equal logarithms with a domain restriction', ru: 'Равные логарифмы и ОДЗ', f: { q: 'log_2(x^2-1)=log_2(y)\ny^2=1' } },
+        { tag: 'Related bases and a parabola', ru: 'Связанные основания и парабола', f: { q: '2^(x^2)=4^y\nx+y=4' } },
+        { tag: 'A log of a product and a line', ru: 'Логарифм произведения и прямая', f: { q: 'log_2(xy)=3\nx+y=6' } },
+        { tag: 'A hole in the log argument', ru: 'Выколотая точка в аргументе логарифма', f: { q: 'log_2((x^2-1)/(x-1))=1\ny^2=1' } },
+        { tag: 'Two square exponents', ru: 'Два квадрата в показателях', f: { q: '2^(x^2)=4\n3^(y^2)=9' } },
+        { tag: 'Two exponential bases', ru: 'Два показательных основания', f: { q: '2^x+3^y=17\n2^x-3^y=-1' } },
+        { tag: 'Sum and product of two powers', ru: 'Сумма и произведение двух степеней', f: { q: '2^x+2^y=10\n2^(x+y)=16' } },
+        { tag: 'A difference of exponents', ru: 'Разность показателей', f: { q: '2^x-2^y=6\nx-y=2' } },
+        { tag: 'Exponents with a fixed sum', ru: 'Задана сумма показателей', f: { q: '2^x+2^y=10\nx+y=4' } },
+        { tag: 'Reduce 4 to base 2', ru: 'Переход от основания 4 к основанию 2', f: { q: '4^x+4^y=20\n2^x+2^y=6' } },
+        { tag: 'Sum and product of two logarithms', ru: 'Сумма и произведение двух логарифмов', f: { q: 'log_2(x)+log_2(y)=5\nlog_2(x)*log_2(y)=6' } },
+        { tag: 'Logarithms with different bases', ru: 'Логарифмы с разными основаниями', f: { q: 'log_2(x)+log_3(y)=5\nlog_2(x)-log_3(y)=1' } },
+        { tag: 'A power and a logarithm', ru: 'Степень и логарифм', f: { q: '2^x+log_3(y)=7\n2^x-log_3(y)=1' } },
+        { tag: 'Discard a negative value after substitution', ru: 'Отрицательное значение после замены', f: { q: '4^x-2^x=2\n2^y=4' } },
+        { tag: 'Contradiction with positivity', ru: 'Противоречие с положительностью', f: { q: '2^x+2^y=5\n2^x-2^y=7' } },
+        { tag: 'Natural logarithms and exact powers of e', ru: 'Натуральные логарифмы и точные степени e', f: { q: 'ln(x)+ln(y)=5\nln(x)*ln(y)=6' } },
+        { tag: 'Two logarithmic answers', ru: 'Две пары с логарифмами', f: { q: '2^x+2^y=8\n2^(x+y)=15' } },
+        { tag: 'Shifted logarithms', ru: 'Логарифмы со сдвигом', f: { q: 'log_2(x-1)+log_2(y+2)=5\nlog_2(x-1)*log_2(y+2)=6' } },
+        { tag: 'A product and a log difference', ru: 'Произведение и разность логарифмов', f: { q: 'log_2(x)-log_2(y)=2\nxy=16' } },
+        { tag: 'A quotient of exponentials', ru: 'Частное показательных функций', f: { q: '2^x+2^y=10\n2^x/2^y=4' } },
+        { tag: 'One variable stays linear', ru: 'Оставляем y без замены', f: { q: '2^x+y=7\n2^x-y=1' } },
+        { tag: 'Half an exponent', ru: 'Половина показателя', f: { q: '2^(x/2)+3^y=7\n2^(x/2)-3^y=1' } },
+        { tag: 'A negative logarithm and a positive power', ru: 'Отрицательный логарифм и положительная степень', f: { q: '2^x+log_3(y)=3\n2^x*log_3(y)=-4' } },
+        { tag: 'Base below one', ru: 'Основание меньше единицы', f: { q: '(1/2)^x+3^y=7\n(1/2)^x-3^y=1' } },
+        { tag: 'Two negative logarithms', ru: 'Два отрицательных логарифма', f: { q: 'log_2(x)+log_2(y)=-3\nlog_2(x)*log_2(y)=2' } },
+        { tag: 'Logarithms in related bases', ru: 'Логарифмы по связанным основаниям', f: { q: 'log_2(x)+log_2(y)=5\nlog_4(x)*log_4(y)=3/2' } },
+        { tag: 'Affine log arguments', ru: 'Линейные аргументы логарифмов', f: { q: 'log_2(2x-1)+log_2(3-y)=3\nlog_2(2x-1)*log_2(3-y)=2' } },
         { tag: 'Fourth powers by addition', ru: 'Четвёртые степени и сложение', f: { q: 'x^4+y^4=17\nx^4-y^4=15' } },
         { tag: 'All eight pairs', ru: 'Все восемь пар', f: { q: 'x^4+y^4=17\nx^2*y^2=4' } },
         { tag: 'Paired signs', ru: 'Связанные знаки', f: { q: 'x^4+y^4=17\nxy=2' } },

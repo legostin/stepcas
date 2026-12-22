@@ -3,11 +3,12 @@
 import { add, div, freeVars, mul, neg, nodeKey, num, numValue, pow, substitute } from '../core/ast.js';
 import { collectTerms } from '../core/expand.js';
 import { Poly } from '../core/poly.js';
+import { pairSign } from './coordinates.js';
 import { radicalSign } from './surd.js';
 import { expd, simpOr, sq } from './common.js';
 
 function zero(expression) {
-    const sign = radicalSign(expression);
+    const sign = pairSign(expression);
     return sign === null ? null : !sign;
 }
 

@@ -1,8 +1,8 @@
 // solve/bindings — introduce a local name without changing the current solution set.
-import { add, freeVars, isConst, neg, nodeSize, nodeSome, numValue, fn, num, rel, substitute, sym } from '../core/ast.js';
+import { add, freeVars, isConst, neg, nodeEquals, nodeSize, nodeSome, numValue, fn, num, rel, substitute, sym } from '../core/ast.js';
 import { parse } from '../core/parse.js';
 import { MathError } from '../core/rational.js';
-import { inLanguage, msg, wordsPattern } from '../i18n/index.js';
+import { eachLanguage, inLanguage, msg, wordsPattern } from '../i18n/index.js';
 import { tex, texB } from './common.js';
 import { asArcs, arcAnswer, arcDifference, combineArcs, selectArcs } from './arcs.js';
 import { periodicInequality } from './trigineq.js';
@@ -13,6 +13,7 @@ import { amplitude, harmonicForm } from './trigphase.js';
 import { phaseOf, shiftedAngle, angle, combinePeriods, piCoefficient, piNode, seriesTex } from './periods.js';
 import { symbolicTurn } from './turns.js';
 import { radicalSign } from './surd.js';
+import { realConstant } from './coordinates.js';
 import { allowedAt } from './systemdomain.js';
 import { showPairs } from './systemcheck.js';
 
@@ -22,6 +23,7 @@ const invalid = () => ({ kind: 'invalid', code: 'definition', feedback: msg('sol
 function excludesPair(value, pair) {
     return nodeSome(substitute(value, pair), (n) => {
         if (n.type === 'div') return radicalSign(n.den) === 0;
+        if (n.type === 'fn' && ['log', 'ln', 'lg'].includes(n.name)) return [-1, 0].includes(radicalSign(n.args.at(-1)));
         if (n.type === 'fn' && n.name === 'sqrt') return radicalSign(n.args[0]) === -1;
         return n.type === 'pow' && numValue(n.exp)?.isNeg() && radicalSign(n.base) === 0;
     });
@@ -95,11 +97,15 @@ function checkDomain(previous, value, guards, ctx, name) {
     }
     if (previous.system) {
         const pairs = previous.system.pairs;
-        if (!pairs?.length) return unknown();
+        if (!pairs?.length) {
+            // If no pair survives, allow only a substitution whose domain
+            // was already certified when the two equations were reduced.
+            return !guards.length && previous.system.coordinates?.some((a) => nodeEquals(a.expression, value)) ? null : unknown();
+        }
         const conditions = guards.map((g) => expandNames(g, ctx.names).node);
         const lostPairs = pairs.filter((p) => excludesPair(value, p) || conditions.some((g) => allowedAt(g, p) === false));
         if (lostPairs.length) return { ...failure(showPairs(lostPairs)), lostPairs };
-        if (pairs.some((p) => radicalSign(substitute(value, p)) === null || conditions.some((g) => allowedAt(g, p) !== true))) return unknown();
+        if (pairs.some((p) => !realConstant(substitute(value, p)) || conditions.some((g) => allowedAt(g, p) !== true))) return unknown();
         return null;
     }
     const row = studentLine(value, { v: ctx.v, lang: ctx.lang });
@@ -190,6 +196,19 @@ export function definitionOf(input, previous, ctx, names) {
                 const fact = phaseFact(parse(source, { lang: ctx.lang, vars: variables }), previous, ctx, names);
                 if (fact) return fact;
             }
+            // A pair of fresh names can be introduced on one physical
+            // line. Commit neither name if the second definition fails.
+            if (previous.system) {
+                const parts = source.split(new RegExp('\\s+(?:' + wordsPattern('and') + ')\\s+|∧|;\\s*(?=[a-zA-Z]\\s*=(?!=))', 'i'));
+                if (parts.length === 2 && parts.every((t) => /^\s*[a-zA-Z]\s*=/.test(t))) {
+                    const first = definitionOf(parts[0], previous, ctx, names);
+                    if (!first?.definition) return first;
+                    const second = definitionOf(parts[1], previous, ctx, first.names);
+                    if (!second?.definition) return second ?? (explicit ? { result: invalid() } : null);
+                    const formula = eachLanguage((l) => inLanguage(first.formula, l) + '\\qquad ' + inLanguage(second.formula, l));
+                    return { ...second, formula, result: { kind: 'correct', code: 'substitution', feedback: msg('solve.systems.coordinateNames') } };
+                }
+            }
             const name = /^\s*(\\?[a-zA-Z]+|[αβγθφ])\s*=/.exec(source)?.[1];
             if (!name || variables.includes(name) || names?.[name] || isConst(sym(name))) return explicit ? { result: invalid() } : null;
             written = parse(source, { lang: ctx.lang, vars: variables });
@@ -197,7 +216,11 @@ export function definitionOf(input, previous, ctx, names) {
             const fact = phaseFact(written, previous, ctx, names);
             if (fact) return fact;
         }
-        const [first, ...restrictions] = written?.type === 'list' ? written.items : [written];
+        const entries = written?.type === 'list' ? written.items : [written];
+        const [first, ...restrictions] =
+            previous.system && entries[0]?.type === 'chain' && entries[0].ops[0] === '='
+                ? [...entries[0].ops.map((op, i) => rel(op, entries[0].items[i], entries[0].items[i + 1])), ...entries.slice(1)]
+                : entries;
         const guards = restrictions.flatMap((g) => (g.type === 'chain' ? g.ops.map((op, i) => rel(op, g.items[i], g.items[i + 1])) : [g]));
         const name = first?.lhs?.name;
         // A named constant is part of the final answer, unlike t = sin(x).
