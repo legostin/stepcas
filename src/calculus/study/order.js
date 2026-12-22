@@ -2,8 +2,8 @@
 // Bounds are outward-rounded integers in units of 2^-192. Never identify
 // a rounded decimal with an exact logarithm or power by a tolerance.
 import { add, neg, nodeSize, numValue } from '../../core/ast.js';
-import { bigIsqrt } from '../../core/rational.js';
-import { exactZero, radicalSign } from '../../solve/index.js';
+import { bigIsqrt, Q } from '../../core/rational.js';
+import { exactZero, radicalSign, phaseOf, atanRoot } from '../../solve/index.js';
 import { sameValue } from '../limit/index.js';
 import { trySimp } from '../display.js';
 
@@ -93,9 +93,24 @@ const lift = (fn, [a, b]) => [fn(a)[0], fn(b)[1]];
 const logarithm = (x) => lift(logAt, x);
 const exponential = (x) => lift(expAt, x);
 
+// For 0 < x < 1, asin(x) = atan(sqrt(x²/(1-x²))).
+// Reciprocal slopes keep the argument to atanRoot in [0,1].
+const pi = atanRoot(Q.ONE, 192).map((t) => 4n * t);
+const halfPi = pi.map((t) => t / 2n);
+function angleAt(x, circular) {
+    if (x < 0n) return minus(angleAt(-x, circular));
+    if (x === 0n) return [0n, 0n];
+    if (circular && x > S) throw fail;
+    if (circular && x === S) return halfPi;
+    const a = x * x,
+        b = circular ? S * S - a : S * S;
+    return a > b ? plus(halfPi, minus(atanRoot(new Q(b, a), 192))) : atanRoot(new Q(a, b), 192);
+}
+
 function bounds(n) {
     const q = numValue(n);
     if (q) return [down(q.n * S, q.d), up(q.n * S, q.d)];
+    if (n.type === 'sym' && n.name === 'pi') return pi;
     if (n.type === 'sym' && n.name === 'e') return expAt(S);
     if (n.type === 'neg') return minus(bounds(n.arg));
     if (n.type === 'div') return times(bounds(n.num), inverse(bounds(n.den)));
@@ -116,6 +131,10 @@ function bounds(n) {
     }
     if (n.type === 'fn') {
         const arg = bounds(n.args.at(-1));
+        if (['atan', 'acot', 'asin', 'acos'].includes(n.name)) {
+            const x = lift((t) => angleAt(t, n.name === 'asin' || n.name === 'acos'), arg);
+            return n.name === 'acos' || n.name === 'acot' ? plus(halfPi, minus(x)) : x;
+        }
         if (n.name === 'sqrt' && arg[0] >= 0n) return [bigIsqrt(arg[0] * S), bigIsqrt(arg[1] * S) + 1n];
         if (n.name === 'exp') return exponential(arg);
         if (n.name === 'ln') return logarithm(arg);
@@ -129,6 +148,8 @@ export function compareHeights(a, b) {
     if (!d || nodeSize(d) > 240) return null;
     const sign = radicalSign(d);
     if (sign !== null) return sign;
+    const phase = phaseOf(d);
+    if (phase) return phase.sign();
     if (exactZero(d) === true || sameValue(a, b) === true) return 0;
     try {
         const [lo, hi] = bounds(d);

@@ -442,11 +442,22 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   numerical coordinates only for the drawing.
   `calculus/study/elementary.js` reduces signs to polynomial charts by an invertible
   change of variable or a positive factor. It keeps original exclusions before
-  cancelling. `order.js` uses outward-rounded bounds for elementary heights when
+  cancelling. `fractions.js` shares the rational chart operations with
+  `mixed.js`, which handles polynomial offsets and inverse functions.
+  For a derivative with sign A + B√D it compares A² and B²D only where
+  the summands have opposite signs. A nonnegative square factor can expose
+  a continuous derivative through a fourth-order contact. `composition.js`
+  transports variation through a monotone outer function, including exp
+  of the logarithm of a positive variable power.
+  `order.js` uses outward-rounded bounds for elementary heights when
   exact simplification alone cannot separate them. `waves.js` clips periodic
   charts to [0,T). `branches.js` combines monotone images with attained points
   and compares the slopes across the seam. `claims.js` compares periodic answers
   over a common period and checks limits and point values on the original domain.
+  In a substitution block, `work.js` solves the inverse image of every
+  claimed interval or point under the student's expression. It compares the
+  result with the original sign query on its domain. Only a line in the
+  original variable can close that query.
   For limits, `calculus/limit/expansion.js` takes each real direction separately.
   It uses a positive parameter h with distance h⁶ or reciprocal distance h⁶ at
   infinity. Integer powers of h can then represent square and cube roots.

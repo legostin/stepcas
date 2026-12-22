@@ -21,6 +21,7 @@ export default {
         minima: ['min', 'minima'],
         inflections: ['inflection', 'inflections'],
         holes: ['holes', 'hole'],
+        jumps: ['jumps', 'jump'],
         poles: ['poles', 'pole', 'vertical'],
         asymptote: ['asymptote'],
         range: ['range'],

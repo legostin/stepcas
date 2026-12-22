@@ -82,4 +82,31 @@ for (let a = 1; a <= 5; a++)
             ])
                 check(f);
         }
+// New coefficients independent of the teaching templates. Include a
+// corner and a smooth contact at exactly the same inner argument.
+for (let a = 1; a <= 4; a++)
+    for (let b = -2; b <= 2; b++)
+        for (const k of [-1, 1]) {
+            const u = '(x-(' + b + '))',
+                q = '(' + a + '*' + u + ')',
+                m = k * a + '*';
+            for (const f of [
+                k + '*asin' + q,
+                k + '*acos' + q,
+                m + 'atan' + u,
+                m + 'acot' + u,
+                m + 'acos(1-2*' + u + '^2)',
+                m + 'acos(1-2*' + u + '^4)',
+                m + 'atan(1/' + u + ')',
+                m + 'atan(1/' + u + '^2)',
+                m + 'atan' + u + '-' + u,
+                m + 'ln(abs' + u + ')+' + u,
+                'exp' + u + '-' + m + u,
+                u + '^(' + m + u + ')',
+                u + '^(' + m + 'ln' + u + ')',
+                'atan(ln(' + k + '*' + q + '))',
+                'atan(exp(' + k + '*' + q + '))',
+            ])
+                check(f);
+        }
 console.log({ studies, probes, summaries });

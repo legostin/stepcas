@@ -58,9 +58,6 @@ function makePlot(result, x, a, lang) {
     // Evaluate exact boundary heights once. Re-evaluating sqrt(2-x²) at a
     // rounded ±sqrt(2) can make the radicand slightly negative.
     const heights = new Map(points.map((p) => [evaluate(p.at), evaluate(p.value)]));
-    // A finite one-sided limit closes the drawn curve, without creating
-    // a solution at an excluded endpoint. Only certified points count.
-    for (const t of result.limits ?? []) if (typeof t.at !== 'string' && typeof t.value !== 'string') heights.set(evaluate(t.at), evaluate(t.value));
     const f = (v) => heights.get(v) ?? evaluate(expr, { [x]: v });
     const cuts = pieces
         .flatMap((p) => [p.lo, p.hi])
@@ -117,7 +114,8 @@ function makePlot(result, x, a, lang) {
             [p.lo, p.left],
             [p.hi, p.right],
         ]) {
-            if (e && !domain.contains(e) && Number.isFinite(y) && !holes.some((h) => h.x === e.x)) holes.push({ x: e.x, y, label: toText(e.node, { lang }) });
+            if (e && !domain.contains(e) && Number.isFinite(y) && !holes.some((h) => h.x === e.x && h.y === y))
+                holes.push({ x: e.x, y, label: toText(e.node, { lang }), ...(result.jumps?.contains(e) ? { jump: true } : {}) });
         }
         let lo = p.lo?.x ?? xmin,
             hi = p.hi?.x ?? xmax;
@@ -130,7 +128,11 @@ function makePlot(result, x, a, lang) {
         }
         const xs = [lo, ...p.roots, hi];
         if (!p.flat) for (let j = 1; j < 128; j++) xs.push(lo + ((hi - lo) * j) / 128);
-        const curve = xs.sort((u, v) => u - v).map((u) => [u, f(u)]);
+        // A jump has two different heights at the same x. Draw each
+        // open end from its own branch limit, without evaluating f there.
+        const curve = xs
+            .sort((u, v) => u - v)
+            .map((u) => [u, u === p.lo?.x && Number.isFinite(p.left) ? p.left : u === p.hi?.x && Number.isFinite(p.right) ? p.right : f(u)]);
         if (curve.some(([u, v]) => !Number.isFinite(u) || !Number.isFinite(v) || v > ymax + span * 1e-5 || v < ymin - span * 1e-5)) return null;
         curves.push(curve);
     }

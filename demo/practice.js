@@ -362,6 +362,21 @@ const choices = [
     ['study-period', 'A cosine maximum at the period boundary', 'Максимум косинуса на границе периода', 1],
     ['study-period', 'A rising interval across the period boundary', 'Возрастание синуса через границу периода', 2],
     ['study-period', 'The shorter period of a squared sine', 'Сокращение периода у квадрата синуса', 3],
+    ['study-inverse', 'Arcsine and its two endpoints', 'Арксинус и обе границы области определения', 1],
+    ['study-inverse', 'Arccosine and a decreasing branch', 'Арккосинус и убывающая ветвь', 2],
+    ['study-inverse', 'Two unattained limits of the arctangent', 'Два недостижимых предела арктангенса', 3],
+    ['study-contact', 'Arcsine of a squared expression', 'Арксинус квадрата выражения', 1],
+    ['study-contact', 'A corner in the arccosine graph', 'Угловая точка графика арккосинуса', 2],
+    ['study-contact', 'A jump between arctangent branches', 'Скачок между ветвями арктангенса', 3],
+    ['study-log-line', 'A logarithm on both sides of a gap', 'Логарифм по обе стороны от разрыва', 1],
+    ['study-log-line', 'A line minus a logarithm', 'Разность линейной функции и логарифма', 2],
+    ['study-log-line', 'A maximum between two infinite limits', 'Максимум между двумя бесконечными пределами', 3],
+    ['study-exp-line', 'An exponential with a slant asymptote', 'Показательная функция с наклонной асимптотой', 1],
+    ['study-exp-line', 'A maximum found with a logarithm', 'Поиск максимума с помощью логарифма', 2],
+    ['study-exp-line', 'An exponential with a reversed argument', 'Экспонента с противоположным аргументом', 3],
+    ['study-variable-power', 'A logarithm in the exponent', 'Логарифм в показателе степени', 1],
+    ['study-variable-power', 'Both base and exponent vary', 'Переменные основание и показатель', 2],
+    ['study-variable-power', 'A reciprocal in the exponent', 'Обратная величина в показателе степени', 3],
 ];
 
 export const TOPICS = choices.map(([family, en, ru, level]) => ({ id: level ? family + '-' + level : family, family, en, ru, level }));

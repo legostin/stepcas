@@ -1,9 +1,53 @@
 // English messages of calculus/ (keys calculus.<module>.<message>).
 export default {
     study: {
+        missingPower: 'This is f′/f. Multiply by the original function to recover f′.',
+        hintPower: 'Start with D(f). Take the logarithm of the variable power, write ln(f), then find f′/f.',
+        hintInverse:
+            'Start with D(f). For arcsine or arccosine require an argument between −1 and 1 inclusive. Compare the domains of the function and derivative.',
+        hintJump: 'Start with D(f). If the argument is undefined at a point, compare the left and right limits.',
+        extend: 'Extract a nonnegative factor from the square root',
+        meanValue:
+            'After cancellation, compare the derivative limits at each zero of that factor. If the function is continuous and both limits agree and are finite, the mean value theorem gives the derivative there.',
+        inverseRoot:
+            'The argument must lie in [−1,1]. On the open part, multiply the derivative by the positive square root. Compare magnitudes only when the terms have opposite signs. Check the boundary points separately.',
+        inverseTan: 'The denominator 1 + u² is positive. Combine the chain rule with the derivative of the polynomial. Keep any gaps in the original argument.',
+        principalEnds:
+            'Use the principal branch. At an excluded point take the left and right limits separately. An included endpoint can have a finite value even when the derivative is undefined.',
+        absoluteLog: 'Require a nonzero argument inside the absolute value. On both signs the derivative of ln|u| is u′/u. Keep both branches.',
+        mixedLog:
+            'On the positive part of the argument, add u′/u times the coefficient to the polynomial derivative. Check the signs of both numerator and denominator.',
+        expLine:
+            'Set the derivative equal to zero and isolate the exponential. Only a positive right side can give a root. The second derivative has constant sign.',
+        powerLog:
+            'Take the natural logarithm of the positive function. Its derivative is f′/f and has the same sign as f′. Restore f by exponentiating the boundary values.',
+        outerAngle: 'Write the inner function as u. The arctangent preserves the direction of change while the inverse cotangent reverses it.',
+        oblique: 'Find the oblique asymptotes',
+        lineLimit: 'Subtract each line from the function. The difference tends to zero in at least one direction at infinity.',
+        jumps: 'Jump discontinuities',
+        unequal: 'Both one-sided limits are finite but different. No choice of the value at the point can make the function continuous.',
+        wrongJump: 'Compare both one-sided limits. A jump requires different finite limits. Expected $%{expected}$.',
+        noLimitTex: '\\mathrm{DNE}',
+        noLimitOK: 'The two one-sided limits differ, so the two-sided limit does not exist.',
+        commonLimit: 'The left and right limits agree and are finite. Defining the function at this point by their common value would make it continuous here.',
+        wrongHole: 'A removable gap requires a common finite limit. Expected $%{expected}$.',
+        differentSides: 'The left and right limits differ. The two-sided limit does not exist. Write DNE.',
+        wrongOblique: 'Check both the slope and the constant term. The difference between the function and the line must tend to zero.',
+        undefinedSlope: 'Check that the point lies on this branch and has a finite two-sided derivative. Evaluate the derivative only on that domain.',
+        powerOK: 'The logarithm brings the variable exponent down as a factor.',
+        wrongPowerLog: 'In the logarithm of a positive power, multiply the exponent by the logarithm of the base.',
+        powerSlopeOK: 'You found the logarithmic derivative. Multiply by f to get f′.',
+        wrongPowerSlope: 'Differentiate both the exponent and the logarithm of the base using the product rule.',
+        substitution: 'Use the new variable on its attainable set. After this block return to the original variable.',
+        wrongSubstitution: 'The change of variable excludes part of the original domain. Check those points separately.',
+        lostAfter: 'The substitution lost $%{lost}$. Find every original value that gives the same auxiliary value.',
+        extraAfter: 'The substitution added $%{added}$. Check these values against the original condition.',
+        wrongReduced: 'After substituting back, $%{lost}$ is missing and $%{added}$ is extra. Check the sign and the allowed values of the new variable.',
+        reducedOK: 'After the inverse substitution this gives the required set.',
+        original: 'Check all restrictions in the original formula, including positive logarithm arguments, denominators and the bounds for inverse functions.',
+        wrongGuard: 'Check all restrictions before simplifying, including any allowed endpoints. The domain is $%{expected}$.',
         period: 'Choose a period',
         repeat: 'Use one half-open interval so the seam is counted once. Compare the slope just before T with the slope just after 0. Repeat the resulting intervals and points by integer multiples of T.',
-        original: 'Check denominators, positive logarithm arguments and the points where trigonometric functions are undefined.',
         limits: 'Find the limits at the ends of the branches',
         endpoint:
             'Approach each boundary from within the domain. Exponential growth dominates any polynomial, and a positive power grows faster than a logarithm.',
@@ -21,9 +65,8 @@ export default {
         wrongSlope: 'Check the chain rule, the sign and any new denominators in the derivative.',
         wrongLimit: 'Approach this boundary from the indicated side. The limit is $%{expected}$.',
         wrongSide: 'This side of the boundary lies outside the domain.',
-        limitOK: 'The one-sided limit is correct.',
+        limitOK: 'The limit is correct.',
         wrongHorizontal: 'Check the finite limits as the variable tends to positive and negative infinity.',
-        wrongGuard: 'Check where the log arguments are positive and where the formula is defined. The domain is $%{expected}$.',
         wrongPole: 'Check which excluded points have an infinite one-sided limit. Expected $%{expected}$.',
         unsupported:
             'No exact study for this form yet. Try a rational function, polynomial absolute values, a quadratic square root, x exp(−x), ln(x)/x or sin(2x).',

@@ -1055,7 +1055,14 @@ def verify_study(t, v):
     from sympy.calculus.util import continuous_domain
     f = ev(t['task'])
     excluded = Union(*(solveset(ev(d), v, S.Reals) for d in t['denominators']))
-    domain = continuous_domain(f, v, S.Reals) - excluded
+    # Variable real powers use the positive-base branch. Solve the
+    # logarithmic derivative, whose sign is the same as the derivative.
+    log_power = None
+    if f.is_Pow and f.exp.has(v) and f.base.has(v):
+        log_power = f.exp * sp.log(f.base)
+        domain = continuous_domain(log_power, v, S.Reals) - excluded
+    else:
+        domain = continuous_domain(f, v, S.Reals) - excluded
     period = ev(t['period']) if t.get('period') else None
     if period is not None:
         if period <= 0 or sp.trigsimp(f.subs(v, v + period) - f) != 0:
@@ -1065,6 +1072,15 @@ def verify_study(t, v):
     poles = sp.singularities(sp.cancel(f), v)
     got = {'domain': domain, 'poles': poles, 'holes': excluded - poles}
     cuts = set(domain.boundary)
+    if 'jumps' in t['answer']:
+        jumps = []
+        for c in excluded:
+            left, right = limit(f, v, c, '-'), limit(f, v, c, '+')
+            if left.is_finite and right.is_finite and sp.simplify(left-right).is_zero is False:
+                jumps.append(c)
+        got['jumps'] = FiniteSet(*jumps)
+    for angle in f.atoms(sp.asin, sp.acos):
+        cuts.update(solveset(angle.args[0]**2 - 1, v, domain))
     for arg in f.atoms(Abs):
         cuts.update(solveset(arg.args[0], v, S.Reals))
     branches, signs = [], {}
@@ -1081,7 +1097,7 @@ def verify_study(t, v):
         if point not in domain:
             continue
         local = f.replace(Abs, lambda a: a * sign(a.subs(v, point)))
-        d = diff(local, v)
+        d = diff(log_power if log_power is not None else local, v)
         stationary = solveset(d, v, Interval.open(lo, hi)) if d != 0 else EmptySet
         if stationary != EmptySet and not isinstance(stationary, FiniteSet):
             return 'unverified', str(stationary)
@@ -1118,7 +1134,9 @@ def verify_study(t, v):
         got['inflections'] = FiniteSet(*(c for c in solveset(d2, v, domain)
                                           if limit(sign(d2), v, c, '-') * limit(sign(d2), v, c, '+') == -1))
     for name, raw in t['answer'].items():
-        expected = EmptySet if raw == '∅' else parse_set(raw)
+        # Make rational endpoints exact even when both operands are integers.
+        text = re.sub(r'(?<![\w.])(\d+)/(\d+)', r'Rational(\1,\2)', raw)
+        expected = EmptySet if raw == '∅' else parse_set(text)
         if got[name].symmetric_difference(expected) != EmptySet:
             return 'MISMATCH', f'{name} {got[name]} vs {expected}'
     return 'ok', None

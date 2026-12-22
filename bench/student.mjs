@@ -336,6 +336,102 @@ function studySubmissions(a, lang, add) {
     wave('incorrect', tangent, open, wrong('f(pi/2)=0'), 'f(0)=0');
 
     const summary = [inc + outer, dec + inner, 'max=-' + a, 'min=' + a, whole];
+    {
+        const inverse = (...args) => record('Inverse functions and endpoint slopes', ...args);
+        const sineArc = a + '*asin(x)',
+            cosineArc = a + '*acos(x)',
+            edge = a + '*pi/2';
+        const closed = 'D(f)=[-1;1]',
+            openArc = "D(f')=(-1;1)",
+            arcs = ['min=∅', 'max=∅'],
+            height = 'E(f)=[-' + edge + ';' + edge + ']';
+        inverse('finished', sineArc, closed, openArc, inc + '(-1;1)', dec + '∅', ...arcs, height);
+        inverse('finished', cosineArc, closed, openArc, inc + '∅', dec + '(-1;1)', ...arcs, 'E(f)=[0;' + a + '*pi]');
+        inverse('progress', sineArc, closed, "f'=" + a + '/sqrt(1-x^2)', "f''=" + a + '*x/(1-x^2)^(3/2)', bend + 0);
+        inverse('incorrect', sineArc, wrong('D(f)=(-1;1)'), closed, openArc);
+        inverse('incorrect', sineArc, closed, wrong("D(f')=[-1;1]"), openArc);
+        inverse('incorrect', sineArc, 'f(1)=' + edge, wrong("f'(1)=0"), openArc);
+        inverse('incorrect', cosineArc, wrong("f'=" + a + '/sqrt(1-x^2)'), "f'=-" + a + '/sqrt(1-x^2)');
+        inverse('incorrect', cosineArc, closed, wrong('min=1'), 'min=∅');
+        inverse('incorrect', sineArc, closed, wrong('E(f)=(-' + edge + ';' + edge + ')'), height);
+        const corner = a + '*acos(1-2x^2)',
+            smooth = a + '*acos(1-2x^4)';
+        inverse('finished', corner, closed, "D(f')=(-1;0) U (0;1)", inc + '(0;1)', dec + '(-1;0)', high, 'min=0', 'E(f)=[0;' + a + '*pi]');
+        inverse('incorrect', corner, 'min(0)=0', wrong("f'(0)=0"), "D(f')=(-1;0) U (0;1)");
+        inverse('progress', smooth, closed, openArc, "f'(0)=0", "f''(0)=" + 4 * a);
+
+        const limits = (...args) => record('Jumps and removable gaps', ...args);
+        const jump = a + '*atan(1/x)',
+            gap = a + '*atan(1/x^2)',
+            excluded = 'D(f)=x!=0',
+            jumps = ru ? 'скачки=' : 'jumps=';
+        const left = 'lim(0-)=-' + edge,
+            right = 'lim(0+)=' + edge,
+            missing = 'lim(0)=' + (ru ? 'не существует' : 'DNE');
+        limits('finished', jump, excluded, left, right, missing, jumps + 0, inc + '∅', dec + 'x!=0', ...arcs, 'E(f)=(-' + edge + ';0) U (0;' + edge + ')');
+        limits('finished', gap, excluded, 'lim(0)=' + edge, holes + 0, inc + 'x<0', dec + 'x>0', ...arcs, 'E(f)=(0;' + edge + ')');
+        limits('progress', jump, excluded, holes + '∅', poles + '∅', jumps + 0, "f'=-" + a + '/(1+x^2)');
+        limits('incorrect', jump, excluded, wrong(poles + 0), jumps + 0);
+        limits('incorrect', jump, left, right, wrong('lim(0)=0'), missing);
+        limits('incorrect', jump, left, right, wrong(holes + 0), holes + '∅');
+        limits('incorrect', jump, wrong('lim(0-)=' + edge), left);
+        limits('incorrect', jump, excluded, wrong("f'(0)=-" + a), "D(f')=x!=0");
+        limits('incorrect', gap, excluded, wrong(jumps + 0), holes + 0);
+        limits('incorrect', gap, excluded, wrong('max(0)=' + edge), high);
+        limits('incorrect', gap, excluded, wrong(missing), 'lim(0)=' + edge);
+        limits('incorrect', gap, excluded, wrong('E(f)=(0;' + edge + ']'), 'E(f)=(0;' + edge + ')');
+
+        const powers = (...args) => record('Logarithmic differentiation', ...args);
+        const power = 'x^(' + a + '*x)',
+            root = 'x^(' + a + '/x)',
+            lnPower = 'ln(f)=' + a + '*x*ln(x)',
+            quot = "f'/f=" + a + '*(ln(x)+1)';
+        const powerRows = [inc + 'x>1/e', dec + '(0;1/e)', high, 'min=1/e', 'E(f)=[e^(-' + a + '/e);inf)'];
+        powers('finished', power, guard, lnPower, quot, "f'=f*" + a + '*(1+ln(x))', ...powerRows);
+        powers('finished', power, guard, 'lim(0+)=1', 'min(1/e)=e^(-' + a + '/e)', ...powerRows);
+        powers('finished', root, guard, 'ln(f)=' + a + '*ln(x)/x', inc + '(0;e)', dec + 'x>e', 'max=e', low, 'E(f)=(0;e^(' + a + '/e)]');
+        powers('progress', power, guard, lnPower, quot, "f'(x)=0", 'ln(x)=-1', 'x=1/e');
+        powers('incorrect', power, wrong('ln(f)=' + a + '*x'), lnPower);
+        powers('incorrect', power, lnPower, wrong("f'/f=" + a + '*ln(x)'), quot);
+        powers('incorrect', power, lnPower, quot, wrong("f'=" + a + '*(ln(x)+1)'), "f'=f*" + a + '*(1+ln(x))');
+        powers('incorrect', power, guard, wrong('lim(0+)=0'), 'lim(0+)=1');
+        powers('incorrect', root, guard, wrong('lim(+inf)=0'), 'lim(+inf)=1');
+        powers('incorrect', root, guard, wrong('max=1/e'), 'max=e');
+        powers('incorrect', root, guard, wrong('max(e)=e^(-' + a + '/e)'), 'max(e)=e^(' + a + '/e)');
+        powers('incorrect', root, guard, wrong('E(f)=[0;e^(' + a + '/e)]'), 'E(f)=(0;e^(' + a + '/e)]');
+
+        const mixed = (...args) => record('Mixed functions and substitutions', ...args);
+        const asymptote = ru ? 'асимптота: y=' : 'asymptote: y=',
+            line = 'exp(x)-' + a + '*x',
+            crit = 'ln(' + a + ')';
+        mixed(
+            'finished',
+            line,
+            all,
+            asymptote + '-' + a + 'x',
+            inc + 'x>' + crit,
+            dec + 'x<' + crit,
+            high,
+            'min=' + crit,
+            'E(f)=[' + a + '-' + a + '*' + crit + ';inf)',
+        );
+        mixed('incorrect', line, wrong(asymptote + a + 'x'), asymptote + '-' + a + 'x');
+        mixed('incorrect', line, wrong('min=' + a), 'min=' + crit);
+        mixed('finished', 'x-' + a + '*ln(x)', guard, inc + 'x>' + a, dec + '(0;' + a + ')', high, 'min=' + a, 'E(f)=[' + a + '-' + a + '*' + crit + ';inf)');
+        mixed('incorrect', a + '*ln(abs(x))', wrong(guard), excluded);
+        const transformed = 'e^(2x)-' + h + '*e^x',
+            block = ["f'(x)=0", '  t=e^x:', '    2t^2-' + h + '*t=0'];
+        const exact = [inc + 'x>' + crit, dec + 'x<' + crit, high, 'min=' + crit, 'E(f)=[-' + b + ';inf)'];
+        mixed('finished', transformed, all, ...block, '    t=' + a, '  x=' + crit, ...exact);
+        mixed('progress', transformed, all, ...block, '    t=' + a, ...exact);
+        mixed('incorrect', transformed, ...block, wrong('    t=' + h), '    t=' + a, '  x=' + crit);
+        mixed('incorrect', transformed, ...block, wrong('    t=0'), '    t=' + a, '  x=' + crit);
+        const testSign = ["f'(x)>0", '  u=ln(x):', '    1-u>0'];
+        mixed('finished', quotient, guard, ...testSign, '    u<1', '  0<x<e', ...logRows);
+        mixed('incorrect', quotient, ...testSign, wrong('    u>1'), '    u<1', '  0<x<e');
+        mixed('incorrect', quotient, ...testSign, '    u<1', wrong('  x>e'), '  0<x<e');
+    }
+
     const turns = (...args) => record('Function variation', ...args);
     turns('finished', cubic, all, dy, "f'(x)=0", 'x^2=' + b, set, ...summary);
     turns('finished', cubic, all, "f'>0: " + outer, "f'<0: " + inner, 'max(-' + a + ')=' + 2 * a * b, 'min(' + a + ')=-' + 2 * a * b, ...summary);

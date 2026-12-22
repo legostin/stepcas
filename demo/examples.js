@@ -112,6 +112,259 @@ export const EXAMPLES = {
     ],
     check: [
         {
+            tag: 'A missing height inside arcsine',
+            ru: 'Пропущенное значение арксинуса',
+            f: {
+                q: 'study(asin(x^2/x))\nD(f)=[-1;0) U (0;1]\nholes=0\nlim(0)=0\nincreasing: (-1;0) U (0;1)\ndecreasing: ∅\nmax=∅\nmin=∅\nE(f)=[-pi/2;0) U (0;pi/2]',
+            },
+        },
+        {
+            tag: 'Another point gives the same logarithm',
+            ru: 'То же значение логарифма в другой точке',
+            f: {
+                q: 'study(ln(abs((x^2-1)/(x-1))))\nD(f)=x!=-1 and x!=1\npoles=-1\nholes=1\nlim(1)=ln(2)\nf(-3)=ln(2)\n\nincreasing: (-1;1) U (1;inf)\ndecreasing: x<-1\nmax=∅\nmin=∅\nE(f)=R',
+            },
+        },
+        {
+            tag: 'Two gaps after cancellation',
+            ru: 'Две выколотые точки после сокращения',
+            f: {
+                q: 'study(atan((x^3-x)/(x^2-1)))\nD(f)=x!=-1 and x!=1\nholes={-1;1}\njumps=∅\nlim(1)=pi/4\nlim(-1)=-pi/4\n\nincreasing: (-inf;-1) U (-1;1) U (1;inf)\ndecreasing: ∅\nmax=∅\nmin=∅\nE(f)=(-pi/2;-pi/4) U (-pi/4;pi/4) U (pi/4;pi/2)',
+            },
+        },
+        {
+            tag: 'A pole after cancelling a factor',
+            ru: 'Полюс после сокращения множителя',
+            f: { q: 'study(ln(x^2/x))\nD(f)=x>0\nlim(0+)=-inf\nholes=∅\npoles=0\nincreasing: x>0\ndecreasing: ∅\nmax=∅\nmin=∅\nE(f)=R' },
+        },
+
+        {
+            tag: 'A square substitution with two inverse images',
+            ru: 'Замена квадратом с двумя прообразами',
+            f: {
+                q: "study(2x+acos(x))\nf'(x)=0\n    t=x^2:\n        4(1-t)=1\n        t=3/4\n    x=-sqrt(3)/2 or x=sqrt(3)/2\nD(f)=[-1;1]\nincreasing: (-sqrt(3)/2;sqrt(3)/2)\ndecreasing: (-1;-sqrt(3)/2) U (sqrt(3)/2;1)\nmax=sqrt(3)/2\nmin=-sqrt(3)/2\nE(f)=[5pi/6-sqrt(3);pi/6+sqrt(3)]",
+            },
+        },
+        {
+            tag: 'Only the positive square root was restored',
+            ru: 'После замены вернули только положительный корень',
+            review: 'incorrect',
+            f: { q: "study(x^3-3x)\nf'(x)=0\n    t=x^2:\n        3t-3=0\n        t=1\n    x=1\n    x=1 or x=-1" },
+        },
+        {
+            tag: 'Shift the logarithm before solving',
+            ru: 'Сдвиг логарифма перед решением',
+            f: {
+                q: "study(x^x)\nf'(x)=0\n    u=1+ln(x):\n        u=0\n    x=1/e\nD(f)=x>0\nincreasing: x>1/e\ndecreasing: (0;1/e)\nmin=1/e\nmax=∅\nE(f)=[e^(-1/e);inf)",
+            },
+        },
+        {
+            tag: 'A different substitution for the same exponential',
+            ru: 'Другая замена для той же экспоненты',
+            f: {
+                q: "study(e^(2x)-4e^x+3)\nf'(x)=0\n    u=3e^x-1:\n        u=5\n    x=ln(2)\nD(f)=R\nincreasing: x>ln(2)\ndecreasing: x<ln(2)\nmin=ln(2)\nmax=∅\nE(f)=[-1;inf)",
+            },
+        },
+
+        {
+            tag: 'Arcsine and the derivative domain',
+            ru: 'Арксинус и область определения производной',
+            f: {
+                q: "study(asin(x))\nD(f)=[-1;1]\nf(-1)=-pi/2\nf(1)=pi/2\n\nD(f')=(-1;1)\nf'=1/sqrt(1-x^2)\nf''=x/(1-x^2)^(3/2)\ninflections=0\nincreasing: (-1;1)\ndecreasing: ∅\nmax=∅\nmin=∅\nE(f)=[-pi/2;pi/2]",
+            },
+        },
+        {
+            tag: 'An endpoint with no finite slope',
+            ru: 'На границе нет конечной производной',
+            review: 'incorrect',
+            f: { q: "study(asin(x))\nD(f)=[-1;1]\nf(1)=pi/2\nf'(1)=0\nD(f')=(-1;1)" },
+        },
+        {
+            tag: 'The wrong sign for arccosine',
+            ru: 'Неверный знак производной арккосинуса',
+            review: 'incorrect',
+            f: { q: "study(acos(x))\nD(f)=[-1;1]\nf'=1/sqrt(1-x^2)\nf'=-1/sqrt(1-x^2)" },
+        },
+        {
+            tag: 'A decreasing arccosine with two included ends',
+            ru: 'Убывающий арккосинус с включёнными границами',
+            f: { q: "study(acos(x))\nD(f)=[-1;1]\nf'=-1/sqrt(1-x^2)\nD(f')=(-1;1)\nincreasing: ∅\ndecreasing: (-1;1)\nmax=∅\nmin=∅\nE(f)=[0;pi]" },
+        },
+        {
+            tag: 'A strict minimum without a stationary point',
+            ru: 'Строгий минимум без стационарной точки',
+            f: {
+                q: "study(acos(1-2x^2))\nD(f)=[-1;1]\nD(f')=(-1;0) U (0;1)\nstationary=∅\ncritical={-1;0;1}\nincreasing: (0;1)\ndecreasing: (-1;0)\nmin=0\n    min(0)=0\nmax=∅\nE(f)=[0;pi]",
+            },
+        },
+        {
+            tag: 'A corner mistaken for a stationary point',
+            ru: 'Угловую точку приняли за стационарную',
+            review: 'incorrect',
+            f: { q: 'study(acos(1-2x^2))\nmin(0)=0\nstationary=0\nstationary=∅' },
+        },
+        {
+            tag: 'Restoring the derivative at a smooth minimum',
+            ru: 'Восстановление производной в точке гладкого минимума',
+            f: {
+                q: "study(acos(1-2x^4))\nD(f)=[-1;1]\nD(f')=(-1;1)\nf'=4x/sqrt(1-x^4)\nf'(0)=0\nf''(0)=4\n\nstationary=0\nincreasing: (0;1)\ndecreasing: (-1;0)\nmax=∅\nmin=0\nE(f)=[0;pi]",
+            },
+        },
+        {
+            tag: 'A missing derivative after cancellation',
+            ru: 'Потерянное значение производной после сокращения',
+            review: 'incorrect',
+            f: { q: "study(asin(1-x^4))\nf'=-4x/sqrt(2-x^4)\nD(f')=(-2^(1/4);0) U (0;2^(1/4))\nf'(0)=0" },
+        },
+        {
+            tag: 'A jump and its two one-sided limits',
+            ru: 'Скачок и два односторонних предела',
+            f: {
+                q: "study(atan(1/x))\nD(f)=x!=0\nlim(0-)=-pi/2\nlim(0+)=pi/2\nlim(0)=DNE\njumps=0\nholes=∅\npoles=∅\n\nf'=-1/(1+x^2)\nD(f')=x!=0\nincreasing: ∅\ndecreasing: x!=0\nmax=∅\nmin=∅\nE(f)=(-pi/2;0) U (0;pi/2)",
+            },
+        },
+        { tag: 'A jump called a pole', ru: 'Скачок приняли за полюс', review: 'incorrect', f: { q: 'study(atan(1/x))\nlim(0+)=pi/2\npoles=0\njumps=0' } },
+        {
+            tag: 'Taking the mean of unequal limits',
+            ru: 'Усреднение разных пределов',
+            review: 'incorrect',
+            f: { q: 'study(atan(1/x))\nlim(0-)=-pi/2\nlim(0+)=pi/2\nlim(0)=0\nlim(0)=DNE' },
+        },
+        {
+            tag: 'A removable point inside arctangent',
+            ru: 'Устранимый разрыв у арктангенса',
+            f: { q: 'study(atan(1/x^2))\nD(f)=x!=0\nlim(0)=pi/2\nholes=0\njumps=∅\nincreasing: x<0\ndecreasing: x>0\nmax=∅\nmin=∅\nE(f)=(0;pi/2)' },
+        },
+        {
+            tag: 'A missing point is no maximum',
+            ru: 'В выколотой точке нет максимума',
+            review: 'incorrect',
+            f: { q: 'study(atan(1/x^2))\nlim(0)=pi/2\nmax(0)=pi/2\nmax=∅' },
+        },
+        {
+            tag: 'Both oblique asymptotes of a difference',
+            ru: 'Обе наклонные асимптоты разности',
+            f: {
+                q: "study(2atan(x)-x)\nD(f)=R\nasymptote: y=-x+pi\nasymptote: y=-x-pi\nf'=2/(1+x^2)-1\nstationary={-1;1}\nincreasing: (-1;1)\ndecreasing: x<-1 or x>1\nmax=1\n    max(1)=pi/2-1\nmin=-1\n    min(-1)=1-pi/2\nE(f)=R",
+            },
+        },
+        {
+            tag: 'The wrong asymptote intercept',
+            ru: 'Неверный свободный член асимптоты',
+            review: 'incorrect',
+            f: { q: 'study(2atan(x)-x)\nasymptote: y=-x+pi/2\nasymptote: y=-x+pi' },
+        },
+        {
+            tag: 'A horizontal tangent without a turn',
+            ru: 'Горизонтальная касательная без экстремума',
+            f: { q: "study(x-atan(x))\nD(f)=R\nf'=x^2/(1+x^2)\nf'>0: x!=0\nstationary=0\ninflections=0\nincreasing: R\ndecreasing: ∅\nmax=∅\nmin=∅\nE(f)=R" },
+        },
+        {
+            tag: 'A line and a logarithm',
+            ru: 'Прямая и логарифм',
+            f: {
+                q: "study(x-ln(x))\nD(f)=x>0\nlim(0+)=inf\nlim(inf)=inf\nf'=1-1/x=(x-1)/x\nf''=1/x^2\nincreasing: x>1\ndecreasing: (0;1)\nmin=1\nmax=∅\nE(f)=[1;inf)",
+            },
+        },
+        {
+            tag: 'A logarithm lost its left branch',
+            ru: 'Логарифм потерял левую ветвь',
+            review: 'incorrect',
+            f: { q: 'study(ln(abs(x)))\nD(f)=x>0\nD(f)=x!=0' },
+        },
+        {
+            tag: 'Both branches of a log absolute value',
+            ru: 'Обе ветви логарифма модуля',
+            f: {
+                q: "study(ln(abs(x)))\nD(f)=x!=0\nzeros={-1;1}\nf'=1/x\nlim(0-)=-inf\nlim(0+)=-inf\npoles=0\nincreasing: x>0\ndecreasing: x<0\nmax=∅\nmin=∅\nE(f)=R",
+            },
+        },
+        {
+            tag: 'A missing factor in logarithmic differentiation',
+            ru: 'Не учтён множитель в производной логарифма',
+            review: 'incorrect',
+            f: { q: "study(ln(1+x^2)-x)\nD(f)=R\nf'=1/(1+x^2)-1\nf'=2x/(1+x^2)-1" },
+        },
+        {
+            tag: 'The critical abscissa is a logarithm',
+            ru: 'Логарифм в абсциссе экстремума',
+            f: {
+                q: "study(e^x-2x)\nD(f)=R\nasymptote: y=-2x\nf'=e^x-2\nf'(x)=0\n    e^x=2\n    x=ln(2)\nincreasing: x>ln(2)\ndecreasing: x<ln(2)\nmin=ln(2)\nmin(ln(2))=2-2ln(2)\nmax=∅\nE(f)=[2-2ln(2);inf)",
+            },
+        },
+        {
+            tag: 'A slant asymptote with the wrong slope',
+            ru: 'Неверный наклон асимптоты',
+            review: 'incorrect',
+            f: { q: 'study(exp(x)-x)\nasymptote: y=x\nasymptote: y=-x' },
+        },
+        {
+            tag: 'Logarithmic differentiation of x to the x',
+            ru: 'Логарифмическое дифференцирование x в степени x',
+            f: {
+                q: "study(x^x)\nD(f)=x>0\nlim(0+)=1\n\nln(f)=x*ln(x)\nf'/f=1+ln(x)\nf'=f*(1+ln(x))\nf'(x)=0\n    ln(x)=-1\n    x=1/e\n\nincreasing: x>1/e\ndecreasing: (0;1/e)\nmax=∅\nmin=1/e\n    min(1/e)=e^(-1/e)\nE(f)=[e^(-1/e);inf)",
+            },
+        },
+        {
+            tag: 'A missing product-rule term',
+            ru: 'Пропущено слагаемое в правиле произведения',
+            review: 'incorrect',
+            f: { q: "study(x^x)\nln(f)=x*ln(x)\nf'/f=ln(x)\nf'/f=1+ln(x)" },
+        },
+        {
+            tag: 'Forgetting to multiply by the function',
+            ru: 'Забыли умножить на саму функцию',
+            review: 'incorrect',
+            f: { q: "study(x^x)\nln(f)=x*ln(x)\nf'/f=1+ln(x)\nf'=1+ln(x)\nf'=f*(1+ln(x))" },
+        },
+        {
+            tag: 'The largest value of the x-th root',
+            ru: 'Наибольшее значение корня степени x',
+            f: {
+                q: "study(x^(1/x))\nD(f)=x>0\nln(f(x))=ln(x)/x\nf'(x)/f(x)=(1-ln(x))/x^2\nf'=f(x)*(1-ln(x))/x^2\nlim(0+)=0\nlim(+inf)=1\nincreasing: (0;e)\ndecreasing: x>e\nmax=e\n    max(e)=e^(1/e)\nmin=∅\nE(f)=(0;e^(1/e)]",
+            },
+        },
+        {
+            tag: 'A variable base cannot be replaced by e',
+            ru: 'Переменное основание нельзя подменить числом e',
+            review: 'incorrect',
+            f: { q: 'study(x^(1/x))\nln(f)=1/x\nln(f)=ln(x)/x' },
+        },
+        {
+            tag: 'Substitute, solve and return to x',
+            ru: 'Введём замену, решим и вернёмся к x',
+            f: {
+                q: "study(e^(2x)-4e^x+3)\nD(f)=R\nf'=2e^(2x)-4e^x\nf'(x)=0\n    t=e^x:\n        2t^2-4t=0\n        t=2\n\n    e^x=2\n    x=ln(2)\nincreasing: x>ln(2)\ndecreasing: x<ln(2)\nmin=ln(2)\nmax=∅\nE(f)=[-1;inf)",
+            },
+        },
+        {
+            tag: 'An error within a substitution block',
+            ru: 'Ошибка внутри блока замены',
+            review: 'incorrect',
+            f: { q: "study(e^(2x)-4e^x+3)\nf'(x)=0\n    t=e^x:\n        2t^2-4t=0\n        t=4\n        t=2\n    x=ln(2)" },
+        },
+        {
+            tag: 'A sign chart after a log substitution',
+            ru: 'Знаки после логарифмической замены',
+            f: {
+                q: "study(ln(x)/x)\nD(f)=x>0\nf'(x)>0\n    u=ln(x):\n        1-u>0\n        u<1\n    0<x<e\n\nincreasing: (0;e)\ndecreasing: x>e\nmax=e\nmin=∅\nE(f)=(-inf;1/e]",
+            },
+        },
+        {
+            tag: 'Reversing the wrong inequality',
+            ru: 'Неверное направление неравенства',
+            review: 'incorrect',
+            f: { q: "study(ln(x)/x)\nf'(x)>0\n    t=ln(x):\n        1-t>0\n        t>1\n        t<1\n    0<x<e" },
+        },
+        {
+            tag: 'Correct the logarithmic derivative',
+            ru: 'Исправьте логарифмическую производную',
+            review: 'incorrect',
+            f: {
+                q: "study(x^x)\nD(f)=x>0\nln(f)=x*ln(x)\n    f'/f=ln(x)\nf'=f*(1+ln(x))\nincreasing: x>1/e\ndecreasing: (0;1/e)\nmin=1/e\nmax=∅\nE(f)=[e^(-1/e);inf)",
+            },
+        },
+        {
             tag: 'A maximum despite exponential decay',
             ru: 'Максимум при показательном убывании',
             f: {
@@ -4500,6 +4753,47 @@ export const EXAMPLES = {
         { tag: 'does not exist', f: { q: '1/x', at: '0' } },
     ],
     study: [
+        { tag: 'A missing height inside arcsine', ru: 'Пропущенное значение арксинуса', f: { q: 'asin(x^2/x)' } },
+        { tag: 'Another point gives the same logarithm', ru: 'То же значение логарифма в другой точке', f: { q: 'ln(abs((x^2-1)/(x-1)))' } },
+        { tag: 'Two gaps after cancellation', ru: 'Две выколотые точки после сокращения', f: { q: 'atan((x^3-x)/(x^2-1))' } },
+        { tag: 'A pole after cancelling a factor', ru: 'Полюс после сокращения множителя', f: { q: 'ln(x^2/x)' } },
+
+        { tag: 'Where the arcsine derivative stops', ru: 'Границы области определения производной арксинуса', f: { q: 'asin(x)' } },
+        { tag: 'A decreasing principal branch', ru: 'Убывающая ветвь арккосинуса', f: { q: 'acos(x)' } },
+        { tag: 'Two limits of the arctangent', ru: 'Два предела арктангенса', f: { q: 'atan(x)' } },
+        { tag: 'The inverse cotangent stays positive', ru: 'Арккотангенс остаётся положительным', f: { q: 'acot(x)' } },
+        { tag: 'An arcsine on two disjoint rays', ru: 'Арксинус на двух лучах', f: { q: 'asin(1/x)' } },
+        { tag: 'Arcsine of a square', ru: 'Арксинус квадрата', f: { q: 'asin(x^2)' } },
+        { tag: 'A corner at an arccosine minimum', ru: 'Угол в точке минимума арккосинуса', f: { q: 'acos(1-2x^2)' } },
+        { tag: 'A smooth minimum after a fourth power', ru: 'Гладкий минимум после четвёртой степени', f: { q: 'acos(1-2x^4)' } },
+        {
+            tag: 'A fourth power and a removable derivative singularity',
+            ru: 'Четвёртая степень и устранимый разрыв в формуле производной',
+            f: { q: 'asin(1-x^4)' },
+        },
+        { tag: 'Two corners from a rational argument', ru: 'Два угла при дробно-рациональном аргументе', f: { q: 'asin(2x/(1+x^2))' } },
+        { tag: 'A jump at zero', ru: 'Скачок в нуле', f: { q: 'atan(1/x)' } },
+        { tag: 'The same limit on both sides', ru: 'Одинаковый предел с обеих сторон', f: { q: 'atan(1/x^2)' } },
+        { tag: 'A cubic argument inside the arctangent', ru: 'Кубический аргумент арктангенса', f: { q: 'atan(x^3)' } },
+        { tag: 'Two oblique asymptotes and a horizontal tangent', ru: 'Две наклонные асимптоты и горизонтальная касательная', f: { q: 'x-atan(x)' } },
+        { tag: 'Two turns between parallel asymptotes', ru: 'Два экстремума между параллельными асимптотами', f: { q: '2atan(x)-x' } },
+        { tag: 'Compare magnitudes before squaring', ru: 'Сравнение модулей перед возведением в квадрат', f: { q: '2x+acos(x)' } },
+        { tag: 'A difference with a stationary inflection', ru: 'Разность со стационарным перегибом', f: { q: 'x-asin(x)' } },
+        { tag: 'A line minus a logarithm', ru: 'Прямая минус логарифм', f: { q: 'x-ln(x)' } },
+        { tag: 'Quadratic growth competes with a logarithm', ru: 'Квадратичный рост и логарифм', f: { q: 'x^2-ln(x)' } },
+        { tag: 'A logarithm of an absolute value', ru: 'Логарифм модуля', f: { q: 'ln(abs(x))' } },
+        { tag: 'A logarithm with three branches', ru: 'Логарифм с тремя ветвями', f: { q: 'ln(abs(x^2-1))' } },
+        { tag: 'The slope vanishes without changing sign', ru: 'Производная обращается в ноль без смены знака', f: { q: 'ln(1+x^2)-x' } },
+        { tag: 'Minimum of an exponential minus a line', ru: 'Минимум разности экспоненты и прямой', f: { q: 'exp(x)-x' } },
+        { tag: 'A logarithm in the critical point', ru: 'Логарифм в координате точки экстремума', f: { q: 'e^x-2x' } },
+        { tag: 'A falling exponential plus a line', ru: 'Убывающая экспонента и прямая', f: { q: 'x+exp(-x)' } },
+        { tag: 'A variable base raised to itself', ru: 'Переменное основание в степени самого себя', f: { q: 'x^x' } },
+        { tag: 'The maximum of the x-th root of x', ru: 'Максимум корня степени x из x', f: { q: 'x^(1/x)' } },
+        { tag: 'A logarithmic exponent', ru: 'Логарифмический показатель степени', f: { q: 'x^ln(x)' } },
+        { tag: 'A translated variable power', ru: 'Сдвиг при переменном показателе', f: { q: '(x+1)^(x+1)' } },
+        { tag: 'Arctangent of a logarithm', ru: 'Арктангенс логарифма', f: { q: 'atan(ln(x))' } },
+        { tag: 'Arctangent of an exponential', ru: 'Арктангенс экспоненты', f: { q: 'atan(exp(x))' } },
+        { tag: 'An exponential with a logarithmic quotient', ru: 'Экспонента от отношения логарифма к аргументу', f: { q: 'exp(ln(x)/x)' } },
         { tag: 'Decay and a maximum at one', ru: 'Убывающая экспонента и максимум при единице', f: { q: 'x*e^(-x)' } },
         { tag: 'A Gaussian curve and its inflections', ru: 'Колокол Гаусса и точки перегиба', f: { q: 'exp(-x^2)' } },
         { tag: 'Two turning points under exponential decay', ru: 'Два экстремума при показательном убывании', f: { q: 'x^2*exp(-x)' } },

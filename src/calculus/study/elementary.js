@@ -3,54 +3,17 @@ import { add, containsVar, div, freeVars, mapNode, mul, nodeEquals, nodeSome, nu
 import { collectTerms } from '../../core/expand.js';
 import { Poly } from '../../core/poly.js';
 import { Q, bigGcd, bigLcm } from '../../core/rational.js';
-import { cmpEnd, endOf, exactPower, graphDomain, IntervalSet, logNode, polynomialSigns, radicalSign, ratParts } from '../../solve/index.js';
+import { cmpEnd, endOf, exactPower, graphDomain, IntervalSet, logNode, polynomialSigns, radicalSign } from '../../solve/index.js';
 import { simp, N0, N1, E_ } from '../display.js';
 import { compareHeights } from './order.js';
 
-const one = new Poly([1]),
-    variable = new Poly([0, 1]),
+import { one, reduced, derive, asNode, sum, times, scale, ratio, weightedDerivative, rational, signs, tail } from './fractions.js';
+
+const variable = new Poly([0, 1]),
     empty = IntervalSet.empty,
     all = IntervalSet.all;
 const same = (a, b) => a.minus(b).isEmpty() && b.minus(a).isEmpty();
 const at = (f, v, x) => simp(substitute(f, { [v]: x }));
-const reduced = (N, L = one) => {
-    const g = N.gcd(L);
-    return { N: N.divmod(g).q, L: L.divmod(g).q };
-};
-const derive = ({ N, L }) => reduced(N.derivative().mul(L).sub(N.mul(L.derivative())), L.mul(L));
-const asNode = ({ N, L }, v) => simp(div(N.toNode(v), L.toNode(v)));
-const scale = ({ N, L }, k) => ({ N: N.scale(k), L });
-const ratio = (a, b) => reduced(a.N.mul(b.L), a.L.mul(b.N));
-const weightedDerivative = ({ N, L }, P) => reduced(N.derivative().mul(L).sub(N.mul(L.derivative())).add(N.mul(L).mul(P)), L.mul(L));
-
-// Original domain must agree with the reduced fraction. In particular,
-// don't erase a hole by converting a composite expression into P/Q.
-function rational(expr, v, required = all(), keepHoles = false) {
-    const raw = ratParts(expr, v);
-    if (!raw || raw.N.degree > 12 || raw.L.degree > 12) return null;
-    const r = reduced(raw.N, raw.L),
-        poles = polynomialSigns(r.L)?.zero;
-    const guard = graphDomain(expr, v);
-    if (!poles || !guard) return null;
-    const domain = guard.intersect(required),
-        holes = required.minus(poles).minus(domain);
-    if (!domain.intersect(poles).isEmpty() || !holes.isFinite() || (!keepHoles && !holes.isEmpty())) return null;
-    return { ...r, domain, holes };
-}
-
-function signs(r, domain, orientation = 1) {
-    const a = polynomialSigns(r.N),
-        b = polynomialSigns(r.L);
-    if (!a || !b) return null;
-    const zero = a.zero.intersect(domain);
-    const negative = a.positive.minus(b.positive).union(b.positive.minus(a.positive)).intersect(domain).minus(zero);
-    const positive = domain.minus(zero).minus(negative);
-    return orientation > 0 ? { positive, negative, zero } : { negative: positive, positive: negative, zero };
-}
-
-function tail({ N, L }) {
-    return N.degree > L.degree ? null : N.degree === L.degree ? num(N.lead.div(L.lead)) : N0;
-}
 function base(n) {
     if (n.name === 'e' && !n.var) return 'e';
     const q = numValue(n);
@@ -165,6 +128,16 @@ function coordinate(a, v, z, u) {
         const second = derive(slope);
         curvature = reduced(slope.N.mul(second.L).add(second.N.mul(slope.L).mul(variable)), slope.L.mul(second.L));
     }
+    function outerCurvature(name) {
+        // Up to a strictly positive multiplier, g'' has numerator
+        // curvature and (g')² has numerator slope² times 1 or t.
+        if (m || (log && b !== 'e') || !curvature) return null;
+        const sq = times(slope, slope);
+        const square = log ? sq : times(sq, { N: variable, L: one });
+        if (name === 'exp') return chart(sum(curvature, square));
+        const q = sum(times(curvature, sum({ N: one, L: one }, times(r, r))), scale(times(r, square), -2));
+        return chart(q, name === 'acot' ? -1 : 1);
+    }
     const values = chart(r),
         first = chart(slope, orientation),
         second = curvature && chart(curvature);
@@ -201,6 +174,8 @@ function coordinate(a, v, z, u) {
         value,
         limit,
         reason: log ? 'logSub' : 'expSub',
+        outerCurvature,
+        coordinateDomain: r.domain,
         coordinate: a.n,
         coordinateName: z,
         proof: asNode(slope, z),

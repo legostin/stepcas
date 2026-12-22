@@ -96218,5 +96218,3269 @@
    "range": "[8;12]"
   },
   "period": "pi/4"
+ },
+ {
+  "id": "gen-study-inverse-1-01",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 1,
+  "seed": 141100,
+  "op": "study",
+  "task": "6*asin(x - 3)",
+  "answer": {
+   "domain": "[2;4]",
+   "increasing": "(2;4)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[-6*pi/2;6*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-1-02",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 1,
+  "seed": 141101,
+  "op": "study",
+  "task": "4*asin(x - 2)",
+  "answer": {
+   "domain": "[1;3]",
+   "increasing": "(1;3)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[-4*pi/2;4*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-1-03",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 1,
+  "seed": 141102,
+  "op": "study",
+  "task": "1*asin(x - 5)",
+  "answer": {
+   "domain": "[4;6]",
+   "increasing": "(4;6)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[-1*pi/2;1*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-1-04",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 1,
+  "seed": 141103,
+  "op": "study",
+  "task": "2*asin(x - 1)",
+  "answer": {
+   "domain": "[0;2]",
+   "increasing": "(0;2)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[-2*pi/2;2*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-1-05",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 1,
+  "seed": 141104,
+  "op": "study",
+  "task": "3*asin(x - 8)",
+  "answer": {
+   "domain": "[7;9]",
+   "increasing": "(7;9)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[-3*pi/2;3*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-1-06",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 1,
+  "seed": 141105,
+  "op": "study",
+  "task": "2*asin(x + 7)",
+  "answer": {
+   "domain": "[-8;-6]",
+   "increasing": "(-8;-6)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[-2*pi/2;2*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-1-07",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 1,
+  "seed": 141106,
+  "op": "study",
+  "task": "4*asin(x + 8)",
+  "answer": {
+   "domain": "[-9;-7]",
+   "increasing": "(-9;-7)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[-4*pi/2;4*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-1-08",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 1,
+  "seed": 141107,
+  "op": "study",
+  "task": "3*asin(x + 3)",
+  "answer": {
+   "domain": "[-4;-2]",
+   "increasing": "(-4;-2)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[-3*pi/2;3*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-1-09",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 1,
+  "seed": 141108,
+  "op": "study",
+  "task": "3*asin(x - 1)",
+  "answer": {
+   "domain": "[0;2]",
+   "increasing": "(0;2)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[-3*pi/2;3*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-1-10",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 1,
+  "seed": 141109,
+  "op": "study",
+  "task": "6*asin(x - 1)",
+  "answer": {
+   "domain": "[0;2]",
+   "increasing": "(0;2)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[-6*pi/2;6*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-1-11",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 1,
+  "seed": 141110,
+  "op": "study",
+  "task": "1*asin(x - 3)",
+  "answer": {
+   "domain": "[2;4]",
+   "increasing": "(2;4)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[-1*pi/2;1*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-1-12",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 1,
+  "seed": 141111,
+  "op": "study",
+  "task": "4*asin(x - 3)",
+  "answer": {
+   "domain": "[2;4]",
+   "increasing": "(2;4)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[-4*pi/2;4*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-2-01",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 2,
+  "seed": 141200,
+  "op": "study",
+  "task": "2*acos(x - 2)",
+  "answer": {
+   "domain": "[1;3]",
+   "increasing": "∅",
+   "decreasing": "(1;3)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[0;2*pi]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-2-02",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 2,
+  "seed": 141201,
+  "op": "study",
+  "task": "2*acos(x - 1)",
+  "answer": {
+   "domain": "[0;2]",
+   "increasing": "∅",
+   "decreasing": "(0;2)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[0;2*pi]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-2-03",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 2,
+  "seed": 141202,
+  "op": "study",
+  "task": "2*acos(x - 6)",
+  "answer": {
+   "domain": "[5;7]",
+   "increasing": "∅",
+   "decreasing": "(5;7)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[0;2*pi]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-2-04",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 2,
+  "seed": 141203,
+  "op": "study",
+  "task": "1*acos(x + 2)",
+  "answer": {
+   "domain": "[-3;-1]",
+   "increasing": "∅",
+   "decreasing": "(-3;-1)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[0;1*pi]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-2-05",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 2,
+  "seed": 141204,
+  "op": "study",
+  "task": "3*acos(x + 1)",
+  "answer": {
+   "domain": "[-2;0]",
+   "increasing": "∅",
+   "decreasing": "(-2;0)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[0;3*pi]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-2-06",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 2,
+  "seed": 141205,
+  "op": "study",
+  "task": "4*acos(x + 4)",
+  "answer": {
+   "domain": "[-5;-3]",
+   "increasing": "∅",
+   "decreasing": "(-5;-3)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[0;4*pi]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-2-07",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 2,
+  "seed": 141206,
+  "op": "study",
+  "task": "2*acos(x + 5)",
+  "answer": {
+   "domain": "[-6;-4]",
+   "increasing": "∅",
+   "decreasing": "(-6;-4)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[0;2*pi]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-2-08",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 2,
+  "seed": 141207,
+  "op": "study",
+  "task": "6*acos(x)",
+  "answer": {
+   "domain": "[-1;1]",
+   "increasing": "∅",
+   "decreasing": "(-1;1)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[0;6*pi]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-2-09",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 2,
+  "seed": 141208,
+  "op": "study",
+  "task": "5*acos(x + 7)",
+  "answer": {
+   "domain": "[-8;-6]",
+   "increasing": "∅",
+   "decreasing": "(-8;-6)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[0;5*pi]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-2-10",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 2,
+  "seed": 141209,
+  "op": "study",
+  "task": "4*acos(x)",
+  "answer": {
+   "domain": "[-1;1]",
+   "increasing": "∅",
+   "decreasing": "(-1;1)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[0;4*pi]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-2-11",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 2,
+  "seed": 141210,
+  "op": "study",
+  "task": "2*acos(x + 1)",
+  "answer": {
+   "domain": "[-2;0]",
+   "increasing": "∅",
+   "decreasing": "(-2;0)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[0;2*pi]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-2-12",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 2,
+  "seed": 141211,
+  "op": "study",
+  "task": "2*acos(x - 5)",
+  "answer": {
+   "domain": "[4;6]",
+   "increasing": "∅",
+   "decreasing": "(4;6)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "[0;2*pi]"
+  }
+ },
+ {
+  "id": "gen-study-inverse-3-01",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 3,
+  "seed": 141300,
+  "op": "study",
+  "task": "4*atan(x + 2)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;inf)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-4*pi/2;4*pi/2)"
+  }
+ },
+ {
+  "id": "gen-study-inverse-3-02",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 3,
+  "seed": 141301,
+  "op": "study",
+  "task": "6*atan(x - 3)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;inf)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-6*pi/2;6*pi/2)"
+  }
+ },
+ {
+  "id": "gen-study-inverse-3-03",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 3,
+  "seed": 141302,
+  "op": "study",
+  "task": "1*atan(x + 7)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;inf)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-1*pi/2;1*pi/2)"
+  }
+ },
+ {
+  "id": "gen-study-inverse-3-04",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 3,
+  "seed": 141303,
+  "op": "study",
+  "task": "4*atan(x + 3)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;inf)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-4*pi/2;4*pi/2)"
+  }
+ },
+ {
+  "id": "gen-study-inverse-3-05",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 3,
+  "seed": 141304,
+  "op": "study",
+  "task": "2*atan(x + 4)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;inf)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-2*pi/2;2*pi/2)"
+  }
+ },
+ {
+  "id": "gen-study-inverse-3-06",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 3,
+  "seed": 141305,
+  "op": "study",
+  "task": "6*atan(x + 8)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;inf)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-6*pi/2;6*pi/2)"
+  }
+ },
+ {
+  "id": "gen-study-inverse-3-07",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 3,
+  "seed": 141306,
+  "op": "study",
+  "task": "5*atan(x - 7)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;inf)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-5*pi/2;5*pi/2)"
+  }
+ },
+ {
+  "id": "gen-study-inverse-3-08",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 3,
+  "seed": 141307,
+  "op": "study",
+  "task": "5*atan(x - 5)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;inf)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-5*pi/2;5*pi/2)"
+  }
+ },
+ {
+  "id": "gen-study-inverse-3-09",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 3,
+  "seed": 141308,
+  "op": "study",
+  "task": "2*atan(x - 7)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;inf)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-2*pi/2;2*pi/2)"
+  }
+ },
+ {
+  "id": "gen-study-inverse-3-10",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 3,
+  "seed": 141309,
+  "op": "study",
+  "task": "4*atan(x + 8)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;inf)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-4*pi/2;4*pi/2)"
+  }
+ },
+ {
+  "id": "gen-study-inverse-3-11",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 3,
+  "seed": 141310,
+  "op": "study",
+  "task": "1*atan(x - 7)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;inf)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-1*pi/2;1*pi/2)"
+  }
+ },
+ {
+  "id": "gen-study-inverse-3-12",
+  "source": "generated",
+  "topic": "study-inverse",
+  "level": 3,
+  "seed": 141311,
+  "op": "study",
+  "task": "3*atan(x - 6)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;inf)",
+   "decreasing": "∅",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-3*pi/2;3*pi/2)"
+  }
+ },
+ {
+  "id": "gen-study-contact-1-01",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 1,
+  "seed": 142100,
+  "op": "study",
+  "task": "4*asin((x + 7)^2)",
+  "answer": {
+   "domain": "[-8;-6]",
+   "increasing": "(-7;-6)",
+   "decreasing": "(-8;-7)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-7}",
+   "range": "[0;4*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-contact-1-02",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 1,
+  "seed": 142101,
+  "op": "study",
+  "task": "4*asin((x + 6)^2)",
+  "answer": {
+   "domain": "[-7;-5]",
+   "increasing": "(-6;-5)",
+   "decreasing": "(-7;-6)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-6}",
+   "range": "[0;4*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-contact-1-03",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 1,
+  "seed": 142102,
+  "op": "study",
+  "task": "2*asin((x + 6)^2)",
+  "answer": {
+   "domain": "[-7;-5]",
+   "increasing": "(-6;-5)",
+   "decreasing": "(-7;-6)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-6}",
+   "range": "[0;2*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-contact-1-04",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 1,
+  "seed": 142103,
+  "op": "study",
+  "task": "3*asin((x - 8)^2)",
+  "answer": {
+   "domain": "[7;9]",
+   "increasing": "(8;9)",
+   "decreasing": "(7;8)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{8}",
+   "range": "[0;3*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-contact-1-05",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 1,
+  "seed": 142104,
+  "op": "study",
+  "task": "4*asin((x - 5)^2)",
+  "answer": {
+   "domain": "[4;6]",
+   "increasing": "(5;6)",
+   "decreasing": "(4;5)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{5}",
+   "range": "[0;4*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-contact-1-06",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 1,
+  "seed": 142105,
+  "op": "study",
+  "task": "6*asin((x - 1)^2)",
+  "answer": {
+   "domain": "[0;2]",
+   "increasing": "(1;2)",
+   "decreasing": "(0;1)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{1}",
+   "range": "[0;6*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-contact-1-07",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 1,
+  "seed": 142106,
+  "op": "study",
+  "task": "5*asin((x - 4)^2)",
+  "answer": {
+   "domain": "[3;5]",
+   "increasing": "(4;5)",
+   "decreasing": "(3;4)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{4}",
+   "range": "[0;5*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-contact-1-08",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 1,
+  "seed": 142107,
+  "op": "study",
+  "task": "4*asin((x + 8)^2)",
+  "answer": {
+   "domain": "[-9;-7]",
+   "increasing": "(-8;-7)",
+   "decreasing": "(-9;-8)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-8}",
+   "range": "[0;4*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-contact-1-09",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 1,
+  "seed": 142108,
+  "op": "study",
+  "task": "3*asin((x - 7)^2)",
+  "answer": {
+   "domain": "[6;8]",
+   "increasing": "(7;8)",
+   "decreasing": "(6;7)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{7}",
+   "range": "[0;3*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-contact-1-10",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 1,
+  "seed": 142109,
+  "op": "study",
+  "task": "5*asin((x + 5)^2)",
+  "answer": {
+   "domain": "[-6;-4]",
+   "increasing": "(-5;-4)",
+   "decreasing": "(-6;-5)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-5}",
+   "range": "[0;5*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-contact-1-11",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 1,
+  "seed": 142110,
+  "op": "study",
+  "task": "3*asin((x + 6)^2)",
+  "answer": {
+   "domain": "[-7;-5]",
+   "increasing": "(-6;-5)",
+   "decreasing": "(-7;-6)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-6}",
+   "range": "[0;3*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-contact-1-12",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 1,
+  "seed": 142111,
+  "op": "study",
+  "task": "2*asin((x - 7)^2)",
+  "answer": {
+   "domain": "[6;8]",
+   "increasing": "(7;8)",
+   "decreasing": "(6;7)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{7}",
+   "range": "[0;2*pi/2]"
+  }
+ },
+ {
+  "id": "gen-study-contact-2-01",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 2,
+  "seed": 142200,
+  "op": "study",
+  "task": "1*acos(1-2*(x + 8)^2)",
+  "answer": {
+   "domain": "[-9;-7]",
+   "increasing": "(-8;-7)",
+   "decreasing": "(-9;-8)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-8}",
+   "range": "[0;1*pi]"
+  }
+ },
+ {
+  "id": "gen-study-contact-2-02",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 2,
+  "seed": 142201,
+  "op": "study",
+  "task": "2*acos(1-2*(x + 3)^2)",
+  "answer": {
+   "domain": "[-4;-2]",
+   "increasing": "(-3;-2)",
+   "decreasing": "(-4;-3)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-3}",
+   "range": "[0;2*pi]"
+  }
+ },
+ {
+  "id": "gen-study-contact-2-03",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 2,
+  "seed": 142202,
+  "op": "study",
+  "task": "5*acos(1-2*(x - 8)^2)",
+  "answer": {
+   "domain": "[7;9]",
+   "increasing": "(8;9)",
+   "decreasing": "(7;8)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{8}",
+   "range": "[0;5*pi]"
+  }
+ },
+ {
+  "id": "gen-study-contact-2-04",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 2,
+  "seed": 142203,
+  "op": "study",
+  "task": "4*acos(1-2*(x - 5)^2)",
+  "answer": {
+   "domain": "[4;6]",
+   "increasing": "(5;6)",
+   "decreasing": "(4;5)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{5}",
+   "range": "[0;4*pi]"
+  }
+ },
+ {
+  "id": "gen-study-contact-2-05",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 2,
+  "seed": 142204,
+  "op": "study",
+  "task": "6*acos(1-2*(x + 7)^2)",
+  "answer": {
+   "domain": "[-8;-6]",
+   "increasing": "(-7;-6)",
+   "decreasing": "(-8;-7)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-7}",
+   "range": "[0;6*pi]"
+  }
+ },
+ {
+  "id": "gen-study-contact-2-06",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 2,
+  "seed": 142205,
+  "op": "study",
+  "task": "1*acos(1-2*(x - 3)^2)",
+  "answer": {
+   "domain": "[2;4]",
+   "increasing": "(3;4)",
+   "decreasing": "(2;3)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{3}",
+   "range": "[0;1*pi]"
+  }
+ },
+ {
+  "id": "gen-study-contact-2-07",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 2,
+  "seed": 142207,
+  "op": "study",
+  "task": "3*acos(1-2*(x + 2)^2)",
+  "answer": {
+   "domain": "[-3;-1]",
+   "increasing": "(-2;-1)",
+   "decreasing": "(-3;-2)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-2}",
+   "range": "[0;3*pi]"
+  }
+ },
+ {
+  "id": "gen-study-contact-2-08",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 2,
+  "seed": 142208,
+  "op": "study",
+  "task": "4*acos(1-2*(x - 1)^2)",
+  "answer": {
+   "domain": "[0;2]",
+   "increasing": "(1;2)",
+   "decreasing": "(0;1)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{1}",
+   "range": "[0;4*pi]"
+  }
+ },
+ {
+  "id": "gen-study-contact-2-09",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 2,
+  "seed": 142209,
+  "op": "study",
+  "task": "1*acos(1-2*(x - 1)^2)",
+  "answer": {
+   "domain": "[0;2]",
+   "increasing": "(1;2)",
+   "decreasing": "(0;1)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{1}",
+   "range": "[0;1*pi]"
+  }
+ },
+ {
+  "id": "gen-study-contact-2-10",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 2,
+  "seed": 142210,
+  "op": "study",
+  "task": "1*acos(1-2*(x - 7)^2)",
+  "answer": {
+   "domain": "[6;8]",
+   "increasing": "(7;8)",
+   "decreasing": "(6;7)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{7}",
+   "range": "[0;1*pi]"
+  }
+ },
+ {
+  "id": "gen-study-contact-2-11",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 2,
+  "seed": 142211,
+  "op": "study",
+  "task": "5*acos(1-2*(x - 5)^2)",
+  "answer": {
+   "domain": "[4;6]",
+   "increasing": "(5;6)",
+   "decreasing": "(4;5)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{5}",
+   "range": "[0;5*pi]"
+  }
+ },
+ {
+  "id": "gen-study-contact-2-12",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 2,
+  "seed": 142212,
+  "op": "study",
+  "task": "2*acos(1-2*(x - 6)^2)",
+  "answer": {
+   "domain": "[5;7]",
+   "increasing": "(6;7)",
+   "decreasing": "(5;6)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{6}",
+   "range": "[0;2*pi]"
+  }
+ },
+ {
+  "id": "gen-study-contact-3-01",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 3,
+  "seed": 142300,
+  "op": "study",
+  "task": "5*atan(1/(x + 2))",
+  "answer": {
+   "domain": "(-inf;-2) U (-2;inf)",
+   "increasing": "∅",
+   "decreasing": "(-inf;-2) U (-2;inf)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-5*pi/2;0) U (0;5*pi/2)",
+   "jumps": "{-2}"
+  }
+ },
+ {
+  "id": "gen-study-contact-3-02",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 3,
+  "seed": 142301,
+  "op": "study",
+  "task": "6*atan(1/(x + 1))",
+  "answer": {
+   "domain": "(-inf;-1) U (-1;inf)",
+   "increasing": "∅",
+   "decreasing": "(-inf;-1) U (-1;inf)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-6*pi/2;0) U (0;6*pi/2)",
+   "jumps": "{-1}"
+  }
+ },
+ {
+  "id": "gen-study-contact-3-03",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 3,
+  "seed": 142302,
+  "op": "study",
+  "task": "2*atan(1/(x - 2))",
+  "answer": {
+   "domain": "(-inf;2) U (2;inf)",
+   "increasing": "∅",
+   "decreasing": "(-inf;2) U (2;inf)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-2*pi/2;0) U (0;2*pi/2)",
+   "jumps": "{2}"
+  }
+ },
+ {
+  "id": "gen-study-contact-3-04",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 3,
+  "seed": 142303,
+  "op": "study",
+  "task": "4*atan(1/(x + 3))",
+  "answer": {
+   "domain": "(-inf;-3) U (-3;inf)",
+   "increasing": "∅",
+   "decreasing": "(-inf;-3) U (-3;inf)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-4*pi/2;0) U (0;4*pi/2)",
+   "jumps": "{-3}"
+  }
+ },
+ {
+  "id": "gen-study-contact-3-05",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 3,
+  "seed": 142304,
+  "op": "study",
+  "task": "3*atan(1/(x - 4))",
+  "answer": {
+   "domain": "(-inf;4) U (4;inf)",
+   "increasing": "∅",
+   "decreasing": "(-inf;4) U (4;inf)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-3*pi/2;0) U (0;3*pi/2)",
+   "jumps": "{4}"
+  }
+ },
+ {
+  "id": "gen-study-contact-3-06",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 3,
+  "seed": 142305,
+  "op": "study",
+  "task": "1*atan(1/(x - 2))",
+  "answer": {
+   "domain": "(-inf;2) U (2;inf)",
+   "increasing": "∅",
+   "decreasing": "(-inf;2) U (2;inf)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-1*pi/2;0) U (0;1*pi/2)",
+   "jumps": "{2}"
+  }
+ },
+ {
+  "id": "gen-study-contact-3-07",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 3,
+  "seed": 142306,
+  "op": "study",
+  "task": "6*atan(1/(x - 5))",
+  "answer": {
+   "domain": "(-inf;5) U (5;inf)",
+   "increasing": "∅",
+   "decreasing": "(-inf;5) U (5;inf)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-6*pi/2;0) U (0;6*pi/2)",
+   "jumps": "{5}"
+  }
+ },
+ {
+  "id": "gen-study-contact-3-08",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 3,
+  "seed": 142307,
+  "op": "study",
+  "task": "2*atan(1/(x - 1))",
+  "answer": {
+   "domain": "(-inf;1) U (1;inf)",
+   "increasing": "∅",
+   "decreasing": "(-inf;1) U (1;inf)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-2*pi/2;0) U (0;2*pi/2)",
+   "jumps": "{1}"
+  }
+ },
+ {
+  "id": "gen-study-contact-3-09",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 3,
+  "seed": 142308,
+  "op": "study",
+  "task": "5*atan(1/(x - 8))",
+  "answer": {
+   "domain": "(-inf;8) U (8;inf)",
+   "increasing": "∅",
+   "decreasing": "(-inf;8) U (8;inf)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-5*pi/2;0) U (0;5*pi/2)",
+   "jumps": "{8}"
+  }
+ },
+ {
+  "id": "gen-study-contact-3-10",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 3,
+  "seed": 142309,
+  "op": "study",
+  "task": "4*atan(1/(x + 7))",
+  "answer": {
+   "domain": "(-inf;-7) U (-7;inf)",
+   "increasing": "∅",
+   "decreasing": "(-inf;-7) U (-7;inf)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-4*pi/2;0) U (0;4*pi/2)",
+   "jumps": "{-7}"
+  }
+ },
+ {
+  "id": "gen-study-contact-3-11",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 3,
+  "seed": 142310,
+  "op": "study",
+  "task": "2*atan(1/(x + 1))",
+  "answer": {
+   "domain": "(-inf;-1) U (-1;inf)",
+   "increasing": "∅",
+   "decreasing": "(-inf;-1) U (-1;inf)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-2*pi/2;0) U (0;2*pi/2)",
+   "jumps": "{-1}"
+  }
+ },
+ {
+  "id": "gen-study-contact-3-12",
+  "source": "generated",
+  "topic": "study-contact",
+  "level": 3,
+  "seed": 142311,
+  "op": "study",
+  "task": "2*atan(1/(x + 2))",
+  "answer": {
+   "domain": "(-inf;-2) U (-2;inf)",
+   "increasing": "∅",
+   "decreasing": "(-inf;-2) U (-2;inf)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-2*pi/2;0) U (0;2*pi/2)",
+   "jumps": "{-2}"
+  }
+ },
+ {
+  "id": "gen-study-log-line-1-01",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 1,
+  "seed": 143100,
+  "op": "study",
+  "task": "2*ln(abs(x - 5))",
+  "answer": {
+   "domain": "(-inf;5) U (5;inf)",
+   "increasing": "(5;inf)",
+   "decreasing": "(-inf;5)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-inf;inf)",
+   "poles": "{5}"
+  }
+ },
+ {
+  "id": "gen-study-log-line-1-02",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 1,
+  "seed": 143101,
+  "op": "study",
+  "task": "3*ln(abs(x + 2))",
+  "answer": {
+   "domain": "(-inf;-2) U (-2;inf)",
+   "increasing": "(-2;inf)",
+   "decreasing": "(-inf;-2)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-inf;inf)",
+   "poles": "{-2}"
+  }
+ },
+ {
+  "id": "gen-study-log-line-1-03",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 1,
+  "seed": 143102,
+  "op": "study",
+  "task": "2*ln(abs(x - 1))",
+  "answer": {
+   "domain": "(-inf;1) U (1;inf)",
+   "increasing": "(1;inf)",
+   "decreasing": "(-inf;1)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-inf;inf)",
+   "poles": "{1}"
+  }
+ },
+ {
+  "id": "gen-study-log-line-1-04",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 1,
+  "seed": 143103,
+  "op": "study",
+  "task": "4*ln(abs(x - 1))",
+  "answer": {
+   "domain": "(-inf;1) U (1;inf)",
+   "increasing": "(1;inf)",
+   "decreasing": "(-inf;1)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-inf;inf)",
+   "poles": "{1}"
+  }
+ },
+ {
+  "id": "gen-study-log-line-1-05",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 1,
+  "seed": 143104,
+  "op": "study",
+  "task": "4*ln(abs(x + 8))",
+  "answer": {
+   "domain": "(-inf;-8) U (-8;inf)",
+   "increasing": "(-8;inf)",
+   "decreasing": "(-inf;-8)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-inf;inf)",
+   "poles": "{-8}"
+  }
+ },
+ {
+  "id": "gen-study-log-line-1-06",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 1,
+  "seed": 143105,
+  "op": "study",
+  "task": "2*ln(abs(x - 8))",
+  "answer": {
+   "domain": "(-inf;8) U (8;inf)",
+   "increasing": "(8;inf)",
+   "decreasing": "(-inf;8)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-inf;inf)",
+   "poles": "{8}"
+  }
+ },
+ {
+  "id": "gen-study-log-line-1-07",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 1,
+  "seed": 143106,
+  "op": "study",
+  "task": "5*ln(abs(x + 5))",
+  "answer": {
+   "domain": "(-inf;-5) U (-5;inf)",
+   "increasing": "(-5;inf)",
+   "decreasing": "(-inf;-5)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-inf;inf)",
+   "poles": "{-5}"
+  }
+ },
+ {
+  "id": "gen-study-log-line-1-08",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 1,
+  "seed": 143107,
+  "op": "study",
+  "task": "5*ln(abs(x + 3))",
+  "answer": {
+   "domain": "(-inf;-3) U (-3;inf)",
+   "increasing": "(-3;inf)",
+   "decreasing": "(-inf;-3)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-inf;inf)",
+   "poles": "{-3}"
+  }
+ },
+ {
+  "id": "gen-study-log-line-1-09",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 1,
+  "seed": 143108,
+  "op": "study",
+  "task": "2*ln(abs(x + 3))",
+  "answer": {
+   "domain": "(-inf;-3) U (-3;inf)",
+   "increasing": "(-3;inf)",
+   "decreasing": "(-inf;-3)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-inf;inf)",
+   "poles": "{-3}"
+  }
+ },
+ {
+  "id": "gen-study-log-line-1-10",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 1,
+  "seed": 143109,
+  "op": "study",
+  "task": "1*ln(abs(x + 3))",
+  "answer": {
+   "domain": "(-inf;-3) U (-3;inf)",
+   "increasing": "(-3;inf)",
+   "decreasing": "(-inf;-3)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-inf;inf)",
+   "poles": "{-3}"
+  }
+ },
+ {
+  "id": "gen-study-log-line-1-11",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 1,
+  "seed": 143110,
+  "op": "study",
+  "task": "4*ln(abs(x - 3))",
+  "answer": {
+   "domain": "(-inf;3) U (3;inf)",
+   "increasing": "(3;inf)",
+   "decreasing": "(-inf;3)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-inf;inf)",
+   "poles": "{3}"
+  }
+ },
+ {
+  "id": "gen-study-log-line-1-12",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 1,
+  "seed": 143111,
+  "op": "study",
+  "task": "3*ln(abs(x + 6))",
+  "answer": {
+   "domain": "(-inf;-6) U (-6;inf)",
+   "increasing": "(-6;inf)",
+   "decreasing": "(-inf;-6)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "∅",
+   "range": "(-inf;inf)",
+   "poles": "{-6}"
+  }
+ },
+ {
+  "id": "gen-study-log-line-2-01",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 2,
+  "seed": 143200,
+  "op": "study",
+  "task": "(x + 3)-3*ln(x + 3)",
+  "answer": {
+   "domain": "(-3;inf)",
+   "increasing": "(0;inf)",
+   "decreasing": "(-3;0)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{0}",
+   "range": "[3-3*ln(3);inf)"
+  }
+ },
+ {
+  "id": "gen-study-log-line-2-02",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 2,
+  "seed": 143201,
+  "op": "study",
+  "task": "(x - 8)-6*ln(x - 8)",
+  "answer": {
+   "domain": "(8;inf)",
+   "increasing": "(14;inf)",
+   "decreasing": "(8;14)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{14}",
+   "range": "[6-6*ln(6);inf)"
+  }
+ },
+ {
+  "id": "gen-study-log-line-2-03",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 2,
+  "seed": 143202,
+  "op": "study",
+  "task": "(x + 2)-5*ln(x + 2)",
+  "answer": {
+   "domain": "(-2;inf)",
+   "increasing": "(3;inf)",
+   "decreasing": "(-2;3)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{3}",
+   "range": "[5-5*ln(5);inf)"
+  }
+ },
+ {
+  "id": "gen-study-log-line-2-04",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 2,
+  "seed": 143203,
+  "op": "study",
+  "task": "(x - 3)-1*ln(x - 3)",
+  "answer": {
+   "domain": "(3;inf)",
+   "increasing": "(4;inf)",
+   "decreasing": "(3;4)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{4}",
+   "range": "[1-1*ln(1);inf)"
+  }
+ },
+ {
+  "id": "gen-study-log-line-2-05",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 2,
+  "seed": 143204,
+  "op": "study",
+  "task": "(x + 4)-2*ln(x + 4)",
+  "answer": {
+   "domain": "(-4;inf)",
+   "increasing": "(-2;inf)",
+   "decreasing": "(-4;-2)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-2}",
+   "range": "[2-2*ln(2);inf)"
+  }
+ },
+ {
+  "id": "gen-study-log-line-2-06",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 2,
+  "seed": 143205,
+  "op": "study",
+  "task": "(x + 6)-6*ln(x + 6)",
+  "answer": {
+   "domain": "(-6;inf)",
+   "increasing": "(0;inf)",
+   "decreasing": "(-6;0)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{0}",
+   "range": "[6-6*ln(6);inf)"
+  }
+ },
+ {
+  "id": "gen-study-log-line-2-07",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 2,
+  "seed": 143206,
+  "op": "study",
+  "task": "(x + 5)-3*ln(x + 5)",
+  "answer": {
+   "domain": "(-5;inf)",
+   "increasing": "(-2;inf)",
+   "decreasing": "(-5;-2)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-2}",
+   "range": "[3-3*ln(3);inf)"
+  }
+ },
+ {
+  "id": "gen-study-log-line-2-08",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 2,
+  "seed": 143207,
+  "op": "study",
+  "task": "(x - 1)-2*ln(x - 1)",
+  "answer": {
+   "domain": "(1;inf)",
+   "increasing": "(3;inf)",
+   "decreasing": "(1;3)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{3}",
+   "range": "[2-2*ln(2);inf)"
+  }
+ },
+ {
+  "id": "gen-study-log-line-2-09",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 2,
+  "seed": 143208,
+  "op": "study",
+  "task": "(x)-3*ln(x)",
+  "answer": {
+   "domain": "(0;inf)",
+   "increasing": "(3;inf)",
+   "decreasing": "(0;3)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{3}",
+   "range": "[3-3*ln(3);inf)"
+  }
+ },
+ {
+  "id": "gen-study-log-line-2-10",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 2,
+  "seed": 143209,
+  "op": "study",
+  "task": "(x + 2)-3*ln(x + 2)",
+  "answer": {
+   "domain": "(-2;inf)",
+   "increasing": "(1;inf)",
+   "decreasing": "(-2;1)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{1}",
+   "range": "[3-3*ln(3);inf)"
+  }
+ },
+ {
+  "id": "gen-study-log-line-2-11",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 2,
+  "seed": 143210,
+  "op": "study",
+  "task": "(x + 4)-4*ln(x + 4)",
+  "answer": {
+   "domain": "(-4;inf)",
+   "increasing": "(0;inf)",
+   "decreasing": "(-4;0)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{0}",
+   "range": "[4-4*ln(4);inf)"
+  }
+ },
+ {
+  "id": "gen-study-log-line-2-12",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 2,
+  "seed": 143211,
+  "op": "study",
+  "task": "(x + 1)-5*ln(x + 1)",
+  "answer": {
+   "domain": "(-1;inf)",
+   "increasing": "(4;inf)",
+   "decreasing": "(-1;4)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{4}",
+   "range": "[5-5*ln(5);inf)"
+  }
+ },
+ {
+  "id": "gen-study-log-line-3-01",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 3,
+  "seed": 143300,
+  "op": "study",
+  "task": "ln(x - 5)-3*(x - 5)",
+  "answer": {
+   "domain": "(5;inf)",
+   "increasing": "(5;16/3)",
+   "decreasing": "(16/3;inf)",
+   "constant": "∅",
+   "maxima": "{16/3}",
+   "minima": "∅",
+   "range": "(-inf;-1-ln(3)]"
+  }
+ },
+ {
+  "id": "gen-study-log-line-3-02",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 3,
+  "seed": 143301,
+  "op": "study",
+  "task": "ln(x + 8)-6*(x + 8)",
+  "answer": {
+   "domain": "(-8;inf)",
+   "increasing": "(-8;-47/6)",
+   "decreasing": "(-47/6;inf)",
+   "constant": "∅",
+   "maxima": "{-47/6}",
+   "minima": "∅",
+   "range": "(-inf;-1-ln(6)]"
+  }
+ },
+ {
+  "id": "gen-study-log-line-3-03",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 3,
+  "seed": 143302,
+  "op": "study",
+  "task": "ln(x - 4)-3*(x - 4)",
+  "answer": {
+   "domain": "(4;inf)",
+   "increasing": "(4;13/3)",
+   "decreasing": "(13/3;inf)",
+   "constant": "∅",
+   "maxima": "{13/3}",
+   "minima": "∅",
+   "range": "(-inf;-1-ln(3)]"
+  }
+ },
+ {
+  "id": "gen-study-log-line-3-04",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 3,
+  "seed": 143303,
+  "op": "study",
+  "task": "ln(x + 7)-4*(x + 7)",
+  "answer": {
+   "domain": "(-7;inf)",
+   "increasing": "(-7;-27/4)",
+   "decreasing": "(-27/4;inf)",
+   "constant": "∅",
+   "maxima": "{-27/4}",
+   "minima": "∅",
+   "range": "(-inf;-1-ln(4)]"
+  }
+ },
+ {
+  "id": "gen-study-log-line-3-05",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 3,
+  "seed": 143304,
+  "op": "study",
+  "task": "ln(x + 4)-6*(x + 4)",
+  "answer": {
+   "domain": "(-4;inf)",
+   "increasing": "(-4;-23/6)",
+   "decreasing": "(-23/6;inf)",
+   "constant": "∅",
+   "maxima": "{-23/6}",
+   "minima": "∅",
+   "range": "(-inf;-1-ln(6)]"
+  }
+ },
+ {
+  "id": "gen-study-log-line-3-06",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 3,
+  "seed": 143305,
+  "op": "study",
+  "task": "ln(x - 8)-4*(x - 8)",
+  "answer": {
+   "domain": "(8;inf)",
+   "increasing": "(8;33/4)",
+   "decreasing": "(33/4;inf)",
+   "constant": "∅",
+   "maxima": "{33/4}",
+   "minima": "∅",
+   "range": "(-inf;-1-ln(4)]"
+  }
+ },
+ {
+  "id": "gen-study-log-line-3-07",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 3,
+  "seed": 143306,
+  "op": "study",
+  "task": "ln(x - 1)-4*(x - 1)",
+  "answer": {
+   "domain": "(1;inf)",
+   "increasing": "(1;5/4)",
+   "decreasing": "(5/4;inf)",
+   "constant": "∅",
+   "maxima": "{5/4}",
+   "minima": "∅",
+   "range": "(-inf;-1-ln(4)]"
+  }
+ },
+ {
+  "id": "gen-study-log-line-3-08",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 3,
+  "seed": 143307,
+  "op": "study",
+  "task": "ln(x + 5)-5*(x + 5)",
+  "answer": {
+   "domain": "(-5;inf)",
+   "increasing": "(-5;-24/5)",
+   "decreasing": "(-24/5;inf)",
+   "constant": "∅",
+   "maxima": "{-24/5}",
+   "minima": "∅",
+   "range": "(-inf;-1-ln(5)]"
+  }
+ },
+ {
+  "id": "gen-study-log-line-3-09",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 3,
+  "seed": 143308,
+  "op": "study",
+  "task": "ln(x + 7)-2*(x + 7)",
+  "answer": {
+   "domain": "(-7;inf)",
+   "increasing": "(-7;-13/2)",
+   "decreasing": "(-13/2;inf)",
+   "constant": "∅",
+   "maxima": "{-13/2}",
+   "minima": "∅",
+   "range": "(-inf;-1-ln(2)]"
+  }
+ },
+ {
+  "id": "gen-study-log-line-3-10",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 3,
+  "seed": 143309,
+  "op": "study",
+  "task": "ln(x - 8)-1*(x - 8)",
+  "answer": {
+   "domain": "(8;inf)",
+   "increasing": "(8;9/1)",
+   "decreasing": "(9/1;inf)",
+   "constant": "∅",
+   "maxima": "{9/1}",
+   "minima": "∅",
+   "range": "(-inf;-1-ln(1)]"
+  }
+ },
+ {
+  "id": "gen-study-log-line-3-11",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 3,
+  "seed": 143310,
+  "op": "study",
+  "task": "ln(x - 8)-5*(x - 8)",
+  "answer": {
+   "domain": "(8;inf)",
+   "increasing": "(8;41/5)",
+   "decreasing": "(41/5;inf)",
+   "constant": "∅",
+   "maxima": "{41/5}",
+   "minima": "∅",
+   "range": "(-inf;-1-ln(5)]"
+  }
+ },
+ {
+  "id": "gen-study-log-line-3-12",
+  "source": "generated",
+  "topic": "study-log-line",
+  "level": 3,
+  "seed": 143312,
+  "op": "study",
+  "task": "ln(x + 3)-5*(x + 3)",
+  "answer": {
+   "domain": "(-3;inf)",
+   "increasing": "(-3;-14/5)",
+   "decreasing": "(-14/5;inf)",
+   "constant": "∅",
+   "maxima": "{-14/5}",
+   "minima": "∅",
+   "range": "(-inf;-1-ln(5)]"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-1-01",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 1,
+  "seed": 144100,
+  "op": "study",
+  "task": "exp(6*(x + 5))-6*(x + 5)+3",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-5;inf)",
+   "decreasing": "(-inf;-5)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-5}",
+   "range": "[4;inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-1-02",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 1,
+  "seed": 144101,
+  "op": "study",
+  "task": "exp(1*(x - 6))-1*(x - 6)+2",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(6;inf)",
+   "decreasing": "(-inf;6)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{6}",
+   "range": "[3;inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-1-03",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 1,
+  "seed": 144102,
+  "op": "study",
+  "task": "exp(1*(x + 4))-1*(x + 4)+6",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-4;inf)",
+   "decreasing": "(-inf;-4)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-4}",
+   "range": "[7;inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-1-04",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 1,
+  "seed": 144103,
+  "op": "study",
+  "task": "exp(1*(x - 4))-1*(x - 4)+7",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(4;inf)",
+   "decreasing": "(-inf;4)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{4}",
+   "range": "[8;inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-1-05",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 1,
+  "seed": 144104,
+  "op": "study",
+  "task": "exp(6*(x + 3))-6*(x + 3)+5",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-3;inf)",
+   "decreasing": "(-inf;-3)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-3}",
+   "range": "[6;inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-1-06",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 1,
+  "seed": 144105,
+  "op": "study",
+  "task": "exp(4*(x + 1))-4*(x + 1)+9",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-1;inf)",
+   "decreasing": "(-inf;-1)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-1}",
+   "range": "[10;inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-1-07",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 1,
+  "seed": 144106,
+  "op": "study",
+  "task": "exp(3*(x - 7))-3*(x - 7)+5",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(7;inf)",
+   "decreasing": "(-inf;7)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{7}",
+   "range": "[6;inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-1-08",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 1,
+  "seed": 144107,
+  "op": "study",
+  "task": "exp(5*(x - 1))-5*(x - 1)+8",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(1;inf)",
+   "decreasing": "(-inf;1)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{1}",
+   "range": "[9;inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-1-09",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 1,
+  "seed": 144108,
+  "op": "study",
+  "task": "exp(2*(x - 2))-2*(x - 2)+8",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(2;inf)",
+   "decreasing": "(-inf;2)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{2}",
+   "range": "[9;inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-1-10",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 1,
+  "seed": 144109,
+  "op": "study",
+  "task": "exp(5*(x + 7))-5*(x + 7)+6",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-7;inf)",
+   "decreasing": "(-inf;-7)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-7}",
+   "range": "[7;inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-1-11",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 1,
+  "seed": 144110,
+  "op": "study",
+  "task": "exp(2*(x - 6))-2*(x - 6)+8",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(6;inf)",
+   "decreasing": "(-inf;6)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{6}",
+   "range": "[9;inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-1-12",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 1,
+  "seed": 144111,
+  "op": "study",
+  "task": "exp(4*(x + 7))-4*(x + 7)+8",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-7;inf)",
+   "decreasing": "(-inf;-7)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-7}",
+   "range": "[9;inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-2-01",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 2,
+  "seed": 144200,
+  "op": "study",
+  "task": "2*(x - 4)-exp(x - 4)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;4+ln(2))",
+   "decreasing": "(4+ln(2);inf)",
+   "constant": "∅",
+   "maxima": "{4+ln(2)}",
+   "minima": "∅",
+   "range": "(-inf;2*ln(2)-2]"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-2-02",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 2,
+  "seed": 144201,
+  "op": "study",
+  "task": "4*(x - 5)-exp(x - 5)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;5+ln(4))",
+   "decreasing": "(5+ln(4);inf)",
+   "constant": "∅",
+   "maxima": "{5+ln(4)}",
+   "minima": "∅",
+   "range": "(-inf;4*ln(4)-4]"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-2-03",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 2,
+  "seed": 144202,
+  "op": "study",
+  "task": "5*(x)-exp(x)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;0+ln(5))",
+   "decreasing": "(0+ln(5);inf)",
+   "constant": "∅",
+   "maxima": "{0+ln(5)}",
+   "minima": "∅",
+   "range": "(-inf;5*ln(5)-5]"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-2-04",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 2,
+  "seed": 144203,
+  "op": "study",
+  "task": "2*(x + 8)-exp(x + 8)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;-8+ln(2))",
+   "decreasing": "(-8+ln(2);inf)",
+   "constant": "∅",
+   "maxima": "{-8+ln(2)}",
+   "minima": "∅",
+   "range": "(-inf;2*ln(2)-2]"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-2-05",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 2,
+  "seed": 144204,
+  "op": "study",
+  "task": "5*(x - 4)-exp(x - 4)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;4+ln(5))",
+   "decreasing": "(4+ln(5);inf)",
+   "constant": "∅",
+   "maxima": "{4+ln(5)}",
+   "minima": "∅",
+   "range": "(-inf;5*ln(5)-5]"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-2-06",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 2,
+  "seed": 144205,
+  "op": "study",
+  "task": "5*(x - 6)-exp(x - 6)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;6+ln(5))",
+   "decreasing": "(6+ln(5);inf)",
+   "constant": "∅",
+   "maxima": "{6+ln(5)}",
+   "minima": "∅",
+   "range": "(-inf;5*ln(5)-5]"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-2-07",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 2,
+  "seed": 144206,
+  "op": "study",
+  "task": "2*(x - 2)-exp(x - 2)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;2+ln(2))",
+   "decreasing": "(2+ln(2);inf)",
+   "constant": "∅",
+   "maxima": "{2+ln(2)}",
+   "minima": "∅",
+   "range": "(-inf;2*ln(2)-2]"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-2-08",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 2,
+  "seed": 144207,
+  "op": "study",
+  "task": "6*(x - 2)-exp(x - 2)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;2+ln(6))",
+   "decreasing": "(2+ln(6);inf)",
+   "constant": "∅",
+   "maxima": "{2+ln(6)}",
+   "minima": "∅",
+   "range": "(-inf;6*ln(6)-6]"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-2-09",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 2,
+  "seed": 144208,
+  "op": "study",
+  "task": "4*(x - 6)-exp(x - 6)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;6+ln(4))",
+   "decreasing": "(6+ln(4);inf)",
+   "constant": "∅",
+   "maxima": "{6+ln(4)}",
+   "minima": "∅",
+   "range": "(-inf;4*ln(4)-4]"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-2-10",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 2,
+  "seed": 144209,
+  "op": "study",
+  "task": "5*(x + 7)-exp(x + 7)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;-7+ln(5))",
+   "decreasing": "(-7+ln(5);inf)",
+   "constant": "∅",
+   "maxima": "{-7+ln(5)}",
+   "minima": "∅",
+   "range": "(-inf;5*ln(5)-5]"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-2-11",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 2,
+  "seed": 144210,
+  "op": "study",
+  "task": "4*(x)-exp(x)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;0+ln(4))",
+   "decreasing": "(0+ln(4);inf)",
+   "constant": "∅",
+   "maxima": "{0+ln(4)}",
+   "minima": "∅",
+   "range": "(-inf;4*ln(4)-4]"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-2-12",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 2,
+  "seed": 144211,
+  "op": "study",
+  "task": "1*(x)-exp(x)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-inf;0+ln(1))",
+   "decreasing": "(0+ln(1);inf)",
+   "constant": "∅",
+   "maxima": "{0+ln(1)}",
+   "minima": "∅",
+   "range": "(-inf;1*ln(1)-1]"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-3-01",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 3,
+  "seed": 144300,
+  "op": "study",
+  "task": "1*exp(-(x + 2))+(x + 2)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-2+ln(1);inf)",
+   "decreasing": "(-inf;-2+ln(1))",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-2+ln(1)}",
+   "range": "[1+ln(1);inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-3-02",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 3,
+  "seed": 144301,
+  "op": "study",
+  "task": "5*exp(-(x))+(x)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(0+ln(5);inf)",
+   "decreasing": "(-inf;0+ln(5))",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{0+ln(5)}",
+   "range": "[1+ln(5);inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-3-03",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 3,
+  "seed": 144302,
+  "op": "study",
+  "task": "5*exp(-(x + 8))+(x + 8)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-8+ln(5);inf)",
+   "decreasing": "(-inf;-8+ln(5))",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-8+ln(5)}",
+   "range": "[1+ln(5);inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-3-04",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 3,
+  "seed": 144303,
+  "op": "study",
+  "task": "5*exp(-(x + 4))+(x + 4)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-4+ln(5);inf)",
+   "decreasing": "(-inf;-4+ln(5))",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-4+ln(5)}",
+   "range": "[1+ln(5);inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-3-05",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 3,
+  "seed": 144304,
+  "op": "study",
+  "task": "5*exp(-(x + 3))+(x + 3)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-3+ln(5);inf)",
+   "decreasing": "(-inf;-3+ln(5))",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-3+ln(5)}",
+   "range": "[1+ln(5);inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-3-06",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 3,
+  "seed": 144305,
+  "op": "study",
+  "task": "6*exp(-(x - 7))+(x - 7)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(7+ln(6);inf)",
+   "decreasing": "(-inf;7+ln(6))",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{7+ln(6)}",
+   "range": "[1+ln(6);inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-3-07",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 3,
+  "seed": 144306,
+  "op": "study",
+  "task": "3*exp(-(x - 7))+(x - 7)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(7+ln(3);inf)",
+   "decreasing": "(-inf;7+ln(3))",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{7+ln(3)}",
+   "range": "[1+ln(3);inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-3-08",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 3,
+  "seed": 144307,
+  "op": "study",
+  "task": "1*exp(-(x + 5))+(x + 5)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-5+ln(1);inf)",
+   "decreasing": "(-inf;-5+ln(1))",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-5+ln(1)}",
+   "range": "[1+ln(1);inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-3-09",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 3,
+  "seed": 144308,
+  "op": "study",
+  "task": "3*exp(-(x - 5))+(x - 5)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(5+ln(3);inf)",
+   "decreasing": "(-inf;5+ln(3))",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{5+ln(3)}",
+   "range": "[1+ln(3);inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-3-10",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 3,
+  "seed": 144309,
+  "op": "study",
+  "task": "5*exp(-(x - 8))+(x - 8)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(8+ln(5);inf)",
+   "decreasing": "(-inf;8+ln(5))",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{8+ln(5)}",
+   "range": "[1+ln(5);inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-3-11",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 3,
+  "seed": 144310,
+  "op": "study",
+  "task": "1*exp(-(x + 3))+(x + 3)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-3+ln(1);inf)",
+   "decreasing": "(-inf;-3+ln(1))",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-3+ln(1)}",
+   "range": "[1+ln(1);inf)"
+  }
+ },
+ {
+  "id": "gen-study-exp-line-3-12",
+  "source": "generated",
+  "topic": "study-exp-line",
+  "level": 3,
+  "seed": 144311,
+  "op": "study",
+  "task": "3*exp(-(x + 4))+(x + 4)",
+  "answer": {
+   "domain": "(-inf;inf)",
+   "increasing": "(-4+ln(3);inf)",
+   "decreasing": "(-inf;-4+ln(3))",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-4+ln(3)}",
+   "range": "[1+ln(3);inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-1-01",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 1,
+  "seed": 145100,
+  "op": "study",
+  "task": "(x - 8)^(3*ln(x - 8))",
+  "answer": {
+   "domain": "(8;inf)",
+   "increasing": "(9;inf)",
+   "decreasing": "(8;9)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{9}",
+   "range": "[1;inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-1-02",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 1,
+  "seed": 145101,
+  "op": "study",
+  "task": "(x + 7)^(4*ln(x + 7))",
+  "answer": {
+   "domain": "(-7;inf)",
+   "increasing": "(-6;inf)",
+   "decreasing": "(-7;-6)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-6}",
+   "range": "[1;inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-1-03",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 1,
+  "seed": 145102,
+  "op": "study",
+  "task": "(x + 7)^(5*ln(x + 7))",
+  "answer": {
+   "domain": "(-7;inf)",
+   "increasing": "(-6;inf)",
+   "decreasing": "(-7;-6)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-6}",
+   "range": "[1;inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-1-04",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 1,
+  "seed": 145103,
+  "op": "study",
+  "task": "(x - 6)^(3*ln(x - 6))",
+  "answer": {
+   "domain": "(6;inf)",
+   "increasing": "(7;inf)",
+   "decreasing": "(6;7)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{7}",
+   "range": "[1;inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-1-05",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 1,
+  "seed": 145104,
+  "op": "study",
+  "task": "(x + 4)^(1*ln(x + 4))",
+  "answer": {
+   "domain": "(-4;inf)",
+   "increasing": "(-3;inf)",
+   "decreasing": "(-4;-3)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-3}",
+   "range": "[1;inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-1-06",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 1,
+  "seed": 145105,
+  "op": "study",
+  "task": "(x + 1)^(5*ln(x + 1))",
+  "answer": {
+   "domain": "(-1;inf)",
+   "increasing": "(0;inf)",
+   "decreasing": "(-1;0)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{0}",
+   "range": "[1;inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-1-07",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 1,
+  "seed": 145106,
+  "op": "study",
+  "task": "(x + 3)^(3*ln(x + 3))",
+  "answer": {
+   "domain": "(-3;inf)",
+   "increasing": "(-2;inf)",
+   "decreasing": "(-3;-2)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-2}",
+   "range": "[1;inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-1-08",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 1,
+  "seed": 145107,
+  "op": "study",
+  "task": "(x - 4)^(2*ln(x - 4))",
+  "answer": {
+   "domain": "(4;inf)",
+   "increasing": "(5;inf)",
+   "decreasing": "(4;5)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{5}",
+   "range": "[1;inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-1-09",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 1,
+  "seed": 145108,
+  "op": "study",
+  "task": "(x + 6)^(4*ln(x + 6))",
+  "answer": {
+   "domain": "(-6;inf)",
+   "increasing": "(-5;inf)",
+   "decreasing": "(-6;-5)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-5}",
+   "range": "[1;inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-1-10",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 1,
+  "seed": 145109,
+  "op": "study",
+  "task": "(x - 7)^(5*ln(x - 7))",
+  "answer": {
+   "domain": "(7;inf)",
+   "increasing": "(8;inf)",
+   "decreasing": "(7;8)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{8}",
+   "range": "[1;inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-1-11",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 1,
+  "seed": 145110,
+  "op": "study",
+  "task": "(x - 7)^(3*ln(x - 7))",
+  "answer": {
+   "domain": "(7;inf)",
+   "increasing": "(8;inf)",
+   "decreasing": "(7;8)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{8}",
+   "range": "[1;inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-1-12",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 1,
+  "seed": 145111,
+  "op": "study",
+  "task": "(x - 6)^(5*ln(x - 6))",
+  "answer": {
+   "domain": "(6;inf)",
+   "increasing": "(7;inf)",
+   "decreasing": "(6;7)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{7}",
+   "range": "[1;inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-2-01",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 2,
+  "seed": 145200,
+  "op": "study",
+  "task": "(x - 6)^(1*(x - 6))",
+  "answer": {
+   "domain": "(6;inf)",
+   "increasing": "(6+1/e;inf)",
+   "decreasing": "(6;6+1/e)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{6+1/e}",
+   "range": "[e^(-1/e);inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-2-02",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 2,
+  "seed": 145201,
+  "op": "study",
+  "task": "(x + 5)^(3*(x + 5))",
+  "answer": {
+   "domain": "(-5;inf)",
+   "increasing": "(-5+1/e;inf)",
+   "decreasing": "(-5;-5+1/e)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-5+1/e}",
+   "range": "[e^(-3/e);inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-2-03",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 2,
+  "seed": 145202,
+  "op": "study",
+  "task": "(x - 2)^(6*(x - 2))",
+  "answer": {
+   "domain": "(2;inf)",
+   "increasing": "(2+1/e;inf)",
+   "decreasing": "(2;2+1/e)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{2+1/e}",
+   "range": "[e^(-6/e);inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-2-04",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 2,
+  "seed": 145203,
+  "op": "study",
+  "task": "(x + 8)^(3*(x + 8))",
+  "answer": {
+   "domain": "(-8;inf)",
+   "increasing": "(-8+1/e;inf)",
+   "decreasing": "(-8;-8+1/e)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-8+1/e}",
+   "range": "[e^(-3/e);inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-2-05",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 2,
+  "seed": 145204,
+  "op": "study",
+  "task": "(x - 3)^(1*(x - 3))",
+  "answer": {
+   "domain": "(3;inf)",
+   "increasing": "(3+1/e;inf)",
+   "decreasing": "(3;3+1/e)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{3+1/e}",
+   "range": "[e^(-1/e);inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-2-06",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 2,
+  "seed": 145205,
+  "op": "study",
+  "task": "(x - 8)^(2*(x - 8))",
+  "answer": {
+   "domain": "(8;inf)",
+   "increasing": "(8+1/e;inf)",
+   "decreasing": "(8;8+1/e)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{8+1/e}",
+   "range": "[e^(-2/e);inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-2-07",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 2,
+  "seed": 145206,
+  "op": "study",
+  "task": "(x + 6)^(6*(x + 6))",
+  "answer": {
+   "domain": "(-6;inf)",
+   "increasing": "(-6+1/e;inf)",
+   "decreasing": "(-6;-6+1/e)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-6+1/e}",
+   "range": "[e^(-6/e);inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-2-08",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 2,
+  "seed": 145207,
+  "op": "study",
+  "task": "(x + 8)^(2*(x + 8))",
+  "answer": {
+   "domain": "(-8;inf)",
+   "increasing": "(-8+1/e;inf)",
+   "decreasing": "(-8;-8+1/e)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-8+1/e}",
+   "range": "[e^(-2/e);inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-2-09",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 2,
+  "seed": 145208,
+  "op": "study",
+  "task": "(x - 8)^(5*(x - 8))",
+  "answer": {
+   "domain": "(8;inf)",
+   "increasing": "(8+1/e;inf)",
+   "decreasing": "(8;8+1/e)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{8+1/e}",
+   "range": "[e^(-5/e);inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-2-10",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 2,
+  "seed": 145209,
+  "op": "study",
+  "task": "(x - 1)^(5*(x - 1))",
+  "answer": {
+   "domain": "(1;inf)",
+   "increasing": "(1+1/e;inf)",
+   "decreasing": "(1;1+1/e)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{1+1/e}",
+   "range": "[e^(-5/e);inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-2-11",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 2,
+  "seed": 145211,
+  "op": "study",
+  "task": "(x - 7)^(2*(x - 7))",
+  "answer": {
+   "domain": "(7;inf)",
+   "increasing": "(7+1/e;inf)",
+   "decreasing": "(7;7+1/e)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{7+1/e}",
+   "range": "[e^(-2/e);inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-2-12",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 2,
+  "seed": 145212,
+  "op": "study",
+  "task": "(x + 7)^(3*(x + 7))",
+  "answer": {
+   "domain": "(-7;inf)",
+   "increasing": "(-7+1/e;inf)",
+   "decreasing": "(-7;-7+1/e)",
+   "constant": "∅",
+   "maxima": "∅",
+   "minima": "{-7+1/e}",
+   "range": "[e^(-3/e);inf)"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-3-01",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 3,
+  "seed": 145300,
+  "op": "study",
+  "task": "(x - 8)^(5/(x - 8))",
+  "answer": {
+   "domain": "(8;inf)",
+   "increasing": "(8;8+e)",
+   "decreasing": "(8+e;inf)",
+   "constant": "∅",
+   "maxima": "{8+e}",
+   "minima": "∅",
+   "range": "(0;e^(5/e)]"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-3-02",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 3,
+  "seed": 145301,
+  "op": "study",
+  "task": "(x + 8)^(4/(x + 8))",
+  "answer": {
+   "domain": "(-8;inf)",
+   "increasing": "(-8;-8+e)",
+   "decreasing": "(-8+e;inf)",
+   "constant": "∅",
+   "maxima": "{-8+e}",
+   "minima": "∅",
+   "range": "(0;e^(4/e)]"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-3-03",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 3,
+  "seed": 145302,
+  "op": "study",
+  "task": "(x - 5)^(2/(x - 5))",
+  "answer": {
+   "domain": "(5;inf)",
+   "increasing": "(5;5+e)",
+   "decreasing": "(5+e;inf)",
+   "constant": "∅",
+   "maxima": "{5+e}",
+   "minima": "∅",
+   "range": "(0;e^(2/e)]"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-3-04",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 3,
+  "seed": 145303,
+  "op": "study",
+  "task": "(x - 2)^(4/(x - 2))",
+  "answer": {
+   "domain": "(2;inf)",
+   "increasing": "(2;2+e)",
+   "decreasing": "(2+e;inf)",
+   "constant": "∅",
+   "maxima": "{2+e}",
+   "minima": "∅",
+   "range": "(0;e^(4/e)]"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-3-05",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 3,
+  "seed": 145304,
+  "op": "study",
+  "task": "(x - 1)^(2/(x - 1))",
+  "answer": {
+   "domain": "(1;inf)",
+   "increasing": "(1;1+e)",
+   "decreasing": "(1+e;inf)",
+   "constant": "∅",
+   "maxima": "{1+e}",
+   "minima": "∅",
+   "range": "(0;e^(2/e)]"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-3-06",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 3,
+  "seed": 145305,
+  "op": "study",
+  "task": "(x + 5)^(2/(x + 5))",
+  "answer": {
+   "domain": "(-5;inf)",
+   "increasing": "(-5;-5+e)",
+   "decreasing": "(-5+e;inf)",
+   "constant": "∅",
+   "maxima": "{-5+e}",
+   "minima": "∅",
+   "range": "(0;e^(2/e)]"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-3-07",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 3,
+  "seed": 145306,
+  "op": "study",
+  "task": "(x + 3)^(4/(x + 3))",
+  "answer": {
+   "domain": "(-3;inf)",
+   "increasing": "(-3;-3+e)",
+   "decreasing": "(-3+e;inf)",
+   "constant": "∅",
+   "maxima": "{-3+e}",
+   "minima": "∅",
+   "range": "(0;e^(4/e)]"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-3-08",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 3,
+  "seed": 145307,
+  "op": "study",
+  "task": "(x + 1)^(6/(x + 1))",
+  "answer": {
+   "domain": "(-1;inf)",
+   "increasing": "(-1;-1+e)",
+   "decreasing": "(-1+e;inf)",
+   "constant": "∅",
+   "maxima": "{-1+e}",
+   "minima": "∅",
+   "range": "(0;e^(6/e)]"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-3-09",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 3,
+  "seed": 145308,
+  "op": "study",
+  "task": "(x + 4)^(1/(x + 4))",
+  "answer": {
+   "domain": "(-4;inf)",
+   "increasing": "(-4;-4+e)",
+   "decreasing": "(-4+e;inf)",
+   "constant": "∅",
+   "maxima": "{-4+e}",
+   "minima": "∅",
+   "range": "(0;e^(1/e)]"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-3-10",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 3,
+  "seed": 145309,
+  "op": "study",
+  "task": "(x - 7)^(2/(x - 7))",
+  "answer": {
+   "domain": "(7;inf)",
+   "increasing": "(7;7+e)",
+   "decreasing": "(7+e;inf)",
+   "constant": "∅",
+   "maxima": "{7+e}",
+   "minima": "∅",
+   "range": "(0;e^(2/e)]"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-3-11",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 3,
+  "seed": 145311,
+  "op": "study",
+  "task": "(x + 4)^(6/(x + 4))",
+  "answer": {
+   "domain": "(-4;inf)",
+   "increasing": "(-4;-4+e)",
+   "decreasing": "(-4+e;inf)",
+   "constant": "∅",
+   "maxima": "{-4+e}",
+   "minima": "∅",
+   "range": "(0;e^(6/e)]"
+  }
+ },
+ {
+  "id": "gen-study-variable-power-3-12",
+  "source": "generated",
+  "topic": "study-variable-power",
+  "level": 3,
+  "seed": 145312,
+  "op": "study",
+  "task": "(x - 8)^(4/(x - 8))",
+  "answer": {
+   "domain": "(8;inf)",
+   "increasing": "(8;8+e)",
+   "decreasing": "(8+e;inf)",
+   "constant": "∅",
+   "maxima": "{8+e}",
+   "minima": "∅",
+   "range": "(0;e^(4/e)]"
+  }
  }
 ]

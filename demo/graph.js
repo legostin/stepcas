@@ -101,9 +101,18 @@ export function showLevels(host, plot, bilingual, tex) {
                     'Считаем пересечения при 0 ≤ ' + x + ' < ' + period + '. Правый конец относится к следующему периоду.',
                 ),
             );
-        if (!period && holes.length && (!fixed.length || holes.some((h) => h.y !== value || !fixed.some((d) => d.x === h.x))))
+        const gaps = holes.filter((h) => !h.jump);
+        const jumps = holes.filter((h, i) => h.jump && holes.findIndex((p) => p.x === h.x) === i);
+        if (jumps.length)
             notes.push(
-                bilingual('An open circle marks a hole at ' + positions(holes) + '.', 'Пустой кружок отмечает выколотую точку при ' + positions(holes) + '.'),
+                bilingual(
+                    'The two open circles at ' + positions(jumps) + ' show different one-sided limits.',
+                    'Два пустых кружка при ' + positions(jumps) + ' показывают разные односторонние пределы.',
+                ),
+            );
+        if (!period && gaps.length && (!fixed.length || gaps.some((h) => h.y !== value || !fixed.some((d) => d.x === h.x))))
+            notes.push(
+                bilingual('An open circle marks a hole at ' + positions(gaps) + '.', 'Пустой кружок отмечает выколотую точку при ' + positions(gaps) + '.'),
             );
         if (fixed.length)
             notes.push(

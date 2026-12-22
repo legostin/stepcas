@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 17 modes and 1510 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 17 modes and 1586 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -115,7 +115,7 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 361 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 376 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
 From a supported equation, inequality, system, derivative, integral, limit or function study, **Try this problem in Check steps** opens a fresh attempt
@@ -487,6 +487,66 @@ Try the [logistic curve](https://legostin.github.io/stepcas/#m=study&lang=en&q=1
 or [график тангенса](https://legostin.github.io/stepcas/#m=study&lang=ru&q=tan%28x%29).
 The exact methods cover selected forms. A missing sign or curvature chart
 is marked as unavailable. For example, `sin(x^2)` still has no exact study.
+
+#### Inverse functions, substitutions and variable powers
+
+Study [atan(1/x)](https://legostin.github.io/stepcas/#m=study&lang=en&q=atan%281%2Fx%29)
+and compare it with [atan(1/x²)](https://legostin.github.io/stepcas/#m=study&lang=en&q=atan%281%2Fx%5E2%29).
+At zero the first graph approaches −π/2 from the left and π/2 from the right.
+Write `jumps=0` and `lim(0)=DNE`. For the second graph, both sides approach π/2.
+Write `holes=0` and `lim(0)=pi/2`. The point itself is excluded in both cases.
+
+To show how you found the critical points of `2x+acos(x)`, set
+`2-1/sqrt(1-x^2)=0`. The square root must equal 1/2, so squaring is safe.
+Use a colon after the substitution. Indent the work in the auxiliary variable
+and return to the original variable on the next outer line.
+
+```text
+study(2x+acos(x))
+D(f')=(-1;1)
+f'=2-1/sqrt(1-x^2)
+
+f'(x)=0
+    t=x^2:
+        4(1-t)=1
+        t=3/4
+    x=-sqrt(3)/2 or x=sqrt(3)/2
+
+D(f)=[-1;1]
+increasing: (-sqrt(3)/2;sqrt(3)/2)
+decreasing: (-1;-sqrt(3)/2) U (sqrt(3)/2;1)
+max=sqrt(3)/2
+min=-sqrt(3)/2
+E(f)=[5pi/6-sqrt(3);pi/6+sqrt(3)]
+```
+
+Try [restoring a missing root](https://legostin.github.io/stepcas/#m=check&lang=en&q=study%28x%5E3-3x%29%0Af%27%28x%29%3D0%0A%20%20%20%20t%3Dx%5E2%3A%0A%20%20%20%20%20%20%20%203t-3%3D0%0A%20%20%20%20%20%20%20%20t%3D1%0A%20%20%20%20x%3D1%0A%20%20%20%20x%3D1%20or%20x%3D-1)
+or [верните потерянный корень](https://legostin.github.io/stepcas/#m=check&lang=ru&q=%D0%B8%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%28x%5E3-3x%29%0Af%27%28x%29%3D0%0A%20%20%20%20t%3Dx%5E2%3A%0A%20%20%20%20%20%20%20%203t-3%3D0%0A%20%20%20%20%20%20%20%20t%3D1%0A%20%20%20%20x%3D1%0A%20%20%20%20x%3D1%20%D0%B8%D0%BB%D0%B8%20x%3D-1).
+The checker maps each intermediate set back to the original variable. Here
+`t=3/4` gives two values of x. Leaving out either one changes the solution set.
+
+For `x^x` on the positive real axis, take the logarithm before differentiating.
+The result of differentiating `ln(f)` is `f′/f`. Multiply by f to obtain f′.
+[Correct the derivative](https://legostin.github.io/stepcas/#m=check&lang=en&topic=study-variable-power-2&q=study%28x%5Ex%29%0AD%28f%29%3Dx%3E0%0Aln%28f%29%3Dx*ln%28x%29%0A%20%20%20%20f%27%2Ff%3Dln%28x%29%0Af%27%3Df*%281%2Bln%28x%29%29%0Aincreasing%3A%20x%3E1%2Fe%0Adecreasing%3A%20%280%3B1%2Fe%29%0Amin%3D1%2Fe%0Amax%3D%E2%88%85%0AE%28f%29%3D%5Be%5E%28-1%2Fe%29%3Binf%29)
+or [исправьте производную](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=study-variable-power-2&q=%D0%B8%D1%81%D1%81%D0%BB%D0%B5%D0%B4%D0%BE%D0%B2%D0%B0%D1%82%D1%8C%28x%5Ex%29%0AD%28f%29%3Dx%3E0%0Aln%28f%29%3Dx*ln%28x%29%0A%20%20%20%20f%27%2Ff%3Dln%28x%29%0Af%27%3Df*%281%2Bln%28x%29%29%0A%D0%B2%D0%BE%D0%B7%D1%80%D0%B0%D1%81%D1%82%D0%B0%D0%B5%D1%82%3A%20x%3E1%2Fe%0A%D1%83%D0%B1%D1%8B%D0%B2%D0%B0%D0%B5%D1%82%3A%20%280%3B1%2Fe%29%0Amin%3D1%2Fe%0Amax%3D%E2%88%85%0AE%28f%29%3D%5Be%5E%28-1%2Fe%29%3Binf%29).
+
+```text
+исследовать(x^x)
+D(f)=x>0
+ln(f)=x*ln(x)
+    f'/f=1+ln(x)
+f'=f*(1+ln(x))
+
+возрастает: x>1/e
+убывает: (0;1/e)
+min=1/e
+max=∅
+E(f)=[e^(-1/e);inf)
+```
+
+The exact study can succeed even when some charts are unknown. For example,
+`x^(1/x)` has a certified maximum at e, while its curvature chart is unavailable.
+See [supported studies](docs/API.md#checking-function-studies) for the current limits.
 
 ### Checking limits
 
@@ -1523,7 +1583,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-There are 140 families of exam-style tasks. The generators construct the expected answers independently
+There are 145 families of exam-style tasks. The generators construct the expected answers independently
 of the solver. The same seed gives the same task with a given generator version.
 
 ```js
@@ -1563,16 +1623,16 @@ with SymPy and flags cases it cannot verify. The benchmark uses numeric toleranc
 including system answers. Separate tests check exact signs, equivalence and case coverage.
 The [report](bench/REPORT.md) measures this corpus only.
 
-The 5052 generated cases include 5040 reproducible tasks and 12 earlier power exercises preserved
+The 5232 generated cases include 5220 reproducible tasks and 12 earlier power exercises preserved
 in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
 writing files. This check is part of `npm run check`.
 
 Run `node bench/prep-verify.mjs && python3 bench/verify.py --op study --all` with SymPy
-to check all 360 generated studies. It preserves the original denominators, solves for
+to check all 540 generated studies. It preserves the original denominators, solves for
 the stationary points on each branch and computes their images with one-sided limits.
-`node --test test/study.test.cjs` checks a separate batch of 360 tasks, including
+`node --test test/study.test.cjs` checks a separate batch of 540 tasks, including
 both localized summaries and deliberately incorrect ranges.
-`node bench/study.mjs` runs 1960 further coefficient combinations, checks 3920 localized
+`node bench/study.mjs` runs 2560 further coefficient combinations, checks 5120 localized
 summaries and probes domain, range and available signs at sample points. The numerical
 probes can expose errors and do not establish exactness.
 
@@ -1713,7 +1773,7 @@ It checks each quadrant separately and excludes the original poles.
 | ОГЭ | 54 | 100% | 0 | 100% |
 | ЕНТ | 67 | 100% | 0 | 100% |
 | First-year course | 190 | 100% | 0 | 100% |
-| Generated | 5052 | 100% | 0 | 100% |
+| Generated | 5232 | 100% | 0 | 100% |
 
 A wrong answer counts against the engine. A refusal only counts as unsolved. Separate tests check
 the printed solutions, including whether the checker accepts the solver's own answers.
@@ -1731,13 +1791,26 @@ starts from the key again and removes one solution. Removing the only solution l
 `∅`. Across 2520 complete and 5040 altered answers, the test checks the verdict, the
 line number of each error and the coordinates reported as lost or added.
 
-On the same 732 synthetic templates with eight choices of constants in two languages,
-[the previous version](https://github.com/legostin/stepcas/commit/80f6ba29a1d9dd99ae86500bc62a95139a5f67d6)
-matched 11136 of 11712 submissions. The current checker matches all 11712, grades all 52592 transitions
-as labelled and locates the first error in all 6672 incorrect submissions.
-The 576 additional matches cover exponential, logarithmic and periodic studies, including limits and excluded endpoints.
+On the same 780 synthetic templates with eight choices of constants in two languages,
+[the previous version](https://github.com/legostin/stepcas/commit/fae6202798dc869f1052b110c8d94397eda33ffe)
+matched 11712 of 12480 submissions. The current checker matches all 12480, grades all 56256 transitions
+as labelled and locates the first error in all 7168 incorrect submissions.
+The 768 additional matches cover inverse functions, one-sided limits, variable powers, mixed functions and changes of variable.
 The templates share structure across constants and languages. Classroom accuracy
 and performance relative to other checkers remain unmeasured.
+
+To reproduce the comparison, run these commands from the repository root.
+Both runs use the current labels. The earlier checker should exit with a
+nonzero status because it misses some examples. Its mismatch report goes
+in the temporary directory under `bench/out/`.
+
+```sh
+npm run bench:student
+previous=$(mktemp -d)
+git archive fae6202 src bench/lib package.json | tar -x -C "$previous"
+cp bench/student.mjs "$previous/bench/"
+node "$previous/bench/student.mjs"
+```
 
 ## How it compares
 
@@ -1750,7 +1823,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 5595 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 5775 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 

@@ -32,6 +32,7 @@ export { comparable, unsafe } from './student.js';
 export { radicalSign } from './surd.js';
 export { exactZero } from './common.js';
 export { polynomialSigns, ratParts } from './signs.js';
+export { atanRoot } from './turns.js';
 export { periodicInequality } from './trigineq.js';
 export { phaseOf, piNode, angle } from './periods.js';
 export { exactPower, logNode } from './exponential.js';

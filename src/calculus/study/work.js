@@ -1,15 +1,15 @@
 // calculus/study/work — check each claim against the original graph, including work on a single branch.
-import { nodeSize, freeVars } from '../../core/ast.js';
+import { nodeSize, freeVars, rel, nodeEquals } from '../../core/ast.js';
 import { parse } from '../../core/parse.js';
 import { toTex } from '../../core/print.js';
 import { eachLanguage, msg, wordsPattern } from '../../i18n/index.js';
 import { comparable, functionAssertion, IntervalSet, intervalTex, parseIntervalSet, workLine, selectArcs } from '../../solve/index.js';
 import { checkExpr } from '../display.js';
-import { compareFormula } from '../derivative/index.js';
+import { compareFormula, formulaDomain } from '../derivative/index.js';
 import { studyProfile } from './profile.js';
 
 import { cycleOf } from './waves.js';
-import { repeatClaim, periodClaim, limitClaim, horizontalClaim, analyticClaim, sameEndpoints } from './claims.js';
+import { powerClaim, repeatClaim, periodClaim, limitClaim, horizontalClaim, analyticClaim, sameEndpoints } from './claims.js';
 
 const tell = (key, params) => msg(`calculus.study.${key}`, params);
 const result = (kind, key, extra = {}, params) => ({ kind, code: 'study-' + key, feedback: tell(key, params), ...extra });
@@ -41,6 +41,7 @@ const named = [
     'inflections',
     'zeros',
     'poles',
+    'jumps',
     'holes',
     'asymptote',
 ];
@@ -53,6 +54,20 @@ function nameOf(label, v) {
     if (compact === v + '_max') return 'maxima';
     if (compact === v + '_min') return 'minima';
     return named.find((k) => words(k).test(label));
+}
+
+function substitutionError(v, lost, added) {
+    const format = (set) => (l) => (set.isFinite() && set.parts.length === 1 ? v + '=' + tex(set.pointList[0].node, l) : v + '\\in ' + intervalTex(set, l));
+    const key = added.isEmpty() ? 'lostAfter' : lost.isEmpty() ? 'extraAfter' : 'wrongReduced';
+    return result(
+        'incorrect',
+        key,
+        { lost, added },
+        {
+            lost: format(lost),
+            added: format(added),
+        },
+    );
 }
 
 function compareSet(ctx, row, key, expected, raw, label) {
@@ -88,6 +103,7 @@ function compareSet(ctx, row, key, expected, raw, label) {
     const lost = target.minus(got),
         added = got.minus(target);
     if (exact ? !same : !lost.isEmpty() || !added.isEmpty()) {
+        if (key === 'sign' && ctx.query?.substituted && !exact) return substitutionError(v, lost, added);
         const error =
             {
                 range: 'wrongRange',
@@ -99,7 +115,8 @@ function compareSet(ctx, row, key, expected, raw, label) {
                 maxima: 'wrongExtrema',
                 minima: 'wrongExtrema',
                 inflections: 'wrongInflection',
-                holes: 'wrongBreak',
+                jumps: 'wrongJump',
+                holes: ctx.p.jumps ? 'wrongHole' : 'wrongBreak',
                 poles: ctx.graph.analytic ? 'wrongPole' : 'wrongBreak',
                 critical: 'wrongCritical',
                 stationary: 'wrongCritical',
@@ -138,17 +155,71 @@ function signClaim(ctx, row, m) {
     ];
     const label = 'f' + ticks + ({ '<=': '\\le ', '>=': '\\ge ' }[op] ?? op) + '0';
     if (raw) return compareSet(ctx, row, 'sign', set, raw, label);
-    ctx.query = { set, label };
+    ctx.query = { set, label, domain: Object.values(signs).reduce((a, b) => a.union(b)) };
     row.formula = label;
     return pass('query');
+}
+
+// A substitution is a choice, not a prescribed intermediate formula.
+// Compare inverse images on the domain of the original question. This
+// also supports many-to-one substitutions such as t=x².
+function substitution(s, item, ctx, row) {
+    if (!ctx.query || ctx.p.period) return null;
+    const m = /^([a-z])\s*=\s*(.+)$/.exec(s);
+    if (!m || [ctx.v, 'e', 'i', 'f'].includes(m[1])) return null;
+    const expr = parse(m[2], { lang: ctx.lang });
+    checkExpr(expr);
+    const vars = freeVars(expr);
+    if (vars.length !== 1 || vars[0] !== ctx.v) return invalid();
+    const domain = ctx.query.domain;
+    const defined = formulaDomain(expr, ctx.v);
+    if (!domain || !defined || defined.cycle || !comparable(domain, defined)) return unknown();
+    if (!domain.minus(defined).isEmpty()) return result('incorrect', 'wrongSubstitution');
+    const a = ctx.graph.analytic;
+    const restriction = a?.coordinate && nodeEquals(expr, a.coordinate) ? a.coordinateDomain : null;
+    row.formula = eachLanguage(
+        (l) => m[1] + '=' + tex(expr, l) + (restriction && !restriction.isAll() ? ',\\quad ' + m[1] + '\\in ' + intervalTex(restriction, l) : ''),
+    );
+    row.header = true;
+    ctx.query.substituted = true;
+    ctx.child = { ...ctx, branch: item.line, query: null, aux: { name: m[1], target: ctx.query.set, expr, domain }, answered: false };
+    return pass('substitution');
+}
+
+function reducedClaim(s, ctx, row) {
+    const { name, target, expr, domain } = ctx.aux;
+    const parsed = workLine(s, { v: name, lang: ctx.lang, afterRelation: true });
+    if (!parsed.set || parsed.kind) return parsed.kind === 'unsupported' ? unknown() : invalid();
+    row.formula = parsed.formula;
+    if (parsed.set.parts.length > 24) return unknown();
+    const preimage = (op, t) => workLine(rel(op, expr, t.node), { v: ctx.v, lang: ctx.lang, afterRelation: true }).set;
+    let set = IntervalSet.empty();
+    for (const part of parsed.set.parts) {
+        const { lo, hi, loC, hiC } = part;
+        const point = new IntervalSet([part]).isFinite();
+        const a = lo ? preimage(point ? '=' : loC ? '>=' : '>', lo) : domain;
+        const b = hi && !point ? preimage(hiC ? '<=' : '<', hi) : domain;
+        if (!a || !b || !comparable(a, b) || !comparable(a, domain) || !comparable(b, domain)) return unknown();
+        const slice = a.intersect(b).intersect(domain);
+        if (!comparable(slice, set)) return unknown();
+        set = set.union(slice);
+    }
+    if (!comparable(set, target)) return unknown();
+    const lost = target.minus(set),
+        added = set.minus(target);
+    if (!lost.isEmpty() || !added.isEmpty()) return substitutionError(ctx.v, lost, added);
+    return pass('reducedOK');
 }
 
 function check(item, ctx, row) {
     const { p, v, lang } = ctx;
     if (typeof item.value !== 'string' || item.section) return invalid();
     const s = item.value.trim().replace(/[′’]/g, "'").replace(/″/g, "''").replace(/≤/g, '<=').replace(/≥/g, '>=');
+    if (ctx.aux) return item.header ? invalid() : reducedClaim(s, ctx, row);
     if (item.header) {
         if (!item.children.length || ctx.branch) return invalid();
+        const sub = substitution(s, item, ctx, row);
+        if (sub) return sub;
         const scope = parseIntervalSet(s, lang, v);
         row.formula = eachLanguage((l) => v + '\\in ' + intervalTex(scope, l));
         const full = p.period ? selectArcs(cycleOf(p.domain, p.period), scope) : p.domain;
@@ -158,6 +229,8 @@ function check(item, ctx, row) {
         ctx.child = { ...ctx, scope, branch: item.line, query: null };
         return pass('branch');
     }
+    const power = powerClaim(s, ctx, row);
+    if (power) return power;
     const limit = /^lim\s*\((.+)\)\s*=\s*(.+)$/i.exec(s);
     if (limit) return limitClaim(ctx, row, limit);
     const sign = /^f('*)\s*(?:\(\s*([a-z])\s*\))?\s*(=|[<>]=?)\s*0(?:\s*(?::|=>|⇒|⇔)\s*(.+))?$/.exec(s);
@@ -183,7 +256,7 @@ function check(item, ctx, row) {
         Object.assign(row, claim.row);
         const verdict = claim.result;
         if (chain && chain[1] === v && verdict.kind === 'correct') {
-            ctx.query = { set: p.stationary, label: "f'=0" };
+            ctx.query = { set: p.stationary, label: "f'=0", domain: p.slopeDomain };
             const formula = row.formula;
             row.formula = eachLanguage((l) => (typeof formula === 'string' ? formula : formula[l]) + '=0');
             return pass('query');
@@ -260,5 +333,8 @@ export function studyWork(items, opts) {
     }
     read(items.slice(1), { p, graph: profile.graph, v, lang, known, scope: IntervalSet.all() }, row);
     const missing = required.find((key) => !known.has(key));
-    return { entries, last: entries.at(-1).row, v, complete: !missing && !pending, hint: tell(pending ? 'query' : missing ? 'hint' + missing : 'task') };
+    const a = profile.graph.analytic;
+    const firstHint = a?.logOf ? 'hintPower' : a?.reason === 'inverseRoot' ? 'hintInverse' : a?.inverse ? 'hintJump' : 'hintdomain';
+    const hint = pending ? 'query' : missing === 'domain' ? firstHint : missing ? 'hint' + missing : 'task';
+    return { entries, last: entries.at(-1).row, v, complete: !missing && !pending, hint: tell(hint) };
 }

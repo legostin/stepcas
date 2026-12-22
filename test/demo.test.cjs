@@ -864,6 +864,17 @@ test('function studies show an interactive range, preserve the task and keep the
         const hole = run('study', { q: '(x^3-x^2)/(x-1)' }, lang).plot;
         assert.equal(hole.holes[0].x, 1);
         assert.equal(hole.states.find((s) => s.value === 1).count, 1);
+        const jump = run('study', { q: 'atan(1/x)' }, lang).plot;
+        assert.deepEqual(
+            jump.holes.map((h) => [h.x, h.y, h.jump]),
+            [
+                [0, -Math.PI / 2, true],
+                [0, Math.PI / 2, true],
+            ],
+        );
+        assert.equal(jump.curves[0].at(-1)[1], -Math.PI / 2);
+        assert.equal(jump.curves[1][0][1], Math.PI / 2);
+        assert.equal(jump.states.find((s) => s.value === 0).count, 0);
         for (const { f } of EXAMPLES.study) {
             const result = run('study', f, lang);
             assert.ok(result.plot?.study, f.q);
@@ -901,7 +912,25 @@ test('student studies locate the first mistake in the original text and keep the
         ['Endpoints lost from the domain', 2],
         ['Confusing the two domains', 3],
         ['A false zero after squaring', 2],
+        ['Only the positive square root was restored', 6],
         ['A minimum that is only a limit', 3],
+        ['An endpoint with no finite slope', 4],
+        ['The wrong sign for arccosine', 3],
+        ['A corner mistaken for a stationary point', 3],
+        ['A missing derivative after cancellation', 3],
+        ['A jump called a pole', 3],
+        ['Taking the mean of unequal limits', 4],
+        ['A missing point is no maximum', 3],
+        ['The wrong asymptote intercept', 2],
+        ['A logarithm lost its left branch', 2],
+        ['A missing factor in logarithmic differentiation', 3],
+        ['A slant asymptote with the wrong slope', 2],
+        ['A missing product-rule term', 3],
+        ['Forgetting to multiply by the function', 4],
+        ['A variable base cannot be replaced by e', 2],
+        ['An error within a substitution block', 5],
+        ['Reversing the wrong inequality', 5],
+        ['Correct the logarithmic derivative', 4],
         ['A lost minus sign in the exponent', 4],
         ['An unattained lower bound', 3],
         ['The wrong limit of a logistic curve', 3],

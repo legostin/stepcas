@@ -61,11 +61,18 @@ function indexEntry(mode, example, index) {
         names.push(
             'function study graph range monotonicity extrema derivative исследование функции график область значений монотонность экстремумы производная',
         );
-        if (/(sin|cos|tan|cot)\(/.test(task)) names.push('trigonometry period sine cosine tangent тригонометрия период синус косинус тангенс');
+        if (/a(sin|cos|tan|cot)\(/.test(task))
+            names.push(
+                'inverse trigonometry arcsine arccosine arctangent arccotangent обратные тригонометрические арксинус арккосинус арктангенс арккотангенс',
+            );
+        else if (/(sin|cos|tan|cot)\(/.test(task)) names.push('trigonometry period sine cosine tangent тригонометрия период синус косинус тангенс');
         if (/(log|ln)\(/.test(task)) names.push('logarithm логарифм');
         if (/exp\(|e\^/.test(task)) names.push('exponential growth decay экспонента показательная');
         if (f.q.includes('lim(')) names.push('limit предел');
         if (f.q.includes("f''") || f.q.includes('inflection')) names.push('curvature concavity inflection перегиб выпуклость');
+        if (/jumps|atan\(1\//.test(f.q)) names.push('jump discontinuity one-sided limit скачок разрыв предел');
+        if (/x\^(?:x|\(1\/x\)|ln)/.test(task)) names.push('logarithmic differentiation variable exponent логарифмическое дифференцирование переменная степень');
+        if (/\b[a-z]\s*=.+:\s*\n/.test(f.q)) names.push('substitution change of variable замена переменной');
         if (/holes|poles|asymptote/.test(f.q)) names.push('asymptote hole pole асимптота полюс выколотая точка');
     }
     const differentiating = mode.id === 'derivative' || (mode.id === 'check' && (/^f\(/.test(task) || /dy\/dx/.test(f.q)));

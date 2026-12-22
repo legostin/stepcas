@@ -16,7 +16,8 @@ function undecided() {
 // Half the angle has tangent sqrt(r)/(1+sqrt(1+r)) < 1/2. For atan
 // of this tangent use alternating partial sums, rounding outwards at
 // every multiplication and division. The next term bounds the tail.
-function atanRoot(r, bits) {
+export function atanRoot(r, bits) {
+    if (r.isNeg() || r.gt(1)) undecided();
     const s = 1n << BigInt(bits);
     const down = (x) => bigIsqrt((x.n * s * s) / x.d);
     const up = (a, b) => (a + b - 1n) / b;

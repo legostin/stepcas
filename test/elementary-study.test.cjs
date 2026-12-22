@@ -183,8 +183,19 @@ test('every intermediate equality, branch, point and physical error line matters
     assert.equal(w.complete, false);
 });
 
+test('cancelling a factor inside a logarithm keeps the missing input and its unattained height', () => {
+    const q = 'ln((x-1)/(x-1)*x)';
+    profile(q, { domain: '(0;1) U (1;inf)', holes: '{1}', poles: '{0}', range: '(-inf;0) U (0;inf)', 'signs.zero': '∅' }, [
+        [0, 0],
+        [1, 1],
+    ]);
+    mark(q, 'D(f)=x>0', 'incorrect');
+    mark(q, 'f(1)=0', 'incorrect');
+    mark(q, 'lim(1)=0');
+});
+
 test('out-of-scope forms and hidden exclusions do not get guessed from a plot', () => {
-    for (const q of ['sin(x^2)', 'ln(x)+sin(x)', 'cos(x)*tan(x)', 'x*exp(x)*(exp(x)-2)/(exp(x)-2)', 'exp(x/x*x)', 'ln((x-1)/(x-1)*x)', 'exp(1/x)']) {
+    for (const q of ['sin(x^2)', 'ln(x)+sin(x)', 'cos(x)*tan(x)', 'x*exp(x)*(exp(x)-2)/(exp(x)-2)', 'exp(x/x*x)', 'ln((x-1)/(x-1)*sin(x))', 'exp(1/x)']) {
         assert.equal(E.studyFunction(q).kind, 'unsupported', q);
         mark(q, 'D(f)=R', 'unsupported');
     }

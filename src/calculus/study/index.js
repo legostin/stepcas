@@ -62,12 +62,23 @@ function explain(node, { features: p, graph: g, second }, answer) {
                 lines(
                     p.holes.pointList.map(
                         ({ node: t }) =>
-                            '\\lim_{' + v + '\\to ' + tex(t, l) + '}' + f + '=' + tex(g.analytic?.value?.(t) ?? trySimplify(substitute(p.expr, { [v]: t })), l),
+                            '\\lim_{' +
+                            v +
+                            '\\to ' +
+                            tex(t, l) +
+                            '}' +
+                            f +
+                            '=' +
+                            tex(
+                                p.limits?.find((u) => typeof u.at !== 'string' && IntervalSet.point(u.at).contains(t))?.value ??
+                                    trySimplify(substitute(p.expr, { [v]: t })),
+                                l,
+                            ),
                     ),
                 ),
-            'cancel',
+            g.analytic?.inverse ? 'commonLimit' : 'cancel',
         );
-    if (p.limits) {
+    if (p.limits?.length) {
         const bound = (n, l) => (typeof n === 'string' ? (n === 'inf' ? '+' : '-') + '\\infty' : tex(n, l));
         push(
             'limits',
@@ -86,11 +97,13 @@ function explain(node, { features: p, graph: g, second }, answer) {
                             bound(t.value, l),
                     ),
                 ),
-            'endpoint',
+            g.analytic.inverse ? 'principalEnds' : 'endpoint',
         );
     }
+    if (p.jumps && !p.jumps.isEmpty()) push('jumps', (l) => v + '\\in ' + format(p, p.jumps, l), 'unequal');
     if (!p.poles.isEmpty()) push('poles', (l) => v + '\\in ' + format(p, p.poles, l), g.analytic ? 'diverges' : 'denominator');
     if (p.horizontal?.length) push('asymptote', (l) => lines(p.horizontal.map((n) => 'y=' + tex(n, l))), 'horizontal');
+    else if (p.oblique?.length) push('oblique', (l) => lines(p.oblique.map((n) => 'y=' + tex(n, l))), 'lineLimit');
     else if (p.asymptote) push('asymptote', (l) => 'y=' + tex(p.asymptote, l), 'division');
     if (p.signs) push('values', (l) => signs(p, f, p.signs, l), 'zeros');
     else push('noValues', null, 'limited');
@@ -98,6 +111,9 @@ function explain(node, { features: p, graph: g, second }, answer) {
         lines(
             expressions.map((n, i) => name + '=' + tex(n, l) + (expressions.length > 1 ? '\\quad ' + v + '\\in ' + intervalTex(g.patches[i].domain, l) : '')),
         );
+    const extension = g.analytic?.extended;
+    if (extension)
+        push('extend', (l) => '\\sqrt{' + tex(extension.radicand, l) + '}=' + tex(extension.factor, l) + '\\cdot ' + tex(extension.root, l), 'meanValue');
     const onBranches = g.patches.length > 1;
     const sub = onBranches || p.slopeDomain.isEmpty() ? undefined : derivative(node, v, { steps: true }).steps;
     push(
@@ -121,6 +137,8 @@ function explain(node, { features: p, graph: g, second }, answer) {
             'reduction',
             (l) =>
                 lines([
+                    a.inner && (a.logOf ? '\\ln f=' : 'u=') + tex(a.inner, l),
+                    a.level && "f'=0\\iff e^{" + tex(a.level.arg, l) + '}=' + tex(a.level.target, l),
                     a.coordinate && a.coordinateName + '=' + tex(a.coordinate, l),
                     "\\operatorname{sgn} f'=\\operatorname{sgn}\\left(" +
                         (a.orientation < 0 ? '-\\left(' + tex(a.proof, l) + '\\right)' : tex(a.proof, l)) +

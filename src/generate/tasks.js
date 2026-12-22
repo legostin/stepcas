@@ -1397,6 +1397,38 @@ function studyTask(g, level, family) {
             answer: { domain: all, increasing, decreasing, constant: none, maxima: none, minima: none, range, ...extra },
         };
     }
+    if (family === 'inverse' || family === 'contact') {
+        const d = '[' + (h - 1) + ';' + (h + 1) + ']',
+            open = between(h - 1, h + 1),
+            top = a + '*pi/2';
+        if (family === 'inverse') {
+            if (level === 1) return task(a + '*asin' + u, open, none, '[-' + top + ';' + top + ']', { domain: d });
+            if (level === 2) return task(a + '*acos' + u, none, open, '[0;' + a + '*pi]', { domain: d });
+            return task(a + '*atan' + u, all, none, between('-' + top, top));
+        }
+        if (level === 3)
+            return task(a + '*atan(1/' + u + ')', none, except(h), join(between('-' + top, 0), between(0, top)), { domain: except(h), jumps: pt(h) });
+        const q = level === 1 ? 'asin(' + u + '^2)' : 'acos(1-2*' + u + '^2)';
+        return task(a + '*' + q, between(h, h + 1), between(h - 1, h), '[0;' + (level === 1 ? top : a + '*pi') + ']', { domain: d, minima: pt(h) });
+    }
+    if (family === 'log-line') {
+        if (level === 1) return task(a + '*ln(abs' + u + ')', up(h), down(h), all, { domain: except(h), poles: pt(h) });
+        if (level === 2) return task(u + '-' + a + '*ln' + u, up(t), between(h, t), above(a + '-' + a + '*ln(' + a + ')'), { domain: up(h), minima: pt(t) });
+        const x = h * a + 1 + '/' + a;
+        return task('ln' + u + '-' + a + '*' + u, between(h, x), up(x), '(-inf;-1-ln(' + a + ')]', { domain: up(h), maxima: pt(x) });
+    }
+    if (family === 'exp-line') {
+        const x = h + '+ln(' + a + ')';
+        if (level === 1) return task('exp(' + a + '*' + u + ')-' + a + '*' + u + '+' + b, up(h), down(h), above(1 + b), { minima: pt(h) });
+        if (level === 2) return task(a + '*' + u + '-exp' + u, down(x), up(x), '(-inf;' + a + '*ln(' + a + ')-' + a + ']', { maxima: pt(x) });
+        return task(a + '*exp(-' + u + ')+' + u, up(x), down(x), above('1+ln(' + a + ')'), { minima: pt(x) });
+    }
+    if (family === 'variable-power') {
+        const x = h + (level === 2 ? '+1/e' : '+e');
+        if (level === 1) return task(u + '^(' + a + '*ln' + u + ')', up(h + 1), between(h, h + 1), above(1), { domain: up(h), minima: pt(h + 1) });
+        if (level === 2) return task(u + '^(' + a + '*' + u + ')', up(x), between(h, x), above('e^(-' + a + '/e)'), { domain: up(h), minima: pt(x) });
+        return task(u + '^(' + a + '/' + u + ')', between(h, x), up(x), '(0;e^(' + a + '/e)]', { domain: up(h), maxima: pt(x) });
+    }
     if (family === 'exp') {
         if (level === 1) return task(a + '*exp' + u + '+' + b, all, none, up(b));
         if (level === 2) return task(a + '*exp(-' + u + '^2)', down(h), up(h), '(0;' + a + ']', { maxima: pt(h) });
@@ -2577,6 +2609,11 @@ const GEN = {
     'study-log': (g, level) => studyTask(g, level, 'log'),
     'study-growth': (g, level) => studyTask(g, level, 'growth'),
     'study-period': (g, level) => studyTask(g, level, 'period'),
+    'study-inverse': (g, level) => studyTask(g, level, 'inverse'),
+    'study-contact': (g, level) => studyTask(g, level, 'contact'),
+    'study-log-line': (g, level) => studyTask(g, level, 'log-line'),
+    'study-exp-line': (g, level) => studyTask(g, level, 'exp-line'),
+    'study-variable-power': (g, level) => studyTask(g, level, 'variable-power'),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));
