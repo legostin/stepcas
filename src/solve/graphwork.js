@@ -175,7 +175,7 @@ export function graphStep(item, profile, query, lang, state, hasX, singleton) {
         : fail(
               row,
               slope ? 'wrong-derivative-set' : 'wrong-graph-domain',
-              slope ? 'wrongSlope' : g.radical?.guard ? 'restrictedDomain' : g.radical ? 'radicalDomain' : 'wrongDomain',
+              slope ? 'wrongSlope' : g.radical?.guard ? 'restrictedDomain' : g.radical?.dual ? 'dualDomain' : g.radical ? 'radicalDomain' : 'wrongDomain',
               { expected: show(x, expected) },
               { lost, added },
           );

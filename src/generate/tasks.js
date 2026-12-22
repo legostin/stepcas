@@ -418,6 +418,34 @@ function radicalParameter(g, level, kind) {
                 : ['generate.tasks.no_roots', 'generate.tasks.one_root', 'generate.tasks.for_which_are_there_two_roots'][count];
         return { op: 'param', task: lhs + ' = ' + rhs, param: 'a', want, answer: { set }, prompt: msg(key) };
     }
+    if (kind.startsWith('pair-')) {
+        const left = 'sqrt' + u,
+            right = 'sqrt(' + poly([-1, h + r * r]) + ')';
+        const [k, m, b] = g.pick([
+            [3, 4, 5],
+            [5, 12, 13],
+            [6, 8, 10],
+        ]);
+        // The two roots trace a quarter circle of radius r. The maximum
+        // of the weighted sum is br, the two endpoints have heights kr,mr.
+        if (kind === 'pair-sum') {
+            if (level === 1) return task(left + ' + ' + right, y, 2, '[' + (c + r) + '; ' + c + ' + ' + (r === 1 ? '' : r) + 'sqrt(2))');
+            const sum = k + left + ' + ' + m + right;
+            if (level === 2) return task(sum, y, 1, setText([iv(c + k * r, c + m * r, true), '{' + (c + b * r) + '}']));
+            return task('-' + k + left + ' - ' + m + right, y, 2, iv(c - b * r, c - m * r, false, true));
+        }
+        if (kind === 'pair-difference') {
+            if (level === 1) return task(left + ' - ' + right, y, 1, iv(c - r, c + r, true, true));
+            if (level === 2) return task(m + left + ' - ' + k + right, y, 0, setText([iv(null, c - k * r), iv(c + m * r, null)]));
+            return task(k + right + ' - ' + b + left, y, 1, iv(c - b * r, c + k * r, true, true));
+        }
+        const upper = 'sqrt(' + lin(h - r * r) + ')';
+        if (level === 1) return task(upper + ' + ' + left, y, 1, iv(c + r, null, true));
+        // Rationalization gives an open limit at c. Unequal coefficients
+        // give a minimum at height c+mr and an included endpoint at c+br.
+        if (level === 2) return task(upper + ' - ' + left, y, 1, iv(c, c + r, false, true));
+        return task(b + upper + ' - ' + k + left, y, 2, iv(c + m * r, c + b * r, false, true));
+    }
     // u=x-h, y=a-c. Completing the square gives both the turning
     // height and the height at the end of the allowed half-line.
     if (kind === 'inside') {
@@ -1491,6 +1519,9 @@ const GEN = {
     'param-sqrt-inside': (g, level) => radicalParameter(g, level, 'inside'),
     'param-sqrt-factor': (g, level) => radicalParameter(g, level, 'factor'),
     'param-sqrt-quartic': (g, level) => radicalParameter(g, level, 'quartic'),
+    'param-pair-sum': (g, level) => radicalParameter(g, level, 'pair-sum'),
+    'param-pair-difference': (g, level) => radicalParameter(g, level, 'pair-difference'),
+    'param-pair-ray': (g, level) => radicalParameter(g, level, 'pair-ray'),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

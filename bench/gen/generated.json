@@ -33026,5 +33026,1517 @@
   "answer": {
    "set": "{-37/4} U (-7; +inf)"
   }
+ },
+ {
+  "id": "gen-param-pair-sum-1-01",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 1,
+  "seed": 58100,
+  "op": "param",
+  "task": "sqrt(x) + sqrt(-x + 9) = a + 7",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[-4; -7 + 3sqrt(2))"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-1-02",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 1,
+  "seed": 58101,
+  "op": "param",
+  "task": "sqrt(x - 7) + sqrt(-x + 23) = a + 3",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[1; -3 + 4sqrt(2))"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-1-03",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 1,
+  "seed": 58102,
+  "op": "param",
+  "task": "sqrt(x + 6) + sqrt(-x + 19) = a + 5",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[0; -5 + 5sqrt(2))"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-1-04",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 1,
+  "seed": 58103,
+  "op": "param",
+  "task": "sqrt(x - 7) + sqrt(-x + 16) = a - 7",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[10; 7 + 3sqrt(2))"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-1-05",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 1,
+  "seed": 58104,
+  "op": "param",
+  "task": "sqrt(x - 1) + sqrt(-x + 26) = a + 3",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[2; -3 + 5sqrt(2))"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-1-06",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 1,
+  "seed": 58105,
+  "op": "param",
+  "task": "sqrt(x - 5) + sqrt(-x + 9) = a + 5",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[-3; -5 + 2sqrt(2))"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-1-07",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 1,
+  "seed": 58106,
+  "op": "param",
+  "task": "sqrt(x - 5) + sqrt(-x + 14) = a + 5",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[-2; -5 + 3sqrt(2))"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-1-08",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 1,
+  "seed": 58107,
+  "op": "param",
+  "task": "sqrt(x + 7) + sqrt(-x - 3) = a + 4",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[-2; -4 + 2sqrt(2))"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-1-09",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 1,
+  "seed": 58108,
+  "op": "param",
+  "task": "sqrt(x - 2) + sqrt(-x + 27) = a + 3",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[2; -3 + 5sqrt(2))"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-1-10",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 1,
+  "seed": 58109,
+  "op": "param",
+  "task": "sqrt(x - 3) + sqrt(-x + 7) = a - 7",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[9; 7 + 2sqrt(2))"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-1-11",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 1,
+  "seed": 58110,
+  "op": "param",
+  "task": "sqrt(x - 5) + sqrt(-x + 9) = a - 2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[4; 2 + 2sqrt(2))"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-1-12",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 1,
+  "seed": 58111,
+  "op": "param",
+  "task": "sqrt(x + 1) + sqrt(-x) = a + 1",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "[0; -1 + sqrt(2))"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-2-01",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 2,
+  "seed": 58200,
+  "op": "param",
+  "task": "5sqrt(x - 1) + 12sqrt(-x + 2) = a - 3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[8; 15) U {16}"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-2-02",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 2,
+  "seed": 58201,
+  "op": "param",
+  "task": "6sqrt(x) + 8sqrt(-x + 16) = a - 8",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[32; 40) U {48}"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-2-03",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 2,
+  "seed": 58202,
+  "op": "param",
+  "task": "6sqrt(x + 2) + 8sqrt(-x - 1) = a - 2",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[8; 10) U {12}"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-2-04",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 2,
+  "seed": 58203,
+  "op": "param",
+  "task": "6sqrt(x + 5) + 8sqrt(-x - 4) = a - 2",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[8; 10) U {12}"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-2-05",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 2,
+  "seed": 58204,
+  "op": "param",
+  "task": "5sqrt(x - 7) + 12sqrt(-x + 11) = a + 6",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[4; 18) U {20}"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-2-06",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 2,
+  "seed": 58205,
+  "op": "param",
+  "task": "3sqrt(x) + 4sqrt(-x + 1) = a - 1",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[4; 5) U {6}"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-2-07",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 2,
+  "seed": 58206,
+  "op": "param",
+  "task": "6sqrt(x + 2) + 8sqrt(-x + 7) = a + 2",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[16; 22) U {28}"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-2-08",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 2,
+  "seed": 58207,
+  "op": "param",
+  "task": "6sqrt(x + 7) + 8sqrt(-x - 3) = a + 3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[9; 13) U {17}"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-2-09",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 2,
+  "seed": 58208,
+  "op": "param",
+  "task": "3sqrt(x - 3) + 4sqrt(-x + 19) = a - 3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[15; 19) U {23}"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-2-10",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 2,
+  "seed": 58209,
+  "op": "param",
+  "task": "5sqrt(x + 2) + 12sqrt(-x + 23) = a + 6",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[19; 54) U {59}"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-2-11",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 2,
+  "seed": 58210,
+  "op": "param",
+  "task": "6sqrt(x + 6) + 8sqrt(-x + 30) = a + 6",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[30; 42) U {54}"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-2-12",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 2,
+  "seed": 58211,
+  "op": "param",
+  "task": "6sqrt(x - 2) + 8sqrt(-x + 11) = a - 7",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[25; 31) U {37}"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-3-01",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 3,
+  "seed": 58300,
+  "op": "param",
+  "task": "-3sqrt(x - 7) - 4sqrt(-x + 11) = a + 8",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-18; -16]"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-3-02",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 3,
+  "seed": 58301,
+  "op": "param",
+  "task": "-3sqrt(x - 2) - 4sqrt(-x + 18) = a + 7",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-27; -23]"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-3-03",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 3,
+  "seed": 58302,
+  "op": "param",
+  "task": "-5sqrt(x - 2) - 12sqrt(-x + 27) = a + 4",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-69; -64]"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-3-04",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 3,
+  "seed": 58303,
+  "op": "param",
+  "task": "-6sqrt(x + 7) - 8sqrt(-x - 6) = a + 2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-12; -10]"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-3-05",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 3,
+  "seed": 58304,
+  "op": "param",
+  "task": "-6sqrt(x + 2) - 8sqrt(-x + 7) = a - 8",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-22; -16]"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-3-06",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 3,
+  "seed": 58305,
+  "op": "param",
+  "task": "-5sqrt(x + 5) - 12sqrt(-x - 4) = a - 6",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-7; -6]"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-3-07",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 3,
+  "seed": 58306,
+  "op": "param",
+  "task": "-5sqrt(x + 3) - 12sqrt(-x + 1) = a - 8",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-18; -16]"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-3-08",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 3,
+  "seed": 58307,
+  "op": "param",
+  "task": "-6sqrt(x - 6) - 8sqrt(-x + 7) = a - 8",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-2; 0]"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-3-09",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 3,
+  "seed": 58308,
+  "op": "param",
+  "task": "-6sqrt(x + 6) - 8sqrt(-x + 3) = a - 8",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-22; -16]"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-3-10",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 3,
+  "seed": 58309,
+  "op": "param",
+  "task": "-6sqrt(x + 7) - 8sqrt(-x + 9) = a - 4",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-36; -28]"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-3-11",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 3,
+  "seed": 58310,
+  "op": "param",
+  "task": "-6sqrt(x) - 8sqrt(-x + 16) = a + 1",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-41; -33]"
+  }
+ },
+ {
+  "id": "gen-param-pair-sum-3-12",
+  "source": "generated",
+  "topic": "param-pair-sum",
+  "level": 3,
+  "seed": 58311,
+  "op": "param",
+  "task": "-5sqrt(x + 4) - 12sqrt(-x - 3) = a - 4",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-9; -8]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-1-01",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 1,
+  "seed": 59100,
+  "op": "param",
+  "task": "sqrt(x - 4) - sqrt(-x + 40) = a - 3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-3; 9]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-1-02",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 1,
+  "seed": 59101,
+  "op": "param",
+  "task": "sqrt(x - 4) - sqrt(-x + 20) = a + 6",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-10; -2]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-1-03",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 1,
+  "seed": 59102,
+  "op": "param",
+  "task": "sqrt(x + 2) - sqrt(-x + 7) = a + 6",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-9; -3]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-1-04",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 1,
+  "seed": 59103,
+  "op": "param",
+  "task": "sqrt(x - 5) - sqrt(-x + 9) = a + 2",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-4; 0]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-1-05",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 1,
+  "seed": 59104,
+  "op": "param",
+  "task": "sqrt(x + 2) - sqrt(-x + 23) = a - 6",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[1; 11]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-1-06",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 1,
+  "seed": 59105,
+  "op": "param",
+  "task": "sqrt(x - 7) - sqrt(-x + 8) = a + 4",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-5; -3]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-1-07",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 1,
+  "seed": 59106,
+  "op": "param",
+  "task": "sqrt(x - 1) - sqrt(-x + 5) = a - 3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[1; 5]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-1-08",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 1,
+  "seed": 59107,
+  "op": "param",
+  "task": "sqrt(x - 3) - sqrt(-x + 4) = a + 7",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-8; -6]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-1-09",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 1,
+  "seed": 59108,
+  "op": "param",
+  "task": "sqrt(x + 4) - sqrt(-x - 3) = a - 5",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[4; 6]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-1-10",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 1,
+  "seed": 59109,
+  "op": "param",
+  "task": "sqrt(x + 6) - sqrt(-x - 2) = a + 8",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-10; -6]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-1-11",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 1,
+  "seed": 59110,
+  "op": "param",
+  "task": "sqrt(x + 1) - sqrt(-x + 35) = a - 7",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[1; 13]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-1-12",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 1,
+  "seed": 59111,
+  "op": "param",
+  "task": "sqrt(x - 5) - sqrt(-x + 14) = a + 8",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-11; -5]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-2-01",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 2,
+  "seed": 59200,
+  "op": "param",
+  "task": "12sqrt(x + 2) - 5sqrt(-x + 2) = a + 6",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-inf; -16) U (18; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-2-02",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 2,
+  "seed": 59201,
+  "op": "param",
+  "task": "8sqrt(x + 3) - 6sqrt(-x + 13) = a - 2",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-inf; -22) U (34; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-2-03",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 2,
+  "seed": 59202,
+  "op": "param",
+  "task": "8sqrt(x - 1) - 6sqrt(-x + 10) = a - 3",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-inf; -15) U (27; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-2-04",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 2,
+  "seed": 59203,
+  "op": "param",
+  "task": "8sqrt(x + 7) - 6sqrt(-x + 29) = a + 7",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-inf; -43) U (41; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-2-05",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 2,
+  "seed": 59204,
+  "op": "param",
+  "task": "8sqrt(x + 2) - 6sqrt(-x + 7) = a - 4",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-inf; -14) U (28; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-2-06",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 2,
+  "seed": 59205,
+  "op": "param",
+  "task": "8sqrt(x + 7) - 6sqrt(-x - 3) = a + 8",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-inf; -20) U (8; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-2-07",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 2,
+  "seed": 59206,
+  "op": "param",
+  "task": "4sqrt(x) - 3sqrt(-x + 25) = a + 6",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-inf; -21) U (14; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-2-08",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 2,
+  "seed": 59207,
+  "op": "param",
+  "task": "12sqrt(x - 7) - 5sqrt(-x + 16) = a + 8",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-inf; -23) U (28; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-2-09",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 2,
+  "seed": 59208,
+  "op": "param",
+  "task": "4sqrt(x - 6) - 3sqrt(-x + 31) = a - 1",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-inf; -14) U (21; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-2-10",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 2,
+  "seed": 59209,
+  "op": "param",
+  "task": "4sqrt(x - 3) - 3sqrt(-x + 39) = a - 3",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-inf; -15) U (27; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-2-11",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 2,
+  "seed": 59210,
+  "op": "param",
+  "task": "4sqrt(x + 3) - 3sqrt(-x + 33) = a - 7",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-inf; -11) U (31; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-2-12",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 2,
+  "seed": 59211,
+  "op": "param",
+  "task": "12sqrt(x + 3) - 5sqrt(-x + 22) = a + 5",
+  "param": "a",
+  "want": "no-roots",
+  "answer": {
+   "set": "(-inf; -30) U (55; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-3-01",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 3,
+  "seed": 59300,
+  "op": "param",
+  "task": "6sqrt(-x + 32) - 10sqrt(x + 4) = a + 5",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-65; 31]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-3-02",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 3,
+  "seed": 59301,
+  "op": "param",
+  "task": "3sqrt(-x + 9) - 5sqrt(x + 7) = a - 3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-17; 15]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-3-03",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 3,
+  "seed": 59302,
+  "op": "param",
+  "task": "3sqrt(-x + 9) - 5sqrt(x - 5) = a + 2",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-12; 4]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-3-04",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 3,
+  "seed": 59303,
+  "op": "param",
+  "task": "3sqrt(-x + 6) - 5sqrt(x - 2) = a - 1",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-9; 7]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-3-05",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 3,
+  "seed": 59304,
+  "op": "param",
+  "task": "6sqrt(-x + 23) - 10sqrt(x + 2) = a + 1",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-51; 29]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-3-06",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 3,
+  "seed": 59305,
+  "op": "param",
+  "task": "3sqrt(-x + 31) - 5sqrt(x + 5) = a - 3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-27; 21]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-3-07",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 3,
+  "seed": 59306,
+  "op": "param",
+  "task": "5sqrt(-x + 12) - 13sqrt(x - 3) = a - 1",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-38; 16]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-3-08",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 3,
+  "seed": 59307,
+  "op": "param",
+  "task": "6sqrt(-x + 7) - 10sqrt(x + 2) = a + 7",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-37; 11]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-3-09",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 3,
+  "seed": 59308,
+  "op": "param",
+  "task": "3sqrt(-x + 11) - 5sqrt(x - 7) = a + 2",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-12; 4]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-3-10",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 3,
+  "seed": 59309,
+  "op": "param",
+  "task": "6sqrt(-x + 20) - 10sqrt(x + 5) = a + 5",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-55; 25]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-3-11",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 3,
+  "seed": 59310,
+  "op": "param",
+  "task": "3sqrt(-x + 22) - 5sqrt(x - 6) = a - 4",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-16; 16]"
+  }
+ },
+ {
+  "id": "gen-param-pair-difference-3-12",
+  "source": "generated",
+  "topic": "param-pair-difference",
+  "level": 3,
+  "seed": 59311,
+  "op": "param",
+  "task": "5sqrt(-x + 8) - 13sqrt(x - 4) = a + 4",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-30; 6]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-1-01",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 1,
+  "seed": 60100,
+  "op": "param",
+  "task": "sqrt(x + 5) + sqrt(x + 1) = a - 3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[5; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-1-02",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 1,
+  "seed": 60101,
+  "op": "param",
+  "task": "sqrt(x - 3) + sqrt(x - 4) = a + 5",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-4; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-1-03",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 1,
+  "seed": 60102,
+  "op": "param",
+  "task": "sqrt(x + 3) + sqrt(x - 6) = a - 1",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[4; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-1-04",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 1,
+  "seed": 60103,
+  "op": "param",
+  "task": "sqrt(x + 8) + sqrt(x + 4) = a - 8",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[10; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-1-05",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 1,
+  "seed": 60104,
+  "op": "param",
+  "task": "sqrt(x - 1) + sqrt(x - 5) = a + 8",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-6; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-1-06",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 1,
+  "seed": 60105,
+  "op": "param",
+  "task": "sqrt(x + 40) + sqrt(x + 4) = a + 4",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[2; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-1-07",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 1,
+  "seed": 60106,
+  "op": "param",
+  "task": "sqrt(x + 6) + sqrt(x + 2) = a + 3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-1; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-1-08",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 1,
+  "seed": 60107,
+  "op": "param",
+  "task": "sqrt(x + 29) + sqrt(x - 7) = a - 5",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[11; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-1-09",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 1,
+  "seed": 60108,
+  "op": "param",
+  "task": "sqrt(x - 2) + sqrt(x - 3) = a - 1",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[2; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-1-10",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 1,
+  "seed": 60109,
+  "op": "param",
+  "task": "sqrt(x + 8) + sqrt(x + 7) = a - 7",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[8; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-1-11",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 1,
+  "seed": 60110,
+  "op": "param",
+  "task": "sqrt(x + 8) + sqrt(x - 1) = a + 4",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[-1; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-1-12",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 1,
+  "seed": 60111,
+  "op": "param",
+  "task": "sqrt(x + 33) + sqrt(x - 3) = a - 7",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "[13; +inf)"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-2-01",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 2,
+  "seed": 60200,
+  "op": "param",
+  "task": "sqrt(x + 2) - sqrt(x + 1) = a - 3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(3; 4]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-2-02",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 2,
+  "seed": 60201,
+  "op": "param",
+  "task": "sqrt(x + 43) - sqrt(x + 7) = a - 6",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(6; 12]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-2-03",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 2,
+  "seed": 60202,
+  "op": "param",
+  "task": "sqrt(x + 33) - sqrt(x - 3) = a - 8",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(8; 14]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-2-04",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 2,
+  "seed": 60203,
+  "op": "param",
+  "task": "sqrt(x + 11) - sqrt(x + 7) = a + 1",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-1; 1]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-2-05",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 2,
+  "seed": 60204,
+  "op": "param",
+  "task": "sqrt(x + 22) - sqrt(x + 6) = a + 3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-3; 1]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-2-06",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 2,
+  "seed": 60205,
+  "op": "param",
+  "task": "sqrt(x + 11) - sqrt(x - 5) = a + 4",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-4; 0]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-2-07",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 2,
+  "seed": 60206,
+  "op": "param",
+  "task": "sqrt(x + 3) - sqrt(x + 2) = a - 4",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(4; 5]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-2-08",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 2,
+  "seed": 60207,
+  "op": "param",
+  "task": "sqrt(x + 7) - sqrt(x + 6) = a - 7",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(7; 8]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-2-09",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 2,
+  "seed": 60208,
+  "op": "param",
+  "task": "sqrt(x + 31) - sqrt(x - 5) = a + 3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-3; 3]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-2-10",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 2,
+  "seed": 60209,
+  "op": "param",
+  "task": "sqrt(x - 1) - sqrt(x - 2) = a + 1",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-1; 0]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-2-11",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 2,
+  "seed": 60210,
+  "op": "param",
+  "task": "sqrt(x + 14) - sqrt(x - 2) = a + 5",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(-5; -1]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-2-12",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 2,
+  "seed": 60211,
+  "op": "param",
+  "task": "sqrt(x + 23) - sqrt(x - 2) = a - 3",
+  "param": "a",
+  "want": "one-root",
+  "answer": {
+   "set": "(3; 8]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-3-01",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 3,
+  "seed": 60300,
+  "op": "param",
+  "task": "10sqrt(x + 2) - 6sqrt(x - 2) = a - 3",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(19; 23]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-3-02",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 3,
+  "seed": 60301,
+  "op": "param",
+  "task": "10sqrt(x + 34) - 6sqrt(x - 2) = a - 3",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(51; 63]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-3-03",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 3,
+  "seed": 60302,
+  "op": "param",
+  "task": "10sqrt(x + 26) - 6sqrt(x + 1) = a + 2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(38; 48]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-3-04",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 3,
+  "seed": 60303,
+  "op": "param",
+  "task": "13sqrt(x + 22) - 5sqrt(x - 3) = a + 7",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(53; 58]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-3-05",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 3,
+  "seed": 60304,
+  "op": "param",
+  "task": "5sqrt(x + 29) - 3sqrt(x + 4) = a + 2",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(18; 23]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-3-06",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 3,
+  "seed": 60305,
+  "op": "param",
+  "task": "5sqrt(x) - 3sqrt(x - 1) = a + 6",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-2; -1]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-3-07",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 3,
+  "seed": 60306,
+  "op": "param",
+  "task": "13sqrt(x + 6) - 5sqrt(x - 3) = a + 8",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(28; 31]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-3-08",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 3,
+  "seed": 60307,
+  "op": "param",
+  "task": "10sqrt(x + 27) - 6sqrt(x + 2) = a + 1",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(39; 49]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-3-09",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 3,
+  "seed": 60308,
+  "op": "param",
+  "task": "5sqrt(x + 7) - 3sqrt(x + 6) = a + 6",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(-2; -1]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-3-10",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 3,
+  "seed": 60309,
+  "op": "param",
+  "task": "5sqrt(x + 7) - 3sqrt(x + 3) = a + 7",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(1; 3]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-3-11",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 3,
+  "seed": 60310,
+  "op": "param",
+  "task": "5sqrt(x + 3) - 3sqrt(x - 1) = a + 7",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(1; 3]"
+  }
+ },
+ {
+  "id": "gen-param-pair-ray-3-12",
+  "source": "generated",
+  "topic": "param-pair-ray",
+  "level": 3,
+  "seed": 60311,
+  "op": "param",
+  "task": "13sqrt(x + 28) - 5sqrt(x + 3) = a - 5",
+  "param": "a",
+  "want": "two-roots",
+  "answer": {
+   "set": "(65; 70]"
+  }
  }
 ]

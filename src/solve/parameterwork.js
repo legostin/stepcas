@@ -9,6 +9,7 @@ import { completed } from './coach.js';
 import { exactZero, tex, texB } from './common.js';
 import { IntervalSet, intervalTex } from './intervals.js';
 import { graphProfile } from './graphprofile.js';
+import { rootPairStep } from './rootpairwork.js';
 import { radicalStep } from './radicalwork.js';
 import { graphStep } from './graphwork.js';
 import { parameterProfile } from './paramroots.js';
@@ -167,20 +168,23 @@ function checkWork(items, node, query, profile, lang) {
     let complete = false,
         missing;
     let hint = msg(
-        profile.graph?.radical
-            ? 'solve.parameter.radicalHint'
-            : profile.graph
-              ? 'solve.parameter.graphHint'
-              : profile.method === 'linear'
-                ? 'solve.parameter.linearHint'
-                : !profile.special.isEmpty()
-                  ? 'solve.parameter.specialHint'
-                  : 'solve.parameter.discriminantHint',
+        profile.graph?.radical?.dual
+            ? 'solve.parameter.dualHint'
+            : profile.graph?.radical
+              ? 'solve.parameter.radicalHint'
+              : profile.graph
+                ? 'solve.parameter.graphHint'
+                : profile.method === 'linear'
+                  ? 'solve.parameter.linearHint'
+                  : !profile.special.isEmpty()
+                    ? 'solve.parameter.specialHint'
+                    : 'solve.parameter.discriminantHint',
         { x, a },
     );
     const finishHint = msg('solve.parameter.finishHint', { a });
     function visit(group, scope, parent, depth, p, state = { scope: IntervalSet.all() }) {
         if (p.graph?.radical?.guard?.isAll() || (signSet && scope.minus(signSet).isEmpty())) state.guarded = true;
+        if (p.graph?.radical?.dual?.vieta) state.names ??= p.graph.radical.dual.vieta;
         let previous = parent,
             covered = IntervalSet.empty(),
             subcases = IntervalSet.empty(),
@@ -225,11 +229,13 @@ function checkWork(items, node, query, profile, lang) {
                             'wrong-root-count',
                             state.change?.pair
                                 ? 'wrongPairCount'
-                                : profile.graph?.radical
-                                  ? 'wrongRadicalCount'
-                                  : profile.graph
-                                    ? 'wrongIntersections'
-                                    : 'wrongCount',
+                                : profile.graph?.radical?.dual
+                                  ? 'wrongDualCount'
+                                  : profile.graph?.radical
+                                    ? 'wrongRadicalCount'
+                                    : profile.graph
+                                      ? 'wrongIntersections'
+                                      : 'wrongCount',
                             {
                                 where: part
                                     ? show(state.change.t, part.selected)
@@ -249,19 +255,23 @@ function checkWork(items, node, query, profile, lang) {
                             ? raw.replace(/\\?(?:infty|infinity|inf|in|cup|emptyset|varnothing|mathbb|sqrt|root|and|or|abs)/g, '').includes(x)
                             : containsVar(value, x);
                     const constantEq = singleton && /^[\s\d+*/().,^-]+=[\s\d+*/().,^-]+$/.test(raw);
-                    const radical = p.graph?.radical && radicalStep(item, p, query, lang, state, scope, hasX);
+                    const radical = p.graph?.radical?.dual
+                        ? rootPairStep(item, p, query, lang, state, scope, hasX, target, item === group.at(-1))
+                        : p.graph?.radical && radicalStep(item, p, query, lang, state, scope, hasX);
                     const graph = radical || (p.graph && graphStep(item, p, query, lang, state, hasX, singleton));
                     const assignment = !graph && !header && /^[ABCDSP]/.test(raw) && coefficients(raw, scope, names, a, lang);
                     if (graph) {
                         ({ row, result, branch } = graph);
                         hint = msg(
-                            result.code.startsWith('radical-')
-                                ? 'solve.parameter.filterHint'
-                                : result.code === 'graph-function'
-                                  ? 'solve.parameter.deriveHint'
-                                  : result.code === 'graph-query'
-                                    ? 'solve.parameter.slopeHint'
-                                    : 'solve.parameter.levelHint',
+                            result.code.startsWith('dual-')
+                                ? 'solve.parameter.dualHint'
+                                : result.code.startsWith('radical-')
+                                  ? 'solve.parameter.filterHint'
+                                  : result.code === 'graph-function'
+                                    ? 'solve.parameter.deriveHint'
+                                    : result.code === 'graph-query'
+                                      ? 'solve.parameter.slopeHint'
+                                      : 'solve.parameter.levelHint',
                             { x, a },
                         );
                     } else if (assignment) {
@@ -346,6 +356,10 @@ function checkWork(items, node, query, profile, lang) {
             } catch (e) {
                 result = parseError(e);
             }
+            if (state.finalReview !== undefined) {
+                row.signReview = state.finalReview;
+                delete state.finalReview;
+            }
             const current = { ...row, line, header, depth, caseLine: depth ? parent.line : undefined };
             const entry = { row: current, from: header ? parent : previous, result };
             entries.push(entry);
@@ -367,6 +381,8 @@ function checkWork(items, node, query, profile, lang) {
                             scope: state.remaining ? state.scope : IntervalSet.all(),
                             remaining: state.remaining,
                             guarded: state.guarded,
+                            aliases: state.aliases,
+                            dualKnown: state.dualKnown && new Set(state.dualKnown),
                             savedFixed: state.savedFixed,
                             names: state.names,
                             change: state.change ? { ...state.change, state: { scope: IntervalSet.all() } } : undefined,

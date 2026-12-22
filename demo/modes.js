@@ -151,6 +151,9 @@ export const MODES = [
             'param-sqrt-inside',
             'param-sqrt-factor',
             'param-sqrt-quartic',
+            'param-pair-sum',
+            'param-pair-difference',
+            'param-pair-ray',
         ],
     },
     {

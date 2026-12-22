@@ -60,6 +60,8 @@ function indexEntry(mode, example, index) {
     if (formula.includes('abs(')) names.push('absolute value модуль модули модуля');
     if (mode.id === 'check' && /;n(?:\([a-z]\))?[=>]/.test(formula)) {
         names.push('parameter root count параметр число корней');
+        if (formula.split(';')[0].split('sqrt(').length > 2)
+            names.push('two square roots sum difference double squaring два корня два радикала сумма разность дважды в квадрат');
         if (formula.split(';')[0].includes('sqrt(')) names.push('square root radical domain sign squaring иррациональное корень одз знак возведение в квадрат');
         if (/[fg]'\(/.test(formula) || /\b(?:max|min)\(/.test(formula))
             names.push('graph derivative extrema tangency graphical method график графический метод производная экстремум касание пересечения');

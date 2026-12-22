@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 637 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 671 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -115,7 +115,7 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 103 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 112 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
 From a supported equation, inequality or system, **Try this problem in Check steps** opens a fresh attempt
@@ -542,6 +542,38 @@ The checker keeps `x+3=(x+a)^2` pending until you give `x+a>=0` or, at a fixed v
 of `a`, keep exactly the valid candidates. A sign check in a different case leaves the
 original step pending.
 
+### Two square roots and two sign checks
+
+When does a horizontal line meet the graph of `sqrt(x)+sqrt(4-x)` twice?
+The sum cannot be negative. After the first square the product of the two
+square roots cannot be negative either. Keep both conditions.
+
+```text
+sqrt(x)+sqrt(4-x)=a; N=2
+0<=x<=4
+a>=0
+
+4+2sqrt(x(4-x))=a^2
+2sqrt(x(4-x))=a^2-4
+a^2-4>=0
+a>=2
+
+4x(4-x)=(a^2-4)^2
+4x^2-16x+(a^2-4)^2=0
+D=256-16(a^2-4)^2
+D>0
+2<=a<2sqrt(2)
+```
+
+At `a=2` both endpoints solve the equation. At `a=2sqrt(2)` they have merged
+into one solution at `x=2`. With either sign check missing, the checker points
+to the first square that still needs justification. You can supply the check later.
+
+[Try two substitutions in English](https://legostin.github.io/stepcas/#m=check&lang=en&topic=param-pair-sum-1&q=sqrt%28x%29%2Bsqrt%284-x%29%3Da%3B%20N%3D2%0A0%3C%3Dx%3C%3D4%0Au%3Dsqrt%28x%29%0Av%3Dsqrt%284-x%29%0Au%3E%3D0%0Av%3E%3D0%0A%0Au%2Bv%3Da%0Au%5E2%2Bv%5E2%3D4%0Au%5E2%2B2uv%2Bv%5E2%3Da%5E2%0A2uv%3Da%5E2-4%0A%0AS%3Da%0AP%3D%28a%5E2-4%29%2F2%0AD%3D8-a%5E2%0AS%3E%3D0%0AP%3E%3D0%0AD%3E0%0A2%3C%3Da%3C2sqrt%282%29)
+or [inspect the two squares in Russian](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=param-pair-sum-1&q=sqrt%28x%29%2Bsqrt%284-x%29%3Da%3B%20N%3D2%0A0%3C%3Dx%3C%3D4%0Aa%3E%3D0%0A%0A4%2B2sqrt%28x%284-x%29%29%3Da%5E2%0A2sqrt%28x%284-x%29%29%3Da%5E2-4%0Aa%5E2-4%3E%3D0%0Aa%3E%3D2%0A%0A4x%284-x%29%3D%28a%5E2-4%29%5E2%0A4x%5E2-16x%2B%28a%5E2-4%29%5E2%3D0%0AD%3D256-16%28a%5E2-4%29%5E2%0AD%3E0%0A2%3C%3Da%3C2sqrt%282%29).
+For an example with two separate intervals in the domain,
+[move the line through four intersections](https://legostin.github.io/stepcas/#m=parameter&lang=ru&param=a&want=4&q=sqrt%284-x%5E2%29%2Bsqrt%28x%5E2-1%29%3Da).
+
 ### A parameter under the square root
 
 In `sqrt(x+a)=x`, squaring gives `a=x²−x`. Keep `x≥0`. The parabola reaches its
@@ -795,7 +827,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-There are 57 families of exam-style tasks. The generators construct the expected answers independently
+There are 60 families of exam-style tasks. The generators construct the expected answers independently
 of the solver. The same seed gives the same task with a given generator version.
 
 ```js
@@ -835,7 +867,7 @@ with SymPy and flags cases it cannot verify. The benchmark uses numeric toleranc
 including system answers. Separate tests check exact signs, equivalence and case coverage.
 The [report](bench/REPORT.md) measures this corpus only.
 
-The 2064 generated cases include 2052 reproducible tasks and 12 earlier power exercises preserved
+The 2172 generated cases include 2160 reproducible tasks and 12 earlier power exercises preserved
 in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
 writing files. This check is part of `npm run check`.
 
@@ -848,12 +880,12 @@ equations and uses a Sturm count to check that all real roots were found. It che
 exactly and compares the full set against the generated key. Use the prefixes `gen-power-system-`
 and `gen-shifted-power-system-` with `--prefix` to run the two groups separately.
 
-For the 432 generated parameter problems run
+For the 540 generated parameter problems run
 `node bench/prep-verify.mjs && python3 bench/verify.py --prefix gen-param- --all`.
 SymPy finds possible changes of degree, collisions between roots and intersections with poles.
-It counts distinct roots by Sturm sequences at each boundary and inside each interval.
-For the 216 square-root problems it also splits where the sign condition changes,
-solves the squared equation and tests each candidate against the original sign condition.
+For rational equations it counts distinct roots by Sturm sequences at each boundary and inside each interval.
+For the 216 problems with one square root and 108 with two, it also splits where any domain
+or sign condition changes, solves the squared equation and filters every distinct candidate.
 The verifier compares the entire parameter set.
 
 To check the 36 generated trigonometric fractions independently, run
@@ -877,7 +909,7 @@ It checks each quadrant separately and excludes the original poles.
 | ОГЭ | 54 | 100% | 0 | 100% |
 | ЕНТ | 67 | 100% | 0 | 100% |
 | First-year course | 190 | 100% | 0 | 100% |
-| Generated | 2064 | 100% | 0 | 100% |
+| Generated | 2172 | 100% | 0 | 100% |
 
 A wrong answer counts against the engine. A refusal only counts as unsolved. Separate tests check
 the printed solutions, including whether the checker accepts the solver's own answers.
@@ -889,10 +921,10 @@ The suite checks each transition, the first issue line and whether a derivation 
 It includes a wrong intermediate step followed by the right answer, a missing case and a squaring
 step that needs a later check. The expected verdicts are specified independently of the solver.
 
-On the same 211 synthetic templates with eight choices of constants in two languages,
-[the previous version](https://github.com/legostin/stepcas/commit/17b3224ed4420df999a96ff7605a9cc1df3dabbd)
-matched 2992 of 3376 submissions. With parameters inside square roots, the checker matches all 3376,
-grades all 14400 transitions as labelled and locates the first error in all 1856 incorrect
+On the same 231 synthetic templates with eight choices of constants in two languages,
+[the previous version](https://github.com/legostin/stepcas/commit/48ecf190c3364bcb65dedf5cdd83dc734b3245a9)
+matched 3376 of 3696 submissions. With support for two square roots, the checker matches all 3696,
+grades all 16560 transitions as labelled and locates the first error in all 2016 incorrect
 submissions. The templates share structure across constants and languages. Classroom accuracy
 and performance relative to other checkers remain unmeasured.
 
@@ -907,7 +939,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 2607 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 2715 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 

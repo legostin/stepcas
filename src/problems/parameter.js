@@ -157,7 +157,66 @@ function exactGraph(node, x, a) {
             data: { domain, expr },
         }),
     ];
-    if (radical) {
+    if (radical?.dual) {
+        const d = radical.dual;
+        steps.unshift(
+            step({
+                rule: 'parameter-two-domain',
+                data: { domain, left: d.p, right: d.q },
+                title: msg('problems.parameter.dualDomain'),
+                tex: eachLanguage((l) => tex(d.p, l) + '\\ge 0,\\quad ' + tex(d.q, l) + '\\ge 0\\quad\\Longleftrightarrow\\quad ' + where(domain, l)),
+                text: domain.isEmpty() ? undefined : msg('problems.parameter.dualEnds'),
+            }),
+        );
+        if (!domain.isEmpty()) {
+            const sub = [
+                {
+                    rule: 'parameter-first-square',
+                    title: msg('problems.parameter.firstSquare'),
+                    tex: eachLanguage((l) => tex(d.once, l) + ',\\quad ' + tex(d.sign1, l) + '\\ge 0'),
+                    text: msg(d.same ? 'problems.parameter.sameSign' : 'problems.parameter.oppositeSign'),
+                },
+                {
+                    rule: 'parameter-second-square',
+                    title: msg('problems.parameter.secondSquare'),
+                    tex: eachLanguage((l) => tex(d.twice, l) + ',\\quad ' + tex(d.sign2, l) + '\\ge 0'),
+                    text: msg('problems.parameter.productSign'),
+                },
+            ];
+            if (d.vieta) {
+                const [u, v] = ['u', 'v', 't', 'w'].filter((n) => n !== x && n !== a);
+                sub.push(
+                    {
+                        rule: 'parameter-two-terms',
+                        title: msg('problems.parameter.nameTerms'),
+                        tex: eachLanguage((l) => u + '=' + tex(d.terms[0], l) + '\\ge 0,\\quad ' + v + '=' + tex(d.terms[1], l) + '\\ge 0'),
+                        text: msg('problems.parameter.termSum', { u, v, level: (l) => tex(d.sign1, l), sum: (l) => tex(d.sum, l) }),
+                    },
+                    {
+                        rule: 'parameter-two-vieta',
+                        title: msg('problems.parameter.dualVieta'),
+                        tex: eachLanguage((l) =>
+                            Object.entries(d.vieta)
+                                .map(([k, v]) => k + ' = ' + tex(v, l))
+                                .join(',\\quad '),
+                        ),
+                        text: msg('problems.parameter.swapTerms'),
+                    },
+                );
+            }
+            steps.splice(
+                1,
+                0,
+                step({
+                    rule: 'parameter-two-squares',
+                    data: { once: d.once, twice: d.twice, sign1: d.sign1, sign2: d.sign2 },
+                    title: msg('problems.parameter.dualSquares'),
+                    tex: eachLanguage((l) => tex(d.sign1, l) + '\\ge 0,\\quad ' + tex(d.sign2, l) + '\\ge 0'),
+                    sub,
+                }),
+            );
+        }
+    } else if (radical) {
         const { root, radicand, rhs, squared, change, guard, skip } = radical;
         const sub = [];
         if (change?.pair) {
@@ -345,14 +404,39 @@ function exactGraph(node, x, a) {
                         title: msg(`problems.parameter.${key}`),
                         tex: eachLanguage((l) => "f'(" + x + ') ' + op + ' 0 \\quad\\Longleftrightarrow\\quad ' + where(signs[key], l)),
                     })),
-                text: radical?.guard
-                    ? msg('problems.parameter.innerSlope', { x })
-                    : radical
-                      ? msg('problems.parameter.slopeRule', { radicand: (l) => tex(radical.radicand, l) })
-                      : undefined,
+                text: radical?.dual
+                    ? msg('problems.parameter.dualSlope')
+                    : radical?.guard
+                      ? msg('problems.parameter.innerSlope', { x })
+                      : radical
+                        ? msg('problems.parameter.slopeRule', { radicand: (l) => tex(radical.radicand, l) })
+                        : undefined,
                 data: { ...signs, corners },
             }),
         );
+    if (radical?.dual && !radical.inside.isEmpty()) {
+        const d = radical.dual;
+        steps.at(-1).sub.unshift(
+            step({
+                rule: 'parameter-compare',
+                title: msg('problems.parameter.compareSlope'),
+                tex: eachLanguage((l) => '2\\sqrt{' + tex(d.p, l) + '}\\sqrt{' + tex(d.q, l) + "}\\,f'(" + x + ') = ' + tex(d.slope, l)),
+            }),
+        );
+        for (const side of [-1, 1]) {
+            if (!domain.parts.some((part) => !(side < 0 ? part.lo : part.hi))) continue;
+            const height = patches[0].limit(side);
+            if (height)
+                steps.push(
+                    step({
+                        rule: 'parameter-two-limit',
+                        title: msg('problems.parameter.dualLimit'),
+                        tex: eachLanguage((l) => '\\lim_{' + x + '\\to ' + (side < 0 ? '-' : '+') + '\\infty} f(' + x + ') = ' + tex(height, l)),
+                        text: msg('problems.parameter.rationalize'),
+                    }),
+                );
+        }
+    }
     if (points.length)
         steps.push(
             step({

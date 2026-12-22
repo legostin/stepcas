@@ -194,7 +194,7 @@ export function graphProfile(node, x, a) {
         corners = empty();
     for (const p of patches) {
         for (const key of Object.keys(signs)) signs[key] = signs[key].union(p[key]);
-        if (p.zero.isFinite()) cuts = cuts.union(p.zero);
+        cuts = cuts.union(IntervalSet.points(p.zero.pointList));
         for (const [key, slope] of [
             ['positive', 1],
             ['negative', -1],

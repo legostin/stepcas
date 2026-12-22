@@ -814,8 +814,25 @@ The resulting `v` is the parameter being solved for. The first step's
 - For **square roots** the exact graph can have the form `a=h(x)+k sqrt(R(x))` with affine
   `h`, nonzero constant `k` and linear or quadratic `R`, all with rational coefficients.
   Here the radicand is independent of the parameter. Count its zeros as possible endpoints.
-  The derivative is checked only where `R(x)>0`. Several distinct radicals are outside
-  this method.
+  The derivative is checked only where `R(x)>0`.
+- For **two square roots** write `a=c+k sqrt(R(x))+m sqrt(T(x))`, with rational constants
+  and distinct linear or quadratic radicands independent of the parameter. Exact sign
+  analysis and exact comparison of the critical heights must succeed. Graph steps use
+  the common domain. A horizontal segment gives infinitely many roots at its own height.
+  Three distinct radicals and general nested radicals are outside this method.
+- For `sqrt(x)+sqrt(4-x)=a; N=2`, write `0<=x<=4`, `a>=0`, `2sqrt(x(4-x))=a^2-4`,
+  `a^2>=4` and `4x(4-x)=(a^2-4)^2` on separate lines. The two squares have separate
+  sign checks. Either can be supplied later. The checker reports the earliest unresolved
+  line and keeps track of each case separately. A missing restriction gives `squared`,
+  a wrong cross term gives `wrong-first-square` and an incorrect polynomial gives
+  `wrong-second-square`. Finish with `2<=a<2sqrt(2)`.
+- For two terms of the same sign whose squared magnitudes are complementary affine
+  functions, you can name each magnitude. In the example above, enter `u=sqrt(x)`,
+  `v=sqrt(4-x)`, `u+v=a`, `u^2+v^2=4`, `2uv=a^2-4`. Here `S=a`, `P=(a^2-4)/2`
+  and `D=8-a^2` refer to the two nonnegative values. After an explicit quadratic
+  in `x`, the coefficients and discriminant refer to that quadratic instead.
+- For a difference, the first sign can depend on the variable. In
+  `sqrt(x)-sqrt(4-x)=a` the signs are `a(2x-4)>=0` and `4-a^2>=0` on `0<=x<=4`.
 - In `sqrt(x+3)=x+a; N=2`, write `x>=-3` for the domain and `x+a>=0` for the sign.
   Squaring without the sign check gives `conditional` with code `squared`. Supply the
   condition on the same line with `and` or `и`, or on a separate line. A later sign
@@ -1275,6 +1292,11 @@ For a parameter outside a square root, `parameter-radical` gives `data.radicand`
 An empty domain ends the analysis. Otherwise `parameter-square` gives `data.squared`
 and the expression `data.rhs` that must be nonnegative. A linear radicand adds a
 substitution and, for a quadratic in the new variable, Vieta's formulas in substeps.
+For two square roots, `parameter-two-domain` gives the two radicands in `data.left`
+and `data.right` and their common domain in `data.domain`. The `parameter-two-squares`
+step supplies the equations `data.once` and `data.twice` and the two expressions
+`data.sign1` and `data.sign2` that must be nonnegative. A finite height at an
+unbounded end is recorded in `parameter-two-limit`.
 For a parameter inside a square root, `parameter-guard` records `data.guard`, the set
 where the isolated right side is nonnegative. When the coefficient of the parameter
 vanishes, `parameter-before-division` separates its zeros (`data.skip`) into
@@ -1363,7 +1385,10 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `param-sqrt-inside`, `param-sqrt-factor` and `param-sqrt-quartic` put the parameter
   under a square root. Their nine levels include tangencies, a root shared by all
   parameter values, poles, bounded substitutions and four distinct real roots.
-- `TASK_KINDS` includes 57 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `param-pair-sum`, `param-pair-difference` and `param-pair-ray` use two affine
+  radicands. Their nine levels include quarter circles, asymmetric endpoints,
+  a reflected graph, a finite limit and a minimum on a half-line.
+- `TASK_KINDS` includes 60 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, factoring,
   reducing fractions, ODEs, geometric series, parameters, limits, derivatives.

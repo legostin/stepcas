@@ -462,8 +462,8 @@ def numeric_ineq_check(rel, var, want_set):
     return 'ok', 'numeric'
 
 
-def guarded_root_count(equation, guard, value):
-    """Check every distinct candidate against the unsquared sign condition."""
+def guarded_root_count(equation, guards, value):
+    """Check every distinct candidate against the original domain and all sign conditions."""
     if equation.is_zero:
         return None
     if equation.degree() == 0:
@@ -477,25 +477,39 @@ def guarded_root_count(equation, guard, value):
             continue
         if candidate.is_real is None:
             return None
-        sign_ok = sp.expand(guard.subs({x: candidate, a: value})).is_nonnegative
-        if sign_ok is None:
+        signs = [sp.expand(g.subs({x: candidate, a: value})).is_nonnegative for g in guards]
+        if False in signs:
+            continue
+        if None in signs:
             return None
-        if sign_ok:
+        if all(signs):
             count += 1
     return count
 
 
-def exact_parameter_check(eq, kind, expected, radical=False):
+def exact_parameter_check(eq, kind, expected, radical=False, pair=False):
     """Certify whole cells, including poles, tangent levels and degree drops."""
-    guard = None
-    if radical:
+    guards = []
+    if pair:
+        # Write the two signed terms as ±sqrt(U), ±sqrt(V). Squaring
+        # preserves the equation exactly under these four polynomial tests.
+        terms = [term.as_coeff_Mul() for term in eq.lhs.as_ordered_terms()]
+        if len(terms) != 2 or not all(r.is_Pow and r.exp == S.Half for _, r in terms):
+            return 'unverified', 'expected two weighted radicals'
+        (k, p), (m, q) = terms
+        u, v, z = k**2 * p.base, m**2 * q.base, eq.rhs
+        cross = z**2 - u - v
+        sign = k * z if k * m > 0 else k * z * (u - v)
+        guards = [u, v, sign, k * m * cross]
+        f, denominator = sp.expand(cross**2 - 4*u*v), S.One
+    elif radical:
         # The generated left side is a positive multiple of one square root.
         # A root can enter or leave the allowed half-line only where guard=0.
         scale, root_term = eq.lhs.as_coeff_Mul()
         if scale.is_positive is not True or not root_term.is_Pow or root_term.exp != S.Half:
             return 'unverified', 'expected one square root on the left'
-        guard = eq.rhs
-        f, denominator = sp.expand(eq.lhs**2 - guard**2), S.One
+        guards = [eq.rhs]
+        f, denominator = sp.expand(eq.lhs**2 - eq.rhs**2), S.One
     else:
         f, denominator = sp.together(eq.lhs - eq.rhs).as_numer_denom()
     if denominator.has(a):
@@ -510,7 +524,7 @@ def exact_parameter_check(eq, kind, expected, radical=False):
         return 'unverified', 'identically repeated factor'
     critical = set()
     cuts = [sp.Poly(f, x).LC(), resultant, collision]
-    if guard is not None:
+    for guard in guards:
         # A permanent root on the boundary makes the full resultant zero.
         # Crossings with it are already covered by the discriminant.
         common = sp.gcd(f, guard, x)
@@ -530,8 +544,8 @@ def exact_parameter_check(eq, kind, expected, radical=False):
     actual = EmptySet
     for value, cell in cells:
         poly = sp.Poly(f.subs(a, value), x, extension=True)
-        if guard is not None:
-            count = guarded_root_count(poly, guard, value)
+        if guards:
+            count = guarded_root_count(poly, guards, value)
             if count is None:
                 return 'unverified', f'unresolved candidate at {value}'
         elif poly.is_zero:
@@ -557,7 +571,8 @@ def param_check(t, ans):
     eq = e if isinstance(e, sp.Equality) else Eq(e, 0)
     kind = t.get('want', 'two-roots')
     if t['id'].startswith('gen-param-'):
-        return exact_parameter_check(eq, kind, ans['set'], t['id'].startswith('gen-param-sqrt-'))
+        return exact_parameter_check(eq, kind, ans['set'], t['id'].startswith('gen-param-sqrt-'),
+                                     t['id'].startswith('gen-param-pair-'))
     want = parse_set(ans['set'])
     grid = [sp.Rational(i, 4) for i in range(-48, 49)]
     for bnd in list(getattr(want, 'boundary', [])):

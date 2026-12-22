@@ -236,6 +236,7 @@ function submissions(a, lang) {
     graphSubmissions(a, or, add);
     radicalParameterSubmissions(a, lang, or, add);
     innerParameterSubmissions(a, or, add);
+    rootPairSubmissions(a, or, add);
     add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=pi/4', kind: 'unsupported' });
     return tasks;
 }
@@ -510,6 +511,69 @@ function innerParameterSubmissions(k, or, add) {
     add('Nested inverse substitution', 'incorrect', fourth, ...header, ...zero, ...one, wrong('  N(x)=2'), final);
     add('Nested inverse substitution', 'incorrect', fourth, sub[0], sub[1], wrong('x^2=t-' + k), final);
     add('Nested inverse substitution', 'incorrect', fourth, ...sub, wrong(low + '<a<-' + k));
+}
+
+function rootPairSubmissions(k, or, add) {
+    const w = k * k;
+    const f = 'sqrt(x)+sqrt(' + w + '-x)',
+        task = f + '=a; N=2';
+    const domain = pass('0<=x<=' + w);
+    const first = pass('a>=0'),
+        second = pass('a^2>=' + w);
+    const product = 'sqrt(x(' + w + '-x))';
+    const once = '2' + product + '=a^2-' + w;
+    const twice = '4x(' + w + '-x)=(a^2-' + w + ')^2';
+    const D = pass('D=' + 16 * w * w + '-16(a^2-' + w + ')^2');
+    const answer = pass(k + '<=a<' + k + 'sqrt(2)');
+    const route = [domain, first, pass(once), second, pass(twice)];
+    const squares = 'Two successive squares';
+    add(squares, 'finished', task, ...route, D, pass('D>0'), answer);
+    add(squares, 'finished', task, domain, pending(once), pending(twice), second, first, answer);
+    add(squares, 'finished', task, pass('x>=0'), pass('x<=' + w), pass('a>=' + k), pass(once), pass(twice), answer);
+    add(
+        squares,
+        'finished',
+        task,
+        domain,
+        pass('u=sqrt(x)'),
+        pass('v=sqrt(' + w + '-x)'),
+        pass('u>=0'),
+        pass('v>=0'),
+        pass('u+v=a'),
+        pass('u^2+v^2=' + w),
+        pass('2uv=a^2-' + w),
+        pass('S=a'),
+        pass('P=(a^2-' + w + ')/2'),
+        pass('D=' + 2 * w + '-a^2'),
+        pass('S>=0'),
+        pass('P>=0'),
+        pass('D>0'),
+        answer,
+    );
+    add(squares, 'progress', task, ...route, D);
+    add(squares, 'conditional', task, domain, pending(once), second, pass(twice), answer);
+    add(squares, 'conditional', task, domain, first, pass(once), pending(twice), answer);
+    add(squares, 'conditional', task, pass('x>=0'), first, pending(once), second, pass(twice), answer);
+    add(squares, 'incorrect', task, wrong('0<x<' + w), answer);
+    add(squares, 'incorrect', task, domain, first, wrong('-' + once), answer);
+    add(squares, 'incorrect', task, domain, first, wrong(product + '=a^2-' + w), answer);
+    add(squares, 'incorrect', task, domain, first, pass(once), second, wrong(twice.replace('4x', '2x')), answer);
+    add(squares, 'incorrect', task, ...route, wrong('D=' + 16 * w * w + '+16(a^2-' + w + ')^2'), answer);
+    add(squares, 'incorrect', task, ...route, D, wrong(answer.text.replace('a<', 'a<=')));
+    const graph = 'Two radical graphs';
+    const start = [domain, pass('f(x)=' + f)];
+    const derivative = "f'(x)=1/(2sqrt(x))-1/(2sqrt(" + w + '-x))';
+    const vertex = [pass(derivative), pass("f'(x)=0"), pass(w + '-x=x'), pass('x=' + w + '/2'), pass('max(' + w + '/2)=' + k + 'sqrt(2)')];
+    const ends = [pass('a=' + k + ':'), pass('  x=0 ' + or + ' x=' + w), pass('  N=2'), pass(k + '<a<' + k + 'sqrt(2):'), pass('  N=2')];
+    add(graph, 'finished', task, ...start, ...vertex, ...ends, answer);
+    add(graph, 'incorrect', task, ...start, wrong(derivative.replace('-1/', '+1/')), answer);
+    add(graph, 'incorrect', task, ...start, ...vertex, ...ends, pass('a=' + k + 'sqrt(2):'), wrong('  N=2'), answer);
+    add(graph, 'incorrect', task, ...start, pass('a=' + k + ':'), wrong('  x=0'), ...ends.slice(3), answer);
+    const diff = 'sqrt(x)-sqrt(' + w + '-x)=a; N=1';
+    const guard = pass('a(2x-' + w + ')>=0');
+    const chain = [pass('-' + once), pass('a^2<=' + w), pass(twice), pass('-' + k + '<=a<=' + k)];
+    add(graph, 'finished', diff, domain, guard, ...chain);
+    add(graph, 'incorrect', diff, domain, wrong('a(2x-' + w + ')<=0'), ...chain.slice(-1));
 }
 
 const outcomes = {

@@ -588,7 +588,17 @@ test('every generated graph has a drawable view and preserves the requested answ
 
 test('radical parameter practice grades copied answers, endpoints and sign checks in both languages', async () => {
     const E = await import('../src/index.js');
-    for (const family of ['param-sqrt-line', 'param-sqrt-arc', 'param-sqrt-gap', 'param-sqrt-inside', 'param-sqrt-factor', 'param-sqrt-quartic']) {
+    for (const family of [
+        'param-sqrt-line',
+        'param-sqrt-arc',
+        'param-sqrt-gap',
+        'param-sqrt-inside',
+        'param-sqrt-factor',
+        'param-sqrt-quartic',
+        'param-pair-sum',
+        'param-pair-difference',
+        'param-pair-ray',
+    ]) {
         for (const level of [1, 2, 3])
             for (let seed = 1; seed <= 12; seed++) {
                 const t = E.generateTask(family, { level, seed });
@@ -596,7 +606,7 @@ test('radical parameter practice grades copied answers, endpoints and sign check
                 for (const lang of ['en', 'ru']) {
                     const view = run('parameter', { q: t.task, param: 'a', want: t.want }, lang);
                     assert.ok(view.plot, t.task);
-                    assert.ok(view.steps.some((s) => s.rule === 'parameter-square'));
+                    assert.ok(view.steps.some((s) => s.rule === (family.startsWith('param-pair-') ? 'parameter-two-squares' : 'parameter-square')));
                     assert.ok(view.plot.states[view.plot.start].answer);
                     const result = run('check', { q: view.practice + '\n' + view.answerText }, lang);
                     assert.ok(result.complete, t.task);

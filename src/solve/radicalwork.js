@@ -1,71 +1,17 @@
 // solve/radicalwork — check a nonnegative substitution or a guarded square in a parameter problem.
 
-import { add, containsVar, div, isConst, mul, neg, nodeKey, nodeSome, num, numValue, rel, substitute, sym } from '../core/ast.js';
-import { collectTerms } from '../core/expand.js';
+import { add, containsVar, isConst, mul, neg, nodeKey, nodeSome, numValue, rel, substitute, sym } from '../core/ast.js';
+import { verdict, pass, fail, unknown, difference, show, same, has, polynomial, multiple, signTest, namesFor } from './radicalhelpers.js';
 import { parse } from '../core/parse.js';
-import { Poly } from '../core/poly.js';
 import { eachLanguage, msg, wordsPattern } from '../i18n/index.js';
 import { workLine } from './branches.js';
-import { N0, exactZero, expd, simpOr, tex, texB } from './common.js';
+import { N0, exactZero, tex, texB } from './common.js';
 import { graphProfile } from './graphprofile.js';
 import { graphStep } from './graphwork.js';
-import { IntervalSet, intervalTex } from './intervals.js';
+import { IntervalSet } from './intervals.js';
 import { comparable, solutions } from './student.js';
 
 const nonnegative = IntervalSet.above(0, true);
-const verdict = (row, kind, code, key, params, extra) => ({ row, result: { kind, code, feedback: msg(`solve.parameter.${key}`, params), ...extra } });
-const pass = (row, code, key, params) => verdict(row, 'correct', code, key, params);
-const fail = (row, code, key, params, extra) => verdict(row, 'incorrect', code, key, params, extra);
-const unknown = (row) => verdict(row, 'unsupported', 'radical-work', 'radicalUnknown');
-const difference = (n) => add(n.lhs, neg(n.rhs));
-const show = (v, set) => (l) => v + ' \\in ' + intervalTex(set, l);
-const same = (a, b) => a.minus(b).isEmpty() && b.minus(a).isEmpty();
-const has = (raw, v) => v && raw.replace(/\\?(?:infty|infinity|inf|in|cup|emptyset|varnothing|mathbb|sqrt|root|and|or|abs)/g, '').includes(v);
-const polynomial = (n) =>
-    !nodeSome(
-        n,
-        (t) =>
-            t.type === 'fn' || (t.type === 'div' && !numValue(t.den)?.sign()) || (t.type === 'pow' && (!numValue(t.exp)?.isInt() || numValue(t.exp).isNeg())),
-    );
-
-// Match the polynomial identity coefficient by coefficient. A nonconstant
-// multiplier might vanish on a whole parameter case.
-function multiple(left, right, x, a, positive = false) {
-    if (!polynomial(left) || !polynomial(right)) return null;
-    const lhs = collectTerms(left, x),
-        rhs = collectTerms(right, x);
-    if (!lhs || !rhs) return null;
-    if (lhs.size !== rhs.size) return false;
-    let factor;
-    for (const [degree, part] of rhs) {
-        if (!lhs.has(degree)) return false;
-        const p = Poly.fromNode(lhs.get(degree), a),
-            q = Poly.fromNode(part, a);
-        if (!p || !q || q.isZero()) return null;
-        factor ??= p.lead.div(q.lead);
-        if (!factor.sign() || (positive && factor.isNeg()) || !p.equals(q.scale(factor))) return false;
-    }
-    return true;
-}
-
-function signTest(n, expr, x, a) {
-    if (n.type !== 'rel' || !['>=', '<='].includes(n.op)) return false;
-    return multiple(n.op === '>=' ? difference(n) : neg(difference(n)), expr, x, a, true);
-}
-
-// A, B, C and D refer to the student's last polynomial, including its
-// scale. S and P are used for the sum and product of two substitution roots.
-function namesFor(node, x, substitution) {
-    const terms = collectTerms(node, x);
-    if (!terms || [...terms.keys()].some((i) => i < 0 || i > 2)) return {};
-    const [A, B, C] = [2, 1, 0].map((i) => terms.get(i) ?? N0);
-    if (!numValue(A)?.sign()) return { B, C };
-    const D = expd(add(mul(B, B), neg(mul(num(4), A, C))));
-    const names = { A, B, C, D };
-    if (substitution) Object.assign(names, { S: simpOr(div(neg(B), A)), P: simpOr(div(C, A)) });
-    return names;
-}
-
 function rangeCheck(row, t, range) {
     if (!row.set || !comparable(row.set, range)) return unknown(row);
     if (same(range, nonnegative))
@@ -258,6 +204,7 @@ function fixedCase(item, graph, x, a, lang, state) {
 
 export function radicalStep(item, p, query, lang, state, scope, hasX) {
     const r = p.graph.radical;
+    if (r.dual) return null;
     const { v: x, param: a } = query;
     const { value, header } = item;
     if (state.branch || typeof value !== 'string') return null;

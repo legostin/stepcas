@@ -63,6 +63,146 @@ export const EXAMPLES = {
     ],
     check: [
         {
+            tag: 'Two squares and two sign checks',
+            ru: 'Два возведения в квадрат и две проверки знака',
+            f: {
+                q: 'sqrt(x)+sqrt(4-x)=a; N=2\n0<=x<=4\na>=0\n\n4+2sqrt(x(4-x))=a^2\n2sqrt(x(4-x))=a^2-4\na^2-4>=0\na>=2\n\n4x(4-x)=(a^2-4)^2\n4x^2-16x+(a^2-4)^2=0\nD=256-16(a^2-4)^2\nD>0\n2<=a<2sqrt(2)',
+            },
+        },
+        {
+            tag: 'A sum of radicals by differentiation',
+            ru: 'Сумма корней через производную',
+            f: {
+                q: "sqrt(x)+sqrt(4-x)=a; N=2\n0<=x<=4\n\nf(x)=sqrt(x)+sqrt(4-x)\nf'(x)=1/(2sqrt(x))-1/(2sqrt(4-x))\nf'(x)=0\n4-x=x\nx=2\nf'(x)>0\n0<x<2\nf'(x)<0\n2<x<4\n\nf(0)=2\nf(4)=2\nmax(2)=2sqrt(2)\n\na=2:\n  x=0 or x=4\n  N=2\n2<a<2sqrt(2):\n  N=2\na=2sqrt(2):\n  x=2\n  N=1\n\n2<=a<2sqrt(2)",
+            },
+        },
+        {
+            tag: 'The sum and product of the radical terms',
+            ru: 'Сумма и произведение радикалов',
+            f: {
+                q: 'sqrt(x)+sqrt(4-x)=a; N=2\n0<=x<=4\nu=sqrt(x)\nv=sqrt(4-x)\nu>=0\nv>=0\n\nu+v=a\nu^2+v^2=4\nu^2+2uv+v^2=a^2\n2uv=a^2-4\n\nS=a\nP=(a^2-4)/2\nD=8-a^2\nS>=0\nP>=0\nD>0\n2<=a<2sqrt(2)',
+            },
+        },
+        {
+            tag: 'A difference can be negative',
+            ru: 'Разность корней может быть отрицательной',
+            f: { q: 'sqrt(x)-sqrt(4-x)=a; N=1\n0<=x<=4\na(2x-4)>=0\n4-2sqrt(x(4-x))=a^2\n4-a^2>=0\n4x(4-x)=(4-a^2)^2\n-2<=a<=2' },
+        },
+        {
+            tag: 'Check the signs after both squares',
+            ru: 'Проверки знаков после обоих возведений в квадрат',
+            f: { q: 'sqrt(x)+sqrt(9-x)=a; N=2\n  x>=0\n  x<=9\n\n  2sqrt(x(9-x))=a^2-9\n  4x(9-x)=(a^2-9)^2\n\n  a>=0\n  a^2>=9\n  a>=3\n\n  3<=a<3sqrt(2)' },
+        },
+        {
+            tag: 'Reject the negative level',
+            ru: 'Отрицательный уровень не подходит',
+            f: {
+                q: 'sqrt(x)+sqrt(4-x)=a; N=2\n0<=x<=4\n\na=-2:\n  N=0\na=2:\n  x=0 or x=4\n  N=2\n2<a<2sqrt(2):\n  N=2\na=2sqrt(2):\n  x=2\n  N=1\n\n2<=a<2sqrt(2)',
+            },
+        },
+        {
+            tag: 'An open limit and a closed endpoint',
+            ru: 'Недостижимый предел и включённый конец луча',
+            f: {
+                q: "sqrt(x+3)-sqrt(x-1)=a; N=1\nx>=1\nf(x)=sqrt(x+3)-sqrt(x-1)\nf(1)=2\nf'(x)=1/(2sqrt(x+3))-1/(2sqrt(x-1))\nf'(x)<0\nx>1\n\na=0:\n  N=0\n0<a<2:\n  N=1\na=2:\n  x=1\n  N=1\n\n0<a<=2",
+            },
+        },
+        {
+            tag: 'Four roots on two intervals',
+            ru: 'Четыре корня на двух промежутках',
+            f: {
+                q: 'sqrt(4-x^2)+sqrt(x^2-1)=a; N=4\n-2<=x<=-1 or 1<=x<=2\na>=0\n3+2sqrt((4-x^2)(x^2-1))=a^2\na^2>=3\n4(4-x^2)(x^2-1)=(a^2-3)^2\n\na=sqrt(3):\n  x=-2 or x=-1 or x=1 or x=2\n  N=4\nsqrt(3)<a<sqrt(6):\n  N=4\na=sqrt(6):\n  N=2\n\nsqrt(3)<=a<sqrt(6)',
+            },
+        },
+        {
+            tag: 'An entire segment solves the equation',
+            ru: 'Целый отрезок решений',
+            f: { q: "sqrt(x^2)+sqrt((x-2)^2)=a; N=∞\nf(x)=sqrt(x^2)+sqrt((x-2)^2)\nf(0)=2\nf(2)=2\nf'(x)=0\n0<x<2\n\na=2:\n  N=∞\na>2:\n  N=2\n\na=2" },
+        },
+        {
+            tag: 'A minimum below the endpoint',
+            ru: 'Минимум ниже значения на конце луча',
+            f: {
+                q: "sqrt(2x+2)-sqrt(x)=a; N=2\nx>=0\nf(x)=sqrt(2x+2)-sqrt(x)\nf(0)=sqrt(2)\nf'(x)=1/sqrt(2x+2)-1/(2sqrt(x))\nf'(x)=0\n4x=2x+2\nx=1\nmin(1)=1\n\na=1:\n  N=1\n1<a<=sqrt(2):\n  N=2\n\n1<a<=sqrt(2)",
+            },
+        },
+        {
+            tag: 'Missing the first sign check',
+            ru: 'Пропущена первая проверка знака',
+            f: {
+                q: 'sqrt(x)+sqrt(4-x)=a; N=2\n0<=x<=4\n\n\n4+2sqrt(x(4-x))=a^2\n2sqrt(x(4-x))=a^2-4\na^2-4>=0\n\n\n4x(4-x)=(a^2-4)^2\n4x^2-16x+(a^2-4)^2=0\nD=256-16(a^2-4)^2\nD>0\n2<=a<2sqrt(2)',
+            },
+            review: 'conditional',
+        },
+        {
+            tag: 'The second square adds a branch',
+            ru: 'Второй квадрат добавляет лишнюю ветвь',
+            f: {
+                q: 'sqrt(x)+sqrt(4-x)=a; N=2\n0<=x<=4\na>=0\n\n4+2sqrt(x(4-x))=a^2\n2sqrt(x(4-x))=a^2-4\n\n\n4x(4-x)=(a^2-4)^2\n4x^2-16x+(a^2-4)^2=0\nD=256-16(a^2-4)^2\nD>0\n2<=a<2sqrt(2)',
+            },
+            review: 'conditional',
+        },
+        {
+            tag: 'One radicand left unchecked',
+            ru: 'Проверено только одно подкоренное выражение',
+            f: {
+                q: 'sqrt(x)+sqrt(4-x)=a; N=2\nx>=0\na>=0\n\n4+2sqrt(x(4-x))=a^2\n2sqrt(x(4-x))=a^2-4\na^2-4>=0\na>=2\n\n4x(4-x)=(a^2-4)^2\n4x^2-16x+(a^2-4)^2=0\nD=256-16(a^2-4)^2\nD>0\n2<=a<2sqrt(2)',
+            },
+            review: 'conditional',
+        },
+        {
+            tag: 'The cross term has the wrong sign',
+            ru: 'Ошибка знака перед произведением корней',
+            f: {
+                q: 'sqrt(x)+sqrt(4-x)=a; N=2\n0<=x<=4\na>=0\n\n4-2sqrt(x(4-x))=a^2\n2sqrt(x(4-x))=a^2-4\na^2-4>=0\na>=2\n\n4x(4-x)=(a^2-4)^2\n4x^2-16x+(a^2-4)^2=0\nD=256-16(a^2-4)^2\nD>0\n2<=a<2sqrt(2)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'The second square loses a factor',
+            ru: 'Пропущен множитель во втором квадрате',
+            f: {
+                q: 'sqrt(x)+sqrt(4-x)=a; N=2\n0<=x<=4\na>=0\n\n4+2sqrt(x(4-x))=a^2\n2sqrt(x(4-x))=a^2-4\na^2-4>=0\na>=2\n\n2x(4-x)=(a^2-4)^2\n4x^2-16x+(a^2-4)^2=0\nD=256-16(a^2-4)^2\nD>0\n2<=a<2sqrt(2)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'A tangency counted twice',
+            ru: 'Касание посчитано дважды',
+            f: {
+                q: "sqrt(x)+sqrt(4-x)=a; N=2\n0<=x<=4\n\nf(x)=sqrt(x)+sqrt(4-x)\nf'(x)=1/(2sqrt(x))-1/(2sqrt(4-x))\nf'(x)=0\n4-x=x\nx=2\nf'(x)>0\n0<x<2\nf'(x)<0\n2<x<4\n\nf(0)=2\nf(4)=2\nmax(2)=2sqrt(2)\n\na=2:\n  x=0 or x=4\n  N=2\n2<a<2sqrt(2):\n  N=2\na=2sqrt(2):\n  x=2\n  N=2\n\n2<=a<2sqrt(2)",
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Wrong derivative of the second radical',
+            ru: 'Ошибка в производной второго корня',
+            f: {
+                q: "sqrt(x)+sqrt(4-x)=a; N=2\n0<=x<=4\n\nf(x)=sqrt(x)+sqrt(4-x)\nf'(x)=1/(2sqrt(x))+1/(2sqrt(4-x))\nf'(x)=0\n4-x=x\nx=2\nf'(x)>0\n0<x<2\nf'(x)<0\n2<x<4\n\nf(0)=2\nf(4)=2\nmax(2)=2sqrt(2)\n\na=2:\n  x=0 or x=4\n  N=2\n2<a<2sqrt(2):\n  N=2\na=2sqrt(2):\n  x=2\n  N=1\n\n2<=a<2sqrt(2)",
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'The endpoints were excluded',
+            ru: 'Исключены концы ОДЗ',
+            f: {
+                q: 'sqrt(x)+sqrt(4-x)=a; N=2\n0<x<4\na>=0\n\n4+2sqrt(x(4-x))=a^2\n2sqrt(x(4-x))=a^2-4\na^2-4>=0\na>=2\n\n4x(4-x)=(a^2-4)^2\n4x^2-16x+(a^2-4)^2=0\nD=256-16(a^2-4)^2\nD>0\n2<=a<2sqrt(2)',
+            },
+            review: 'incorrect',
+        },
+        {
+            tag: 'The wrong sign for a difference',
+            ru: 'Неверный знак разности корней',
+            f: { q: 'sqrt(x)-sqrt(4-x)=a; N=1\n0<=x<=4\na(4-2x)>=0\n4-2sqrt(x(4-x))=a^2\n4-a^2>=0\n4x(4-x)=(4-a^2)^2\n-2<=a<=2' },
+            review: 'incorrect',
+        },
+        {
+            tag: 'Extraneous roots at a negative level',
+            ru: 'Посторонние корни при отрицательном параметре',
+            f: { q: 'sqrt(x)+sqrt(4-x)=a; N=2\n0<=x<=4\n\na=-2:\n  x=0 or x=4\n  N=2\n\n2<=a<2sqrt(2)' },
+            review: 'incorrect',
+        },
+        {
             tag: 'The discriminant and the sign of x',
             ru: 'Дискриминант и знак x',
             f: { q: 'sqrt(x+a)=x; N=2\nx+a>=0\nx>=0\n\nx+a=x^2\nx^2-x-a=0\nD=1+4a\nD>0\na>-1/4\nS=1\nP=-a\nP>=0\na<=0\n\n-1/4<a<=0' },
@@ -1273,6 +1413,24 @@ export const EXAMPLES = {
         { tag: 'nonlinear', f: { q: 'x - y = 1\nx^2 + y^2 = 13' } },
     ],
     parameter: [
+        { tag: 'Two signs after squaring', ru: 'Два ограничения после возведения в квадрат', f: { q: 'sqrt(x)+sqrt(4-x)=a', param: 'a', want: 'two-roots' } },
+        { tag: 'One root at the maximum', ru: 'Один корень в точке максимума', f: { q: 'sqrt(x)+sqrt(9-x)=a', param: 'a', want: 'one-root' } },
+        { tag: 'Asymmetric sum of radicals', ru: 'Несимметричная сумма корней', f: { q: 'sqrt(x)+2sqrt(6-x)=a', param: 'a', want: 'one-root' } },
+        { tag: 'A reflected quarter circle', ru: 'Отражённая четверть окружности', f: { q: '-3sqrt(x)-4sqrt(1-x)=a-2', param: 'a', want: 'two-roots' } },
+        { tag: 'Difference of two square roots', ru: 'Разность двух квадратных корней', f: { q: 'sqrt(x)-sqrt(4-x)=a', param: 'a', want: 'one-root' } },
+        { tag: 'A level outside the range', ru: 'Уровень вне области значений', f: { q: '2sqrt(x+1)-3sqrt(3-x)=a', param: 'a', want: 'no-roots' } },
+        { tag: 'A limit without a root', ru: 'Предел без корня', f: { q: 'sqrt(x+3)-sqrt(x-1)=a', param: 'a', want: 'one-root' } },
+        { tag: 'Minimum on a ray', ru: 'Минимум на луче', f: { q: 'sqrt(2x+2)-sqrt(x)=a', param: 'a', want: 'two-roots' } },
+        {
+            tag: 'Four intersections on a split domain',
+            ru: 'Четыре пересечения на разрывной ОДЗ',
+            f: { q: 'sqrt(4-x^2)+sqrt(x^2-1)=a', param: 'a', want: '4' },
+        },
+        { tag: 'Two endpoints on either side', ru: 'Две симметричные ветви', f: { q: 'sqrt(9-x^2)-sqrt(x^2-1)=a', param: 'a', want: 'two-roots' } },
+        { tag: 'Two limiting heights', ru: 'Две предельные высоты', f: { q: 'sqrt(x^2+1)-sqrt((x-1)^2+1)=a', param: 'a', want: 'one-root' } },
+        { tag: 'A horizontal segment', ru: 'Горизонтальный отрезок', f: { q: 'sqrt(x^2)+sqrt((x-2)^2)=a', param: 'a', want: 'infinite-roots' } },
+        { tag: 'Identical values along a ray', ru: 'Постоянное значение на луче', f: { q: 'sqrt(4x)-2sqrt(x)=a', param: 'a', want: 'infinite-roots' } },
+        { tag: 'Two connected arcs', ru: 'Две дуги с общей осью симметрии', f: { q: 'sqrt(1-x^2)+sqrt(4-x^2)=a', param: 'a', want: 'two-roots' } },
         { tag: 'A parameter inside the square root', ru: 'Параметр внутри квадратного корня', f: { q: 'sqrt(x+a)=x', param: 'a', want: 'two-roots' } },
         {
             tag: 'Where the expanding semicircle meets a line',

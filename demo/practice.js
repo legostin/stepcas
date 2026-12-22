@@ -104,6 +104,15 @@ const choices = [
     ['param-sqrt-quartic', 'Four roots after substitution', 'Четыре корня после замены', 1],
     ['param-sqrt-quartic', 'A bounded substitution variable', 'Ограничения на новую переменную', 2],
     ['param-sqrt-quartic', 'Two turning points at one height', 'Две точки поворота на одной высоте', 3],
+    ['param-pair-sum', 'Two roots on a quarter circle', 'Два корня на четверти окружности', 1],
+    ['param-pair-sum', 'Unequal endpoint heights', 'Разные высоты на концах ОДЗ', 2],
+    ['param-pair-sum', 'A reflected sum of radicals', 'Сумма корней со знаком минус', 3],
+    ['param-pair-difference', 'Difference of two square roots', 'Разность двух квадратных корней', 1],
+    ['param-pair-difference', 'Levels outside the range', 'Уровни вне области значений', 2],
+    ['param-pair-difference', 'A decreasing difference', 'Убывающая разность корней', 3],
+    ['param-pair-ray', 'Two roots on a half-line', 'Два радикала на луче', 1],
+    ['param-pair-ray', 'A limit that is never attained', 'Предел, который не достигается', 2],
+    ['param-pair-ray', 'A minimum and an endpoint', 'Минимум и конец луча', 3],
 ];
 
 export const TOPICS = choices.map(([family, en, ru, level]) => ({ id: level ? family + '-' + level : family, family, en, ru, level }));

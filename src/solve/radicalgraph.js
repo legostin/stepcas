@@ -7,6 +7,7 @@ import { Poly } from '../core/poly.js';
 import { N0, expd, simpOr, sq } from './common.js';
 import { IntervalSet } from './intervals.js';
 import { polynomialSigns } from './paramroots.js';
+import { rootPairForm, rootPairIdentity } from './rootpair.js';
 import { radicalSign } from './surd.js';
 
 const rootArg = (n) => (n.type === 'fn' && n.name === 'sqrt' ? n.args[0] : n.type === 'pow' && numValue(n.exp)?.eq('1/2') ? n.base : null);
@@ -84,21 +85,26 @@ export function radicalForm(node, x, a) {
     if (!nodeSome(node, (n) => rootArg(n))) return null;
     // Replace the radical in the original tree. Squaring or simplifying it
     // before recording its domain could admit a point with a negative radicand.
-    const name = ['t', 'u', 'v'].find((s) => s !== x && s !== a);
+    const [name, other] = ['t', 'u', 'v', 'w'].filter((s) => s !== x && s !== a);
     let R,
+        S,
         inner,
         bad = false;
     const lifted = mapNode(node, (n) => {
         const arg = rootArg(n);
         if (arg) {
             if (containsVar(arg, a)) {
-                if (R || containsVar(arg, name) || (inner && nodeKey(inner) !== nodeKey(arg))) bad = true;
+                if (R || containsVar(arg, name) || containsVar(arg, other) || (inner && nodeKey(inner) !== nodeKey(arg))) bad = true;
                 inner = arg;
                 return sym(name);
             }
             const poly = Poly.fromNode(arg, x);
-            if (inner || !poly || poly.degree < 1 || poly.degree > 2 || (R && !R.equals(poly))) bad = true;
-            else R = poly;
+            if (inner || !poly || poly.degree < 1 || poly.degree > 2) bad = true;
+            else if (R && !R.equals(poly)) {
+                if (S && !S.equals(poly)) bad = true;
+                S = poly;
+                return sym(other);
+            } else R = poly;
             return sym(name);
         }
         if (n.type === 'fn' || (n.type === 'div' && !numValue(n.den)?.sign()) || (n.type === 'pow' && (!numValue(n.exp)?.isInt() || numValue(n.exp).isNeg())))
@@ -110,7 +116,9 @@ export function radicalForm(node, x, a) {
     const terms = collectTerms(lifted, a);
     const b = terms?.has(1) && numValue(terms.get(1));
     if (!b || b.isZero() || [...terms.keys()].some((i) => i !== 0 && i !== 1)) return null;
-    const line = collectTerms(div(neg(terms.get(0) ?? N0), num(b)), name);
+    const exprInNames = div(neg(terms.get(0) ?? N0), num(b));
+    if (S) return rootPairForm(exprInNames, x, a, R, S, name, other);
+    const line = collectTerms(exprInNames, name);
     const k = line?.has(1) && numValue(line.get(1));
     if (!k || k.isZero() || [...line.keys()].some((i) => i !== 0 && i !== 1)) return null;
     const h = Poly.fromNode(line.get(0) ?? N0, x);
@@ -143,6 +151,7 @@ export function radicalForm(node, x, a) {
 // Reduce the numerator to P + Q sqrt(R). A nonzero norm rules out an
 // identity on every open interval. A zero norm alone cannot certify the sign.
 export function radicalIdentity(difference, x, radical) {
+    if (radical.dual) return rootPairIdentity(difference, x, radical.dual);
     if (radical.guard) return null;
     const R = Poly.fromNode(radical.radicand, x);
     const t = x === 't' ? 'u' : 't';

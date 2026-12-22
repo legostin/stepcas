@@ -265,6 +265,17 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   the terms in the derivative have opposite signs and rationalizes limits when leading
   terms cancel. `solve/radicalwork.js` checks the sign guard, the polynomial obtained
   by squaring and, for linear radicands, the bijection with a nonnegative variable.
+  For `a=c+k√R+m√T`, `solve/rootpair.js` intersects the two domains. On the open
+  pieces it multiplies the derivative by `2√R√T` and compares squared magnitudes
+  only when the terms have opposite signs. To verify an identity, it reduces the
+  numerator in the basis `1, √R, √T, √(RT)`. Vanishing coefficients prove equality.
+  A nonzero norm disproves it. A zero norm alone is inconclusive for dependent radicals.
+  For algebraic work let `U=k²R`, `V=m²T`, `z=a-c` and `y=z²-U-V`. The first
+  sign test is `kz≥0` for equal signs or `kz(U−V)≥0` for opposite signs.
+  The second requires `kmy≥0`. Together with the domain they make `4UV=y²`
+  equivalent to the original equation. `solve/rootpairwork.js` records the
+  earliest line needing each check. Each branch inherits established restrictions
+  and maintains its own pending checks.
   For `sqrt(P+a Q)=H` the engine restricts the graph of `(H²-P)/Q` to `H≥0`.
   A zero of `Q` contributes a fixed root precisely when `H²=P` and `H≥0`.
   The sign condition can leave isolated points. The engine counts them separately
@@ -277,7 +288,7 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   against this partition. The independent verifier in `bench/verify.py` instead partitions
   the parameter axis at degree drops and zeros of resultants with the derivative and
   denominator, then counts distinct real roots using Sturm sequences. For square roots
-  it also cuts at the resultant with the sign condition and filters candidates exactly.
+  it also cuts at resultants with each domain and sign condition and filters candidates exactly.
   `solve/trigexact.js` converts related angles to a rational polynomial using the tangent of
   half the angle. It removes repeated and forbidden factors, counts real roots with a Sturm sequence,
   and matches factors against sine grids. Floating point only proposes rational cuts for those grids.

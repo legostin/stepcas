@@ -210,7 +210,7 @@ test('distinguish wrong domain, derivative, height and missing case at a radical
 
 test('do not treat several radicals or domain-changing operations as a single affine substitution', () => {
     for (const task of [
-        'sqrt(x)+sqrt(4-x)=a',
+        'sqrt(x)+sqrt(4-x)+sqrt(x+1)=a',
         'sqrt(a^2+x)=x',
         'sqrt(a+x)=x+a',
         'sqrt(a/x)=x',

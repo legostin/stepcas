@@ -1,6 +1,25 @@
 // English messages of problems/ (keys problems.<module>.<message>).
 export default {
     parameter: {
+        nameTerms: 'Name the two nonnegative terms',
+        termSum: 'We have $%{u}+%{v}=%{level}$ and $%{u}^2+%{v}^2=%{sum}$. Expand the square of the sum to find the product.',
+        dualDomain: 'Intersect the two domains',
+        dualEnds: 'Keep equality in both inequalities. Check the ends of the intersection separately.',
+        dualSquares: 'An algebraic route with two sign checks',
+        firstSquare: 'Square the sum or difference',
+        secondSquare: 'Isolate the product and square again',
+        sameSign: 'Both radical terms have the same sign. The other side must have that sign or be zero.',
+        oppositeSign: 'For opposite signs, compare the squares of the two terms. The larger magnitude determines the sign of their sum.',
+        productSign: 'The product of the square roots is nonnegative. Keep the common domain and both sign restrictions when counting distinct roots.',
+        dualVieta: 'Find the sum, product and discriminant for the two nonnegative terms',
+        swapTerms:
+            'Take the absolute values of the two radical terms. The sum of their squares is constant. Swapping two distinct nonnegative values gives two solutions. Equal values give one.',
+        dualSlope:
+            'Where both radicands are positive, multiply by twice the product of the roots. Compare squares only where the two resulting terms have opposite signs.',
+        compareSlope: 'Determine the sign of the derivative',
+        dualLimit: 'Find the limiting height',
+        rationalize:
+            'Multiply the difference of the radical terms by its conjugate and divide by the same expression. Check separately whether the graph reaches this limit.',
         quadraticChange: 'Reduce the fourth degree using $%{t}$',
         preimages: 'Recover all values of $%{x}$',
         pairVertex: 'Each allowed $%{t}$ gives two values of $%{x}$ except at $%{t}=%{vertex}$. There the square is zero and only one value remains.',

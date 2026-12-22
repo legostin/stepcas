@@ -292,13 +292,18 @@ export function checkSolution(input, opts = {}) {
             if (check.code === 'squared' && !outstanding.has(caseLine))
                 outstanding.set(caseLine, { required: previous.system ?? previous.set, line, hint: row.pendingHint });
             if (check.code === 'verified') outstanding.delete(caseLine);
+            // Two successive squares can leave different checks on different lines.
+            if (row.signReview !== undefined) {
+                if (row.signReview) outstanding.set(caseLine, row.signReview);
+                else outstanding.delete(caseLine);
+            }
         }
         if (result && result.kind !== 'correct' && result.kind !== 'conditional') {
             error ??= { ...result, line };
             outstanding.delete(caseLine);
         }
     }
-    const pending = outstanding.values().next().value;
+    const pending = [...outstanding.values()].sort((a, b) => a.line - b.line)[0];
     if (!error && entries.length < 2) error = { kind: 'invalid', line: null, feedback: msg('solve.student.input'), code: 'input' };
     const line = error?.line ?? pending?.line ?? missing ?? null;
     const complete = error ? (error.kind === 'incorrect' ? false : null) : pending || missing ? false : (parameter?.complete ?? completed(last, ctx.vars));

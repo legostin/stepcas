@@ -3,6 +3,20 @@ import { ordinal } from './grammar.js';
 
 export default {
     parameter: {
+        dualNames: 'Choose a different letter for each of $%{left}$ and $%{right}$.',
+        dualNamed: '$%{t}=%{root}\\ge 0$. Zero is allowed.',
+        dualRelation: 'The two terms have sum $%{level}$ and the sum of their squares is $%{sum}$.',
+        dualHint: 'Intersect the two domains. If you square twice, keep a sign condition at each step.',
+        dualDomain: 'Both radicands must be nonnegative at once. Their domains intersect in $%{expected}$.',
+        dualPart: 'This covers one radicand. Together the two restrictions give $%{expected}$.',
+        dualSign: 'The sign restriction is correct. Keep it when counting roots.',
+        dualSigns: 'Check the signs before both squares. We need $%{first}$ and $%{second}$.',
+        dualSafe: 'This square preserves the roots under the restrictions already checked.',
+        dualWarning: 'The expansion is correct. The candidates still need to satisfy $%{expected}$.',
+        dualMissing: 'Check $%{expected}$ to rule out extra roots from squaring.',
+        dualRoots: 'Restrict the candidates to the common domain and apply both sign conditions. This leaves $%{expected}$.',
+        wrongFirst: 'Check the sign and the factor of two in the cross term. After the first square we get $%{expected}$.',
+        wrongDualCount: 'At $%{where}$ the original equation has $%{actual}$. Check both signs and the endpoints. A tangency counts only once.',
         wrongFixed: 'At $%{where}$ this must be an identity for every $%{a}$. Substitute the fixed root before simplifying.',
         preimage: 'For $%{where}$ the values of the original variable are exactly $%{expected}$.',
         wrongPreimage: 'Check the inverse substitution at $%{where}$. It gives $%{expected}$.',
