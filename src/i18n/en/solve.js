@@ -504,6 +504,7 @@ export default {
     },
 
     inequality: {
+        sameBaseProduct: 'Split the product and use $\\log_b b=1$ on the original domain',
         powerPositive: 'A positive base raised to a real power stays positive. The other side is nonpositive throughout the domain.',
         solveEquality: 'Solve the resulting equation',
         logRatio: 'Use one logarithm as a new variable',

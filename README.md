@@ -506,6 +506,13 @@ With different bases, try a substitution. In
 Here `t=0` is excluded, and multiplying by `t` requires a sign check.
 The final endpoints are exact powers of two with irrational exponents.
 
+When the argument contains the base as a factor, try
+[extracting the factor](https://legostin.github.io/stepcas/#m=check&lang=en&topic=base-log-3&q=log_x%282x%29%3E%3D6%0ADomain%3A%20x%3E0%20and%20x!%3D1%0A1%2Blog_x%282%29%3E%3D6%0Alog_x%282%29%3E%3D5%0A1%3Cx%3C%3D2%5E%281%2F5%29).
+For `log_x(2x)>=6`, the left side becomes `1+log_x(2)`.
+With `t=log_2(x)` the inequality is `1/t>=5`, so `0<t<=1/5`.
+The answer is `1<x<=2^(1/5)`. The same substitution can
+[expose a pole hidden inside a fraction](https://legostin.github.io/stepcas/#m=check&lang=en&topic=base-inverse-1&q=%28log_x%283%29-1%29%2F%28log_x%283%29%2B3%29%3E%3D0%0ADomain%3A%20x%3E0%20and%20x!%3D1%20and%20x!%3D3%5E%28-1%2F3%29%0At%3Dlog_3%28x%29%0A%281-t%29%2F%281%2B3t%29%3E%3D0%0A-1%2F3%3Ct%3C%3D1%0A%283%5E%28-1%2F3%29%3B1%29%20U%20%281%3B3%5D).
+
 ### Checking a parameter problem
 
 For which values of `a` does `ax²+2x+1=0` have exactly one real root?
@@ -953,6 +960,10 @@ To verify the 252 generated equations and inequalities with variable bases, run
 SymPy splits comparisons into monotone cases or changes variables to a logarithm.
 It solves the resulting rational relations and checks the full sets, including all
 open and closed endpoints, against the generated keys.
+
+Run `node --test test/logorder.test.cjs` for an additional 1680 comparisons.
+The test uses independent linear and quadratic formulas for the critical values,
+compares every endpoint numerically and checks its inclusion separately.
 
 For the 180 generated radical inequalities run
 `node bench/prep-verify.mjs && python3 bench/verify.py --prefix gen-root-ineq- --all`.

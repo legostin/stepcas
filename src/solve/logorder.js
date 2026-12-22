@@ -290,8 +290,17 @@ function analyze(node, x, domainOnly, explain, solveRational) {
         seen.add(key);
         if (seen.size > 32) throw skip;
         const expr = add(a, neg(b));
-        const rational = hasLog(expr) ? reduce(lift(expr)).rational : expr;
-        const set = rationalSet(rational, op, x);
+        let set;
+        if (!hasLog(expr)) set = rationalSet(expr, op, x);
+        else {
+            const lifted = lift(expr);
+            try {
+                set = rationalSet(reduce(lifted).rational, op, x);
+            } catch (e) {
+                if (e !== skip) throw e;
+                set = ratio(lifted, op).set;
+            }
+        }
         domain = domain.intersect(set);
         if (explain && containsVar(a, x)) {
             const condition = rel(op, a, b);
@@ -367,9 +376,26 @@ function analyze(node, x, domainOnly, explain, solveRational) {
     // Leave elementary equations to the school-style solver, which
     // displays rejected roots after clearing a single logarithm.
     if (op === '=' && ((isLog(lhs) && numValue(rhs)) || (isLog(rhs) && numValue(lhs)))) return null;
+    // An argument proportional to its own base permits a simpler
+    // comparison. Work on the original domain, including any holes.
     const pair = baseComparison(node, x);
-    if (pair && !hasLog(pair.left) && !hasLog(pair.right)) {
-        const { base, left, right, log, cmp } = pair;
+    let normalized;
+    if (pair?.log && (numValue(lhs) || numValue(rhs))) {
+        const baseLog = isLog(lhs) ? lhs : rhs;
+        const factor = ratParts(div(baseLog.args[1], pair.base), x);
+        if (factor && !factor.N.isZero() && factor.N.degree === factor.L.degree) {
+            const scale = factor.N.lead.div(factor.L.lead);
+            if (scale.isPos() && factor.N.sub(factor.L.scale(scale)).isZero()) {
+                const arg = scale.isOne() ? N1 : add(N1, fn('log', pair.base, num(scale)));
+                normalized = rel(pair.cmp, arg, baseLog === lhs ? rhs : lhs);
+                if (explain)
+                    steps.push(
+                        step({ rule: 'base-product', title: msg('solve.inequality.sameBaseProduct'), tex: normalized, data: { scale, base: pair.base } }),
+                    );
+            }
+        }
+    }
+    function solveByBase({ base, left, right, log, cmp }) {
         const sub = [];
         let result = IntervalSet.empty();
         const ordered = cmp !== '=' && cmp !== '!=';
@@ -421,6 +447,15 @@ function analyze(node, x, domainOnly, explain, solveRational) {
             );
         return finish(result);
     }
+    if (pair && !normalized && !hasLog(pair.left) && !hasLog(pair.right)) {
+        try {
+            return solveByBase(pair);
+        } catch (e) {
+            // Clearing a logarithm with an integer threshold can
+            // introduce a polynomial that does not factor over Q.
+            if (e !== skip || !pair.log) throw e;
+        }
+    }
     // To compare powers with different bases we take logs only if both
     // sides have already been proved positive throughout the domain.
     function logSide(a) {
@@ -431,13 +466,20 @@ function analyze(node, x, domainOnly, explain, solveRational) {
         if (!isE(base) && !domain.minus(rationalSet(base, '>', x)).isEmpty()) throw skip;
         return power ? mul(lift(a.exp), L(base)) : L(base);
     }
-    const residual = type === 'exponential' ? add(logSide(lhs), neg(logSide(rhs))) : add(lift(lhs), neg(lift(rhs)));
-    let reduction;
+    const residual =
+        type === 'exponential'
+            ? add(logSide(lhs), neg(logSide(rhs)))
+            : normalized
+              ? add(lift(normalized.lhs), neg(lift(normalized.rhs)))
+              : add(lift(lhs), neg(lift(rhs)));
+    const order = normalized?.op ?? op;
+    let reduction, solved;
     try {
         reduction = reduce(residual);
+        solved = solve(rel(order, reduction.rational, N0), domain);
     } catch (e) {
         if (e !== skip) throw e;
-        const { set, values, condition, t, definition, back } = ratio(residual, op);
+        const { set, values, condition, t, definition, back } = ratio(residual, order);
         if (explain) {
             steps.push(
                 step({
@@ -470,19 +512,19 @@ function analyze(node, x, domainOnly, explain, solveRational) {
         return finish(set.intersect(domain));
     }
     const { rational, combined, factored, proofs } = reduction;
-    const condition = rel(op, rational, N0);
-    const { set, sub } = solve(condition, domain);
+    const condition = rel(order, rational, N0);
+    const { set, sub } = solved;
     if (explain) {
         steps.push(
             step({
                 rule: 'base-log-rewrite',
                 title: msg(type === 'exponential' ? 'solve.inequality.powerLog' : 'solve.inequality.commonLog'),
-                tex: rel(op, combined, N0),
+                tex: rel(order, combined, N0),
                 text: msg(type === 'exponential' ? 'solve.inequality.positiveLogs' : 'solve.inequality.changeBase'),
             }),
         );
         if (!nodeEquals(factored, combined))
-            steps.push(step({ rule: 'base-factorization', title: msg('solve.inequality.baseFactorization'), tex: rel(op, factored, N0) }));
+            steps.push(step({ rule: 'base-factorization', title: msg('solve.inequality.baseFactorization'), tex: rel(order, factored, N0) }));
         steps.push(
             step({
                 rule: 'base-signs',

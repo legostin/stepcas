@@ -196,3 +196,81 @@ test('all seven practice families solve and accept pasted answers in both langua
                 }
             }
 });
+
+// An independent oracle in t=log_p(x-h). Quadratic formulas supply the
+// critical values, including double roots. Poles and the forbidden base
+// are removed even if they coincide with a zero. Only the last comparison
+// of endpoint coordinates uses floating point.
+function expectedParts([a, b, c], [m, d], shift, p, cut) {
+    const disc = b * b - 4 * a * c;
+    const zeros = a === 0 ? (b === 0 ? [] : [-c / b]) : disc < 0 ? [] : [(-b - Math.sqrt(disc)) / (2 * a), (-b + Math.sqrt(disc)) / (2 * a)];
+    const excluded = cut === undefined ? [0] : cut === null ? [] : [1];
+    if (m !== 0) excluded.push(-d / m);
+    const start = cut ?? -Infinity;
+    const points = [start, ...[...new Set([...zeros, ...excluded])].filter((t) => t > start).sort((x, y) => x - y), Infinity];
+    const map = (t) => shift + (cut == null ? p ** t : t);
+    const parts = [];
+    function include(lo, hi, point) {
+        const last = parts.at(-1);
+        if (last && last.hi === lo && (point || last.right)) {
+            last.hi = hi;
+            last.right = point;
+        } else parts.push({ lo, hi, left: point, right: point });
+    }
+    for (let i = 0; i + 1 < points.length; i++) {
+        const l = points[i],
+            r = points[i + 1];
+        if (i > 0 && !excluded.includes(l)) include(l, l, true);
+        const t = l === -Infinity ? (r === Infinity ? 0 : r - 1) : r === Infinity ? l + 1 : (l + r) / 2;
+        if (((a * t + b) * t + c) / (m * t + d) > 0) include(l, r, false);
+    }
+    return parts.map(({ lo, hi, left, right }) => [map(lo), map(hi), left, right]);
+}
+
+test('1680 variable-base comparisons agree with independently computed endpoints and inclusion flags', () => {
+    let count = 0;
+    for (const h of [-6, -2, 0, 1, 7])
+        for (const p of [2, 3, 4, 5, 7, 8, 9])
+            for (const k of [-4, -2, -1, 1, 2, 3, 4, 6]) {
+                const u = '(x-(' + h + '))',
+                    L = 'log_' + u + '(' + p + ')',
+                    t = 'log_' + p + u;
+                // Each row gives numerator and denominator coefficients for
+                // N(t)/D(t)>=0. Only the last row uses u directly with a lower cut.
+                const tasks = [
+                    [L + '+' + t + '>=' + k, [1, -k, 1], [1, 0]],
+                    ['(' + L + '-(' + k + '))/(' + L + '+' + p + ')>=0', [0, -k, 1], [p, 1]],
+                    [u + '^(' + t + ')>=' + p + '*' + u + '^(' + k + ')', [1, -k, -1], [0, 1], null],
+                    ['log_' + u + '(' + p + '*' + u + ')>=' + k, [0, 1 - k, 1], [1, 0]],
+                    [L + '^2-' + p + '*' + L + '>=' + k, [-k, -p, 1], [0, 1]],
+                    ['log_' + u + '(' + u + '+(' + k + '))>=log_' + u + '(' + p + '*' + u + ')', [1 - p, p - 1 + k, -k], [0, 1], Math.max(0, -k)],
+                ];
+                for (const [q, n, d, lower] of tasks) {
+                    const r = E.solveInequality(q, 'x', { steps: false });
+                    const expected = expectedParts(n, d, h, p, lower);
+                    assert.ok(r.ok && r.odz?.set && r.approx === false, q);
+                    const observed = r.set.parts.map((v) => [v.lo?.x ?? -Infinity, v.hi?.x ?? Infinity, v.loC, v.hiC]);
+                    assert.equal(observed.length, expected.length, q + ' -> ' + r.set.toText('en') + ' expected ' + JSON.stringify(expected));
+                    for (const [i, part] of observed.entries())
+                        for (const [j, x] of part.entries()) {
+                            const y = expected[i][j];
+                            if (j > 1 || !Number.isFinite(y)) assert.equal(x, y, q);
+                            else assert.ok(Math.abs(x - y) <= 1e-11 * Math.max(1, Math.abs(y)), q + ' expected ' + y + ' got ' + x);
+                        }
+                    count++;
+                }
+            }
+    assert.equal(count, 1680);
+});
+
+test('base factors and logarithmic denominators keep excluded points in student substitutions', () => {
+    const product = compare('log_x(2x)>=6', '(1;2^(1/5)]');
+    assert.ok(product.steps.some((s) => s.rule === 'base-product'));
+    compare('6<=log_x(2x)', '(1;2^(1/5)]');
+    compare('log_x(2)>=5', '(1;2^(1/5)]');
+    const draft = '(log_x(3)-1)/(log_x(3)+3)>=0\nDomain: x>0 and x!=1 and x!=3^(-1/3)\nt=log_3(x)\n(1-t)/(1+3t)>=0\n-1/3<t<=1\n(3^(-1/3);1) U (1;3]';
+    const r = E.checkSolution(draft);
+    assert.equal(r.complete, true);
+    assert.equal(E.checkSolution(draft.replace(' and x!=3^(-1/3)', '')).firstIssueLine, 2);
+    assert.equal(E.checkSolution(draft.replace('(3^(-1/3);', '[3^(-1/3);')).firstIssueLine, 6);
+});

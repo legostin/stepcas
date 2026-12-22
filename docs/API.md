@@ -689,6 +689,10 @@ Results use the existing `logarithmic` and `exponential` types.
   `base-restriction` contains a `condition` and its `set`.
 - `base-cases` separates `base-decreasing`, `base-one` and `base-increasing`.
   The nonempty regions each store `{test, region, condition, set}`.
+- `base-product` rewrites `log_b(c b)` as `1+log_b(c)` when the quotient
+  of the argument and the base is a positive rational constant. The solver
+  keeps any restrictions from canceled factors. For `log_x(2x)>=6`, solving
+  in `t=log_2(x)` avoids factoring a fifth-degree polynomial.
 - `base-log-rewrite` and `base-factorization` expose the common fraction.
   The `base-signs` step gives a rational `condition` with the same truth
   value on the domain. Its children pair each logarithmic `form` with a
