@@ -58,6 +58,15 @@ const text = (x) => {
     return String(x);
 };
 const stepOut = (s) => ({ title: text(s.title), tex: text(s.tex), text: text(s.text), rule: s.rule, final: s.final || undefined, sub: s.sub?.map(stepOut) });
+// libm can differ in the last bit across Node versions. Stabilize only the
+// diagnostic floats, after grading. Keep the symbolic answers and steps verbatim.
+const stableFloat = (x) => (Number.isFinite(x) && !Number.isInteger(x) ? Number(x.toPrecision(12)) : x);
+function observed(op, got) {
+    if (got === undefined) return undefined;
+    // The runner serializes system coordinates as a JSON matrix.
+    if (op === 'system') return JSON.stringify(JSON.parse(got, (_, x) => stableFloat(x)));
+    return String(got);
+}
 const record = {};
 for (const t of tasks) {
     let res;
@@ -69,7 +78,7 @@ for (const t of tasks) {
     const r = lastResult();
     record[t.id] = {
         status: res.status,
-        got: res.got === undefined ? undefined : String(res.got),
+        got: observed(t.op, res.got),
         answer: r?.answer ? { tex: text(r.answer.tex), text: text(r.answer.text) } : undefined,
         steps: Array.isArray(r?.steps) ? r.steps.map(stepOut) : undefined,
     };
@@ -78,8 +87,7 @@ for (const t of tasks) {
 const E = await import('../src/index.js');
 const ser = (x, depth = 0) => {
     if (depth > 14) return '…';
-    // floats to 12 significant digits: libm differs in the last bit between platforms (10⁸ or 99999999.99999999)
-    if (typeof x === 'number') return Number.isFinite(x) && x !== 0 ? Number(x.toPrecision(12)) : x;
+    if (typeof x === 'number') return stableFloat(x);
     if (x == null || typeof x === 'boolean' || typeof x === 'string') return x;
     if (typeof x === 'bigint') return `${x}n`;
     if (typeof x === 'function') return undefined;
