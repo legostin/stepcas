@@ -170,14 +170,15 @@ test('a selected practice topic produces a fresh problem, bilingual guidance and
                 const level = t.level ?? 1 + (Math.floor(seed / MODES.find((m) => m.id === 'check').families.length) % 3);
                 const expected = E.generateTask(t.family, { seed, level });
                 const count = { 3: '=3', 4: '=4', 'no-roots': '=0', 'one-root': '=1', 'two-roots': '=2', 'infinite-roots': '=∞', 'has-roots': '>=1' };
-                const input =
-                    expected.op === 'diff'
-                        ? derivativeInput(expected, lang)
-                        : expected.op === 'param'
-                          ? expected.task + '; N' + count[expected.want]
-                          : expected.interval
-                            ? expected.task + '; x∈[' + expected.interval.join('; ') + ']'
-                            : expected.task.replace(/;\s*/g, ' and ');
+                const input = ['integral', 'integrate'].includes(expected.op)
+                    ? 'int(' + expected.task + ', x' + (expected.bounds ? ', ' + expected.bounds.join(', ') : '') + ')'
+                    : expected.op === 'diff'
+                      ? derivativeInput(expected, lang)
+                      : expected.op === 'param'
+                        ? expected.task + '; N' + count[expected.want]
+                        : expected.interval
+                          ? expected.task + '; x∈[' + expected.interval.join('; ') + ']'
+                          : expected.task.replace(/;\s*/g, ' and ');
                 assert.equal(task.fields.q, input);
                 assert.equal(task.prompt, expected.prompt.in(lang));
                 const view = run('check', task.fields, lang);
@@ -229,11 +230,11 @@ test('the three quadratic practice topics suggest different first moves without 
 
 test('copied answers work verbatim for every solver example linked to practice, in both languages', () => {
     let count = 0;
-    for (const mode of ['system', 'equation', 'inequality', 'parameter', 'derivative']) {
+    for (const mode of ['system', 'equation', 'inequality', 'parameter', 'derivative', 'integral']) {
         for (const { f } of EXAMPLES[mode])
             for (const lang of ['en', 'ru']) {
                 const r = run(mode, f, lang);
-                if (mode === 'derivative') assert.ok(r.practice, f.q);
+                if (mode === 'derivative' || mode === 'integral') assert.ok(r.practice, f.q);
                 if (!r.practice) continue;
                 count++;
                 const result = run('check', { q: r.practice + '\n' + r.answerText }, lang);
@@ -281,6 +282,57 @@ test('differentiation practice preserves the goal and identifies the first wrong
             assert.equal(r.kind, 'invalid');
             assert.equal(/[а-яё]/i.test(r.reason), lang === 'ru');
         }
+    }
+});
+
+test('integral examples open the correct worked problem, preserve limits and point to the first mistake', () => {
+    const errors = new Map([
+        ['A coefficient in the power rule', 2],
+        ['The constant vanished', 3],
+        ['A variable coefficient of C', 2],
+        ['A hidden change by one', 2],
+        ['A factor must be constant', 2],
+        ['A missing factor in the differential', 3],
+        ['A missing half in the new integral', 5],
+        ['Only the positive half-line remains', 2],
+        ['The domain before cancellation', 2],
+        ['The sign in integration by parts', 6],
+        ['A wrong primitive for dv', 5],
+        ['The chosen factors do not match', 3],
+        ['A constant of integration cannot fix this', 2],
+        ['Subtracting in reverse', 5],
+        ['A negative lower endpoint', 3],
+        ['No C in a definite value', 3],
+        ['A gap between two integrals', 2],
+        ['The upper limit was left unchanged', 5],
+        ['A mistake after the limits were changed', 5],
+        ['Approaching from the wrong side', 3],
+        ['A wrong limit at infinity', 3],
+        ['Two infinite sides cannot cancel', 3],
+        ['The sign before a logarithm', 2],
+    ]);
+    const examples = EXAMPLES.check.filter((ex) => /^(?:∫|int\()/.test(ex.f.q));
+    assert.ok(examples.length >= 50);
+    for (const lang of ['en', 'ru']) {
+        for (const { f, tag } of examples) {
+            const view = run('check', f, lang);
+            assert.equal(view.firstIssueLine, errors.get(tag) ?? null, tag);
+            assert.equal(view.complete, !errors.has(tag), tag);
+            assert.equal(view.worked?.mode, 'integral', tag);
+            const worked = run('integral', view.worked.fields, lang);
+            assert.ok(worked.ok, tag);
+            const problem = f.q.split('\n')[0];
+            assert.ok(run('check', { q: problem + '\n' + worked.answerText }, lang).complete, tag);
+        }
+        for (const f of [
+            { q: 'x', a: '0' },
+            { q: 'x', b: '1' },
+        ]) {
+            const r = run('integral', f, lang);
+            assert.equal(r.kind, 'invalid');
+            assert.equal(/[а-яё]/i.test(r.reason), lang === 'ru');
+        }
+        assert.ok(!run('integral', { q: 'e^(-x^2)', a: '0', b: '1' }, lang).practice);
     }
 });
 

@@ -245,8 +245,81 @@ function submissions(a, lang) {
     tripleSubmissions(a, or, and, add);
     cubicSubmissions(a, or, and, add);
     derivativeSubmissions(a, lang, add);
+    integralSubmissions(a, lang, add);
     add('Unsupported work', 'unsupported', 'x^2=' + A, { text: 'sin(x)=pi/4', kind: 'unsupported' });
     return tasks;
+}
+
+// Labels here follow the differentiation rules and endpoint arithmetic,
+// independently of the generated answer keys.
+function integralSubmissions(a, lang, add) {
+    const record = (topic, expected, task, ...rows) => add(topic, expected, task, ...rows.map((r) => (typeof r === 'string' ? pass(r) : r)));
+    const n = a + 1,
+        A = a * a;
+    const power = `int(${n}x^${a}, x)`,
+        F = `F(x)=x^${n}`,
+        key = `I=x^${n}+C`;
+    record('Families of primitives', 'finished', power, F, `F'=${n}x^${a}`, key);
+    record('Families of primitives', 'finished', power, `I=x^${n}+17-2C`);
+    record('Families of primitives', 'progress', power, F);
+    record('Families of primitives', 'incorrect', power, wrong(`F(x)=x^${a}`), key);
+    record('Families of primitives', 'incorrect', power, wrong(`I=x^${n}+x/10^25+C`));
+    record('Families of primitives', 'incorrect', power, wrong(`I=x^${n}+x*C`));
+    record('Families of primitives', 'incorrect', power, key, wrong(`=x^${n}`));
+    record('Families of primitives', 'incorrect', power, wrong(`I=x^${n}=x^${n}+1=x^${n}+C`));
+    const log = `int(1/(x-${a}), x)`;
+    record('Domains of primitives', 'finished', log, `I=ln(abs(x-${a}))+C`);
+    record('Domains of primitives', 'incorrect', log, wrong(`I=ln(x-${a})+C`));
+    record('Domains of primitives', 'incorrect', power, wrong(`I=x^${n + 1}/x+C`));
+    const sum = `int(${a}x+cos(x), x)`;
+    record('Integral linearity', 'finished', sum, `I=${a}*int(x, x)+int(cos(x), x)`, `=${a}x^2/2+sin(x)+C`);
+    record('Integral linearity', 'incorrect', sum, wrong(`I=${a}*int(x, x)-int(cos(x), x)`));
+    record('Integral linearity', 'incorrect', `int(x*cos(${a}x), x)`, wrong(`I=x*int(cos(${a}x), x)`));
+    const cosine = `∫ ${2 * a}x*cos(${a}x^2) dx`,
+        u = `u=${a}x^2`,
+        du = `du=${2 * a}x dx`,
+        changed = 'I=∫ cos(u) du',
+        back = `=sin(${a}x^2)+C`;
+    record('Integral substitutions', 'finished', cosine, u, du, changed, '=sin(u)+C', back);
+    record('Integral substitutions', 'progress', cosine, u, du, changed, '=sin(u)+C');
+    record('Integral substitutions', 'incorrect', cosine, u, wrong(`du=${a}x dx`), changed, back);
+    record('Integral substitutions', 'incorrect', cosine, u, du, wrong('I=2*int(cos(u), u)'), `I=sin(${a}x^2)+C`);
+    record('Integral substitutions', 'incorrect', cosine, u, du, changed, '=sin(u)+C', wrong('=sin(x^2)+C'));
+    const byParts = `int(${a}x*cos(x), x)`,
+        rows = [`u=${a}x`, 'dv=cos(x) dx', `du=${a} dx`, 'v=sin(x)'];
+    record('Integration by parts', 'finished', byParts, ...rows, 'I=u*v-∫ v du', `=${a}x*sin(x)+${a}cos(x)+C`);
+    record('Integration by parts', 'progress', byParts, ...rows, 'I=u*v-∫ v du');
+    record('Integration by parts', 'incorrect', byParts, ...rows, wrong('I=u*v+∫ v du'));
+    record('Integration by parts', 'incorrect', byParts, ...rows.slice(0, 3), wrong('v=-sin(x)'));
+    record('Integration by parts', 'incorrect', byParts, rows[0], wrong('dv=sin(x) dx'));
+    const lo = `F(1)=1`,
+        hi = `F(${a})=${A}`,
+        task = `int(2x, x, 1, ${a})`,
+        primitive = 'F(x)=x^2';
+    record('Newton–Leibniz', 'finished', task, primitive, lo, hi, `I=F(${a})-F(1)=${A - 1}`);
+    record('Newton–Leibniz', 'progress', task, primitive, lo, hi);
+    record('Newton–Leibniz', 'finished', `int(2x, x, ${a}, 1)`, `I=[x^2]_${a}^1`, `=1-${A}=${1 - A}`);
+    record('Newton–Leibniz', 'incorrect', task, primitive, lo, wrong(`F(${a})=${a}`), `I=${A - 1}`);
+    record('Newton–Leibniz', 'incorrect', task, primitive, lo, hi, wrong(`I=F(1)-F(${a})`));
+    record('Newton–Leibniz', 'incorrect', task, wrong(`I=${A - 1}+C`));
+    record('Newton–Leibniz', 'incorrect', task, wrong(`I=${A - 1}+1/10^25`));
+    const bounds = `int(2x*cos(x^2), x, 0, ${a})`,
+        steps = ['u=x^2', 'du=2x dx', 'u(0)=0', `u(${a})=${A}`],
+        mapped = `I=int(cos(u), u, 0, ${A})`;
+    record('Substituted limits', 'finished', bounds, ...steps, mapped, `=[sin(u)]_0^${A}`, `=sin(${A})`);
+    record('Substituted limits', 'incorrect', bounds, ...steps, wrong(`I=int(cos(u), u, 0, ${a})`));
+    record('Substituted limits', 'incorrect', bounds, ...steps, mapped, wrong(`=[sin(u)]_0^${a}`));
+    record('Substituted limits', 'incorrect', bounds, steps[0], wrong(`u(${a})=${a}`));
+    const tail = `int(1/x^2, x, ${a}, inf)`,
+        pole = `int(1/x, x, -${a}, ${a})`,
+        diverges = lang === 'ru' ? 'расходится' : 'diverges';
+    record('Improper integrals', 'finished', tail, 'F(x)=-1/x', 'lim(F(x), x, inf)=0', `F(${a})=-1/${a}`, `I=1/${a}`);
+    record('Improper integrals', 'incorrect', tail, 'F(x)=-1/x', wrong('lim(F(x), x, inf)=1'));
+    record('Improper integrals', 'finished', pole, 'F(x)=ln(abs(x))', diverges);
+    record('Improper integrals', 'incorrect', pole, 'F(x)=ln(abs(x))', wrong(`I=F(${a})-F(-${a})=0`));
+    record('Improper integrals', 'finished', `int(1/sqrt(x), x, 0, ${A})`, 'F(x)=2sqrt(x)', 'lim(F(x), x, 0+)=0', `I=${2 * a}`);
+    record('Improper integrals', 'incorrect', `int(1/sqrt(x), x, 0, ${A})`, 'F(x)=2sqrt(x)', wrong('lim(F(x), x, 0-)=0'));
+    record('Improper integrals', 'finished', `int(1/x, x, ${a}, inf)`, diverges);
 }
 
 function derivativeSubmissions(a, lang, add) {

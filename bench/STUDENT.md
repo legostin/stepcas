@@ -2,7 +2,7 @@
 
 Run `npm run bench:student` to grade the suite. Regenerate this file with `npm run bench:student -- --write`.
 
-The suite uses 569 hand-labelled templates, eight choices of constants per template and both English and Russian input.
+The suite uses 611 hand-labelled templates, eight choices of constants per template and both English and Russian input.
 These are synthetic submissions. Translations and parameter variations share mathematical structure.
 The results measure regression coverage on these examples. They do not estimate accuracy on classroom work.
 
@@ -110,8 +110,16 @@ The results measure regression coverage on these examples. They do not estimate 
 | Partial derivatives | 64/64 | 64/64 | 128/128 | 32/32 |
 | Derivative at a point | 48/48 | 48/48 | 112/112 | 16/16 |
 | Tangent lines | 96/96 | 96/96 | 320/320 | 48/48 |
+| Families of primitives | 128/128 | 128/128 | 192/192 | 80/80 |
+| Domains of primitives | 48/48 | 48/48 | 48/48 | 32/32 |
+| Integral linearity | 48/48 | 48/48 | 64/64 | 32/32 |
+| Integral substitutions | 80/80 | 80/80 | 352/352 | 48/48 |
+| Integration by parts | 80/80 | 80/80 | 352/352 | 48/48 |
+| Newton–Leibniz | 112/112 | 112/112 | 304/304 | 64/64 |
+| Substituted limits | 64/64 | 64/64 | 320/320 | 48/48 |
+| Improper integrals | 112/112 | 112/112 | 256/256 | 48/48 |
 | Unsupported work | 16/16 | 16/16 | 16/16 | — |
-| **Total** | 9104/9104 | 9104/9104 | 43936/43936 | 5072/5072 |
+| **Total** | 9776/9776 | 9776/9776 | 45824/45824 | 5472/5472 |
 
 - A full match requires every step, the final verdict and the first issue line to agree with the labels.
 - The final verdict includes validity and whether the solution is complete. A valid intermediate result can still need work.

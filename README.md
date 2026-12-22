@@ -3,7 +3,7 @@
 A computer algebra system that shows its work. Exact answers with school-style step-by-step solutions in
 Russian and English, in plain JavaScript with no dependencies. Runs in the browser and in Node.
 
-**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 1260 examples. Solve a task
+**[Try it in the browser](https://legostin.github.io/stepcas/)** with 16 modes and 1328 examples. Solve a task
 or open **Check steps** to check your own derivation line by line.
 
 ```js
@@ -115,10 +115,10 @@ checkSolution('sqrt(x+6)=x\nx+6=x^2\nx=3').valid;       // true after dropping t
 Use `valid` to grade the transitions. A `null` means a check is pending, a line cannot be read or the engine
 cannot verify it. A correct sequence can still be unfinished. `complete` recognises an explicit answer and
 `hint` can suggest the next move. The [practice view](https://legostin.github.io/stepcas/#m=check) lets a
-student choose from 277 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
+student choose from 301 topics. For example, practise [intersecting two circles](https://legostin.github.io/stepcas/#m=check&topic=quadratic-system-3&q=x%5E2%2By%5E2%3D25%20and%20%28x-6%29%5E2%2By%5E2%3D25%0A).
 Choose **New problem** for another task on that topic. **Hint** suggests one move.
 **Show worked solution** solves just the original problem and leaves the student's draft in place.
-From a supported equation, inequality, system or derivative, **Try this problem in Check steps** opens a fresh attempt
+From a supported equation, inequality, system, derivative or integral, **Try this problem in Check steps** opens a fresh attempt
 in a separate tab.
 
 Open **Examples** to search the library in English or Russian. Try `Eight intersections`,
@@ -379,6 +379,70 @@ Explore [all 48 triples](https://legostin.github.io/stepcas/#m=check&lang=en&top
 For a system linear in `xy`, `xz` and `yz`, the other two signs instead follow from
 the first. See [recover the products](https://legostin.github.io/stepcas/#m=check&lang=en&topic=triple-coupled-system-1&q=xy%2Byz%3D8%20and%20xy%2Bxz%3D5%20and%20xz%2Byz%3D9%0Au%3Dxy%0Av%3Dxz%0Aw%3Dyz%0Au%2Bw%3D8%0Au%2Bv%3D5%0Av%2Bw%3D9%0Axy%3D%288%2B5-9%29%2F2%3D2%0Axz%3D5-2%3D3%0Ayz%3D8-2%3D6%0Ax%5E2%3Du*v%2Fw%3D2*3%2F6%3D1%0Ax%3D%C2%B11%0A%0Ax%3D1%3A%0A%20%20y%3D2%2Fx%3D2%0A%20%20z%3D3%2Fx%3D3%0Ax%3D-1%3A%0A%20%20y%3D2%2Fx%3D-2%0A%20%20z%3D3%2Fx%3D-3) or
 [как восстановить произведения](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=triple-coupled-system-1&q=xy%2Byz%3D8%20%D0%B8%20xy%2Bxz%3D5%20%D0%B8%20xz%2Byz%3D9%0Au%3Dxy%0Av%3Dxz%0Aw%3Dyz%0Au%2Bw%3D8%0Au%2Bv%3D5%0Av%2Bw%3D9%0Axy%3D%288%2B5-9%29%2F2%3D2%0Axz%3D5-2%3D3%0Ayz%3D8-2%3D6%0Ax%5E2%3Du*v%2Fw%3D2*3%2F6%3D1%0Ax%3D%C2%B11%0A%0Ax%3D1%3A%0A%20%20y%3D2%2Fx%3D2%0A%20%20z%3D3%2Fx%3D3%0Ax%3D-1%3A%0A%20%20y%3D2%2Fx%3D-2%0A%20%20z%3D3%2Fx%3D-3).
+
+### Checking integrals
+
+Write `int(f, x)` for an indefinite integral. Use `int(f, x, a, b)` for an integral
+from a to b. You can also paste `∫ f dx` or `∫[a;b] f dx`. Indentation and blank lines
+are fine. The first line contains the task, and `I` denotes its integral.
+
+Here is [a substitution](https://legostin.github.io/stepcas/#m=check&lang=en&topic=int-sub-2&q=%E2%88%AB%202x*cos%28x%5E2%29%20dx%0A%0A%20%20u%3Dx%5E2%0A%20%20du%3D2x%20dx%0AI%3D%E2%88%AB%20cos%28u%29%20du%0A%3Dsin%28u%29%2BC%0A%3Dsin%28x%5E2%29%2BC) with the differential on a separate line.
+[Открыть пример с заменой переменной](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=int-sub-2&q=%E2%88%AB%202x*cos%28x%5E2%29%20dx%0A%0A%20%20u%3Dx%5E2%0A%20%20du%3D2x%20dx%0AI%3D%E2%88%AB%20cos%28u%29%20du%0A%3Dsin%28u%29%2BC%0A%3Dsin%28x%5E2%29%2BC).
+
+```text
+∫ 2x*cos(x^2) dx
+
+  u=x^2
+  du=2x dx
+I=∫ cos(u) du
+=sin(u)+C
+=sin(x^2)+C
+```
+
+The checker substitutes back and differentiates. A correct primitive earns credit
+for that step. To complete the indefinite integral, return to the original variable
+and include an arbitrary constant. On disconnected domains it can be chosen separately
+on each interval. For example, `ln(abs(x))+C` covers both sides of zero for `1/x`.
+Using `ln(x)+C` loses the negative half-line.
+
+For [integration by parts](https://legostin.github.io/stepcas/#m=check&lang=en&topic=int-parts-2&q=int%28x*cos%28x%29%2C%20x%29%0Au%3Dx%0Adv%3Dcos%28x%29%20dx%0Adu%3Ddx%0Av%3Dsin%28x%29%0AI%3Du*v-%E2%88%AB%20v%20du%0A%3Dx*sin%28x%29%2Bcos%28x%29%2BC) you can write each factor on its own line.
+[Открыть пример интегрирования по частям](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=int-parts-2&q=int%28x*cos%28x%29%2C%20x%29%0Au%3Dx%0Adv%3Dcos%28x%29%20dx%0Adu%3Ddx%0Av%3Dsin%28x%29%0AI%3Du*v-%E2%88%AB%20v%20du%0A%3Dx*sin%28x%29%2Bcos%28x%29%2BC).
+
+```text
+int(x*cos(x), x)
+    u=x
+    dv=cos(x) dx
+    du=dx
+    v=sin(x)
+
+I=u*v-∫ v du
+=x*sin(x)+cos(x)+C
+```
+
+A substitution in a definite integral also changes the limits.
+[Find the incorrect upper limit](https://legostin.github.io/stepcas/#m=check&lang=en&topic=int-bounds-2&q=int%282x*cos%28x%5E2%29%2C%20x%2C%200%2C%202%29%0Au%3Dx%5E2%0Adu%3D2x%20dx%0AI%3Dint%28cos%28u%29%2C%20u%2C%200%2C%204%29%0A%3D%5Bsin%28u%29%5D_0%5E2%0AI%3Dsin%284%29) or
+[найти ошибку в верхнем пределе](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=int-bounds-2&q=int%282x*cos%28x%5E2%29%2C%20x%2C%200%2C%202%29%0Au%3Dx%5E2%0Adu%3D2x%20dx%0AI%3Dint%28cos%28u%29%2C%20u%2C%200%2C%204%29%0A%3D%5Bsin%28u%29%5D_0%5E2%0AI%3Dsin%284%29).
+The checker flags line 5 even though the final value is correct. Here is the full derivation.
+
+```text
+int(2x*cos(x^2), x, 0, 2)
+  u=x^2
+  du=2x dx
+
+  u(0)=0
+  u(2)=4
+
+I=int(cos(u), u, 0, 4)
+=[sin(u)]_0^4
+=sin(4)
+```
+
+For an improper integral, use a limit of the primitive. Try
+[an infinite endpoint](https://legostin.github.io/stepcas/#m=check&lang=en&topic=int-improper-1&q=int%281%2Fx%5E2%2C%20x%2C%201%2C%20inf%29%0AF%28x%29%3D-1%2Fx%0Alim%28F%28x%29%2C%20x%2C%20inf%29%3D0%0AF%281%29%3D-1%0AI%3D0-%28-1%29%3D1) or
+[особенность на нижней границе](https://legostin.github.io/stepcas/#m=check&lang=ru&topic=int-improper-2&q=int%281%2Fsqrt%28x%29%2C%20x%2C%200%2C%201%29%0AF%28x%29%3D2sqrt%28x%29%0Alim%28F%28x%29%2C%20x%2C%200%2B%29%3D0%0AF%281%29%3D2%0AI%3D2-0%3D2).
+A pole inside the interval needs separate one-sided checks. In particular,
+`int(1/x, x, -1, 1)` diverges. Subtracting the two endpoint values would hide the pole.
+See the [API guide](docs/API.md#checking-integrals) for supported forms and limits.
 
 ### Checking derivatives and tangents
 
@@ -1292,7 +1356,7 @@ Expressions are frozen plain objects (`{type: 'add', args: […]}`). Never chang
 
 ## Task generators
 
-There are 114 families of exam-style tasks. The generators construct the expected answers independently
+There are 120 families of exam-style tasks. The generators construct the expected answers independently
 of the solver. The same seed gives the same task with a given generator version.
 
 ```js
@@ -1332,7 +1396,7 @@ with SymPy and flags cases it cannot verify. The benchmark uses numeric toleranc
 including system answers. Separate tests check exact signs, equivalence and case coverage.
 The [report](bench/REPORT.md) measures this corpus only.
 
-The 4116 generated cases include 4104 reproducible tasks and 12 earlier power exercises preserved
+The 4332 generated cases include 4320 reproducible tasks and 12 earlier power exercises preserved
 in `bench/gen/archived-powers.json`. Run `node bench/gen.mjs --check` to detect generator drift without
 writing files. This check is part of `npm run check`.
 
@@ -1340,6 +1404,18 @@ Run `node bench/prep-verify.mjs && python3 bench/verify.py --op diff --all` to c
 the 320 differentiation answers with SymPy. The 252 new tasks require symbolic agreement.
 Run `node --test test/derivativework.test.cjs` to grade the answer key, the solver's own
 answer and a change of 10⁻²⁵ on all 288 generated differentiation tasks in both languages.
+
+The integrals suite checks 245 antiderivatives by differentiating the solver output in
+SymPy, plus any constructed answer keys. It also recomputes 146 definite integrals.
+These checks cover the expressions on their intervals of validity. Domain preservation,
+the placement of `+ C`, transformed limits and one-sided limits have separate tests.
+
+```sh
+node bench/prep-verify.mjs
+python3 bench/verify.py --op integrate --all
+python3 bench/verify.py --op integral --all
+node --test test/integralwork.test.cjs
+```
 
 To recompute just the systems with SymPy installed, run
 `node bench/prep-verify.mjs && python3 bench/verify.py --op system --all`.
@@ -1471,11 +1547,11 @@ starts from the key again and removes one solution. Removing the only solution l
 `∅`. Across 2520 complete and 5040 altered answers, the test checks the verdict, the
 line number of each error and the coordinates reported as lost or added.
 
-On the same 569 synthetic templates with eight choices of constants in two languages,
-[the previous version](https://github.com/legostin/stepcas/commit/07a0505c9c208325f2106565f4b1c52ab64ad34b)
-matched 8432 of 9104 submissions. The current checker matches all 9104, grades all 43936 transitions
-as labelled and locates the first error in all 5072 incorrect submissions.
-The 672 additional matches cover differentiation and tangents.
+On the same 611 synthetic templates with eight choices of constants in two languages,
+[the previous version](https://github.com/legostin/stepcas/commit/75d91f2bd8b4fb97180613494a62e5183eabce17)
+matched 9104 of 9776 submissions. The current checker matches all 9776, grades all 45824 transitions
+as labelled and locates the first error in all 5472 incorrect submissions.
+The 672 additional matches cover indefinite, definite and improper integrals.
 The templates share structure across constants and languages. Classroom accuracy
 and performance relative to other checkers remain unmeasured.
 
@@ -1490,7 +1566,7 @@ The other open-source projects with step-by-step output, as their own READMEs de
 | Runs in a page with no server | yes | yes | no | not documented | through Pyodide |
 | Steps for | algebra to first-year calculus, ODEs, series, matrices, number theory | simplifying, equations | a broad range, some steps not yet student-facing | simplification, expanding, derivatives | integrals only (`integral_steps`) |
 | Languages of the steps | Russian, English; more as catalogs | English | English | English | — |
-| Published accuracy | 4659 benchmark tasks, 0 wrong | — | — | — | — |
+| Published accuracy | 4875 benchmark tasks, 0 wrong | — | — | — | — |
 | Status | active | archived in 2024 | early research software | first release December 2025 | mature |
 | License | MIT | Apache-2.0 | MIT | MIT or Apache-2.0 | BSD |
 

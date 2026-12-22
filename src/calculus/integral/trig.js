@@ -60,10 +60,48 @@ function sinCosShape(f, v) {
     return { c: consts.length ? mul([num(coef), ...consts]) : num(coef), L, m, n, k: lp.k };
 }
 
+// For H = a sin L + b cos L, G = a cos L - b sin L and L' = k,
+// H² + G² = R². Thus d log|H/(R+G)| = kR/H dx. The half-angle
+// substitution would add extraneous holes at odd multiples of pi.
+function reciprocalWave(f, v) {
+    const { coef, rest } = splitCoeff(f);
+    if (rest?.type !== 'pow' || !isNum(rest.exp) || !rest.exp.value.eq(-1)) return null;
+    const H = rest.base;
+    if (H.type !== 'add' || H.args.length !== 2) return null;
+    const factors = H.args.map((t) => splitCoeff(t));
+    const sine = factors.find((t) => t.rest?.type === 'fn' && t.rest.name === 'sin');
+    const cosine = factors.find((t) => t.rest?.type === 'fn' && t.rest.name === 'cos');
+    if (!sine || !cosine || nodeKey(sine.rest.args[0]) !== nodeKey(cosine.rest.args[0])) return null;
+    const linear = linearParts(sine.rest.args[0], v);
+    if (!linear) return null;
+    const G = simp(add(mul(num(sine.coef), cosine.rest), neg(mul(num(cosine.coef), sine.rest))));
+    const radius = simp(pow(num(sine.coef.pow(2).add(cosine.coef.pow(2))), HALF));
+    const F = simp(mul(div(num(coef), mul(linear.k, radius)), fn('ln', fn('abs', div(H, add(radius, G))))));
+    return {
+        F,
+        method: 'reciprocal-wave',
+        step: step({
+            title: msg('calculus.integral.trig.wave'),
+            text: msg('calculus.integral.trig.waveIdentity', { v, k: (l) => calcTex(linear.k, l) }),
+            tex: eachLanguage((l) => 'H=' + calcTex(H, l) + ',\\quad G=' + calcTex(G, l) + ',\\quad R=' + calcTex(radius, l)),
+            rule: 'reciprocal-wave',
+            sub: [
+                step({
+                    title: msg('calculus.integral.trig.wavePrimitive'),
+                    tex: eachLanguage((l) => iTex(f, v, l) + ' = ' + calcTex(F, l)),
+                    rule: 'logarithm',
+                }),
+            ],
+        }),
+    };
+}
+
 export function mTrig(f, ctx) {
     const { v } = ctx;
     const g = toSinCos(f);
     if (!g) return null;
+    const wave = reciprocalWave(g, v);
+    if (wave) return wave;
     const sh = sinCosShape(g, v);
     if (sh && (sh.m !== 0 || sh.n !== 0)) {
         const { c, L, m, n, k } = sh;

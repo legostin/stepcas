@@ -434,4 +434,13 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   functions and supported trigonometric identities. An exact counterexample can disprove a claim.
   Agreement at a finite collection of points never establishes an identity. The checker tracks
   verified definitions separately from the target so an unevaluated rule can still need work.
+  For integration, `calculus/integral/notation.js` separates ordinary expressions,
+  an arbitrary constant and linear combinations of unevaluated integrals. `claims.js`
+  checks original domains, applies the chain rule to transformed integrals and verifies
+  primitives by symbolic differentiation. Endpoint evaluation uses oriented limits for
+  improper integrals. `work.js` commits auxiliary definitions only after the entire line
+  passes. A later correct value cannot erase an earlier invalid substitution.
+  `calculus/derivative/identity.js` compares all coefficients after clearing denominators
+  with algebraic coefficients and can use a common trigonometric phase. It returns
+  an unknown result when the degree or arithmetic budget is exhausted.
   Matching a student's method to a specific solver trace would require richer data in those traces.

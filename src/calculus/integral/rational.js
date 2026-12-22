@@ -1,7 +1,7 @@
 // calculus/integral/rational — rational functions: division, partial fractions over Q, completing the square, and the even
-// quartic x⁴ + px² + q through t = x ∓ √q/x.
+// quartic x⁴ + px² + q through positive quadratic factors.
 
-import { num, mul, pow, div, fn, add, sym, neg, nodeKey } from '../../core/ast.js';
+import { num, mul, pow, div, fn, add, sym, neg, substitute, nodeKey } from '../../core/ast.js';
 import { bigLcm, Q } from '../../core/rational.js';
 import { ratFunctionOf } from '../derivative/index.js';
 import { step } from '../../core/steps.js';
@@ -261,132 +261,125 @@ export function mRational(f, ctx) {
     };
 }
 
-/**
- * (c₂x² + c₀)/(x⁴ + px² + q) with a denominator irreducible over ℚ and without real roots (∫dx/(x⁴ + 1)):
- * write the numerator through x² + r and x² − r (r = √q), divide by x² and substitute t = x ∓ r/x —
- * (1 ± r/x²)dx = dt and (x⁴ + px² + q)/x² = t² + (p ± 2r).
- */
+// An even quartic with no real roots can be factored into two positive
+// quadratics. This gives a single continuous primitive across zero, even
+// when the substitution x - sqrt(q)/x would introduce an arctangent jump.
 export function mBiquadratic(f, ctx) {
     const { v } = ctx;
     const rf = ratFunctionOf(f, v);
-    if (!rf || rf.den.degree !== 4 || rf.num.degree > 2) return null;
+    if (!rf || rf.den.degree !== 4 || rf.num.degree > 3) return null;
     const D = rf.den;
-    const P = rf.num;
-    if (!D.coeff(1).isZero() || !D.coeff(3).isZero() || !P.coeff(1).isZero()) return null;
-    const a4 = D.coeff(4);
-    const p = D.coeff(2).div(a4);
-    const qq = D.coeff(0).div(a4);
-    if (!qq.isPos()) return null;
+    if (!D.coeff(1).isZero() || !D.coeff(3).isZero()) return null;
+    const scale = D.coeff(4).inv();
+    const den = D.scale(scale),
+        P = rf.num.scale(scale);
+    const p = den.coeff(2),
+        c = den.coeff(0),
+        delta = p.mul(p).sub(c.mul(4));
+    if (!c.isPos() || (!p.isPos() && !delta.isNeg()) || delta.isZero()) return null;
     const { factors } = D.factor();
-    if (factors.length !== 1 || factors[0].poly.degree !== 4) return null; // splits over ℚ: mRational does it
-    const X = sym(v);
-    const r = simp(pow(qn(qq), HALF));
-    const rv = Math.sqrt(qq.toNumber());
-    if (!(p.toNumber() > -2 * rv)) return null; // real roots
-    const c2 = P.coeff(2).div(a4);
-    const c0 = P.coeff(0).div(a4);
-    // c₂x² + c₀ = A(x² + r) + B(x² − r)
-    const A = simp(div(add(qn(c2), div(qn(c0), r)), N2));
-    const B = simp(div(add(qn(c2), neg(div(qn(c0), r))), N2));
-    const x2 = pow(X, N2);
-    const denNode = D.scale(a4.inv()).toNode(v);
-    const isZ = (n) => n.type === 'num' && n.value.isZero();
-    const parts = [];
-    const subs = [];
-    const piece = (coef, sign) => {
-        // sign +1: ∫(x² + r)/(…), t = x − r/x;  −1: ∫(x² − r)/(…), t = x + r/x
-        const tView = add(X, sign > 0 ? neg(div(r, X)) : div(r, X));
-        const m = simp(sign > 0 ? add(qn(p), mul(N2, r)) : add(qn(p), neg(mul(N2, r))));
-        const mv = sign > 0 ? p.toNumber() + 2 * rv : p.toNumber() - 2 * rv;
-        let G;
-        let Gt;
-        const T0 = sym('t');
-        // back to x without fractions inside: t = (x² ∓ r)/x
-        const tTop = add(x2, sign > 0 ? neg(r) : r);
-        if (Math.abs(mv) < 1e-12) {
-            G = neg(div(X, tTop));
-            Gt = neg(div(N1, T0));
-        } else if (mv > 0) {
-            const sm = simp(pow(m, HALF));
-            G = mul(div(N1, sm), fn('atan', div(tTop, mul(sm, X))));
-            Gt = mul(div(N1, sm), fn('atan', div(T0, sm)));
-        } else {
-            const sm = simp(pow(neg(m), HALF));
-            const rr = sign > 0 ? neg(r) : r;
-            G = mul(div(N1, mul(N2, sm)), fn('ln', fn('abs', div(add(x2, neg(mul(sm, X)), rr), add(x2, mul(sm, X), rr)))));
-            Gt = mul(div(N1, mul(N2, sm)), fn('ln', fn('abs', div(add(T0, neg(sm)), add(T0, sm)))));
-        }
-        parts.push(mul(coef, G));
-        const numN = add(x2, sign > 0 ? r : neg(r));
-        const one = add(N1, sign > 0 ? div(r, x2) : neg(div(r, x2)));
-        const inner = add([x2, ...(p.isZero() ? [] : [qn(p)]), div(qn(qq), x2)]);
-        subs.push(
-            step({
-                title:
-                    sign > 0
-                        ? msg('calculus.integral.rational.substitute', { tView: (lng) => calcTex(tView, lng) })
-                        : msg('calculus.integral.rational.substitute', { tView: (lng) => calcTex(tView, lng) }),
-                tex: eachLanguage(
-                    (L) =>
-                        `\\int \\frac{${calcTex(numN, L)}}{${calcTex(denNode, L)}}\\,d${v} = \\int \\frac{${calcTex(one, L)}}{${calcTex(inner, L)}}\\,d${v} = \\int \\frac{dt}{${calcTex(simp(add(pow(T0, N2), m)), L)}} = ${calcTex(simp(Gt), L)} = ${calcTex(G, L)}`,
-                ),
-                text: msg('calculus.integral.rational.divide_numerator_and_denominator_by_then', {
-                    v,
-                    one: (lng) => calcTex(one, lng),
-                    inner: (lng) => calcTex(inner, lng),
-                    p: mv >= 0 ? '+' : '-',
-                    p2: (lng) => calcTex(simp(sign > 0 || mv >= 0 ? m : neg(m)), lng),
-                }),
-                rule: 'substitution',
-            }),
-        );
-    };
-    if (!isZ(A)) piece(A, 1);
-    if (!isZ(B)) piece(B, -1);
-    if (!parts.length) return null;
-    const F = add(parts);
-    const split = add([...(isZ(A) ? [] : [mul(A, div(add(x2, r), denNode))]), ...(isZ(B) ? [] : [mul(B, div(add(x2, neg(r)), denNode))])]);
-    const fNorm = div(P.scale(a4.inv()).toNode(v), denNode);
-    const steps = [];
-    if (!a4.isOne())
+    if (factors.length !== 1 || factors[0].poly.degree !== 4) return null;
+    const X = sym(v),
+        x2 = pow(X, N2),
+        denNode = den.toNode(v);
+    const root = (n) => simp(pow(n, HALF));
+    const c0 = num(P.coeff(0)),
+        c2 = num(P.coeff(2));
+    const parts = [],
+        steps = [];
+    if (!scale.isOne())
         steps.push(
             step({
                 title: msg('calculus.integral.rational.take_out_leading_coefficient'),
-                tex: eachLanguage((L) => `${calcTex(f, L)} = ${calcTex(qn(a4.inv()), L)}\\cdot ${calcTex(div(P.toNode(v), denNode), L)}`),
+                tex: eachLanguage((l) => calcTex(f, l) + ' = ' + calcTex(div(P.toNode(v), denNode), l)),
                 rule: 'const',
             }),
         );
-    if (subs.length > 1 || !(isZ(B) ? P.coeff(0).isZero() : false)) {
+    if (!P.coeff(1).isZero() || !P.coeff(3).isZero()) {
+        const t = v === 't' ? 'z' : 't',
+            T = sym(t);
+        const odd = mul(X, add(mul(num(P.coeff(3)), x2), num(P.coeff(1))));
+        const g = simp(div(add(mul(num(P.coeff(3)), T), num(P.coeff(1))), mul(N2, add(pow(T, N2), mul(num(p), T), num(c)))));
+        const calc = ctx.integrate(g, { v: t });
+        if (!calc) return null;
+        const primitive = substitute(calc.F, { [t]: x2 });
+        parts.push(primitive);
         steps.push(
             step({
-                title: msg('calculus.integral.rational.split_numerator_along', { v, r: (lng) => calcTex(r, lng) }),
-                tex: eachLanguage((L) => `${calcTex(fNorm, L)} = ${calcTex(split, L)}`),
-                text: msg('calculus.integral.rational.denominator_does_not_factor_over_rationals', {
-                    denNode: (lng) => calcTex(denNode, lng),
-                    v,
-                    r: (lng) => calcTex(r, lng),
-                    p: (lng) => calcTex(qn(qq), lng),
-                    p2: (lng) => calcTex(simp(mul(N2, r)), lng),
-                }),
-                rule: 'split',
+                title: msg('calculus.integral.rational.oddSquare', { v, t }),
+                tex: eachLanguage((l) => iTex(simp(div(odd, denNode)), v, l) + ' = ' + iTex(g, t, l) + ' = ' + calcTex(primitive, l)),
+                rule: 'substitution',
+                sub: [calc.step],
             }),
         );
     }
-    steps.push(...subs);
-    steps.push(
-        step({
-            title: msg('calculus.integral.rational.put_it_together'),
-            tex: eachLanguage((L) => `${iTex(f, v, L)} = ${calcTex(simp(mul(qn(a4.inv()), F)), L)} + C`),
-            text: msg('calculus.integral.rational.antiderivative_holds_on_each_of_and', { v }),
-            rule: 'sum',
-        }),
-    );
+    if (!P.coeff(0).isZero() || !P.coeff(2).isZero()) {
+        const ev = simp(div(add(mul(c2, x2), c0), denNode));
+        let plus, minus, split, F;
+        if (delta.isNeg()) {
+            // Q± = x² ± ax + r, a² = 2r-p. (x²+r)/D is half the
+            // sum of the reciprocals, (x²-r)/D = (log(Q-/Q+))'/(2a).
+            const r = root(num(c)),
+                a = root(add(mul(N2, r), neg(num(p)))),
+                b = root(add(mul(N2, r), num(p)));
+            plus = simp(add(x2, mul(a, X), r));
+            minus = simp(add(x2, neg(mul(a, X)), r));
+            const A = simp(div(add(c2, div(c0, r)), N2)),
+                B = simp(div(add(c2, neg(div(c0, r))), N2));
+            const angle = (h) => fn('atan', div(add(mul(N2, X), h), b));
+            const arc = div(add(angle(a), angle(neg(a))), b);
+            const log = div(add(fn('ln', minus), neg(fn('ln', plus))), mul(N2, a));
+            split = add(
+                mul(div(A, N2), add(div(N1, minus), div(N1, plus))),
+                mul(div(B, mul(N2, a)), add(div(add(mul(N2, X), neg(a)), minus), neg(div(add(mul(N2, X), a), plus)))),
+            );
+            F = simp(add(mul(A, arc), mul(B, log)));
+        } else {
+            // Two distinct positive roots of u²-pu+c=0 give factors x²+u.
+            const d = root(num(delta)),
+                u = simp(div(add(num(p), d), N2)),
+                w = simp(div(add(num(p), neg(d)), N2));
+            plus = add(x2, u);
+            minus = add(x2, w);
+            const A = simp(div(add(mul(c2, u), neg(c0)), d)),
+                B = simp(div(add(c0, neg(mul(c2, w))), d));
+            const arc = (n) => div(fn('atan', div(X, root(n))), root(n));
+            split = add(div(A, plus), div(B, minus));
+            F = simp(add(mul(A, arc(u)), mul(B, arc(w))));
+        }
+        parts.push(F);
+        steps.push(
+            step({
+                title: msg('calculus.integral.rational.positiveFactors'),
+                text: msg('calculus.integral.rational.continuous'),
+                tex: eachLanguage((l) => calcTex(denNode, l) + ' = ' + calcTex(mul(plus, minus), l)),
+                rule: 'factor',
+            }),
+        );
+        steps.push(
+            step({
+                title: msg('calculus.integral.rational.partialEven'),
+                tex: eachLanguage((l) => calcTex(ev, l) + ' = ' + calcTex(simp(split), l)),
+                rule: 'split',
+            }),
+        );
+        steps.push(
+            step({
+                title: msg('calculus.integral.rational.integrate_each_fraction'),
+                text: msg('calculus.integral.rational.squareAndLog'),
+                tex: eachLanguage((l) => iTex(ev, v, l) + ' = ' + calcTex(F, l)),
+                rule: 'rational',
+            }),
+        );
+    }
+    if (!parts.length) return null;
+    const F = simp(add(parts));
     return {
-        F: mul(qn(a4.inv()), F),
+        F,
         method: 'biquadratic',
         step: step({
-            title: msg('calculus.integral.rational.fraction_over'),
-            tex: eachLanguage((L) => `${iTex(f, v, L)} = ${calcTex(simp(mul(qn(a4.inv()), F)), L)}`),
+            title: msg('calculus.integral.rational.fraction_over', { v }),
+            tex: eachLanguage((l) => iTex(f, v, l) + ' = ' + calcTex(F, l)),
             rule: 'biquadratic',
             sub: steps,
         }),

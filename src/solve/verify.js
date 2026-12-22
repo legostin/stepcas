@@ -289,6 +289,7 @@ function display(row, result) {
             header: row.header,
             parameter: row.parameter,
             differentiation: row.differentiation,
+            integration: row.integration,
             join: row.join,
             branches: row.branches?.map((b) => b.written ?? b.node ?? b.set ?? b.branches?.map((item) => item.written ?? item.node)),
         },

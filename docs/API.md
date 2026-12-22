@@ -894,6 +894,37 @@ string or an array of strings and AST nodes. The first nonblank line is the prob
 but count toward the one-based line numbers. Options include `v` (otherwise inferred), `lang` for parsing and
 `steps: false` to omit the display steps. Use `localize(result, lang)` to render messages.
 
+<a id="checking-integrals"></a>
+**Checking integrals** accepts text input to `checkSolution` and `checkStep`.
+The [examples](../README.md#checking-integrals) use the same notation as the demo.
+
+- Start with `int(f, x)`, `int(f, x, a, b)`, `∫ f dx` or `∫[a;b] f dx`. A leading
+  `I=` is optional. Use a single lower-case variable. Type `inf` or `-inf` for an infinite limit.
+- Write `I=...`, continue with `=...`, or give a bare answer. For a primitive use
+  `F(x)=...` and optionally `F'(x)=...`. In an indefinite task, a primitive alone
+  gives `int-constant` and `complete: false`. Finish with `I=F(x)+C` or an explicit
+  expression in the original variable plus a free additive constant. Nonzero rational
+  multiples of `C` also represent the whole family.
+- For substitution use `u=x^2`, `du=2x dx` and `I=int(cos(u), u)`. The checker
+  pulls back the integrand and differential together. For parts use separate lines
+  for `u`, `dv`, `du`, `v` and the expression `I=u*v-∫ v du`.
+  Coefficients outside unevaluated integrals must be constant. A rewrite with
+  unevaluated integrals is progress.
+- For finite bounds write `F(0)=...`, `F(2)=...`, `I=F(2)-F(0)=...` or
+  `I=[x^2]_0^2` followed by `=4`. A substitution can show the new limits on
+  separate lines such as `u(2)=4`. A bracket in the new variable is checked
+  against the transformed integral. If you define `F(x)=x^2+C`, keep the same `C` in
+  `F(2)=4+C` and `F(0)=C`. It cancels in `F(2)-F(0)`. A result with a remaining
+  `+C` gives `int-extraC`.
+- For an improper endpoint write a primitive first and use e.g. `lim(F(x), x, 0+)=0`
+  or `lim(F(x), x, inf)=0`. The side is determined by the interval. A real pole of
+  the reduced rational function or insufficient decay at infinity can establish
+  divergence. Write `diverges` or `расходится`. Principal values are outside this check.
+- The checker supports one-variable real integrals with verified domains. It may
+  return `unsupported` for parameters, unresolved interior singularities, numerical
+  quadrature, or identities and limits without a symbolic result. The demo offers
+  a practice link only when the displayed answer can be checked.
+
 <a id="checking-derivatives"></a>
 **Checking derivatives** uses the same result structure. Pass a string or an array of text lines.
 See [worked examples](../README.md#checking-derivatives-and-tangents).
@@ -1482,14 +1513,16 @@ exact.
 ### Known limits of the calculus modules
 
 - Integrals: no Euler substitutions, no x = a/cos t for √(x² − a²)·R(x), no partial fractions with
-  factors irreducible over Q of degree ≥ 3 (the even quartic x⁴ + px² + q alone goes through
-  t = x ∓ √q/x), none with
+  factors irreducible over Q of degree ≥ 3 except positive even quartics. The latter use
+  two positive quadratic factors for the even part and a squared variable for the odd part.
+  There is no general decomposition with
   symbolic coefficients, no reduction for (Bx+C)/qᵏ when q has real irrational roots, no hyperbolic
   power reduction; sh/ch only through the table and parts; x·tg x, √(sin x) and the like are refused.
   Answers are valid on each interval of the domain (C may differ between intervals, e.g. after
   t = tg(x/2) or for ln|x|).
-- Derivatives of floor/ceil/sgn are 0 away from the jumps; nothing is said about non-differentiable
-  points except |u| (u ≠ 0).
+- The general derivative formulas for floor/ceil/sgn hold away from jumps. The point checker
+  rejects these functions. It can compare one-sided derivatives at zeros of an absolute
+  value for supported smooth compositions.
 - Limits: equivalents are applied to factors only (never inside sums); sequences are handled as
   functions of a real variable (lim over n → ∞ of (1 + 1/n)ⁿ works; n!, (−1)ⁿ do not); oscillating
   functions without a factor tending to 0 give 'dne'; limits with parameters work symbolically but
@@ -1660,7 +1693,10 @@ estimate only with a convergence argument (Leibniz, or |t| ≤ c/kᵖ with p > 1
 - `diff-product`, `diff-quotient`, `diff-chain`, `diff-higher`, `diff-partial`,
   `diff-slope` and `diff-tangent` extend `derivative`. Each uses `op: 'diff'` and
   `answer.expr`. Optional `order`, `v`, `kind` and `at` specify the goal.
-- `TASK_KINDS` includes 114 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
+- `int-sub`, `int-parts`, `int-rational`, `int-trig`, `int-bounds` and `int-improper`
+  extend `antiderivative` and `definite-integral`. The tasks use `op: 'integrate'` with
+  `answer.expr` (a single primitive) or `op: 'integral'` with `bounds` and `answer.value`.
+- `TASK_KINDS` includes 120 families of tasks covering linear/quadratic/exponential/logarithmic/radical/rational/abs equations, linear inequalities,
   trigonometric equations with integer-indexed answers or roots on a segment, quadratic/rational/log/exp inequalities, values (logs,
   powers, trigonometry), extrema, definite integrals, antiderivatives, linear systems, sum and product systems, pairs of quadratics, nested square roots, systems with roots or absolute values, exponential and logarithmic systems,
   fourteen families of three-variable systems (Viète, Newton sums, powers, products, spheres, plane sections,

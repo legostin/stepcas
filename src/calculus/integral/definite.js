@@ -8,6 +8,7 @@ import { Poly } from '../../core/poly.js';
 import { numFindRoots, numIntegrate } from '../../numbers/numeric/index.js';
 import { limit } from '../limit/index.js';
 import { step } from '../../core/steps.js';
+import { exactZero } from '../../solve/index.js';
 import { niceForm } from '../derivative/index.js';
 import { PI } from './common.js';
 import { integrate } from './integrate.js';
@@ -267,10 +268,17 @@ export function integrateDefinite(node, v = 'x', a = 0, b = 1, opts = {}) {
         tex: null,
         ...o,
     });
-    if (A.x === B.x) {
-        return out({ value: N0, numeric: 0, exact: true, converges: true, method: 'equal-limits', tex: eachLanguage((L) => `${head(L)} = 0`) });
+    // Distinct rational bounds can round to the same double. Keep the
+    // interval orientation and evaluate the endpoints symbolically.
+    const coincident = A.x === B.x;
+    const order = coincident && Number.isFinite(A.x) ? simp(add(A.node, neg(B.node))) : null;
+    if (order && exactZero(order) === true) {
+        const tex = eachLanguage((l) => head(l) + ' = 0');
+        if (wantSteps) steps.push(step({ title: msg('calculus.integral.definite.answer'), tex, rule: 'answer', final: true }));
+        return out({ value: N0, numeric: 0, exact: true, converges: true, method: 'equal-limits', tex });
     }
-    const flip = A.x > B.x;
+    if (coincident && order?.type !== 'num') throw new MathError(msg('calculus.integral.definite.limits_of_integration_must_be_numbers'), null, null, 'range');
+    const flip = coincident ? order.value.isPos() : A.x > B.x;
     const lo = flip ? B : A;
     const hi = flip ? A : B;
     const others = freeVars(f).filter((w) => w !== v);
@@ -500,7 +508,7 @@ export function integrateDefinite(node, v = 'x', a = 0, b = 1, opts = {}) {
     }
     const poles = fPoles.length > 0;
     const tailOk = !improper || exactNode || checked || improperSettles(fc, lo.x, hi.x);
-    if (!numOk || !Number.isFinite(numeric) || (poles && !exactNode) || !tailOk) {
+    if (coincident || !numOk || !Number.isFinite(numeric) || (poles && !exactNode) || !tailOk) {
         if (wantSteps) {
             steps.push(
                 step({

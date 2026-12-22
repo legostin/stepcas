@@ -52,8 +52,8 @@ export const labelsRu = {
     'no solutions': 'нет решений',
     nonlinear: 'нелинейная',
     'Problem first, then one step per line': 'Сначала условие, затем каждый шаг с новой строки',
-    'Use f(x)=x² and f′(x)=2x for derivatives. Join equations with “and” and cases with “or”. Indent after x=2: or 1). Blank lines are welcome. For an interval, write sin(x)=0; x∈[0;2π). For one real root, write ax²+2x+1=0; N=1.':
-        'Для производных пишите f(x)=x², затем f′(x)=2x. Соединяйте уравнения словом «и», случаи — словом «или». После x=2: или 1) делайте отступ. Пустые строки можно оставлять везде. Пример с промежутком — sin(x)=0; x∈[0;2π). Для одного действительного корня пишите ax²+2x+1=0; N=1.',
+    'For derivatives use f(x)=x². For integrals use int(2x, x) or int(2x, x, 0, 1). Join equations with “and” and cases with “or”. Indent after x=2: or 1). Blank lines are welcome. For one real root, write ax²+2x+1=0; N=1.':
+        'Для производных пишите f(x)=x². Для интегралов — int(2x, x) или int(2x, x, 0, 1). Соединяйте уравнения словом «и», случаи — словом «или». После x=2: или 1) делайте отступы. Можно оставлять пустые строки. Для одного корня пишите ax²+2x+1=0; N=1.',
     'two cases': 'два случая',
     'two quadratics': 'два квадратных уравнения',
     'lost pairs': 'потерянные пары',
@@ -229,6 +229,8 @@ export const methodsRu = {
     parts: 'по частям',
     'parts-cyclic': 'циклическое интегрирование по частям',
     table: 'табличный интеграл',
+    'reciprocal-wave': 'обратная величина тригонометрической суммы',
+    'equal-limits': 'совпадающие пределы интегрирования',
     'trig-power': 'степени тригонометрических функций',
     'newton-leibniz': 'формула Ньютона — Лейбница',
     'second-remarkable': 'второй замечательный предел',

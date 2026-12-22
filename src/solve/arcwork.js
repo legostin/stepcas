@@ -1,5 +1,5 @@
 // solve/arcwork — read indexed intervals and compare their full periodic solution sets.
-import { add, fn, freeVars, num, rel, substitute, sym } from '../core/ast.js';
+import { add, fn, freeVars, num, numValue, rel, substitute, sym } from '../core/ast.js';
 import { collectConds } from './domain.js';
 import { parse } from '../core/parse.js';
 import { eachLanguage, inLanguage, msg, notation } from '../i18n/index.js';
@@ -167,6 +167,21 @@ export function openPeriodicDomain(node, v) {
     return (
         combineArcs(
             conditions.map(({ kind, expr }) => {
+                if (expr.type === 'fn' && expr.name === 'abs' && ['gt0', 'ne0'].includes(kind)) {
+                    // |P/Q| > 0 requires each factor in the numerator and
+                    // denominator to be nonzero, including reciprocal powers.
+                    const arg = expr.args[0];
+                    const terms = arg.type === 'mul' ? arg.args : [arg];
+                    return combineArcs(
+                        terms.map((t) => {
+                            const e = t.type === 'pow' ? numValue(t.exp) : null;
+                            const factor = e?.isInt() && e.sign() ? t.base : t;
+                            if (factor.type === 'num') return constantArcs(!factor.value.isZero());
+                            return periodicInequality(rel('!=', factor, num(0)), v)?.cycle;
+                        }),
+                        'and',
+                    );
+                }
                 const value = kind === 'cos' || kind === 'sin' ? fn(kind, expr) : expr;
                 return periodicInequality(rel(kind === 'gt0' ? '>' : '!=', value, num(0)), v)?.cycle;
             }),

@@ -1,6 +1,7 @@
 // calculus/derivative/proof — verify identities on the original domain, before cancelling factors.
 import { add, div, fn, freeVars, mapNode, mul, neg, nodeSize, nodeSome, num, numValue, pow, substitute } from '../../core/ast.js';
 import { Poly } from '../../core/poly.js';
+import { algebraicIdentity, waveIdentity } from './identity.js';
 import { ratFunctionOf } from './clean.js';
 import { expand } from '../../core/expand.js';
 import { parse } from '../../core/parse.js';
@@ -81,11 +82,10 @@ export function formulaDomain(node, v) {
     if (freeVars(node).some((x) => x !== v)) return entireExpression(node) ? IntervalSet.all() : null;
     if (nodeSome(node, (x) => x.type === 'fn' && x.name === 'root' && !numValue(x.args[1])?.isInt())) return null;
     const d = domainSet(node, v);
-    if (!d) {
+    if (!d || d.parts.some((p) => [p.lo, p.hi].some((e) => e && (e.approx || !Number.isFinite(e.x))))) {
         const cycle = openPeriodicDomain(node, v);
         return cycle ? new Periodic(cycle) : null;
     }
-    if (d.parts.some((p) => [p.lo, p.hi].some((e) => e && (e.approx || !Number.isFinite(e.x))))) return null;
     return d;
 }
 
@@ -256,6 +256,10 @@ export function compareFormula(expected, written, v) {
         if (rational) return { same: rational.num.isZero() };
     }
     if (parts && !domain.isFinite()) return { same: parts.N.isZero() };
+    if (!domain.isFinite()) {
+        const identity = algebraicIdentity(difference, v);
+        if (identity !== null) return { same: identity };
+    }
     const normalized = mapNode(difference, (x) => {
         // sqrt(t^(2m+1)) = t^(m+1/2) wherever the original is real.
         if (x.type === 'fn' && x.name === 'sqrt' && x.args[0].type === 'pow') {
@@ -272,6 +276,8 @@ export function compareFormula(expected, written, v) {
     const reduced = combineFractions(expand(ratios(normalized)));
     if (exactZero(reduced) === true) return { same: true };
     if ((domain.cycle || domain.isAll()) && nodeSome(difference, (n) => n.type === 'fn' && ['sin', 'cos', 'tan', 'cot'].includes(n.name))) {
+        const wave = waveIdentity(difference, v);
+        if (wave !== null) return { same: wave };
         const scope = domain.cycle ? { trigDomain: domain.cycle } : { domain };
         const equal = compareTrigExpressions({ ...scope, main: expr }, { ...scope, main: written }, v);
         if (equal) return { same: equal.kind === 'correct', witness: equal.witness };

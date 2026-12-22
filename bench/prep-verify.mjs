@@ -41,6 +41,10 @@ for (const t of tasks) {
             o.task = x.src;
             o.syms = x.syms;
         }
+        if (t.op === 'integrate') {
+            const candidate = E.integrate(t.task, o.v, { steps: false });
+            if (candidate.ok) o.primitive = toSympy(candidate.result);
+        }
         if (t.op === 'system') {
             o.task = t.task.split(';').map((s) => sp(s.trim()).src);
             o.vars = t.vars || ['x', 'y'];

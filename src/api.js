@@ -37,7 +37,7 @@ import {
     gradientOf as gradientOf0,
     tangentLine as tangentLine0,
 } from './calculus/derivative/index.js';
-import { integrate as integrate0, integrateDefinite as integrateDefinite0, areaBetween as areaBetween0 } from './calculus/integral/index.js';
+import { integralWork, integrate as integrate0, integrateDefinite as integrateDefinite0, areaBetween as areaBetween0 } from './calculus/integral/index.js';
 import { limit as limit0, taylorPolynomial as taylorPolynomial0 } from './calculus/limit/index.js';
 import { extremeOnSegment as extremeOnSegment0, extremePoints as extremePoints0 } from './calculus/extrema.js';
 import { solveOde as solveOde0 } from './calculus/ode.js';
@@ -358,7 +358,8 @@ export const simplifySteps = solver(simplifySteps0, expressionSpec);
  * @typedef {import('./solve/index.js').SolutionCheck} SolutionCheck
  * @typedef {import('./solve/index.js').CheckOptions} CheckOptions
  */
+const readCalculus = (items, opts) => derivativeWork(items, opts) ?? integralWork(items, opts);
 /** @type {(input: string | readonly Input[], opts?: CheckOptions) => SolutionCheck} */
-export const checkSolution = (input, opts) => checkSolution0(input, opts, derivativeWork);
+export const checkSolution = (input, opts) => checkSolution0(input, opts, readCalculus);
 /** @type {(before: Input, after: Input, opts?: CheckOptions) => SolutionCheck} */
 export const checkStep = (before, after, opts) => checkSolution([before, after], opts);

@@ -69,7 +69,7 @@ export const MODES = [
         label: 'Check steps',
         families: PRACTICE_FAMILIES,
         fields: [{ key: 'q', label: 'Problem first, then one step per line', placeholder: '2x + 3 = 7\n2x = 4\nx = 2', main: true, lines: 6, noPreview: true }],
-        note: 'Use f(x)=x² and f′(x)=2x for derivatives. Join equations with “and” and cases with “or”. Indent after x=2: or 1). Blank lines are welcome. For an interval, write sin(x)=0; x∈[0;2π). For one real root, write ax²+2x+1=0; N=1.',
+        note: 'For derivatives use f(x)=x². For integrals use int(2x, x) or int(2x, x, 0, 1). Join equations with “and” and cases with “or”. Indent after x=2: or 1). Blank lines are welcome. For one real root, write ax²+2x+1=0; N=1.',
     },
     {
         id: 'inequality',
@@ -225,7 +225,7 @@ export const MODES = [
             { key: 'a', label: 'From', placeholder: 'optional', size: 'sm' },
             { key: 'b', label: 'To', placeholder: 'optional', size: 'sm' },
         ],
-        families: ['antiderivative', 'definite-integral'],
+        families: ['antiderivative', 'definite-integral', 'int-sub', 'int-parts', 'int-rational', 'int-trig', 'int-bounds', 'int-improper'],
         note: 'Give both limits for a definite integral; inf works too.',
     },
     {

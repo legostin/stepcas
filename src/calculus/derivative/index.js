@@ -11,8 +11,10 @@
 // answers live in calculus/display.js.
 //
 // Layout: quick (the fast canonical derivative), clean (the clean form), steps (the step tree and its lines),
-// derivative (the numeric check and the public API).
+// derivative (the numeric check and the public API), work (student derivations). The integral checker
+// shares proof and identity for exact comparisons on the required domain.
 export { quickDerivative } from './quick.js';
 export { niceForm, ratFunctionOf } from './clean.js';
 export { derivative, derivativeAt, derivativeN, derivativeOf, gradientOf, partialDerivative, tangentLine } from './derivative.js';
 export { derivativeWork } from './work.js';
+export { compareFormula, derived, formulaDomain, interior, missing } from './proof.js';

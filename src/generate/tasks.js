@@ -1216,6 +1216,86 @@ function derivativeTask(g, level, which) {
     return at('x*e^(' + poly([a, -a * m]) + ')', m, 1 + a * m);
 }
 
+// Build both the integrand and a primitive (or two endpoint values)
+// algebraically. No call to the integrator is needed for the answer key.
+function integralTask(g, level, kind) {
+    const k = g.nz(-8, 8),
+        a = g.int(1, 6),
+        b = g.int(1, 7),
+        m = g.int(2, 5);
+    const anti = (task, expr) => ({ op: 'integrate', task, answer: { expr }, prompt: msg('generate.tasks.find_antiderivative') });
+    const definite = (task, lo, hi, value) => ({
+        op: 'integral',
+        task,
+        bounds: [String(lo), String(hi)],
+        answer: { value: String(value) },
+        prompt: msg('generate.tasks.compute_integral_from_to', { a: lo, b: hi }),
+    });
+    const quadratic = '(' + poly([1, 0, b]) + ')',
+        ax = kx(a),
+        s = 'sin(' + ax + ')',
+        c = 'cos(' + ax + ')',
+        e = expTerm(1, a);
+    const scaled = (factor, term) => sum([[factor, term]]);
+    if (kind === 'sub') {
+        if (level === 1) return anti(kx(2 * k * m) + quadratic + '^' + (m - 1), scaled(k, quadratic + '^' + m));
+        const inside = poly([a, 0, b]);
+        if (level === 2) return anti(kx(2 * k * a) + '*cos(' + inside + ')', scaled(k, 'sin(' + inside + ')'));
+        return anti(kx(2 * k * a) + '*e^(' + inside + ')', scaled(k, 'e^(' + inside + ')'));
+    }
+    if (kind === 'parts') {
+        if (level === 1) return anti(kx(k * a * a) + '*' + e, '(' + poly([k * a, -k]) + ')*' + e);
+        if (level === 2)
+            return anti(
+                kx(k * a * a) + '*' + c,
+                sum([
+                    [k * a, 'x*' + s],
+                    [k, c],
+                ]),
+            );
+        return anti(
+            kx(k * m * m, 'x^' + (m - 1)) + '*ln(x)',
+            sum([
+                [k * m, 'x^' + m + '*ln(x)'],
+                [-k, 'x^' + m],
+            ]),
+        );
+    }
+    if (kind === 'rational') {
+        const h = poly([a, -b]);
+        if (level === 1) return anti(k * a + '/(' + h + ')', scaled(k, 'ln(abs(' + h + '))'));
+        if (level === 2) return anti(k * b + '/(x^2+' + b * b + ')', scaled(k, 'atan(x/' + b + ')'));
+        const den = poly([1, b - a, -a * b]);
+        return anti(
+            k * (a + b) + '/(' + den + ')',
+            sum([
+                [k, 'ln(abs(x-' + a + '))'],
+                [-k, 'ln(abs(x+' + b + '))'],
+            ]),
+        );
+    }
+    if (kind === 'trig') {
+        if (level === 1) return anti(scaled(k * a, s), scaled(-k, c));
+        if (level === 2)
+            return anti(
+                scaled(4 * k * a, s + '^2'),
+                sum([
+                    [2 * k * a, 'x'],
+                    [-k, 'sin(' + kx(2 * a) + ')'],
+                ]),
+            );
+        return anti(scaled(2 * k * a, s + '*' + c), scaled(k, s + '^2'));
+    }
+    if (kind === 'bounds') {
+        if (level === 1) return definite(poly([2 * k, a]), b, -a, k * (a * a - b * b) - a * (a + b));
+        if (level === 2) return definite(kx(2 * k * m) + quadratic + '^' + (m - 1), 0, a, k * ((a * a + b) ** m - b ** m));
+        return definite(scaled(k * a, s), 0, a === 1 ? 'pi' : 'pi/' + a, 2 * k);
+    }
+    if (level === 1) return definite(k + '/(x+' + b + ')^2', a, 'inf', qs(q(k).div(a + b)));
+    if (level === 2) return definite(k + '/sqrt(x+' + b + ')', -b, a * a - b, 2 * k * a);
+    return definite(kx(k) + '*' + expTerm(1, -a), 0, 'inf', qs(q(k).div(a * a)));
+}
+
 const GEN = {
     'linear-eq'(g, level) {
         const r = level >= 3 ? q(g.nz(-9, 9)).div(q(g.pick([2, 3, 4, 5]))) : q(g.int(-9, 9));
@@ -2294,6 +2374,12 @@ const GEN = {
     'diff-partial': (g, level) => derivativeTask(g, level, 'partial'),
     'diff-slope': (g, level) => derivativeTask(g, level, 'slope'),
     'diff-tangent': (g, level) => derivativeTask(g, level, 'tangent'),
+    'int-sub': (g, level) => integralTask(g, level, 'sub'),
+    'int-parts': (g, level) => integralTask(g, level, 'parts'),
+    'int-rational': (g, level) => integralTask(g, level, 'rational'),
+    'int-trig': (g, level) => integralTask(g, level, 'trig'),
+    'int-bounds': (g, level) => integralTask(g, level, 'bounds'),
+    'int-improper': (g, level) => integralTask(g, level, 'improper'),
 };
 
 export const TASK_KINDS = Object.freeze(Object.keys(GEN));

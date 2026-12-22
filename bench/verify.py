@@ -1138,11 +1138,38 @@ def check(t):
             except Exception:
                 pass
         return ('ok', None) if diffs and max(diffs) < 1e-8 else ('MISMATCH', str(d)[:120])
+    if op == 'integrate':
+        # Differentiate the returned formula and any independently built key.
+        # On each open interval where g != 0, log|g| = log(g**2)/2.
+        f = ev(t['task'])
+        if 'primitive' not in t:
+            return 'unverified', 'no primitive'
+        for label, src in [('solver', t['primitive']), ('key', ans.get('expr'))]:
+            if not src:
+                continue
+            F = ev(src)
+            for term in F.atoms(log):
+                if len(term.args) == 1 and term.args[0].func == Abs:
+                    u = term.args[0].args[0]
+                    F = F.xreplace({term: log(u**2, evaluate=False)/2})
+                elif len(term.args) == 1 and term.args[0].has(Abs) and term.args[0].is_nonnegative:
+                    F = F.xreplace({term: log(term.args[0]**2, evaluate=False)/2})
+            delta = simplify(diff(F, v) - f)
+            if delta != 0:
+                if delta.is_zero is False:
+                    return 'MISMATCH', f'{label}: {str(delta)[:120]}'
+                return 'unverified', f'{label}: {str(delta)[:120]}'
+        return 'ok', None
     if op == 'integral':
         lo, hi = [ev(s) for s in t['bounds']]
         r = integrate(ev(t['task']), (v, lo, hi))
         if ans.get('diverges') or ans.get('value') in ('inf', '-inf'):
             return ('ok', None) if r in (oo, -oo, sp.zoo) or r.has(oo) else ('MISMATCH', str(r))
+        if t['id'].startswith('gen-'):
+            if r.has(sp.Integral):
+                return 'unverified', 'unevaluated integral'
+            delta = simplify(r - ev(ans['value']))
+            return ('ok', None) if delta == 0 else ('MISMATCH', str(delta)[:120])
         if r.has(sp.Integral):
             r = sp.Integral(ev(t['task']), (v, lo, hi)).evalf()
         return ('ok', None) if close(fnum(r), fnum(ev(ans['value']))) else ('MISMATCH', str(r))

@@ -81986,5 +81986,2885 @@
   },
   "at": -2,
   "kind": "tangent"
+ },
+ {
+  "id": "gen-int-sub-1-01",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 1,
+  "seed": 115100,
+  "op": "integrate",
+  "task": "18x(x^2 + 4)^2",
+  "answer": {
+   "expr": "3(x^2 + 4)^3"
+  }
+ },
+ {
+  "id": "gen-int-sub-1-02",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 1,
+  "seed": 115101,
+  "op": "integrate",
+  "task": "-48x(x^2 + 3)^3",
+  "answer": {
+   "expr": "-6(x^2 + 3)^4"
+  }
+ },
+ {
+  "id": "gen-int-sub-1-03",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 1,
+  "seed": 115102,
+  "op": "integrate",
+  "task": "28x(x^2 + 7)^1",
+  "answer": {
+   "expr": "7(x^2 + 7)^2"
+  }
+ },
+ {
+  "id": "gen-int-sub-1-04",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 1,
+  "seed": 115103,
+  "op": "integrate",
+  "task": "-40x(x^2 + 1)^3",
+  "answer": {
+   "expr": "-5(x^2 + 1)^4"
+  }
+ },
+ {
+  "id": "gen-int-sub-1-05",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 1,
+  "seed": 115105,
+  "op": "integrate",
+  "task": "30x(x^2 + 6)^4",
+  "answer": {
+   "expr": "3(x^2 + 6)^5"
+  }
+ },
+ {
+  "id": "gen-int-sub-1-06",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 1,
+  "seed": 115106,
+  "op": "integrate",
+  "task": "-10x(x^2 + 5)^4",
+  "answer": {
+   "expr": "-(x^2 + 5)^5"
+  }
+ },
+ {
+  "id": "gen-int-sub-1-07",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 1,
+  "seed": 115107,
+  "op": "integrate",
+  "task": "36x(x^2 + 6)^2",
+  "answer": {
+   "expr": "6(x^2 + 6)^3"
+  }
+ },
+ {
+  "id": "gen-int-sub-1-08",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 1,
+  "seed": 115108,
+  "op": "integrate",
+  "task": "-12x(x^2 + 6)^1",
+  "answer": {
+   "expr": "-3(x^2 + 6)^2"
+  }
+ },
+ {
+  "id": "gen-int-sub-1-09",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 1,
+  "seed": 115109,
+  "op": "integrate",
+  "task": "18x(x^2 + 1)^2",
+  "answer": {
+   "expr": "3(x^2 + 1)^3"
+  }
+ },
+ {
+  "id": "gen-int-sub-1-10",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 1,
+  "seed": 115110,
+  "op": "integrate",
+  "task": "-30x(x^2 + 3)^4",
+  "answer": {
+   "expr": "-3(x^2 + 3)^5"
+  }
+ },
+ {
+  "id": "gen-int-sub-1-11",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 1,
+  "seed": 115111,
+  "op": "integrate",
+  "task": "8x(x^2 + 5)^1",
+  "answer": {
+   "expr": "2(x^2 + 5)^2"
+  }
+ },
+ {
+  "id": "gen-int-sub-1-12",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 1,
+  "seed": 115112,
+  "op": "integrate",
+  "task": "6x(x^2 + 3)^2",
+  "answer": {
+   "expr": "(x^2 + 3)^3"
+  }
+ },
+ {
+  "id": "gen-int-sub-2-01",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 2,
+  "seed": 115200,
+  "op": "integrate",
+  "task": "84x*cos(6x^2 + 4)",
+  "answer": {
+   "expr": "7sin(6x^2 + 4)"
+  }
+ },
+ {
+  "id": "gen-int-sub-2-02",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 2,
+  "seed": 115201,
+  "op": "integrate",
+  "task": "-10x*cos(5x^2 + 7)",
+  "answer": {
+   "expr": "-sin(5x^2 + 7)"
+  }
+ },
+ {
+  "id": "gen-int-sub-2-03",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 2,
+  "seed": 115202,
+  "op": "integrate",
+  "task": "2x*cos(x^2 + 7)",
+  "answer": {
+   "expr": "sin(x^2 + 7)"
+  }
+ },
+ {
+  "id": "gen-int-sub-2-04",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 2,
+  "seed": 115203,
+  "op": "integrate",
+  "task": "96x*cos(6x^2 + 3)",
+  "answer": {
+   "expr": "8sin(6x^2 + 3)"
+  }
+ },
+ {
+  "id": "gen-int-sub-2-05",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 2,
+  "seed": 115204,
+  "op": "integrate",
+  "task": "-24x*cos(2x^2 + 5)",
+  "answer": {
+   "expr": "-6sin(2x^2 + 5)"
+  }
+ },
+ {
+  "id": "gen-int-sub-2-06",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 2,
+  "seed": 115205,
+  "op": "integrate",
+  "task": "-42x*cos(3x^2 + 4)",
+  "answer": {
+   "expr": "-7sin(3x^2 + 4)"
+  }
+ },
+ {
+  "id": "gen-int-sub-2-07",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 2,
+  "seed": 115206,
+  "op": "integrate",
+  "task": "12x*cos(3x^2 + 6)",
+  "answer": {
+   "expr": "2sin(3x^2 + 6)"
+  }
+ },
+ {
+  "id": "gen-int-sub-2-08",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 2,
+  "seed": 115207,
+  "op": "integrate",
+  "task": "-40x*cos(5x^2 + 7)",
+  "answer": {
+   "expr": "-4sin(5x^2 + 7)"
+  }
+ },
+ {
+  "id": "gen-int-sub-2-09",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 2,
+  "seed": 115208,
+  "op": "integrate",
+  "task": "4x*cos(x^2 + 6)",
+  "answer": {
+   "expr": "2sin(x^2 + 6)"
+  }
+ },
+ {
+  "id": "gen-int-sub-2-10",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 2,
+  "seed": 115209,
+  "op": "integrate",
+  "task": "8x*cos(x^2 + 1)",
+  "answer": {
+   "expr": "4sin(x^2 + 1)"
+  }
+ },
+ {
+  "id": "gen-int-sub-2-11",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 2,
+  "seed": 115210,
+  "op": "integrate",
+  "task": "-10x*cos(x^2 + 4)",
+  "answer": {
+   "expr": "-5sin(x^2 + 4)"
+  }
+ },
+ {
+  "id": "gen-int-sub-2-12",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 2,
+  "seed": 115211,
+  "op": "integrate",
+  "task": "-6x*cos(3x^2 + 4)",
+  "answer": {
+   "expr": "-sin(3x^2 + 4)"
+  }
+ },
+ {
+  "id": "gen-int-sub-3-01",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 3,
+  "seed": 115300,
+  "op": "integrate",
+  "task": "-70x*e^(5x^2 + 7)",
+  "answer": {
+   "expr": "-7e^(5x^2 + 7)"
+  }
+ },
+ {
+  "id": "gen-int-sub-3-02",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 3,
+  "seed": 115301,
+  "op": "integrate",
+  "task": "-36x*e^(3x^2 + 1)",
+  "answer": {
+   "expr": "-6e^(3x^2 + 1)"
+  }
+ },
+ {
+  "id": "gen-int-sub-3-03",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 3,
+  "seed": 115302,
+  "op": "integrate",
+  "task": "12x*e^(3x^2 + 7)",
+  "answer": {
+   "expr": "2e^(3x^2 + 7)"
+  }
+ },
+ {
+  "id": "gen-int-sub-3-04",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 3,
+  "seed": 115303,
+  "op": "integrate",
+  "task": "70x*e^(5x^2 + 3)",
+  "answer": {
+   "expr": "7e^(5x^2 + 3)"
+  }
+ },
+ {
+  "id": "gen-int-sub-3-05",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 3,
+  "seed": 115304,
+  "op": "integrate",
+  "task": "-8x*e^(x^2 + 2)",
+  "answer": {
+   "expr": "-4e^(x^2 + 2)"
+  }
+ },
+ {
+  "id": "gen-int-sub-3-06",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 3,
+  "seed": 115305,
+  "op": "integrate",
+  "task": "-24x*e^(4x^2 + 1)",
+  "answer": {
+   "expr": "-3e^(4x^2 + 1)"
+  }
+ },
+ {
+  "id": "gen-int-sub-3-07",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 3,
+  "seed": 115306,
+  "op": "integrate",
+  "task": "-24x*e^(6x^2 + 4)",
+  "answer": {
+   "expr": "-2e^(6x^2 + 4)"
+  }
+ },
+ {
+  "id": "gen-int-sub-3-08",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 3,
+  "seed": 115307,
+  "op": "integrate",
+  "task": "-24x*e^(2x^2 + 3)",
+  "answer": {
+   "expr": "-6e^(2x^2 + 3)"
+  }
+ },
+ {
+  "id": "gen-int-sub-3-09",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 3,
+  "seed": 115308,
+  "op": "integrate",
+  "task": "-80x*e^(5x^2 + 3)",
+  "answer": {
+   "expr": "-8e^(5x^2 + 3)"
+  }
+ },
+ {
+  "id": "gen-int-sub-3-10",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 3,
+  "seed": 115309,
+  "op": "integrate",
+  "task": "32x*e^(4x^2 + 5)",
+  "answer": {
+   "expr": "4e^(4x^2 + 5)"
+  }
+ },
+ {
+  "id": "gen-int-sub-3-11",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 3,
+  "seed": 115310,
+  "op": "integrate",
+  "task": "-12x*e^(6x^2 + 7)",
+  "answer": {
+   "expr": "-e^(6x^2 + 7)"
+  }
+ },
+ {
+  "id": "gen-int-sub-3-12",
+  "source": "generated",
+  "topic": "int-sub",
+  "level": 3,
+  "seed": 115311,
+  "op": "integrate",
+  "task": "-12x*e^(x^2 + 2)",
+  "answer": {
+   "expr": "-6e^(x^2 + 2)"
+  }
+ },
+ {
+  "id": "gen-int-parts-1-01",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 1,
+  "seed": 116100,
+  "op": "integrate",
+  "task": "-54x*e^(3x)",
+  "answer": {
+   "expr": "(-18x + 6)*e^(3x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-1-02",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 1,
+  "seed": 116101,
+  "op": "integrate",
+  "task": "x*e^(x)",
+  "answer": {
+   "expr": "(x - 1)*e^(x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-1-03",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 1,
+  "seed": 116103,
+  "op": "integrate",
+  "task": "-125x*e^(5x)",
+  "answer": {
+   "expr": "(-25x + 5)*e^(5x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-1-04",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 1,
+  "seed": 116104,
+  "op": "integrate",
+  "task": "80x*e^(4x)",
+  "answer": {
+   "expr": "(20x - 5)*e^(4x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-1-05",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 1,
+  "seed": 116105,
+  "op": "integrate",
+  "task": "6x*e^(x)",
+  "answer": {
+   "expr": "(6x - 6)*e^(x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-1-06",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 1,
+  "seed": 116106,
+  "op": "integrate",
+  "task": "-9x*e^(3x)",
+  "answer": {
+   "expr": "(-3x + 1)*e^(3x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-1-07",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 1,
+  "seed": 116107,
+  "op": "integrate",
+  "task": "112x*e^(4x)",
+  "answer": {
+   "expr": "(28x - 7)*e^(4x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-1-08",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 1,
+  "seed": 116108,
+  "op": "integrate",
+  "task": "-3x*e^(x)",
+  "answer": {
+   "expr": "(-3x + 3)*e^(x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-1-09",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 1,
+  "seed": 116109,
+  "op": "integrate",
+  "task": "75x*e^(5x)",
+  "answer": {
+   "expr": "(15x - 3)*e^(5x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-1-10",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 1,
+  "seed": 116110,
+  "op": "integrate",
+  "task": "-50x*e^(5x)",
+  "answer": {
+   "expr": "(-10x + 2)*e^(5x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-1-11",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 1,
+  "seed": 116111,
+  "op": "integrate",
+  "task": "-8x*e^(2x)",
+  "answer": {
+   "expr": "(-4x + 2)*e^(2x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-1-12",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 1,
+  "seed": 116112,
+  "op": "integrate",
+  "task": "-112x*e^(4x)",
+  "answer": {
+   "expr": "(-28x + 7)*e^(4x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-2-01",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 2,
+  "seed": 116200,
+  "op": "integrate",
+  "task": "63x*cos(3x)",
+  "answer": {
+   "expr": "21x*sin(3x) + 7cos(3x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-2-02",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 2,
+  "seed": 116201,
+  "op": "integrate",
+  "task": "-64x*cos(4x)",
+  "answer": {
+   "expr": "-16x*sin(4x) - 4cos(4x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-2-03",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 2,
+  "seed": 116202,
+  "op": "integrate",
+  "task": "-200x*cos(5x)",
+  "answer": {
+   "expr": "-40x*sin(5x) - 8cos(5x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-2-04",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 2,
+  "seed": 116203,
+  "op": "integrate",
+  "task": "36x*cos(3x)",
+  "answer": {
+   "expr": "12x*sin(3x) + 4cos(3x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-2-05",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 2,
+  "seed": 116204,
+  "op": "integrate",
+  "task": "-112x*cos(4x)",
+  "answer": {
+   "expr": "-28x*sin(4x) - 7cos(4x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-2-06",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 2,
+  "seed": 116205,
+  "op": "integrate",
+  "task": "8x*cos(x)",
+  "answer": {
+   "expr": "8x*sin(x) + 8cos(x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-2-07",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 2,
+  "seed": 116206,
+  "op": "integrate",
+  "task": "16x*cos(4x)",
+  "answer": {
+   "expr": "4x*sin(4x) + cos(4x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-2-08",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 2,
+  "seed": 116207,
+  "op": "integrate",
+  "task": "-50x*cos(5x)",
+  "answer": {
+   "expr": "-10x*sin(5x) - 2cos(5x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-2-09",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 2,
+  "seed": 116209,
+  "op": "integrate",
+  "task": "-216x*cos(6x)",
+  "answer": {
+   "expr": "-36x*sin(6x) - 6cos(6x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-2-10",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 2,
+  "seed": 116210,
+  "op": "integrate",
+  "task": "-36x*cos(3x)",
+  "answer": {
+   "expr": "-12x*sin(3x) - 4cos(3x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-2-11",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 2,
+  "seed": 116211,
+  "op": "integrate",
+  "task": "24x*cos(2x)",
+  "answer": {
+   "expr": "12x*sin(2x) + 6cos(2x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-2-12",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 2,
+  "seed": 116212,
+  "op": "integrate",
+  "task": "64x*cos(4x)",
+  "answer": {
+   "expr": "16x*sin(4x) + 4cos(4x)"
+  }
+ },
+ {
+  "id": "gen-int-parts-3-01",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 3,
+  "seed": 116300,
+  "op": "integrate",
+  "task": "-72x^2*ln(x)",
+  "answer": {
+   "expr": "-24x^3*ln(x) + 8x^3"
+  }
+ },
+ {
+  "id": "gen-int-parts-3-02",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 3,
+  "seed": 116301,
+  "op": "integrate",
+  "task": "-128x^3*ln(x)",
+  "answer": {
+   "expr": "-32x^4*ln(x) + 8x^4"
+  }
+ },
+ {
+  "id": "gen-int-parts-3-03",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 3,
+  "seed": 116302,
+  "op": "integrate",
+  "task": "-18x^2*ln(x)",
+  "answer": {
+   "expr": "-6x^3*ln(x) + 2x^3"
+  }
+ },
+ {
+  "id": "gen-int-parts-3-04",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 3,
+  "seed": 116303,
+  "op": "integrate",
+  "task": "-9x^2*ln(x)",
+  "answer": {
+   "expr": "-3x^3*ln(x) + x^3"
+  }
+ },
+ {
+  "id": "gen-int-parts-3-05",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 3,
+  "seed": 116304,
+  "op": "integrate",
+  "task": "150x^4*ln(x)",
+  "answer": {
+   "expr": "30x^5*ln(x) - 6x^5"
+  }
+ },
+ {
+  "id": "gen-int-parts-3-06",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 3,
+  "seed": 116305,
+  "op": "integrate",
+  "task": "36x^2*ln(x)",
+  "answer": {
+   "expr": "12x^3*ln(x) - 4x^3"
+  }
+ },
+ {
+  "id": "gen-int-parts-3-07",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 3,
+  "seed": 116307,
+  "op": "integrate",
+  "task": "63x^2*ln(x)",
+  "answer": {
+   "expr": "21x^3*ln(x) - 7x^3"
+  }
+ },
+ {
+  "id": "gen-int-parts-3-08",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 3,
+  "seed": 116309,
+  "op": "integrate",
+  "task": "-4x^1*ln(x)",
+  "answer": {
+   "expr": "-2x^2*ln(x) + x^2"
+  }
+ },
+ {
+  "id": "gen-int-parts-3-09",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 3,
+  "seed": 116310,
+  "op": "integrate",
+  "task": "112x^3*ln(x)",
+  "answer": {
+   "expr": "28x^4*ln(x) - 7x^4"
+  }
+ },
+ {
+  "id": "gen-int-parts-3-10",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 3,
+  "seed": 116311,
+  "op": "integrate",
+  "task": "96x^3*ln(x)",
+  "answer": {
+   "expr": "24x^4*ln(x) - 6x^4"
+  }
+ },
+ {
+  "id": "gen-int-parts-3-11",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 3,
+  "seed": 116312,
+  "op": "integrate",
+  "task": "72x^2*ln(x)",
+  "answer": {
+   "expr": "24x^3*ln(x) - 8x^3"
+  }
+ },
+ {
+  "id": "gen-int-parts-3-12",
+  "source": "generated",
+  "topic": "int-parts",
+  "level": 3,
+  "seed": 116313,
+  "op": "integrate",
+  "task": "9x^2*ln(x)",
+  "answer": {
+   "expr": "3x^3*ln(x) - x^3"
+  }
+ },
+ {
+  "id": "gen-int-rational-1-01",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 1,
+  "seed": 117100,
+  "op": "integrate",
+  "task": "-9/(3x - 4)",
+  "answer": {
+   "expr": "-3ln(abs(3x - 4))"
+  }
+ },
+ {
+  "id": "gen-int-rational-1-02",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 1,
+  "seed": 117101,
+  "op": "integrate",
+  "task": "-24/(4x - 3)",
+  "answer": {
+   "expr": "-6ln(abs(4x - 3))"
+  }
+ },
+ {
+  "id": "gen-int-rational-1-03",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 1,
+  "seed": 117102,
+  "op": "integrate",
+  "task": "-24/(6x - 4)",
+  "answer": {
+   "expr": "-4ln(abs(6x - 4))"
+  }
+ },
+ {
+  "id": "gen-int-rational-1-04",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 1,
+  "seed": 117103,
+  "op": "integrate",
+  "task": "-42/(6x - 2)",
+  "answer": {
+   "expr": "-7ln(abs(6x - 2))"
+  }
+ },
+ {
+  "id": "gen-int-rational-1-05",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 1,
+  "seed": 117104,
+  "op": "integrate",
+  "task": "8/(2x - 7)",
+  "answer": {
+   "expr": "4ln(abs(2x - 7))"
+  }
+ },
+ {
+  "id": "gen-int-rational-1-06",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 1,
+  "seed": 117105,
+  "op": "integrate",
+  "task": "-9/(3x - 5)",
+  "answer": {
+   "expr": "-3ln(abs(3x - 5))"
+  }
+ },
+ {
+  "id": "gen-int-rational-1-07",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 1,
+  "seed": 117106,
+  "op": "integrate",
+  "task": "-16/(4x - 5)",
+  "answer": {
+   "expr": "-4ln(abs(4x - 5))"
+  }
+ },
+ {
+  "id": "gen-int-rational-1-08",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 1,
+  "seed": 117107,
+  "op": "integrate",
+  "task": "5/(x - 1)",
+  "answer": {
+   "expr": "5ln(abs(x - 1))"
+  }
+ },
+ {
+  "id": "gen-int-rational-1-09",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 1,
+  "seed": 117108,
+  "op": "integrate",
+  "task": "-24/(4x - 7)",
+  "answer": {
+   "expr": "-6ln(abs(4x - 7))"
+  }
+ },
+ {
+  "id": "gen-int-rational-1-10",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 1,
+  "seed": 117109,
+  "op": "integrate",
+  "task": "-14/(2x - 3)",
+  "answer": {
+   "expr": "-7ln(abs(2x - 3))"
+  }
+ },
+ {
+  "id": "gen-int-rational-1-11",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 1,
+  "seed": 117110,
+  "op": "integrate",
+  "task": "21/(3x - 2)",
+  "answer": {
+   "expr": "7ln(abs(3x - 2))"
+  }
+ },
+ {
+  "id": "gen-int-rational-1-12",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 1,
+  "seed": 117111,
+  "op": "integrate",
+  "task": "-2/(x - 5)",
+  "answer": {
+   "expr": "-2ln(abs(x - 5))"
+  }
+ },
+ {
+  "id": "gen-int-rational-2-01",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 2,
+  "seed": 117200,
+  "op": "integrate",
+  "task": "-10/(x^2+25)",
+  "answer": {
+   "expr": "-2atan(x/5)"
+  }
+ },
+ {
+  "id": "gen-int-rational-2-02",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 2,
+  "seed": 117201,
+  "op": "integrate",
+  "task": "-12/(x^2+4)",
+  "answer": {
+   "expr": "-6atan(x/2)"
+  }
+ },
+ {
+  "id": "gen-int-rational-2-03",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 2,
+  "seed": 117202,
+  "op": "integrate",
+  "task": "-4/(x^2+16)",
+  "answer": {
+   "expr": "-atan(x/4)"
+  }
+ },
+ {
+  "id": "gen-int-rational-2-04",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 2,
+  "seed": 117203,
+  "op": "integrate",
+  "task": "-18/(x^2+36)",
+  "answer": {
+   "expr": "-3atan(x/6)"
+  }
+ },
+ {
+  "id": "gen-int-rational-2-05",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 2,
+  "seed": 117204,
+  "op": "integrate",
+  "task": "6/(x^2+4)",
+  "answer": {
+   "expr": "3atan(x/2)"
+  }
+ },
+ {
+  "id": "gen-int-rational-2-06",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 2,
+  "seed": 117205,
+  "op": "integrate",
+  "task": "12/(x^2+9)",
+  "answer": {
+   "expr": "4atan(x/3)"
+  }
+ },
+ {
+  "id": "gen-int-rational-2-07",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 2,
+  "seed": 117206,
+  "op": "integrate",
+  "task": "5/(x^2+25)",
+  "answer": {
+   "expr": "atan(x/5)"
+  }
+ },
+ {
+  "id": "gen-int-rational-2-08",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 2,
+  "seed": 117207,
+  "op": "integrate",
+  "task": "12/(x^2+16)",
+  "answer": {
+   "expr": "3atan(x/4)"
+  }
+ },
+ {
+  "id": "gen-int-rational-2-09",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 2,
+  "seed": 117208,
+  "op": "integrate",
+  "task": "-32/(x^2+16)",
+  "answer": {
+   "expr": "-8atan(x/4)"
+  }
+ },
+ {
+  "id": "gen-int-rational-2-10",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 2,
+  "seed": 117209,
+  "op": "integrate",
+  "task": "-30/(x^2+36)",
+  "answer": {
+   "expr": "-5atan(x/6)"
+  }
+ },
+ {
+  "id": "gen-int-rational-2-11",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 2,
+  "seed": 117210,
+  "op": "integrate",
+  "task": "-35/(x^2+49)",
+  "answer": {
+   "expr": "-5atan(x/7)"
+  }
+ },
+ {
+  "id": "gen-int-rational-2-12",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 2,
+  "seed": 117211,
+  "op": "integrate",
+  "task": "18/(x^2+36)",
+  "answer": {
+   "expr": "3atan(x/6)"
+  }
+ },
+ {
+  "id": "gen-int-rational-3-01",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 3,
+  "seed": 117300,
+  "op": "integrate",
+  "task": "-42/(x^2 + 4x - 5)",
+  "answer": {
+   "expr": "-7ln(abs(x-1)) + 7ln(abs(x+5))"
+  }
+ },
+ {
+  "id": "gen-int-rational-3-02",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 3,
+  "seed": 117301,
+  "op": "integrate",
+  "task": "-10/(x^2 - 2x - 24)",
+  "answer": {
+   "expr": "-ln(abs(x-6)) + ln(abs(x+4))"
+  }
+ },
+ {
+  "id": "gen-int-rational-3-03",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 3,
+  "seed": 117302,
+  "op": "integrate",
+  "task": "-25/(x^2 - 3x - 4)",
+  "answer": {
+   "expr": "-5ln(abs(x-4)) + 5ln(abs(x+1))"
+  }
+ },
+ {
+  "id": "gen-int-rational-3-04",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 3,
+  "seed": 117303,
+  "op": "integrate",
+  "task": "6/(x^2 - x - 2)",
+  "answer": {
+   "expr": "2ln(abs(x-2)) - 2ln(abs(x+1))"
+  }
+ },
+ {
+  "id": "gen-int-rational-3-05",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 3,
+  "seed": 117304,
+  "op": "integrate",
+  "task": "28/(x^2 - 3x - 10)",
+  "answer": {
+   "expr": "4ln(abs(x-5)) - 4ln(abs(x+2))"
+  }
+ },
+ {
+  "id": "gen-int-rational-3-06",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 3,
+  "seed": 117305,
+  "op": "integrate",
+  "task": "42/(x^2 - 2x - 8)",
+  "answer": {
+   "expr": "7ln(abs(x-4)) - 7ln(abs(x+2))"
+  }
+ },
+ {
+  "id": "gen-int-rational-3-07",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 3,
+  "seed": 117306,
+  "op": "integrate",
+  "task": "-18/(x^2 + 3x - 18)",
+  "answer": {
+   "expr": "-2ln(abs(x-3)) + 2ln(abs(x+6))"
+  }
+ },
+ {
+  "id": "gen-int-rational-3-08",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 3,
+  "seed": 117307,
+  "op": "integrate",
+  "task": "42/(x^2 + 3x - 10)",
+  "answer": {
+   "expr": "6ln(abs(x-2)) - 6ln(abs(x+5))"
+  }
+ },
+ {
+  "id": "gen-int-rational-3-09",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 3,
+  "seed": 117308,
+  "op": "integrate",
+  "task": "-14/(x^2 - 3x - 10)",
+  "answer": {
+   "expr": "-2ln(abs(x-5)) + 2ln(abs(x+2))"
+  }
+ },
+ {
+  "id": "gen-int-rational-3-10",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 3,
+  "seed": 117309,
+  "op": "integrate",
+  "task": "66/(x^2 - x - 30)",
+  "answer": {
+   "expr": "6ln(abs(x-6)) - 6ln(abs(x+5))"
+  }
+ },
+ {
+  "id": "gen-int-rational-3-11",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 3,
+  "seed": 117310,
+  "op": "integrate",
+  "task": "15/(x^2 + 3x - 4)",
+  "answer": {
+   "expr": "3ln(abs(x-1)) - 3ln(abs(x+4))"
+  }
+ },
+ {
+  "id": "gen-int-rational-3-12",
+  "source": "generated",
+  "topic": "int-rational",
+  "level": 3,
+  "seed": 117311,
+  "op": "integrate",
+  "task": "-80/(x^2 + 4x - 21)",
+  "answer": {
+   "expr": "-8ln(abs(x-3)) + 8ln(abs(x+7))"
+  }
+ },
+ {
+  "id": "gen-int-trig-1-01",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 1,
+  "seed": 118100,
+  "op": "integrate",
+  "task": "35sin(5x)",
+  "answer": {
+   "expr": "-7cos(5x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-1-02",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 1,
+  "seed": 118101,
+  "op": "integrate",
+  "task": "-4sin(x)",
+  "answer": {
+   "expr": "4cos(x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-1-03",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 1,
+  "seed": 118102,
+  "op": "integrate",
+  "task": "-35sin(5x)",
+  "answer": {
+   "expr": "7cos(5x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-1-04",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 1,
+  "seed": 118103,
+  "op": "integrate",
+  "task": "-20sin(5x)",
+  "answer": {
+   "expr": "4cos(5x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-1-05",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 1,
+  "seed": 118104,
+  "op": "integrate",
+  "task": "18sin(3x)",
+  "answer": {
+   "expr": "-6cos(3x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-1-06",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 1,
+  "seed": 118105,
+  "op": "integrate",
+  "task": "12sin(6x)",
+  "answer": {
+   "expr": "-2cos(6x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-1-07",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 1,
+  "seed": 118107,
+  "op": "integrate",
+  "task": "-12sin(2x)",
+  "answer": {
+   "expr": "6cos(2x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-1-08",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 1,
+  "seed": 118108,
+  "op": "integrate",
+  "task": "40sin(5x)",
+  "answer": {
+   "expr": "-8cos(5x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-1-09",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 1,
+  "seed": 118109,
+  "op": "integrate",
+  "task": "-30sin(6x)",
+  "answer": {
+   "expr": "5cos(6x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-1-10",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 1,
+  "seed": 118110,
+  "op": "integrate",
+  "task": "8sin(2x)",
+  "answer": {
+   "expr": "-4cos(2x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-1-11",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 1,
+  "seed": 118111,
+  "op": "integrate",
+  "task": "-40sin(5x)",
+  "answer": {
+   "expr": "8cos(5x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-1-12",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 1,
+  "seed": 118112,
+  "op": "integrate",
+  "task": "48sin(6x)",
+  "answer": {
+   "expr": "-8cos(6x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-2-01",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 2,
+  "seed": 118200,
+  "op": "integrate",
+  "task": "-84sin(3x)^2",
+  "answer": {
+   "expr": "-42x + 7sin(6x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-2-02",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 2,
+  "seed": 118201,
+  "op": "integrate",
+  "task": "-80sin(4x)^2",
+  "answer": {
+   "expr": "-40x + 5sin(8x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-2-03",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 2,
+  "seed": 118202,
+  "op": "integrate",
+  "task": "-32sin(2x)^2",
+  "answer": {
+   "expr": "-16x + 4sin(4x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-2-04",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 2,
+  "seed": 118204,
+  "op": "integrate",
+  "task": "-32sin(x)^2",
+  "answer": {
+   "expr": "-16x + 8sin(2x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-2-05",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 2,
+  "seed": 118205,
+  "op": "integrate",
+  "task": "60sin(5x)^2",
+  "answer": {
+   "expr": "30x - 3sin(10x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-2-06",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 2,
+  "seed": 118206,
+  "op": "integrate",
+  "task": "16sin(2x)^2",
+  "answer": {
+   "expr": "8x - 2sin(4x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-2-07",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 2,
+  "seed": 118207,
+  "op": "integrate",
+  "task": "24sin(3x)^2",
+  "answer": {
+   "expr": "12x - 2sin(6x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-2-08",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 2,
+  "seed": 118208,
+  "op": "integrate",
+  "task": "-60sin(5x)^2",
+  "answer": {
+   "expr": "-30x + 3sin(10x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-2-09",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 2,
+  "seed": 118210,
+  "op": "integrate",
+  "task": "16sin(4x)^2",
+  "answer": {
+   "expr": "8x - sin(8x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-2-10",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 2,
+  "seed": 118211,
+  "op": "integrate",
+  "task": "-120sin(6x)^2",
+  "answer": {
+   "expr": "-60x + 5sin(12x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-2-11",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 2,
+  "seed": 118212,
+  "op": "integrate",
+  "task": "80sin(4x)^2",
+  "answer": {
+   "expr": "40x - 5sin(8x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-2-12",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 2,
+  "seed": 118213,
+  "op": "integrate",
+  "task": "-12sin(3x)^2",
+  "answer": {
+   "expr": "-6x + sin(6x)"
+  }
+ },
+ {
+  "id": "gen-int-trig-3-01",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 3,
+  "seed": 118300,
+  "op": "integrate",
+  "task": "-24sin(3x)*cos(3x)",
+  "answer": {
+   "expr": "-4sin(3x)^2"
+  }
+ },
+ {
+  "id": "gen-int-trig-3-02",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 3,
+  "seed": 118301,
+  "op": "integrate",
+  "task": "4sin(2x)*cos(2x)",
+  "answer": {
+   "expr": "sin(2x)^2"
+  }
+ },
+ {
+  "id": "gen-int-trig-3-03",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 3,
+  "seed": 118302,
+  "op": "integrate",
+  "task": "36sin(6x)*cos(6x)",
+  "answer": {
+   "expr": "3sin(6x)^2"
+  }
+ },
+ {
+  "id": "gen-int-trig-3-04",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 3,
+  "seed": 118303,
+  "op": "integrate",
+  "task": "-24sin(2x)*cos(2x)",
+  "answer": {
+   "expr": "-6sin(2x)^2"
+  }
+ },
+ {
+  "id": "gen-int-trig-3-05",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 3,
+  "seed": 118304,
+  "op": "integrate",
+  "task": "80sin(5x)*cos(5x)",
+  "answer": {
+   "expr": "8sin(5x)^2"
+  }
+ },
+ {
+  "id": "gen-int-trig-3-06",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 3,
+  "seed": 118305,
+  "op": "integrate",
+  "task": "-12sin(3x)*cos(3x)",
+  "answer": {
+   "expr": "-2sin(3x)^2"
+  }
+ },
+ {
+  "id": "gen-int-trig-3-07",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 3,
+  "seed": 118306,
+  "op": "integrate",
+  "task": "6sin(3x)*cos(3x)",
+  "answer": {
+   "expr": "sin(3x)^2"
+  }
+ },
+ {
+  "id": "gen-int-trig-3-08",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 3,
+  "seed": 118307,
+  "op": "integrate",
+  "task": "-14sin(x)*cos(x)",
+  "answer": {
+   "expr": "-7sin(x)^2"
+  }
+ },
+ {
+  "id": "gen-int-trig-3-09",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 3,
+  "seed": 118308,
+  "op": "integrate",
+  "task": "-42sin(3x)*cos(3x)",
+  "answer": {
+   "expr": "-7sin(3x)^2"
+  }
+ },
+ {
+  "id": "gen-int-trig-3-10",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 3,
+  "seed": 118309,
+  "op": "integrate",
+  "task": "56sin(4x)*cos(4x)",
+  "answer": {
+   "expr": "7sin(4x)^2"
+  }
+ },
+ {
+  "id": "gen-int-trig-3-11",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 3,
+  "seed": 118311,
+  "op": "integrate",
+  "task": "48sin(3x)*cos(3x)",
+  "answer": {
+   "expr": "8sin(3x)^2"
+  }
+ },
+ {
+  "id": "gen-int-trig-3-12",
+  "source": "generated",
+  "topic": "int-trig",
+  "level": 3,
+  "seed": 118312,
+  "op": "integrate",
+  "task": "-16sin(4x)*cos(4x)",
+  "answer": {
+   "expr": "-2sin(4x)^2"
+  }
+ },
+ {
+  "id": "gen-int-bounds-1-01",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 1,
+  "seed": 119100,
+  "op": "integral",
+  "task": "6x + 1",
+  "bounds": [
+   "7",
+   "-1"
+  ],
+  "answer": {
+   "value": "-152"
+  }
+ },
+ {
+  "id": "gen-int-bounds-1-02",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 1,
+  "seed": 119101,
+  "op": "integral",
+  "task": "-8x + 2",
+  "bounds": [
+   "2",
+   "-2"
+  ],
+  "answer": {
+   "value": "-8"
+  }
+ },
+ {
+  "id": "gen-int-bounds-1-03",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 1,
+  "seed": 119102,
+  "op": "integral",
+  "task": "2x + 2",
+  "bounds": [
+   "5",
+   "-2"
+  ],
+  "answer": {
+   "value": "-35"
+  }
+ },
+ {
+  "id": "gen-int-bounds-1-04",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 1,
+  "seed": 119103,
+  "op": "integral",
+  "task": "-2x + 2",
+  "bounds": [
+   "3",
+   "-2"
+  ],
+  "answer": {
+   "value": "-5"
+  }
+ },
+ {
+  "id": "gen-int-bounds-1-05",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 1,
+  "seed": 119104,
+  "op": "integral",
+  "task": "2x + 3",
+  "bounds": [
+   "6",
+   "-3"
+  ],
+  "answer": {
+   "value": "-54"
+  }
+ },
+ {
+  "id": "gen-int-bounds-1-06",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 1,
+  "seed": 119105,
+  "op": "integral",
+  "task": "6x + 1",
+  "bounds": [
+   "1",
+   "-1"
+  ],
+  "answer": {
+   "value": "-2"
+  }
+ },
+ {
+  "id": "gen-int-bounds-1-07",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 1,
+  "seed": 119106,
+  "op": "integral",
+  "task": "2x + 1",
+  "bounds": [
+   "4",
+   "-1"
+  ],
+  "answer": {
+   "value": "-20"
+  }
+ },
+ {
+  "id": "gen-int-bounds-1-08",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 1,
+  "seed": 119107,
+  "op": "integral",
+  "task": "-12x + 6",
+  "bounds": [
+   "6",
+   "-6"
+  ],
+  "answer": {
+   "value": "-72"
+  }
+ },
+ {
+  "id": "gen-int-bounds-1-09",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 1,
+  "seed": 119108,
+  "op": "integral",
+  "task": "4x + 5",
+  "bounds": [
+   "2",
+   "-5"
+  ],
+  "answer": {
+   "value": "7"
+  }
+ },
+ {
+  "id": "gen-int-bounds-1-10",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 1,
+  "seed": 119109,
+  "op": "integral",
+  "task": "10x + 4",
+  "bounds": [
+   "2",
+   "-4"
+  ],
+  "answer": {
+   "value": "36"
+  }
+ },
+ {
+  "id": "gen-int-bounds-1-11",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 1,
+  "seed": 119110,
+  "op": "integral",
+  "task": "-10x + 5",
+  "bounds": [
+   "4",
+   "-5"
+  ],
+  "answer": {
+   "value": "-90"
+  }
+ },
+ {
+  "id": "gen-int-bounds-1-12",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 1,
+  "seed": 119111,
+  "op": "integral",
+  "task": "12x + 1",
+  "bounds": [
+   "3",
+   "-1"
+  ],
+  "answer": {
+   "value": "-52"
+  }
+ },
+ {
+  "id": "gen-int-bounds-2-01",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 2,
+  "seed": 119200,
+  "op": "integral",
+  "task": "40x(x^2 + 1)^3",
+  "bounds": [
+   "0",
+   "6"
+  ],
+  "answer": {
+   "value": "9370800"
+  }
+ },
+ {
+  "id": "gen-int-bounds-2-02",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 2,
+  "seed": 119201,
+  "op": "integral",
+  "task": "-10x(x^2 + 1)^4",
+  "bounds": [
+   "0",
+   "5"
+  ],
+  "answer": {
+   "value": "-11881375"
+  }
+ },
+ {
+  "id": "gen-int-bounds-2-03",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 2,
+  "seed": 119202,
+  "op": "integral",
+  "task": "-48x(x^2 + 4)^2",
+  "bounds": [
+   "0",
+   "6"
+  ],
+  "answer": {
+   "value": "-511488"
+  }
+ },
+ {
+  "id": "gen-int-bounds-2-04",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 2,
+  "seed": 119203,
+  "op": "integral",
+  "task": "-16x(x^2 + 1)^3",
+  "bounds": [
+   "0",
+   "3"
+  ],
+  "answer": {
+   "value": "-19998"
+  }
+ },
+ {
+  "id": "gen-int-bounds-2-05",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 2,
+  "seed": 119204,
+  "op": "integral",
+  "task": "-42x(x^2 + 6)^2",
+  "bounds": [
+   "0",
+   "5"
+  ],
+  "answer": {
+   "value": "-207025"
+  }
+ },
+ {
+  "id": "gen-int-bounds-2-06",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 2,
+  "seed": 119205,
+  "op": "integral",
+  "task": "8x(x^2 + 3)^1",
+  "bounds": [
+   "0",
+   "2"
+  ],
+  "answer": {
+   "value": "80"
+  }
+ },
+ {
+  "id": "gen-int-bounds-2-07",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 2,
+  "seed": 119206,
+  "op": "integral",
+  "task": "-6x(x^2 + 2)^2",
+  "bounds": [
+   "0",
+   "5"
+  ],
+  "answer": {
+   "value": "-19675"
+  }
+ },
+ {
+  "id": "gen-int-bounds-2-08",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 2,
+  "seed": 119207,
+  "op": "integral",
+  "task": "-16x(x^2 + 1)^3",
+  "bounds": [
+   "0",
+   "5"
+  ],
+  "answer": {
+   "value": "-913950"
+  }
+ },
+ {
+  "id": "gen-int-bounds-2-09",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 2,
+  "seed": 119208,
+  "op": "integral",
+  "task": "20x(x^2 + 4)^1",
+  "bounds": [
+   "0",
+   "3"
+  ],
+  "answer": {
+   "value": "765"
+  }
+ },
+ {
+  "id": "gen-int-bounds-2-10",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 2,
+  "seed": 119209,
+  "op": "integral",
+  "task": "28x(x^2 + 7)^1",
+  "bounds": [
+   "0",
+   "6"
+  ],
+  "answer": {
+   "value": "12600"
+  }
+ },
+ {
+  "id": "gen-int-bounds-2-11",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 2,
+  "seed": 119210,
+  "op": "integral",
+  "task": "60x(x^2 + 1)^4",
+  "bounds": [
+   "0",
+   "3"
+  ],
+  "answer": {
+   "value": "599994"
+  }
+ },
+ {
+  "id": "gen-int-bounds-2-12",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 2,
+  "seed": 119211,
+  "op": "integral",
+  "task": "-18x(x^2 + 6)^2",
+  "bounds": [
+   "0",
+   "3"
+  ],
+  "answer": {
+   "value": "-9477"
+  }
+ },
+ {
+  "id": "gen-int-bounds-3-01",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 3,
+  "seed": 119300,
+  "op": "integral",
+  "task": "9sin(3x)",
+  "bounds": [
+   "0",
+   "pi/3"
+  ],
+  "answer": {
+   "value": "6"
+  }
+ },
+ {
+  "id": "gen-int-bounds-3-02",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 3,
+  "seed": 119301,
+  "op": "integral",
+  "task": "8sin(x)",
+  "bounds": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "value": "16"
+  }
+ },
+ {
+  "id": "gen-int-bounds-3-03",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 3,
+  "seed": 119302,
+  "op": "integral",
+  "task": "10sin(2x)",
+  "bounds": [
+   "0",
+   "pi/2"
+  ],
+  "answer": {
+   "value": "10"
+  }
+ },
+ {
+  "id": "gen-int-bounds-3-04",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 3,
+  "seed": 119303,
+  "op": "integral",
+  "task": "-30sin(5x)",
+  "bounds": [
+   "0",
+   "pi/5"
+  ],
+  "answer": {
+   "value": "-12"
+  }
+ },
+ {
+  "id": "gen-int-bounds-3-05",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 3,
+  "seed": 119304,
+  "op": "integral",
+  "task": "5sin(x)",
+  "bounds": [
+   "0",
+   "pi"
+  ],
+  "answer": {
+   "value": "10"
+  }
+ },
+ {
+  "id": "gen-int-bounds-3-06",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 3,
+  "seed": 119305,
+  "op": "integral",
+  "task": "-35sin(5x)",
+  "bounds": [
+   "0",
+   "pi/5"
+  ],
+  "answer": {
+   "value": "-14"
+  }
+ },
+ {
+  "id": "gen-int-bounds-3-07",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 3,
+  "seed": 119306,
+  "op": "integral",
+  "task": "40sin(5x)",
+  "bounds": [
+   "0",
+   "pi/5"
+  ],
+  "answer": {
+   "value": "16"
+  }
+ },
+ {
+  "id": "gen-int-bounds-3-08",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 3,
+  "seed": 119307,
+  "op": "integral",
+  "task": "-12sin(3x)",
+  "bounds": [
+   "0",
+   "pi/3"
+  ],
+  "answer": {
+   "value": "-8"
+  }
+ },
+ {
+  "id": "gen-int-bounds-3-09",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 3,
+  "seed": 119308,
+  "op": "integral",
+  "task": "-48sin(6x)",
+  "bounds": [
+   "0",
+   "pi/6"
+  ],
+  "answer": {
+   "value": "-16"
+  }
+ },
+ {
+  "id": "gen-int-bounds-3-10",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 3,
+  "seed": 119309,
+  "op": "integral",
+  "task": "48sin(6x)",
+  "bounds": [
+   "0",
+   "pi/6"
+  ],
+  "answer": {
+   "value": "16"
+  }
+ },
+ {
+  "id": "gen-int-bounds-3-11",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 3,
+  "seed": 119310,
+  "op": "integral",
+  "task": "6sin(6x)",
+  "bounds": [
+   "0",
+   "pi/6"
+  ],
+  "answer": {
+   "value": "2"
+  }
+ },
+ {
+  "id": "gen-int-bounds-3-12",
+  "source": "generated",
+  "topic": "int-bounds",
+  "level": 3,
+  "seed": 119311,
+  "op": "integral",
+  "task": "-24sin(4x)",
+  "bounds": [
+   "0",
+   "pi/4"
+  ],
+  "answer": {
+   "value": "-12"
+  }
+ },
+ {
+  "id": "gen-int-improper-1-01",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 1,
+  "seed": 120100,
+  "op": "integral",
+  "task": "8/(x+4)^2",
+  "bounds": [
+   "6",
+   "inf"
+  ],
+  "answer": {
+   "value": "4/5"
+  }
+ },
+ {
+  "id": "gen-int-improper-1-02",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 1,
+  "seed": 120101,
+  "op": "integral",
+  "task": "6/(x+7)^2",
+  "bounds": [
+   "6",
+   "inf"
+  ],
+  "answer": {
+   "value": "6/13"
+  }
+ },
+ {
+  "id": "gen-int-improper-1-03",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 1,
+  "seed": 120102,
+  "op": "integral",
+  "task": "-2/(x+4)^2",
+  "bounds": [
+   "5",
+   "inf"
+  ],
+  "answer": {
+   "value": "-2/9"
+  }
+ },
+ {
+  "id": "gen-int-improper-1-04",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 1,
+  "seed": 120103,
+  "op": "integral",
+  "task": "-2/(x+5)^2",
+  "bounds": [
+   "1",
+   "inf"
+  ],
+  "answer": {
+   "value": "-1/3"
+  }
+ },
+ {
+  "id": "gen-int-improper-1-05",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 1,
+  "seed": 120104,
+  "op": "integral",
+  "task": "-3/(x+1)^2",
+  "bounds": [
+   "1",
+   "inf"
+  ],
+  "answer": {
+   "value": "-3/2"
+  }
+ },
+ {
+  "id": "gen-int-improper-1-06",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 1,
+  "seed": 120105,
+  "op": "integral",
+  "task": "4/(x+1)^2",
+  "bounds": [
+   "5",
+   "inf"
+  ],
+  "answer": {
+   "value": "2/3"
+  }
+ },
+ {
+  "id": "gen-int-improper-1-07",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 1,
+  "seed": 120106,
+  "op": "integral",
+  "task": "-8/(x+2)^2",
+  "bounds": [
+   "3",
+   "inf"
+  ],
+  "answer": {
+   "value": "-8/5"
+  }
+ },
+ {
+  "id": "gen-int-improper-1-08",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 1,
+  "seed": 120107,
+  "op": "integral",
+  "task": "-4/(x+5)^2",
+  "bounds": [
+   "3",
+   "inf"
+  ],
+  "answer": {
+   "value": "-1/2"
+  }
+ },
+ {
+  "id": "gen-int-improper-1-09",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 1,
+  "seed": 120108,
+  "op": "integral",
+  "task": "-7/(x+7)^2",
+  "bounds": [
+   "5",
+   "inf"
+  ],
+  "answer": {
+   "value": "-7/12"
+  }
+ },
+ {
+  "id": "gen-int-improper-1-10",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 1,
+  "seed": 120109,
+  "op": "integral",
+  "task": "3/(x+3)^2",
+  "bounds": [
+   "5",
+   "inf"
+  ],
+  "answer": {
+   "value": "3/8"
+  }
+ },
+ {
+  "id": "gen-int-improper-1-11",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 1,
+  "seed": 120110,
+  "op": "integral",
+  "task": "3/(x+7)^2",
+  "bounds": [
+   "4",
+   "inf"
+  ],
+  "answer": {
+   "value": "3/11"
+  }
+ },
+ {
+  "id": "gen-int-improper-1-12",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 1,
+  "seed": 120111,
+  "op": "integral",
+  "task": "4/(x+6)^2",
+  "bounds": [
+   "3",
+   "inf"
+  ],
+  "answer": {
+   "value": "4/9"
+  }
+ },
+ {
+  "id": "gen-int-improper-2-01",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 2,
+  "seed": 120200,
+  "op": "integral",
+  "task": "7/sqrt(x+5)",
+  "bounds": [
+   "-5",
+   "4"
+  ],
+  "answer": {
+   "value": "42"
+  }
+ },
+ {
+  "id": "gen-int-improper-2-02",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 2,
+  "seed": 120201,
+  "op": "integral",
+  "task": "-2/sqrt(x+4)",
+  "bounds": [
+   "-4",
+   "5"
+  ],
+  "answer": {
+   "value": "-12"
+  }
+ },
+ {
+  "id": "gen-int-improper-2-03",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 2,
+  "seed": 120202,
+  "op": "integral",
+  "task": "-8/sqrt(x+5)",
+  "bounds": [
+   "-5",
+   "4"
+  ],
+  "answer": {
+   "value": "-48"
+  }
+ },
+ {
+  "id": "gen-int-improper-2-04",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 2,
+  "seed": 120203,
+  "op": "integral",
+  "task": "-3/sqrt(x+5)",
+  "bounds": [
+   "-5",
+   "20"
+  ],
+  "answer": {
+   "value": "-30"
+  }
+ },
+ {
+  "id": "gen-int-improper-2-05",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 2,
+  "seed": 120204,
+  "op": "integral",
+  "task": "6/sqrt(x+7)",
+  "bounds": [
+   "-7",
+   "29"
+  ],
+  "answer": {
+   "value": "72"
+  }
+ },
+ {
+  "id": "gen-int-improper-2-06",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 2,
+  "seed": 120205,
+  "op": "integral",
+  "task": "-7/sqrt(x+1)",
+  "bounds": [
+   "-1",
+   "15"
+  ],
+  "answer": {
+   "value": "-56"
+  }
+ },
+ {
+  "id": "gen-int-improper-2-07",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 2,
+  "seed": 120206,
+  "op": "integral",
+  "task": "4/sqrt(x+6)",
+  "bounds": [
+   "-6",
+   "19"
+  ],
+  "answer": {
+   "value": "40"
+  }
+ },
+ {
+  "id": "gen-int-improper-2-08",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 2,
+  "seed": 120207,
+  "op": "integral",
+  "task": "3/sqrt(x+2)",
+  "bounds": [
+   "-2",
+   "34"
+  ],
+  "answer": {
+   "value": "36"
+  }
+ },
+ {
+  "id": "gen-int-improper-2-09",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 2,
+  "seed": 120208,
+  "op": "integral",
+  "task": "3/sqrt(x+6)",
+  "bounds": [
+   "-6",
+   "30"
+  ],
+  "answer": {
+   "value": "36"
+  }
+ },
+ {
+  "id": "gen-int-improper-2-10",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 2,
+  "seed": 120209,
+  "op": "integral",
+  "task": "-2/sqrt(x+3)",
+  "bounds": [
+   "-3",
+   "22"
+  ],
+  "answer": {
+   "value": "-20"
+  }
+ },
+ {
+  "id": "gen-int-improper-2-11",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 2,
+  "seed": 120210,
+  "op": "integral",
+  "task": "-6/sqrt(x+3)",
+  "bounds": [
+   "-3",
+   "-2"
+  ],
+  "answer": {
+   "value": "-12"
+  }
+ },
+ {
+  "id": "gen-int-improper-2-12",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 2,
+  "seed": 120211,
+  "op": "integral",
+  "task": "-7/sqrt(x+4)",
+  "bounds": [
+   "-4",
+   "0"
+  ],
+  "answer": {
+   "value": "-28"
+  }
+ },
+ {
+  "id": "gen-int-improper-3-01",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 3,
+  "seed": 120300,
+  "op": "integral",
+  "task": "3x*e^(-6x)",
+  "bounds": [
+   "0",
+   "inf"
+  ],
+  "answer": {
+   "value": "1/12"
+  }
+ },
+ {
+  "id": "gen-int-improper-3-02",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 3,
+  "seed": 120301,
+  "op": "integral",
+  "task": "4x*e^(-3x)",
+  "bounds": [
+   "0",
+   "inf"
+  ],
+  "answer": {
+   "value": "4/9"
+  }
+ },
+ {
+  "id": "gen-int-improper-3-03",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 3,
+  "seed": 120302,
+  "op": "integral",
+  "task": "7x*e^(-3x)",
+  "bounds": [
+   "0",
+   "inf"
+  ],
+  "answer": {
+   "value": "7/9"
+  }
+ },
+ {
+  "id": "gen-int-improper-3-04",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 3,
+  "seed": 120303,
+  "op": "integral",
+  "task": "8x*e^(-4x)",
+  "bounds": [
+   "0",
+   "inf"
+  ],
+  "answer": {
+   "value": "1/2"
+  }
+ },
+ {
+  "id": "gen-int-improper-3-05",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 3,
+  "seed": 120304,
+  "op": "integral",
+  "task": "-6x*e^(-3x)",
+  "bounds": [
+   "0",
+   "inf"
+  ],
+  "answer": {
+   "value": "-2/3"
+  }
+ },
+ {
+  "id": "gen-int-improper-3-06",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 3,
+  "seed": 120306,
+  "op": "integral",
+  "task": "4x*e^(-5x)",
+  "bounds": [
+   "0",
+   "inf"
+  ],
+  "answer": {
+   "value": "4/25"
+  }
+ },
+ {
+  "id": "gen-int-improper-3-07",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 3,
+  "seed": 120307,
+  "op": "integral",
+  "task": "-2x*e^(-6x)",
+  "bounds": [
+   "0",
+   "inf"
+  ],
+  "answer": {
+   "value": "-1/18"
+  }
+ },
+ {
+  "id": "gen-int-improper-3-08",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 3,
+  "seed": 120308,
+  "op": "integral",
+  "task": "-3x*e^(-4x)",
+  "bounds": [
+   "0",
+   "inf"
+  ],
+  "answer": {
+   "value": "-3/16"
+  }
+ },
+ {
+  "id": "gen-int-improper-3-09",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 3,
+  "seed": 120309,
+  "op": "integral",
+  "task": "5x*e^(-4x)",
+  "bounds": [
+   "0",
+   "inf"
+  ],
+  "answer": {
+   "value": "5/16"
+  }
+ },
+ {
+  "id": "gen-int-improper-3-10",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 3,
+  "seed": 120310,
+  "op": "integral",
+  "task": "-8x*e^(-5x)",
+  "bounds": [
+   "0",
+   "inf"
+  ],
+  "answer": {
+   "value": "-8/25"
+  }
+ },
+ {
+  "id": "gen-int-improper-3-11",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 3,
+  "seed": 120311,
+  "op": "integral",
+  "task": "-4x*e^(-3x)",
+  "bounds": [
+   "0",
+   "inf"
+  ],
+  "answer": {
+   "value": "-4/9"
+  }
+ },
+ {
+  "id": "gen-int-improper-3-12",
+  "source": "generated",
+  "topic": "int-improper",
+  "level": 3,
+  "seed": 120312,
+  "op": "integral",
+  "task": "-x*e^(-x)",
+  "bounds": [
+   "0",
+   "inf"
+  ],
+  "answer": {
+   "value": "-1"
+  }
  }
 ]

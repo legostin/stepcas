@@ -254,6 +254,30 @@ const choices = [
     ['param-pair-ray', 'Two roots on a half-line', 'Два радикала на луче', 1],
     ['param-pair-ray', 'A limit that is never attained', 'Предел, который не достигается', 2],
     ['param-pair-ray', 'A minimum and an endpoint', 'Минимум и конец луча', 3],
+    ['antiderivative', 'Find a primitive', 'Найти первообразную', 1],
+    ['antiderivative', 'Differentiate to check a primitive', 'Проверка дифференцированием', 2],
+    ['antiderivative', 'Keep the constant of integration', 'Постоянная интегрирования', 3],
+    ['definite-integral', 'Integrate a quadratic', 'Интеграл квадратного трёхчлена', 1],
+    ['definite-integral', 'Evaluate a cubic at both limits', 'Интеграл кубического многочлена', 2],
+    ['definite-integral', 'Subtract fractional endpoint values', 'Вычитание дробей на границах', 3],
+    ['int-sub', 'Substitute a quadratic in a power', 'Замена в степени многочлена', 1],
+    ['int-sub', 'Cosine of a quadratic', 'Косинус квадратичной функции', 2],
+    ['int-sub', 'Substitution in an exponential', 'Замена в показателе степени', 3],
+    ['int-parts', 'A linear factor times an exponential', 'Линейный множитель и экспонента', 1],
+    ['int-parts', 'A polynomial times a cosine', 'Многочлен и косинус', 2],
+    ['int-parts', 'Integrate a logarithm by parts', 'Логарифм по частям', 3],
+    ['int-rational', 'Logarithm of an absolute value', 'Логарифм модуля', 1],
+    ['int-rational', 'Recognise an arctangent', 'Арктангенс в первообразной', 2],
+    ['int-rational', 'Split into two simple fractions', 'Разложение на две простые дроби', 3],
+    ['int-trig', 'Rescale the argument of a sine', 'Замена аргумента синуса', 1],
+    ['int-trig', 'Reduce a squared sine', 'Понижение степени синуса', 2],
+    ['int-trig', 'Double-angle substitution', 'Замена через двойной угол', 3],
+    ['int-bounds', 'Reverse the limits', 'Пределы в обратном порядке', 1],
+    ['int-bounds', 'Change limits with the variable', 'Замена переменной и пределов', 2],
+    ['int-bounds', 'Integrate over half a period', 'Интеграл за половину периода', 3],
+    ['int-improper', 'A rational tail at infinity', 'Рациональная дробь на бесконечности', 1],
+    ['int-improper', 'Square root singularity at a limit', 'Корневая особенность на границе', 2],
+    ['int-improper', 'An exponential tail by parts', 'По частям на бесконечном промежутке', 3],
     ['derivative', 'Powers and sums', 'Степени и суммы', 1],
     ['derivative', 'Differentiate a product or a fraction', 'Производная произведения или дроби', 2],
     ['derivative', 'Find the inner function', 'Ищем внутреннюю функцию', 3],
@@ -290,6 +314,10 @@ export function workedProblem(check, input) {
     if (first?.kind !== 'start' || first.header || first.index) return null;
     const q = input.split(/\r\n?|\n/)[first.line - 1]?.trim();
     if (!q) return null;
+    if (first.integration) {
+        const { q, v, lo, hi } = first.integration;
+        return { mode: 'integral', fields: lo ? { q, v, a: lo, b: hi } : { q, v } };
+    }
     if (first.differentiation) {
         const t = first.differentiation;
         const fields = { q: t.q, v: t.v };
@@ -333,6 +361,13 @@ export function systemLines(input) {
 }
 
 export function practiceInput(mode, fields, lang) {
+    if (mode === 'integral') {
+        const v = fields.v?.trim() || 'x',
+            a = fields.a?.trim(),
+            b = fields.b?.trim();
+        if (!!a !== !!b) return null;
+        return 'int(' + fields.q.trim() + ', ' + v + (a ? ', ' + a + ', ' + b : '') + ')';
+    }
     if (mode === 'derivative') {
         const v = fields.v?.trim() || 'x';
         const variables = fields.variables?.length > 1 ? fields.variables : [v];

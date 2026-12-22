@@ -44,6 +44,8 @@ const SOLVE = {
     },
     integral: (f) => {
         const v = opt(f.v) ?? 'x';
+        if (!!opt(f.a) !== !!opt(f.b))
+            throw inputError('Enter both integration limits or leave both blank.', 'Задайте оба предела интегрирования или оставьте оба поля пустыми.');
         return opt(f.a) && opt(f.b) ? E.integrateDefinite(f.q, v, opt(f.a), opt(f.b)) : E.integrate(f.q, v);
     },
     limit: (f) => E.limit(f.q, opt(f.v) ?? 'x', opt(f.at) ?? '0', { side: opt(f.side) }),
@@ -309,11 +311,16 @@ export function run(modeId, fields, lang = 'en') {
         read: null,
     };
     if (view.ok && modeId === 'parameter') view.plot = levelPlot(r, f, lang);
-    if (view.ok) {
+    if (view.ok && !(modeId === 'integral' && r.kind === 'approx')) {
         const input = practiceInput(modeId, modeId === 'equation' || modeId === 'inequality' ? { ...f, v: r.v } : f, lang);
         if (input) {
             const start = E.checkSolution(input, { lang });
-            if (start.code === 'input' && workedProblem(start, input)?.mode === modeId) view.practice = input;
+            if (
+                start.code === 'input' &&
+                workedProblem(start, input)?.mode === modeId &&
+                (modeId !== 'integral' || E.checkStep(input, view.answerText, { lang, steps: false }).complete)
+            )
+                view.practice = input;
         }
     }
     if (modeId === 'check') {
@@ -364,6 +371,8 @@ export function randomTask(modeId, seed, topicId, lang = 'en') {
     if (t.segment) [f.a, f.b, f.kind] = [s(t.segment[0]), s(t.segment[1]), t.kind];
     if (t.bounds) [f.a, f.b] = [s(t.bounds[0]), s(t.bounds[1])];
     if (t.at != null) f.at = s(t.at);
+    if (modeId === 'check' && ['integral', 'integrate'].includes(t.op))
+        return { fields: { q: practiceInput('integral', f, lang) }, prompt: E.localize(t.prompt, lang) };
     if (t.op === 'diff') {
         if (t.v) f.v = t.v;
         if (t.order) f.n = String(t.order);

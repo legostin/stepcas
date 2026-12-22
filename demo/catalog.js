@@ -64,7 +64,16 @@ function indexEntry(mode, example, index) {
         if (/df\/d|∂f/.test(f.q)) names.push('partial частная производная');
         if (/u['′]/.test(f.q)) names.push('chain rule inner function цепное правило сложная функция');
     }
+    const integrating = mode.id === 'integral' || (mode.id === 'check' && /^(?:int\(|∫)/.test(task));
+    if (integrating) {
+        names.push('integration antiderivative integral calculus интегрирование интегралы первообразная');
+        if (/dv\s*=/.test(f.q)) names.push('integration by parts по частям');
+        if (/\n\s*d[ut]\s*=/.test(f.q)) names.push('substitution замена переменной');
+        if (f.a || /^int\([^,]+,\s*[a-z],|^∫\[/.test(task)) names.push('definite limits определённый интеграл пределы');
+        if (/inf|lim\(|diverges/.test(f.q + ' ' + f.a + ' ' + f.b)) names.push('improper convergence несобственный сходимость');
+    }
     const cubic =
+        !integrating &&
         !differentiating &&
         ['equation', 'inequality', 'system', 'check'].includes(mode.id) &&
         (/\bx\^3|\dx\^3/.test(task) || /\nt\^3/.test(f.q)) &&
