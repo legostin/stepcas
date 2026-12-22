@@ -133,6 +133,10 @@ export function cubicField({ add, mul, negative, sign, inverse, squareRoot, regi
         return sign(sub(sum(cube(a), mul(d, cube(b)), mul(square(d), cube(c))), mul(mul(three, d), product3(a, b, c))));
     }
 
+    // Cardano's terms often appear both as cbrt(d) and as k*cbrt(d/k³).
+    // Reuse the extension for proportional quadratic surds. The rational
+    // parts only suggest a scale. Check the full identity before using it.
+    const scaledCubes = [];
     function cubeRoot(d, key) {
         if (!sign(d)) return ZERO;
         if (d instanceof Q) {
@@ -140,7 +144,17 @@ export function cubicField({ add, mul, negative, sign, inverse, squareRoot, regi
             if (exact) return exact;
             key = 'q:' + d.toString();
         }
-        return pack(register('cube:' + key, d, ZERO), ZERO, ONE, ZERO);
+        const simple = !(d instanceof Q) && !d.root.m && d.a instanceof Q && !d.a.isZero() && d.b instanceof Q && d.root.d instanceof Q;
+        if (simple) {
+            for (const previous of scaledCubes) {
+                const ratio = d.a.div(previous.d.a);
+                const k = ratio.exactRoot(3);
+                if (k && !sign(sub(d, mul(ratio, previous.d)))) return pack(previous, ZERO, k, ZERO);
+            }
+        }
+        const root = register('cube:' + key, d, ZERO);
+        if (simple) scaledCubes.push(root);
+        return pack(root, ZERO, ONE, ZERO);
     }
     function cosine(t) {
         const phase = angle(t, limit);

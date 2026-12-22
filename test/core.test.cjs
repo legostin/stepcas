@@ -283,6 +283,11 @@ test('Q exact roots and BigInt helpers', () => {
     assert.equal(E.bigIroot(27n, 3), 3n);
     assert.equal(E.bigIroot(26n, 3), 2n);
     assert.equal(E.bigIroot(-27n, 3), -3n);
+    for (const r of [10n ** 50n, 2n ** 270n + 13n]) {
+        assert.equal(E.bigIroot(r ** 3n - 1n, 3), r - 1n);
+        assert.equal(E.bigIroot(r ** 3n, 3), r);
+        assert.equal(E.bigIroot(-(r ** 3n) - 1n, 3), -r);
+    }
     assert.equal(E.bigIroot(10n ** 300n + 5n, 3), 10n ** 100n);
     assert.equal(E.bigIroot(2n ** 64n, 64), 2n);
     table(

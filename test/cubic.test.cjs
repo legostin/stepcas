@@ -33,6 +33,23 @@ test('real cube roots and the three cosine branches form ordered extensions even
         assert.equal(sign(E.parse(text)), expected, text);
 });
 
+test('scaled Cardano terms share a real root only when both parts scale together', () => {
+    for (const [a, b] of [
+        ['cbrt(216sqrt(17)-864)', '-6cbrt(4-sqrt(17))'],
+        ['cbrt(40+8sqrt(24))', '2cbrt(5+2sqrt(6))'],
+        ['cbrt(10^150*(5+sqrt(2)))', '10^50*cbrt(5+sqrt(2))'],
+    ]) {
+        for (const [x, y] of [
+            [a, b],
+            [b, a],
+        ]) {
+            assert.equal(sign(E.parse(`(${x})-(${y})`)), 0);
+            assert.equal(sign(E.parse(`(${x})-(${y})-1/10^25`)), -1);
+        }
+    }
+    assert.equal(sign(E.parse('cbrt(40+8sqrt(24))-2cbrt(5-2sqrt(6))')), 1);
+});
+
 test('irreducible cubics on a coefficient grid have every distinct real root and no approximate substitution', () => {
     let cases = 0;
     for (let a = 1; a <= 3; a++)
@@ -120,6 +137,21 @@ function grade(q, lang) {
     const text = lang === 'ru' ? q.replaceAll(' and ', ' и ').replaceAll(' or ', ' или ').replaceAll('\n', '\r\n') : q;
     return E.localize(E.checkSolution(text, { lang }), lang);
 }
+test('a tiny error in a rescaled Cardano answer gets a verdict on its actual line', () => {
+    for (const input of [
+        'x^3-3x^2+111x+1619=0\n\n  x=1-6*(cbrt(4+sqrt(17))+cbrt(4-sqrt(17)))',
+        'y=-x+5 and y=x^3-109x-2155\n\n  (6*(cbrt(5+sqrt(24))+cbrt(5-sqrt(24))),5-6*(cbrt(5+sqrt(24))+cbrt(5-sqrt(24))))',
+    ]) {
+        for (const lang of ['ru', 'en']) {
+            assert.ok(grade(input, lang).complete);
+            for (const change of ['+1/10^25', '-1/10^25']) {
+                const r = grade(input.replace(/,|$/, change + '$&'), lang);
+                assert.equal(r.kind, 'incorrect');
+                assert.equal(r.firstIssueLine, 3);
+            }
+        }
+    }
+});
 test('a shift, auxiliary angle, product and cube arithmetic are separate graded facts', () => {
     for (const lang of ['en', 'ru']) {
         for (const input of [angle, cardano, interval, nested]) {

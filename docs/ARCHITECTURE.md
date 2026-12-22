@@ -299,7 +299,10 @@ The refactoring tools in `scripts/` work on the syntax tree (acorn), so imports 
   `solve/surd.js` uses nested real quadratic and cubic extensions. Each level has
   coefficients in earlier levels. `solve/cubicfield.js` reduces products using
   `r³=mr+d`. For a real cube root, `m=0` and a norm with a separate equal-term
-  check gives the sign. For a triple angle, the largest root of `r³-3r-d` lies
+  check gives the sign. Cardano terms share a generator when their radicands
+  differ by a rational cube factor. The rational parts suggest the factor,
+  then an exact comparison checks the entire radicand, including its sign.
+  For a triple angle, the largest root of `r³-3r-d` lies
   in `(1,2)` for `|d|<2`. A signed remainder sequence for the cubic and its
   derivative times the value being tested gives the sign at that root. The other
   two branches share the same generator and one square root. Undefined or

@@ -111,8 +111,9 @@ export function bigIroot(n, k) {
     const K = BigInt(k);
     const bits = bigBitLength(n);
     if (bits < k) return 1n;
-    if (bits < 900) {
-        // a double estimate is close; fix it up exactly
+    if (bits < 900 && bits <= 48 * k) {
+        // Correct the estimate by units only for a small root. For a large
+        // root even one floating-point rounding error can span billions of units.
         let r = BigInt(Math.floor(Math.pow(Number(n), 1 / k)));
         while (r > 0n && r ** K > n) r--;
         while ((r + 1n) ** K <= n) r++;

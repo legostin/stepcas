@@ -1315,6 +1315,16 @@ The verifier checks minimal polynomials or triple-angle identities and counts re
 roots. For the triples it compares the Gröbner basis of the input with the basis
 obtained from the coefficients of the projection polynomial.
 
+Run `node bench/cubic.mjs` to check 398 more generated problems outside the
+committed corpus. Each appears in English and Russian with a correct answer
+and one deliberate error. We change a root or coordinate by `1/10^25`, or
+toggle one finite interval endpoint. The checker must accept the complete
+answer and locate the changed line after a blank line and indentation.
+Both versions accepted all 796 correct submissions. Running
+`node bench/cubic.mjs /path/to/previous/checkout` with commit `0f49c2b`
+located 730 errors and left 66 undecided. The current version locates all
+796. The problems use the same five generators as the cubic practice set.
+
 Run `node bench/quadratic.mjs` for 216 generated equations and inequalities from six families.
 All 216 answers match the exact roots or interval endpoints and pass the checker in both
 languages. Running `node bench/quadratic.mjs /path/to/previous/checkout` on commit `859f762`
